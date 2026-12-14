@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">OverDrive Remote</string>
+    <string name="widget_battery">My car · compact</string>
+    <string name="widget_controls">My car · control strip</string>
+    <string name="widget_status">My car · control grid</string>
+    <string name="widget_battery_desc">Charge level, range and charging state</string>
+    <string name="widget_controls_desc">Vehicle range, artwork and four configurable controls</string>
+    <string name="widget_status_desc">Vehicle artwork with a two-by-two control grid</string>
+</resources>

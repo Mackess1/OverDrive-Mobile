@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg">#FF0B1C22</color>
+    <color name="card">#14FFFFFF</color>
+    <color name="accent">#FF5EEAD4</color>
+    <color name="text">#FFE9FFFB</color>
+    <color name="muted">#FF8FB3B3</color>
+    <color name="ic_bg">#FF0B1C22</color>
+</resources>
