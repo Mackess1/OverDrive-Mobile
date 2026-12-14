@@ -3,9 +3,9 @@
 A native Android companion app for the open-source [OverDrive](https://github.com/yash-srivastava/Overdrive-release)
 app on BYD head units. It talks to the same HTTP API as the OverDrive web page; nothing changes on the car.
 
-**Download:** [`release/OverDriveRemote-2.0.1.apk`](release/OverDriveRemote-2.0.1.apk) (Android 8.0+)
+**Download:** [`release/OverDriveRemote-2.0.2.apk`](release/OverDriveRemote-2.0.2.apk) (Android 8.0+)
 
-2.0.1 is the 2.0.0 app (Charging, Trips, Parking, Automations, Assistant, Sessions and more) with the new look,
+2.0.2 is the 2.0.0 app (Charging, Trips, Parking, Automations, Assistant, Sessions and more) with the new look,
 motion and any-tunnel support patched in; see [`v2-patch/`](v2-patch/). The Kotlin source in this folder is the older 1.2 line.
 
 ## Look and feel

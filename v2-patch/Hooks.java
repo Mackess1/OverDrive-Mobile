@@ -89,8 +89,9 @@ public final class Hooks {
 
     /** Frosted glass nav bar (Mobile Monitor) with a slow light sheen sweeping across. */
     public static void navBar(View v) {
-        final GlassDrawable d = new GlassDrawable(dp(v, 26), dp(v, 1));
+        final GlassDrawable d = new GlassDrawable(v);
         v.setBackground(d);
+        v.setElevation(0f);
         ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
         a.setDuration(8000);
         a.setRepeatCount(ValueAnimator.INFINITE);
@@ -101,32 +102,46 @@ public final class Hooks {
         animate(v, a);
     }
 
+    /**
+     * 1.2.1-style floating glass pill: inset from the screen edges, fully rounded, frosted
+     * gradient, a light sheen sweeping across, and a fine bright edge. It sits above the
+     * gesture area (the bar's bottom padding carries the system inset).
+     */
     static final class GlassDrawable extends Drawable {
         float s;
-        final float r, stroke;
+        final View v;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Path path = new Path();
-        GlassDrawable(float r, float stroke) { this.r = r; this.stroke = stroke; }
+        final RectF r = new RectF();
+        GlassDrawable(View v) { this.v = v; }
         public void draw(Canvas c) {
             Rect b = getBounds();
-            float w = b.width(), h = b.height();
+            float side = dp(v, 12), rad = dp(v, 28);
+            float bottom = b.height() - v.getPaddingBottom() + dp(v, 8);
+            r.set(side, dp(v, 2), b.width() - side, Math.max(bottom, dp(v, 40)));
             path.reset();
-            // rounded top corners, square bottom (sits on the screen edge)
-            path.addRoundRect(new RectF(0, 0, w, h + r), r, r, Path.Direction.CW);
+            path.addRoundRect(r, rad, rad, Path.Direction.CW);
+            // soft shadow under the pill
+            p.setStyle(Paint.Style.FILL);
+            p.setShader(null);
+            p.setColor(0x55000810);
+            c.save();
+            c.translate(0, dp(v, 4));
+            c.drawPath(path, p);
+            c.restore();
             c.save();
             c.clipPath(path);
-            p.setStyle(Paint.Style.FILL);
-            p.setShader(new LinearGradient(0, 0, w * 0.4f, h, 0xF226424E, 0xFA081620, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, h, p);
+            p.setShader(new LinearGradient(r.left, r.top, r.left + r.width() * 0.4f, r.bottom, 0xF226424E, 0xFA081620, Shader.TileMode.CLAMP));
+            c.drawRect(r, p);
             float k = Math.min(s * 2f, 1f);
-            float x = -w * 0.6f + k * w * 2.2f;
-            p.setShader(new LinearGradient(x, 0, x + w * 0.35f, h,
+            float x = r.left - r.width() * 0.6f + k * r.width() * 2.2f;
+            p.setShader(new LinearGradient(x, 0, x + r.width() * 0.35f, r.bottom,
                 new int[]{Color.TRANSPARENT, 0x2478DCFF, Color.TRANSPARENT}, null, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, h, p);
+            c.drawRect(r, p);
             c.restore();
             p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(stroke);
+            p.setStrokeWidth(dp(v, 1));
             p.setColor(0x47A0DCEB);
             c.drawPath(path, p);
         }
@@ -139,7 +154,8 @@ public final class Hooks {
     public static void navPill(View pill, boolean active) {
         Object old = pill.getTag(0x7f0f0f0f);
         if (old instanceof ValueAnimator) ((ValueAnimator) old).cancel();
-        if (!active) { pill.setBackground(null); pill.animate().scaleX(1f).scaleY(1f).setDuration(160).start(); return; }
+        navExtras(pill, active);
+        if (!active) { pill.setBackground(null); return; }
         final HaloDrawable d = new HaloDrawable();
         pill.setBackground(d);
         ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
@@ -151,7 +167,33 @@ public final class Hooks {
         });
         pill.setTag(0x7f0f0f0f, a);
         a.start();
-        pill.animate().scaleX(1.08f).scaleY(1.08f).setDuration(160).start();
+    }
+
+    /** Icon pops to 1.12x and a small gold dot appears under the active tab's label. */
+    static void navExtras(View pill, boolean active) {
+        if (pill instanceof android.view.ViewGroup && ((android.view.ViewGroup) pill).getChildCount() > 0) {
+            View icon = ((android.view.ViewGroup) pill).getChildAt(0);
+            float sc = active ? 1.12f : 1f;
+            icon.animate().scaleX(sc).scaleY(sc).setDuration(300)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
+        }
+        if (!(pill.getParent() instanceof android.widget.LinearLayout)) return;
+        android.widget.LinearLayout item = (android.widget.LinearLayout) pill.getParent();
+        View dot = item.findViewWithTag("od_dot");
+        if (dot == null) {
+            dot = new View(pill.getContext());
+            dot.setTag("od_dot");
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            g.setColor(GOLD);
+            dot.setBackground(g);
+            int s4 = (int) dp(pill, 4);
+            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(s4, s4);
+            lp.topMargin = (int) dp(pill, 3);
+            lp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+            item.addView(dot, lp);
+        }
+        dot.setVisibility(active ? View.VISIBLE : View.INVISIBLE);
     }
 
     static final class HaloDrawable extends Drawable {

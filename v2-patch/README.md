@@ -1,13 +1,16 @@
-# 2.0.1 patch
+# 2.0.x patch
 
-OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.0.1 is that APK
+OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.0.2 is that APK
 patched in place, so every 2.0.0 feature is unchanged:
 
 - **Palette** remapped to CoxyDash × Mobile Monitor (teal-black, `#5EEAD4` accent, `#68DEFF` blue, `#FFC857` amber).
 - **`Hooks.java`** (plain Java, added as `classes3.dex`):
   - `rootBg`: living background, three soft glows drifting slowly.
-  - `navBar`: frosted glass nav bar with a light sheen sweeping across.
-  - `navPill`: active tab glows amber and breathes; active icon and label turn gold.
+  - `navBar`: floating glass pill nav bar (inset, fully rounded) with a light sheen sweeping across.
+  - `navPill`: active tab glows amber and breathes; icon pops and turns gold, gold dot under the label.
+- **`Dash1.java`**: the 1.2.1 home dashboard as a 2.0 Page (replaces `HomePage` in `MainActivity.rootFor`):
+  car hovering over an underglow, live dot, count-up range/battery, glowing charge gauge, lock/unlock/find/lights,
+  quick actions (incl. Charging and Trips), status, Explore (Battery health, Sentry, Charging, Trips) and location.
   - `normalizeUrl`, `tunnelHeaders`, `withTunnel`: any tunnel (zrok, Cloudflare, ngrok, Tailscale,
     localtunnel, pinggy, own domain) or LAN IP; warning-page bypass headers on every request and in the web pages.
 - New adaptive app icon.
