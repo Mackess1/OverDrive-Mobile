@@ -9,4 +9,4 @@ process.
 - [`Th.java`](Th.java): colour themes, read at runtime by every themed colour in the app
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
-- [`Up.java`](Up.java): the update checker
+- [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check and automatic install

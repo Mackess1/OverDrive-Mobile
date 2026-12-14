@@ -50,7 +50,7 @@ public final class Hooks {
         final GlowDrawable d = new GlowDrawable();
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
-        v.post(new Runnable() { public void run() { installStatus(v); } });
+        v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); } });
         if (v.getContext() instanceof android.app.Activity) {
             final android.app.Activity act = (android.app.Activity) v.getContext();
             Tr.attach(act);
@@ -64,6 +64,26 @@ public final class Hooks {
             public void onAnimationUpdate(ValueAnimator x) { d.t = (Float) x.getAnimatedValue(); d.invalidateSelf(); }
         });
         animate(v, a);
+    }
+
+    /** Dark status- and navigation-bar icons on light themes, light icons on dark ones. */
+    @SuppressWarnings("deprecation")
+    static void systemBars(View v) {
+        if (!(v.getContext() instanceof android.app.Activity)) return;
+        android.view.Window w = ((android.app.Activity) v.getContext()).getWindow();
+        boolean light = Th.light();
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                int m = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                w.getInsetsController().setSystemBarsAppearance(light ? m : 0, m);
+            } else {
+                View d = w.getDecorView();
+                int f = d.getSystemUiVisibility();
+                int m = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                d.setSystemUiVisibility(light ? (f | m) : (f & ~m));
+            }
+        } catch (Throwable ignored) {}
     }
 
     static final class GlowDrawable extends Drawable {
@@ -136,8 +156,8 @@ public final class Hooks {
         chip.setPadding(ph, pv, ph, pv);
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setCornerRadius(dp(root, 100));
-        bg.setColor(0x14FFFFFF);
-        bg.setStroke((int) dp(root, 1), 0x1FFFFFFF);
+        bg.setColor(Th.veil(0x14));
+        bg.setStroke((int) dp(root, 1), Th.veil(0x1F));
         chip.setBackground(bg);
         statusDot = new Dash1.Pulse(c);
         int ds = (int) dp(root, 12);
@@ -176,7 +196,7 @@ public final class Hooks {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setCornerRadius(dp(b, 100));
         g.setStroke((int) dp(b, 1), a(Th.ACCENT, 0x66));
-        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x335EEAD4), g, null));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(a(Th.ACCENT, 0x33)), g, null));
         b.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 b.setText("Refreshing…");
@@ -213,7 +233,7 @@ public final class Hooks {
         rb.setCornerRadius(dp(ref, 16));
         rb.setColor(sel ? a(Th.ACCENT, 0x22) : 0);
         if (sel) rb.setStroke((int) dp(ref, 1), a(Th.ACCENT, 0x99));
-        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), rb, null));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
         android.widget.TextView name = new android.widget.TextView(act);
         name.setText(label);
         name.setTextSize(15.5f);
@@ -275,97 +295,172 @@ public final class Hooks {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setCornerRadius(dp(box, 100));
         g.setStroke((int) dp(box, 1), a(Th.ACCENT, 0x66));
-        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x335EEAD4), g, null));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(a(Th.ACCENT, 0x33)), g, null));
         b.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { Up.checkNow(act, st); }
         });
         android.widget.LinearLayout.LayoutParams bl = new android.widget.LinearLayout.LayoutParams(-1, -2);
         bl.topMargin = (int) dp(box, 10);
         box.addView(b, bl);
-        final android.widget.LinearLayout auto = choiceRow(act, box, "Check automatically", false);
+        final android.widget.LinearLayout auto = choiceRow(act, box, "Update automatically", false);
         final android.widget.Switch sw = new android.widget.Switch(act);
-        sw.setChecked(Up.auto(act));
+        sw.setChecked(Up.autoInstall(act));
         sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-            public void onCheckedChanged(android.widget.CompoundButton x, boolean on) { Up.setAuto(act, on); }
+            public void onCheckedChanged(android.widget.CompoundButton x, boolean on) {
+                Up.setAutoInstall(act, on);
+                if (on) Up.ensureInstallPermission(act);
+            }
         });
         auto.addView(sw);
         auto.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sw.toggle(); } });
         android.widget.LinearLayout.LayoutParams al = new android.widget.LinearLayout.LayoutParams(-1, -2);
         al.topMargin = (int) dp(box, 6);
         box.addView(auto, al);
+        android.widget.TextView note = new android.widget.TextView(act);
+        note.setText("The app checks for updates once a day. With Update automatically on, new versions download and install by themselves.");
+        note.setTextSize(12f);
+        note.setTextColor(Th.MUTED2);
+        android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        nl.topMargin = (int) dp(box, 8);
+        box.addView(note, nl);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
     }
 
-    /** Settings section: a swatch per theme; picking one saves it and redraws the app. */
+    /** Settings section: themes in groups, two per row; each card previews the theme's colours. */
     static void themePicker(final com.overdrive.remote.ux.ScrollPage page) {
         final android.app.Activity act = page.getHost();
         android.widget.LinearLayout list = new android.widget.LinearLayout(act);
         list.setOrientation(android.widget.LinearLayout.VERTICAL);
-        for (int i = 0; i < Th.NAMES.length; i++) {
-            final int idx = i;
-            int[] p = Th.P[i];
-            android.widget.LinearLayout row = new android.widget.LinearLayout(act);
-            row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-            int pad = (int) dp(list, 10);
-            row.setPadding(pad, pad, pad, pad);
-            boolean sel = Th.current == i;
-            android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
-            rb.setCornerRadius(dp(list, 16));
-            rb.setColor(sel ? a(p[8], 0x22) : 0);
-            if (sel) rb.setStroke((int) dp(list, 1), a(p[8], 0x99));
-            row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), rb, null));
-            // swatch: background with accent and highlight dots
-            android.widget.FrameLayout sw = new android.widget.FrameLayout(act);
-            android.graphics.drawable.GradientDrawable sb = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{p[15], p[0]});
-            sb.setCornerRadius(dp(list, 12));
-            sb.setStroke((int) dp(list, 1), p[4]);
-            sw.setBackground(sb);
-            int[] dots = {p[8], p[9], p[10]};
-            android.widget.LinearLayout dr = new android.widget.LinearLayout(act);
-            dr.setGravity(android.view.Gravity.CENTER);
-            for (int k = 0; k < dots.length; k++) {
-                View d = new View(act);
-                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-                g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-                g.setColor(dots[k]);
-                d.setBackground(g);
-                int ds = (int) dp(list, 9);
-                android.widget.LinearLayout.LayoutParams l = new android.widget.LinearLayout.LayoutParams(ds, ds);
-                l.setMargins((int) dp(list, 2), 0, (int) dp(list, 2), 0);
-                dr.addView(d, l);
-            }
-            sw.addView(dr, new android.widget.FrameLayout.LayoutParams(-1, -1));
-            row.addView(sw, new android.widget.LinearLayout.LayoutParams((int) dp(list, 64), (int) dp(list, 38)));
-            android.widget.TextView name = new android.widget.TextView(act);
-            name.setText(Th.NAMES[i]);
-            name.setTextSize(15.5f);
-            name.setTextColor(Th.TEXT);
-            name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-            android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
-            nl.setMarginStart((int) dp(list, 14));
-            row.addView(name, nl);
-            if (sel) {
-                android.widget.TextView tick = new android.widget.TextView(act);
-                tick.setText("✓");
-                tick.setTextSize(18f);
-                tick.setTextColor(p[8]);
-                row.addView(tick);
-            }
-            row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (Th.current == idx) return;
-                    Th.save(act, idx);
-                    statusText = null; statusDot = null;
-                    act.recreate();
+        for (int gi = 0; gi < Th.GROUPS.length; gi++) {
+            Object[] g = Th.GROUPS[gi];
+            int first = (Integer) g[1], count = (Integer) g[2];
+            android.widget.TextView head = new android.widget.TextView(act);
+            head.setText(Tr.ts((String) g[0]).toUpperCase(java.util.Locale.getDefault()));
+            head.setTextSize(11f);
+            head.setLetterSpacing(Tr.rtl() ? 0f : 0.12f);
+            head.setTextColor(Th.MUTED2);
+            head.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            android.widget.LinearLayout.LayoutParams hl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            hl.topMargin = (int) dp(list, gi == 0 ? 2 : 16);
+            hl.bottomMargin = (int) dp(list, 8);
+            list.addView(head, hl);
+            for (int i = 0; i < count; i += 2) {
+                android.widget.LinearLayout line = new android.widget.LinearLayout(act);
+                line.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+                line.setBaselineAligned(false);
+                for (int k = 0; k < 2; k++) {
+                    View cell = i + k < count ? themeCard(act, list, first + i + k) : new View(act);
+                    android.widget.LinearLayout.LayoutParams cl = new android.widget.LinearLayout.LayoutParams(0, -1, 1f);
+                    if (k == 1) cl.setMarginStart((int) dp(list, 10));
+                    line.addView(cell, cl);
                 }
-            });
-            android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
-            rl.topMargin = i == 0 ? 0 : (int) dp(list, 6);
-            list.addView(row, rl);
+                android.widget.LinearLayout.LayoutParams ll = new android.widget.LinearLayout.LayoutParams(-1, -2);
+                if (i > 0) ll.topMargin = (int) dp(list, 10);
+                list.addView(line, ll);
+            }
         }
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Theme", list, 0, 4, null);
+    }
+
+    /** A mini preview of one theme: its background with a card, a button and its accent dots. */
+    static View themeCard(final android.app.Activity act, View ref, final int idx) {
+        int[] p = Th.P[idx];
+        boolean sel = Th.current == idx;
+        android.widget.LinearLayout card = new android.widget.LinearLayout(act);
+        card.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) dp(ref, 8);
+        card.setPadding(pad, pad, pad, (int) dp(ref, 10));
+        android.graphics.drawable.GradientDrawable cb = new android.graphics.drawable.GradientDrawable();
+        cb.setCornerRadius(dp(ref, 18));
+        cb.setColor(sel ? a(Th.ACCENT, 0x1C) : Th.veil(0x0A));
+        cb.setStroke((int) dp(ref, sel ? 2 : 1), sel ? Th.ACCENT : Th.veil(0x1A));
+        card.setBackground(new android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(Th.veil(0x22)), cb, null));
+
+        // preview: theme background, a card strip with three dots, and an accent "button"
+        android.widget.FrameLayout prev = new android.widget.FrameLayout(act);
+        android.graphics.drawable.GradientDrawable pb = new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{p[15], p[0], p[16]});
+        pb.setCornerRadius(dp(ref, 12));
+        pb.setStroke((int) dp(ref, 1), p[4]);
+        prev.setBackground(pb);
+        android.widget.LinearLayout inner = new android.widget.LinearLayout(act);
+        inner.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int ip = (int) dp(ref, 8);
+        inner.setPadding(ip, ip, ip, ip);
+        android.widget.LinearLayout strip = new android.widget.LinearLayout(act);
+        strip.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int sp = (int) dp(ref, 6);
+        strip.setPadding(sp, sp, sp, sp);
+        android.graphics.drawable.GradientDrawable sbg = new android.graphics.drawable.GradientDrawable();
+        sbg.setCornerRadius(dp(ref, 8));
+        sbg.setColor(p[2]);
+        sbg.setStroke((int) dp(ref, 1), p[4]);
+        strip.setBackground(sbg);
+        int[] dots = {p[8], p[9], p[10]};
+        for (int k = 0; k < 3; k++) {
+            View d = new View(act);
+            android.graphics.drawable.GradientDrawable dg = new android.graphics.drawable.GradientDrawable();
+            dg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            dg.setColor(dots[k]);
+            d.setBackground(dg);
+            int ds = (int) dp(ref, 9);
+            android.widget.LinearLayout.LayoutParams dl = new android.widget.LinearLayout.LayoutParams(ds, ds);
+            if (k > 0) dl.setMarginStart((int) dp(ref, 4));
+            strip.addView(d, dl);
+        }
+        View line = new View(act);
+        android.graphics.drawable.GradientDrawable lg = new android.graphics.drawable.GradientDrawable();
+        lg.setCornerRadius(dp(ref, 3));
+        lg.setColor((p[5] & 0x00FFFFFF) | 0x55000000);
+        line.setBackground(lg);
+        android.widget.LinearLayout.LayoutParams lnp = new android.widget.LinearLayout.LayoutParams(0, (int) dp(ref, 5), 1f);
+        lnp.setMarginStart((int) dp(ref, 8));
+        strip.addView(line, lnp);
+        inner.addView(strip, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        View btn = new View(act);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(dp(ref, 100));
+        bg.setColor(p[8]);
+        btn.setBackground(bg);
+        android.widget.LinearLayout.LayoutParams bp = new android.widget.LinearLayout.LayoutParams((int) dp(ref, 46), (int) dp(ref, 10));
+        bp.topMargin = (int) dp(ref, 7);
+        inner.addView(btn, bp);
+        prev.addView(inner, new android.widget.FrameLayout.LayoutParams(-1, -2));
+        card.addView(prev, new android.widget.LinearLayout.LayoutParams(-1, (int) dp(ref, 64)));
+
+        android.widget.LinearLayout nameRow = new android.widget.LinearLayout(act);
+        nameRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        android.widget.TextView name = new android.widget.TextView(act);
+        name.setText(Th.NAMES[idx]);
+        name.setTextSize(13.5f);
+        name.setMaxLines(1);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        name.setTextColor(sel ? Th.ACCENT : Th.TEXT);
+        name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        nameRow.addView(name, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        if (sel) {
+            android.widget.TextView tick = new android.widget.TextView(act);
+            tick.setText("✓");
+            tick.setTextSize(15f);
+            tick.setTextColor(Th.ACCENT);
+            nameRow.addView(tick);
+        }
+        android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        nl.topMargin = (int) dp(ref, 8);
+        nl.setMarginStart((int) dp(ref, 4));
+        nl.setMarginEnd((int) dp(ref, 4));
+        card.addView(nameRow, nl);
+
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (Th.current == idx) return;
+                Th.save(act, idx);
+                statusText = null; statusDot = null;
+                act.recreate();
+            }
+        });
+        return card;
     }
 
     // ------------------------------------------------------------------ nav bar

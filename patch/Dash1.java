@@ -65,12 +65,16 @@ import kotlin.jvm.functions.Function2;
 public final class Dash1 extends Page {
     // CoxyDash x Mobile Monitor palette
     static int TEXT, MUTED, ACCENT, CYAN, AMBER, GOLD, ON_ACCENT;
-    static final int RED = 0xFFFF8A80, CARD = 0x14FFFFFF, STROKE = 0x1FFFFFFF, TRACK = 0x1FFFFFFF;
+    static final int RED = 0xFFFF8A80;
+    static int CARD, STROKE, TRACK;
 
     /** Pull the current theme's colours (Settings > Theme). */
     static void syncTheme() {
         TEXT = Th.TEXT; MUTED = Th.MUTED2; ACCENT = Th.ACCENT; CYAN = Th.BLUE; AMBER = Th.AMBER; GOLD = Th.GOLD; ON_ACCENT = Th.ON_ACCENT;
+        CARD = Th.veil(0x14); STROKE = Th.veil(0x1F); TRACK = Th.veil(0x1F);
     }
+
+    static boolean rtl() { return Tr.rtl(); }
     static { syncTheme(); }
 
     private final MainActivity act;
@@ -120,8 +124,9 @@ public final class Dash1 extends Page {
     }
 
     TextView label(String s) {
-        TextView t = text(s.toUpperCase(), 11, MUTED, true);
-        t.setLetterSpacing(0.12f);
+        // translate before upper-casing, or the translation table can't match it
+        TextView t = text(Tr.ts(s).toUpperCase(java.util.Locale.getDefault()), 11, MUTED, true);
+        t.setLetterSpacing(rtl() ? 0f : 0.12f); // spacing breaks joined Arabic letters
         return t;
     }
 
@@ -143,12 +148,13 @@ public final class Dash1 extends Page {
     static int dim(int c, int a) { return (c & 0x00FFFFFF) | (a << 24); }
 
     RippleDrawable press(GradientDrawable base) {
-        return new RippleDrawable(ColorStateList.valueOf(0x335EEAD4), base, null);
+        return new RippleDrawable(ColorStateList.valueOf(dim(ACCENT, 0x33)), base, null);
     }
 
     LinearLayout.LayoutParams lp(int w, int h, int top, int bottom, int start, int end, float weight) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h, weight);
-        p.setMargins(dp(start), dp(top), dp(end), dp(bottom));
+        p.setMargins(0, dp(top), 0, dp(bottom));
+        p.setMarginStart(dp(start)); p.setMarginEnd(dp(end)); // start/end so Arabic mirrors correctly
         return p;
     }
 
@@ -190,7 +196,7 @@ public final class Dash1 extends Page {
         TextView t = text(s, 15.5f, filled ? ON_ACCENT : ACCENT, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(15), dp(14), dp(15), dp(14));
-        t.setBackground(press(round(filled ? ACCENT : 0, 100, filled ? 0 : 0x665EEAD4)));
+        t.setBackground(press(round(filled ? ACCENT : 0, 100, filled ? 0 : dim(ACCENT, 0x66))));
         t.setOnClickListener(click);
         spring(t);
         return t;
@@ -200,9 +206,12 @@ public final class Dash1 extends Page {
         LinearLayout root = vbox(0);
         for (int i = 0; i < views.size(); i += cols) {
             LinearLayout line = hbox();
+            // no baseline alignment: a tile whose label wraps would otherwise sit lower than its neighbours
+            line.setBaselineAligned(false);
+            line.setGravity(Gravity.TOP);
             for (int k = 0; k < cols; k++) {
                 View v = i + k < views.size() ? views.get(i + k) : new View(act);
-                line.addView(v, lp(0, -2, 0, 0, k == 0 ? 0 : 10, 0, 1f));
+                line.addView(v, lp(0, -1, 0, 0, k == 0 ? 0 : 10, 0, 1f)); // equal heights per row
             }
             root.addView(line, full(i == 0 ? 0 : 10));
         }
@@ -276,10 +285,15 @@ public final class Dash1 extends Page {
         rangeText = text("--", 30, TEXT, true);
         socText = text("--", 30, TEXT, true);
         socUnit = text("%", 17, MUTED, true);
+        metrics.setBaselineAligned(false);
         metrics.addView(rangeText);
         metrics.addView(text("  |  ", 26, MUTED, false));
-        metrics.addView(socText);
-        metrics.addView(socUnit);
+        LinearLayout socBox = hbox();
+        socBox.setLayoutDirection(View.LAYOUT_DIRECTION_LTR); // keep "85%" together in Arabic
+        socBox.setGravity(Gravity.BOTTOM);
+        socBox.addView(socText);
+        socBox.addView(socUnit);
+        metrics.addView(socBox);
         col.addView(metrics, full(6));
         TextView cap = text("Estimated range · Battery", 12, MUTED, false);
         cap.setGravity(Gravity.CENTER);
@@ -431,7 +445,9 @@ public final class Dash1 extends Page {
         TextView s = text(subtitle, 12.5f, MUTED, false);
         t.addView(s, full(4));
         r.addView(t, lp(0, -2, 0, 0, 14, 0, 1f));
-        r.addView(text("›", 22, MUTED, false));
+        TextView chev = text("›", 22, MUTED, false);
+        if (rtl()) chev.setScaleX(-1f);
+        r.addView(chev);
         r.setBackground(press(round(0, 14, 0)));
         r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { click.run(); } });
         spring(r);
@@ -448,8 +464,12 @@ public final class Dash1 extends Page {
         iv.setBackground(oval(dim(tint, 0x24)));
         iv.setPadding(dp(8), dp(8), dp(8), dp(8));
         row.addView(iv, new LinearLayout.LayoutParams(dp(34), dp(34)));
-        row.addView(text(label, 14, MUTED, false), lp(0, -2, 0, 0, 12, 0, 1f));
-        row.addView(text(value, 14, color, true));
+        row.addView(text(label, 14, MUTED, false), lp(0, -2, 0, 0, 12, 8, 1f));
+        TextView v = text(value, 14, color, true);
+        v.setGravity(Gravity.END);
+        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        v.setMaxWidth((int) (act.getResources().getDisplayMetrics().widthPixels * 0.55f));
+        row.addView(v);
         return row;
     }
 
@@ -617,14 +637,20 @@ public final class Dash1 extends Page {
             this.d = d;
             setOrientation(VERTICAL);
             setGravity(Gravity.CENTER);
-            setPadding(d.dp(10), d.dp(14), d.dp(10), d.dp(12));
+            setPadding(d.dp(4), d.dp(14), d.dp(4), d.dp(12));
             iconV = new ImageView(d.act);
             iconV.setImageResource(d.icon(ic));
             addView(iconV, new LinearLayout.LayoutParams(d.dp(44), d.dp(44)));
             caption = d.text(cap, 12, MUTED, true);
             caption.setGravity(Gravity.CENTER);
-            caption.setMaxLines(1);
-            addView(caption, d.full(8));
+            caption.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            // longer languages: wrap onto two lines and shrink a little rather than cut off
+            caption.setMaxLines(2);
+            caption.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            caption.setLineSpacing(0f, 0.95f);
+            caption.setAutoSizeTextTypeUniformWithConfiguration(9, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            addView(caption, new LinearLayout.LayoutParams(-1, d.dp(32)));
+            ((LinearLayout.LayoutParams) caption.getLayoutParams()).topMargin = d.dp(8);
             setActive(false, ACCENT);
             setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { if (!busy) { v.performHapticFeedback(1); click.onClick(v); } }

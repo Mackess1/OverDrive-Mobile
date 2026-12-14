@@ -30,8 +30,8 @@ Yes. Each phone signs in with the access code, and you can see and revoke them i
 So an accidental tap, especially on a widget, can't open the car. You can turn it off in Settings.
 
 **How do I get updates?**
-From 2.2.0 the app checks for you: **More → App settings → Updates → Check for updates**, and it also looks once a
-day by itself. Tap **Update now** and confirm Android's install screen. Your settings stay. See [Updates](updates.md).
+The app checks once a day by itself and tells you when there's a new version. To have it install updates for you,
+turn on **More → App settings → Updates → Update automatically**. Your settings stay. See [Updates](updates.md).
 On older versions, download the newest APK from the [release folder](../release) and install it over the old one.
 
 **Can I use the app in my language?**

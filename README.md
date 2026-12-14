@@ -21,7 +21,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.2.0 (APK)](release/OverdriveMobile-2.2.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.3.0 (APK)](release/OverdriveMobile-2.3.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -44,9 +44,9 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
 | **More** | Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Three home-screen widgets: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
-| **Themes** | Coxy Teal, Midnight Blue, Ember, Violet and Graphite |
+| **Themes** | 25 themes in nine groups: classic darks, light themes, true black for OLED, neon, nature, luxury, retro, sport and high contrast. [Themes guide](docs/themes.md) |
 | **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
-| **Updates** | *Check for updates* in Settings, plus a quiet daily check. Downloads from this repo, verifies the checksum, then Android installs it. [Updates guide](docs/updates.md) |
+| **Updates** | Checks this repo once a day. Turn on *Update automatically* and new versions download, are checksum-verified and install by themselves. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
 
 ## Home-screen widgets
@@ -59,7 +59,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 ## Colour themes
 
-<p align="center"><img src="docs/images/themes.png" width="760" alt="The five themes: Coxy Teal, Midnight Blue, Ember, Violet and Graphite"></p>
+<p align="center"><img src="docs/images/themes.png" width="760" alt="All 25 themes"></p>
 
 Pick one in *More → App settings → Theme*. **[Themes →](docs/themes.md)**
 

@@ -610,3 +610,41 @@ Allow Overdrive Mobile to install updates, then tap Update again.	Permite a Over
 Check automatically	Comprobar automáticamente	Vérifier automatiquement	التحقق تلقائيًا
 Installed version 	Versión instalada 	Version installée 	الإصدار المثبت
 Latest version 	Última versión 	Dernière version 	أحدث إصدار
+# ---- 2.3.0: theme groups and names, updates
+Classic	Clásicos	Classiques	كلاسيكي
+Light	Claros	Clairs	فاتح
+True black	Negro puro	Noir pur	أسود حقيقي
+Neon	Neón	Néon	نيون
+Nature	Naturaleza	Nature	طبيعة
+Luxury	Lujo	Luxe	فخامة
+Retro	Retro	Rétro	ريترو
+Sport	Deportivo	Sport	رياضي
+Accessibility	Accesibilidad	Accessibilité	سهولة الاستخدام
+Arctic	Ártico	Arctique	قطبي
+Paper	Papel	Papier	ورق
+Sakura	Sakura	Sakura	ساكورا
+Sandstone	Arenisca	Grès	حجر رملي
+Pure Black	Negro puro	Noir pur	أسود خالص
+Stealth	Sigilo	Furtif	خفي
+Synthwave	Synthwave	Synthwave	سينثويف
+Cyberpunk	Cyberpunk	Cyberpunk	سايبربانك
+Matrix	Matrix	Matrix	ماتريكس
+Forest	Bosque	Forêt	غابة
+Ocean Deep	Océano profundo	Océan profond	أعماق المحيط
+Aurora	Aurora	Aurore	الشفق
+Desert Dusk	Atardecer en el desierto	Crépuscule du désert	غروب الصحراء
+Rose Gold	Oro rosa	Or rose	ذهبي وردي
+Royal	Real	Royal	ملكي
+Terminal Amber	Terminal ámbar	Terminal ambre	طرفية كهرمانية
+Vaporwave	Vaporwave	Vaporwave	فابورويف
+Racing Red	Rojo carreras	Rouge course	أحمر السباق
+Electric Lime	Lima eléctrica	Citron électrique	ليموني كهربائي
+High Contrast	Alto contraste	Contraste élevé	تباين عالٍ
+Update automatically	Actualizar automáticamente	Mettre à jour automatiquement	التحديث تلقائيًا
+The app checks for updates once a day. With Update automatically on, new versions download and install by themselves.	La app busca actualizaciones una vez al día. Con Actualizar automáticamente activado, las nuevas versiones se descargan e instalan solas.	L’app recherche des mises à jour une fois par jour. Avec Mettre à jour automatiquement, les nouvelles versions se téléchargent et s’installent seules.	يتحقق التطبيق من التحديثات مرة يوميًا. عند تفعيل التحديث تلقائيًا، تُنزَّل الإصدارات الجديدة وتُثبَّت من تلقاء نفسها.
+Tap to update Overdrive Mobile.	Toca para actualizar Overdrive Mobile.	Touchez pour mettre à jour Overdrive Mobile.	اضغط لتحديث Overdrive Mobile.
+Update ready to install	Actualización lista para instalar	Mise à jour prête à installer	التحديث جاهز للتثبيت
+Tap to finish updating Overdrive Mobile.	Toca para terminar de actualizar Overdrive Mobile.	Touchez pour terminer la mise à jour d’Overdrive Mobile.	اضغط لإكمال تحديث Overdrive Mobile.
+Update failed	Error al actualizar	Échec de la mise à jour	فشل التحديث
+Installing update…	Instalando actualización…	Installation de la mise à jour…	جارٍ تثبيت التحديث…
+Downloading update 	Descargando actualización 	Téléchargement de la mise à jour 	جارٍ تنزيل التحديث 

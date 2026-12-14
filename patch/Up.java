@@ -1,19 +1,25 @@
 package com.overdrive.remote.alive;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.DownloadManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.database.Cursor;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.ParcelFileDescriptor;
 import android.provider.Settings;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,33 +27,49 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
 
 /**
- * Checks GitHub for a newer Overdrive Mobile, shows what's new, downloads the APK,
- * verifies its SHA-256 against the release file, then hands it to Android's installer.
- * Android also refuses any update not signed with the same key as the installed app.
+ * Updates from GitHub.
+ *
+ * The app always checks once a day (a background job, plus a check when the app opens if a day has
+ * passed). With "Update automatically" on, a newer version is downloaded, its SHA-256 checked against
+ * release/latest.json, and installed through Android's PackageInstaller. Android installs it without
+ * asking once this app is the one that installed itself (from the first in-app update on, Android 12+);
+ * otherwise Android shows its own confirmation. Android only accepts updates signed with the same key.
  */
 public final class Up {
     private Up() {}
 
     static final String LATEST = "https://raw.githubusercontent.com/Mackess1/Coxnificent-Overdrive/main/android-app/release/latest.json";
+    static final String ACTION_STATUS = "com.overdrive.remote.UPDATE_STATUS";
+    static final String CHANNEL = "updates";
+    static final int JOB_ID = 0x0D0A7E;
+    static final long DAY = 24L * 3600 * 1000;
     static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    /** The activity on screen, if any (kept by TrInit). */
+    static Activity front;
+    static volatile boolean installing;
 
     static final class Info {
         long code; String name, apk, sha; String notes;
     }
 
     interface Done { void done(Info latest, String error); }
+    interface Progress { void at(int pct); }
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_update", Context.MODE_PRIVATE); }
 
-    public static boolean auto(Context c) { return sp(c).getBoolean("auto", true); }
-    public static void setAuto(Context c, boolean on) { sp(c).edit().putBoolean("auto", on).apply(); }
+    public static boolean autoInstall(Context c) { return sp(c).getBoolean("autoInstall", false); }
+    public static void setAutoInstall(Context c, boolean on) { sp(c).edit().putBoolean("autoInstall", on).apply(); }
 
     public static long installedCode(Context c) {
         try {
@@ -60,38 +82,78 @@ public final class Up {
         try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (Throwable t) { return "?"; }
     }
 
+    static boolean canInstall(Context c) {
+        return Build.VERSION.SDK_INT < 26 || c.getPackageManager().canRequestPackageInstalls();
+    }
+
+    // ------------------------------------------------------------ daily job
+
+    /** Makes sure the once-a-day background check is scheduled. Safe to call on every start. */
+    public static void schedule(Context c) {
+        try {
+            JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            if (js == null || js.getPendingJob(JOB_ID) != null) return;
+            JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, UpJob.class))
+                .setPeriodic(DAY)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true)
+                .build();
+            js.schedule(job);
+        } catch (Throwable ignored) {}
+    }
+
+    /** Runs on a background thread from UpJob. */
+    static void backgroundCheck(Context c) {
+        Info i;
+        try { i = fetchSync(c); } catch (Throwable t) { return; }
+        if (i.code <= installedCode(c)) return;
+        if (autoInstall(c) && canInstall(c)) {
+            try { downloadAndInstall(c, i, null); return; } catch (Throwable ignored) {}
+        }
+        if (sp(c).getLong("notified", 0) != i.code) {
+            sp(c).edit().putLong("notified", i.code).apply();
+            Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            notify(c, 1, Tr.ts("Update available") + " · " + i.name, Tr.ts("Tap to update Overdrive Mobile."),
+                open == null ? null : PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        }
+    }
+
+    // ------------------------------------------------------------ check
+
+    static Info fetchSync(Context ctx) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(LATEST + "?t=" + System.currentTimeMillis()).openConnection();
+        c.setConnectTimeout(10000); c.setReadTimeout(15000);
+        c.setRequestProperty("Cache-Control", "no-cache");
+        if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+        InputStream in = c.getInputStream();
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        byte[] b = new byte[4096]; int n;
+        while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+        in.close();
+        JSONObject j = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+        Info info = new Info();
+        info.code = j.getLong("versionCode");
+        info.name = j.getString("versionName");
+        info.apk = j.getString("apk");
+        info.sha = j.optString("sha256", "").toLowerCase();
+        Object notes = j.opt("notes");
+        JSONArray arr = null;
+        if (notes instanceof JSONObject) {
+            JSONObject nj = (JSONObject) notes;
+            arr = nj.optJSONArray(Tr.effective());
+            if (arr == null) arr = nj.optJSONArray("en");
+        } else if (notes instanceof JSONArray) arr = (JSONArray) notes;
+        StringBuilder ns = new StringBuilder();
+        if (arr != null) for (int i = 0; i < arr.length(); i++) ns.append("• ").append(arr.getString(i)).append('\n');
+        info.notes = ns.toString().trim();
+        sp(ctx).edit().putLong("last", System.currentTimeMillis()).apply();
+        return info;
+    }
+
     static void fetch(final Context ctx, final Done cb) {
         new Thread(new Runnable() { public void run() {
             Info info = null; String err = null;
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(LATEST + "?t=" + System.currentTimeMillis()).openConnection();
-                c.setConnectTimeout(10000); c.setReadTimeout(15000);
-                c.setRequestProperty("Cache-Control", "no-cache");
-                if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
-                InputStream in = c.getInputStream();
-                StringBuilder sb = new StringBuilder(); byte[] b = new byte[4096]; int n;
-                while ((n = in.read(b)) > 0) sb.append(new String(b, 0, n, "UTF-8"));
-                in.close();
-                JSONObject j = new JSONObject(sb.toString());
-                info = new Info();
-                info.code = j.getLong("versionCode");
-                info.name = j.getString("versionName");
-                info.apk = j.getString("apk");
-                info.sha = j.optString("sha256", "").toLowerCase();
-                // notes in the app's language when available, else English
-                Object notes = j.opt("notes");
-                String lang = Tr.effective();
-                JSONArray arr = null;
-                if (notes instanceof JSONObject) {
-                    JSONObject nj = (JSONObject) notes;
-                    arr = nj.optJSONArray(lang);
-                    if (arr == null) arr = nj.optJSONArray("en");
-                } else if (notes instanceof JSONArray) arr = (JSONArray) notes;
-                StringBuilder ns = new StringBuilder();
-                if (arr != null) for (int i = 0; i < arr.length(); i++) ns.append("• ").append(arr.getString(i)).append('\n');
-                info.notes = ns.toString().trim();
-                sp(ctx).edit().putLong("last", System.currentTimeMillis()).apply();
-            } catch (Throwable t) { err = t.getMessage() != null ? t.getMessage() : t.toString(); }
+            try { info = fetchSync(ctx); } catch (Throwable t) { err = String.valueOf(t.getMessage()); }
             final Info fi = info; final String fe = err;
             MAIN.post(new Runnable() { public void run() { cb.done(fi, fe); } });
         } }).start();
@@ -114,13 +176,14 @@ public final class Up {
         } });
     }
 
-    /** Quiet daily check as the app opens; only speaks up when there is something new. */
+    /** When the app opens: check if a day has passed, then update or offer. */
     public static void autoCheck(final Activity a) {
-        if (!auto(a)) return;
-        long last = sp(a).getLong("last", 0);
-        if (System.currentTimeMillis() - last < 24L * 3600 * 1000) return;
+        schedule(a);
+        if (System.currentTimeMillis() - sp(a).getLong("last", 0) < DAY) return;
         fetch(a, new Done() { public void done(Info i, String e) {
-            if (e == null && i != null && i.code > installedCode(a) && !a.isFinishing()) offer(a, i);
+            if (e != null || i == null || i.code <= installedCode(a) || a.isFinishing()) return;
+            if (autoInstall(a) && canInstall(a)) install(a, i, false);
+            else offer(a, i);
         } });
     }
 
@@ -131,77 +194,135 @@ public final class Up {
             .setTitle(Tr.ts("Update available"))
             .setMessage(msg)
             .setPositiveButton(Tr.ts("Update now"), new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { download(a, i); } })
+                public void onClick(DialogInterface d, int w) { install(a, i, true); } })
             .setNegativeButton(Tr.ts("Later"), null));
     }
 
-    static void download(final Activity a, final Info i) {
-        if (Build.VERSION.SDK_INT >= 26 && !a.getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(a, Tr.ts("Allow Overdrive Mobile to install updates, then tap Update again."), Toast.LENGTH_LONG).show();
-            try {
-                a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName())));
-            } catch (Throwable ignored) {}
-            return;
+    /** Asks for "install unknown apps" (and notifications on Android 13+) if not granted yet. */
+    public static boolean ensureInstallPermission(Activity a) {
+        if (Build.VERSION.SDK_INT >= 33 && a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            try { a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0x0D); } catch (Throwable ignored) {}
         }
-        final DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
-        String file = "OverdriveMobile-" + i.name + ".apk";
-        DownloadManager.Request r = new DownloadManager.Request(Uri.parse(i.apk))
-            .setTitle("Overdrive Mobile " + i.name)
-            .setMimeType("application/vnd.android.package-archive")
-            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
-            .setDestinationInExternalFilesDir(a, Environment.DIRECTORY_DOWNLOADS, file);
-        final long id = dm.enqueue(r);
+        if (canInstall(a)) return true;
+        Toast.makeText(a, Tr.ts("Allow Overdrive Mobile to install updates, then tap Update again."), Toast.LENGTH_LONG).show();
+        try { a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName()))); }
+        catch (Throwable ignored) {}
+        return false;
+    }
+
+    // ------------------------------------------------------------ download + install
+
+    /** In the app: shows progress when [visible], then installs. */
+    static void install(final Activity a, final Info i, boolean visible) {
+        if (installing) return;
+        if (!ensureInstallPermission(a)) return;
         final TextView tv = new TextView(a);
-        int p = (int) (20 * a.getResources().getDisplayMetrics().density);
-        tv.setPadding(p, p, p, p);
-        tv.setText(Tr.ts("Downloading… ") + "0%");
-        final AlertDialog dlg = Tr.show(new AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle("Overdrive Mobile " + i.name).setView(tv).setCancelable(false));
+        AlertDialog dlg0 = null;
+        if (visible) {
+            int p = (int) (20 * a.getResources().getDisplayMetrics().density);
+            tv.setPadding(p, p, p, p);
+            tv.setText(Tr.ts("Downloading… ") + "0%");
+            dlg0 = Tr.show(new AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Overdrive Mobile " + i.name).setView(tv).setCancelable(false));
+        } else {
+            Toast.makeText(a, Tr.ts("Downloading update ") + i.name + "…", Toast.LENGTH_SHORT).show();
+        }
+        final AlertDialog dlg = dlg0;
         new Thread(new Runnable() { public void run() {
-            boolean ok = false; String err = null;
+            String err = null;
             try {
-                while (true) {
-                    Cursor c = dm.query(new DownloadManager.Query().setFilterById(id));
-                    if (c == null || !c.moveToFirst()) { err = "cancelled"; if (c != null) c.close(); break; }
-                    int st = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
-                    long done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-                    long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
-                    c.close();
-                    final int pct = total > 0 ? (int) (done * 100 / total) : 0;
-                    MAIN.post(new Runnable() { public void run() { tv.setText(Tr.ts("Downloading… ") + pct + "%"); } });
-                    if (st == DownloadManager.STATUS_SUCCESSFUL) { ok = true; break; }
-                    if (st == DownloadManager.STATUS_FAILED) { err = "failed"; break; }
-                    Thread.sleep(400);
-                }
-                if (ok && !i.sha.isEmpty()) {
-                    ParcelFileDescriptor pfd = dm.openDownloadedFile(id);
-                    MessageDigest md = MessageDigest.getInstance("SHA-256");
-                    FileInputStream in = new FileInputStream(pfd.getFileDescriptor());
-                    byte[] b = new byte[65536]; int n;
-                    while ((n = in.read(b)) > 0) md.update(b, 0, n);
-                    in.close(); pfd.close();
-                    StringBuilder hex = new StringBuilder();
-                    for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!hex.toString().equals(i.sha)) { ok = false; err = "checksum"; dm.remove(id); }
-                }
-            } catch (Throwable t) { ok = false; err = t.toString(); }
-            final boolean fok = ok; final String ferr = err;
+                downloadAndInstall(a, i, new Progress() { public void at(final int pct) {
+                    if (dlg != null) MAIN.post(new Runnable() { public void run() { tv.setText(Tr.ts("Downloading… ") + pct + "%"); } });
+                } });
+            } catch (Throwable t) { err = t.getMessage(); }
+            final String fe = err;
             MAIN.post(new Runnable() { public void run() {
-                try { dlg.dismiss(); } catch (Throwable ignored) {}
-                if (!fok) {
-                    Toast.makeText(a, Tr.ts("checksum".equals(ferr)
-                        ? "The download didn't match the release checksum, so it wasn't installed."
-                        : "Download failed"), Toast.LENGTH_LONG).show();
-                    return;
-                }
-                Uri uri = dm.getUriForDownloadedFile(id);
-                Intent in = new Intent(Intent.ACTION_VIEW)
-                    .setDataAndType(uri, "application/vnd.android.package-archive")
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                try { a.startActivity(in); } catch (Throwable t) {
-                    Toast.makeText(a, Tr.ts("Download failed"), Toast.LENGTH_LONG).show();
-                }
+                if (dlg != null) try { dlg.dismiss(); } catch (Throwable ignored) {}
+                if (fe != null) Toast.makeText(a, Tr.ts("checksum".equals(fe)
+                    ? "The download didn't match the release checksum, so it wasn't installed."
+                    : "Download failed"), Toast.LENGTH_LONG).show();
+                else Toast.makeText(a, Tr.ts("Installing update…"), Toast.LENGTH_SHORT).show();
             } });
         } }).start();
+    }
+
+    /** Blocking: download, verify, hand to PackageInstaller. Throws "checksum" on mismatch. */
+    static void downloadAndInstall(Context c, Info i, Progress prog) throws Exception {
+        installing = true;
+        try {
+            File f = new File(c.getCacheDir(), "update.apk");
+            HttpURLConnection con = (HttpURLConnection) new URL(i.apk).openConnection();
+            con.setConnectTimeout(15000); con.setReadTimeout(30000);
+            con.setInstanceFollowRedirects(true);
+            if (con.getResponseCode() != 200) throw new Exception("HTTP " + con.getResponseCode());
+            long total = con.getContentLength();
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            InputStream in = con.getInputStream();
+            OutputStream out = new FileOutputStream(f);
+            byte[] b = new byte[65536]; int n; long done = 0; int last = -1;
+            while ((n = in.read(b)) > 0) {
+                out.write(b, 0, n); md.update(b, 0, n); done += n;
+                int pct = total > 0 ? (int) (done * 100 / total) : 0;
+                if (prog != null && pct != last) { last = pct; prog.at(pct); }
+            }
+            in.close(); out.close();
+            StringBuilder hex = new StringBuilder();
+            for (byte x : md.digest()) hex.append(String.format("%02x", x));
+            if (!i.sha.isEmpty() && !hex.toString().equals(i.sha)) { f.delete(); throw new Exception("checksum"); }
+
+            PackageInstaller pi = c.getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(c.getPackageName());
+            params.setSize(f.length());
+            if (Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+            int id = pi.createSession(params);
+            PackageInstaller.Session s = pi.openSession(id);
+            try {
+                OutputStream so = s.openWrite("base.apk", 0, f.length());
+                InputStream fi = new FileInputStream(f);
+                while ((n = fi.read(b)) > 0) so.write(b, 0, n);
+                fi.close();
+                s.fsync(so);
+                so.close();
+                Intent cb = new Intent(ACTION_STATUS).setClass(c, UpReceiver.class).putExtra("version", i.name);
+                int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+                s.commit(PendingIntent.getBroadcast(c, id, cb, flags).getIntentSender());
+            } finally { s.close(); }
+        } finally { installing = false; }
+    }
+
+    /** Result from PackageInstaller (UpReceiver). */
+    static void onStatus(Context c, Intent intent) {
+        int st = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (confirm == null) return;
+            confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Activity f = front;
+            if (f != null) { try { f.startActivity(confirm); return; } catch (Throwable ignored) {} }
+            // in the background Android won't let us open a screen: leave a notification instead
+            notify(c, 2, Tr.ts("Update ready to install"), Tr.ts("Tap to finish updating Overdrive Mobile."),
+                PendingIntent.getActivity(c, 2, confirm, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        } else if (st != PackageInstaller.STATUS_SUCCESS) {
+            final Activity f = front;
+            final String msg = Tr.ts("Update failed");
+            if (f != null) MAIN.post(new Runnable() { public void run() { Toast.makeText(f, msg, Toast.LENGTH_LONG).show(); } });
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    static void notify(Context c, int id, String title, String text, PendingIntent tap) {
+        try {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null)
+                nm.createNotificationChannel(new NotificationChannel(CHANNEL, Tr.ts("Updates"), NotificationManager.IMPORTANCE_DEFAULT));
+            int icon = c.getResources().getIdentifier("ic_launcher_fg", "drawable", c.getPackageName());
+            Notification.Builder b = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c))
+                .setSmallIcon(icon != 0 ? icon : android.R.drawable.stat_sys_download_done)
+                .setContentTitle(title).setContentText(text).setAutoCancel(true);
+            if (tap != null) b.setContentIntent(tap);
+            nm.notify(0x0D00 + id, b.build());
+        } catch (Throwable ignored) {}
     }
 }

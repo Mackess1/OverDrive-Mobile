@@ -18,7 +18,9 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
      ([`TrInit`](../patch/TrInit.java)) translates every screen as it's drawn, using `assets/i18n.json` (built from
      [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic.
    - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json`, downloads the APK, checks its SHA-256 and
-     opens Android's installer. The manifest gains `REQUEST_INSTALL_PACKAGES`.
+     installs it with `PackageInstaller` ([`UpReceiver`](../patch/UpReceiver.java) gets the result). A daily job
+     ([`UpJob`](../patch/UpJob.java)) does the check in the background. The manifest gains `REQUEST_INSTALL_PACKAGES`
+     and `POST_NOTIFICATIONS`.
    - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
    - App name and icon.
 3. Rebuild with `apktool b`.

@@ -1,28 +1,28 @@
 {
-  "versionCode": 12,
-  "versionName": "2.2.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.2.0.apk",
-  "sha256": "1e3b6792478725c4231b1edade4a38b9019a48b41bf1bad531b415c18af7a627",
+  "versionCode": 13,
+  "versionName": "2.3.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.3.0.apk",
+  "sha256": "a5b3846930a3fa1a684960f373b5605e89409e8f63d0954db6301dd6a8a11bbc",
   "notes": {
     "en": [
-      "Languages: English, Spanish, French and Arabic (Settings → Language)",
-      "Arabic mirrors the layout right-to-left",
-      "Check for updates from Settings, plus a quiet daily check"
+      "20 new themes in 9 groups, including light themes",
+      "Optional automatic updates; the app always checks once a day",
+      "Home dashboard lines up properly in every language"
     ],
     "es": [
-      "Idiomas: inglés, español, francés y árabe (Ajustes → Idioma)",
-      "El árabe muestra la interfaz de derecha a izquierda",
-      "Busca actualizaciones en Ajustes, con una comprobación diaria automática"
+      "20 temas nuevos en 9 grupos, incluidos temas claros",
+      "Actualizaciones automáticas opcionales; la app busca actualizaciones una vez al día",
+      "El panel de Inicio se alinea bien en todos los idiomas"
     ],
     "fr": [
-      "Langues : anglais, espagnol, français et arabe (Réglages → Langue)",
-      "L’arabe affiche l’interface de droite à gauche",
-      "Recherche de mises à jour dans Réglages, avec une vérification quotidienne"
+      "20 nouveaux thèmes en 9 groupes, dont des thèmes clairs",
+      "Mises à jour automatiques en option ; l’app vérifie une fois par jour",
+      "Le tableau de bord d’Accueil s’aligne bien dans toutes les langues"
     ],
     "ar": [
-      "اللغات: الإنجليزية والإسبانية والفرنسية والعربية (الإعدادات ← اللغة)",
-      "العربية تعرض الواجهة من اليمين إلى اليسار",
-      "التحقق من التحديثات من الإعدادات، مع فحص يومي تلقائي"
+      "20 مظهرًا جديدًا في 9 مجموعات، بينها مظاهر فاتحة",
+      "تحديثات تلقائية اختيارية؛ يتحقق التطبيق مرة يوميًا",
+      "لوحة الرئيسية متناسقة بكل اللغات"
     ]
   }
 }

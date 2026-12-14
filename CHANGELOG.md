@@ -5,6 +5,31 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.3.0 — 14 Dec 2026
+
+**25 themes, automatic updates and a tidier dashboard in every language.**
+
+### Added
+- **20 new themes** in nine groups: Light (Arctic, Paper, Sakura, Sandstone), True black (Pure Black, Stealth),
+  Neon (Synthwave, Cyberpunk, Matrix), Nature (Forest, Ocean Deep, Aurora, Desert Dusk), Luxury (Rose Gold, Royal),
+  Retro (Terminal Amber, Vaporwave), Sport (Racing Red, Electric Lime) and Accessibility (High Contrast).
+  The theme picker now shows a preview card for each. [Guide](docs/themes.md)
+- **Update automatically**: new versions download, are checked and install by themselves (silently on Android 12+
+  after the first in-app update). [Guide](docs/updates.md)
+
+### Changed
+- The app **always checks for updates once a day**, in the background, and notifies you. The *Check automatically*
+  switch is gone.
+- Light themes switch the phone's status and navigation bar icons to dark.
+
+### Fixed
+- **Home dashboard alignment in other languages**: tiles in a row stay the same height and line up when a label
+  wraps; longer labels (Spanish, French) wrap onto two lines or shrink slightly instead of being cut off; section
+  titles such as *Quick actions* are now translated; spacing mirrors correctly in Arabic, and the battery percentage
+  stays together.
+
+---
+
 ## 2.2.0 — 14 Dec 2026
 
 **Languages and in-app updates.**
