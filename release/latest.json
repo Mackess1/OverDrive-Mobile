@@ -1,36 +1,28 @@
 {
-  "versionCode": 14,
-  "versionName": "2.4.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.4.0.apk",
-  "sha256": "069ea9d60ac76c9991db38f14d603406a61e98c4c1915f7f7726e118c6e48d90",
+  "versionCode": 15,
+  "versionName": "2.4.1",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.4.1.apk",
+  "sha256": "fef50e610f52dad3f71a46bff33ac2322a3e58ddcae070c0d97f228572380a9e",
   "notes": {
     "en": [
-      "New app icon",
-      "Themes have their own page with category tabs",
-      "32 new themes with patterns and animations: stripes, dots, lightning, fire, water, snow, stars and more",
-      "Custom theme: your own colours, pattern or photo",
-      "More button opens a quick pop-up of shortcuts"
+      "Live view: camera buttons sit above the phone's navigation buttons, and the title is no longer under the status bar",
+      "Same fix for the clip player, sign-in, web pages and widget settings",
+      "Live view status line is translated"
     ],
     "es": [
-      "Nuevo icono de la app",
-      "Los temas tienen su propia página con pestañas por categoría",
-      "32 temas nuevos con patrones y animaciones: rayas, puntos, rayos, fuego, agua, nieve, estrellas y más",
-      "Tema personalizado: tus colores, patrón o foto",
-      "El botón Más abre un menú rápido de accesos directos"
+      "Vista en directo: los botones de cámara quedan por encima de los botones de navegación del móvil y el título ya no queda bajo la barra de estado",
+      "El mismo arreglo para el reproductor, el inicio de sesión, las páginas web y los ajustes de widgets",
+      "La línea de estado de la vista en directo se traduce"
     ],
     "fr": [
-      "Nouvelle icône",
-      "Les thèmes ont leur propre page avec des onglets par catégorie",
-      "32 nouveaux thèmes avec motifs et animations : rayures, pois, éclairs, feu, eau, neige, étoiles et plus",
-      "Thème personnalisé : vos couleurs, motif ou photo",
-      "Le bouton Plus ouvre un menu rapide de raccourcis"
+      "Vue en direct : les boutons de caméra sont au-dessus des boutons de navigation du téléphone et le titre n’est plus sous la barre d’état",
+      "Même correction pour le lecteur, la connexion, les pages web et les réglages des widgets",
+      "La ligne d’état de la vue en direct est traduite"
     ],
     "ar": [
-      "أيقونة جديدة للتطبيق",
-      "صفحة خاصة للمظاهر مع تبويبات حسب الفئة",
-      "32 مظهرًا جديدًا بأنماط ورسوم متحركة: خطوط ونقاط وبرق ونار وماء وثلج ونجوم والمزيد",
-      "مظهر مخصص: ألوانك أو نمطك أو صورتك",
-      "زر المزيد يفتح قائمة اختصارات سريعة"
+      "البث المباشر: أزرار الكاميرا أصبحت فوق أزرار التنقل في الهاتف ولم يعد العنوان تحت شريط الحالة",
+      "الإصلاح نفسه لمشغل المقاطع وتسجيل الدخول وصفحات الويب وإعدادات الأدوات",
+      "تُرجمت سطر حالة البث المباشر"
     ]
   }
 }

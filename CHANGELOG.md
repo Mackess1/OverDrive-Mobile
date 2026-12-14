@@ -5,6 +5,18 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.4.1 — 14 Dec 2026
+
+### Fixed
+- **Live view**: the camera buttons (All, Front, Right, Rear, Left) sat underneath the phone's back / home /
+  recent buttons, and the title sat under the status bar. They now sit above the navigation buttons with a little
+  extra space, and the title sits below the status bar.
+- The same fix for the clip player, sign-in, the car's web pages, widget settings and confirmations, including room
+  for the keyboard on the sign-in screen.
+- The Live view status line ("Live · All · medium") is now translated.
+
+---
+
 ## 2.4.0 — 14 Dec 2026
 
 **A new icon, a proper theme page with 57 themes, custom themes and a More pop-up.**

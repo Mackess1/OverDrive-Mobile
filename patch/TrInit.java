@@ -20,7 +20,7 @@ public final class TrInit extends ContentProvider {
             Up.schedule(getContext());
             ((Application) getContext().getApplicationContext()).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 public void onActivityCreated(Activity a, Bundle b) { Tr.attach(a); }
-                public void onActivityStarted(Activity a) { Tr.attach(a); }
+                public void onActivityStarted(Activity a) { Tr.attach(a); Insets.fit(a); }
                 public void onActivityResumed(Activity a) { Tr.attach(a); Up.front = a; }
                 public void onActivityPaused(Activity a) { if (Up.front == a) Up.front = null; }
                 public void onActivityStopped(Activity a) {}
