@@ -52,7 +52,11 @@ bikes, animals). Tap a clip to play it.
 
 ## More
 
-Everything else OverDrive can do, grouped by topic:
+Tapping **More** in the bottom bar opens a pop-up of round shortcuts above the button, like the Home Assistant
+Mobile Monitor dashboard: **Charging**, **Trips**, **Battery health**, **Sentry**, **Assistant**, **Theme**,
+**App settings** and **All features**. Tap outside it (or Back) to close.
+
+**All features** opens the full More page with everything else OverDrive can do, grouped by topic:
 
 - **My car**: vehicle info (model, VIN, software), battery health, charging, trips, parking, performance
 - **Security & recording**: sentry and surveillance (arm, sensitivity, zones), recording quality, events, storage
@@ -72,7 +76,7 @@ data.
 
 Open from **More → App settings**.
 
-- **Theme**: pick a colour theme (see [Themes](themes.md))
+- **Theme**: shows your current theme; tap it to open the Theme page (see [Themes](themes.md))
 - **Language**: System default, English, Español, Français or العربية (see [Languages](languages.md))
 - **Updates**: installed version, *Check for updates* and *Update automatically* (see [Updates](updates.md))
 - **Connection**: car address and backup address

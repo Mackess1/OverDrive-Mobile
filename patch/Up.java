@@ -317,7 +317,7 @@ public final class Up {
             if (nm == null) return;
             if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null)
                 nm.createNotificationChannel(new NotificationChannel(CHANNEL, Tr.ts("Updates"), NotificationManager.IMPORTANCE_DEFAULT));
-            int icon = c.getResources().getIdentifier("ic_launcher_fg", "drawable", c.getPackageName());
+            int icon = c.getResources().getIdentifier("ic_stat_od", "drawable", c.getPackageName());
             Notification.Builder b = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c))
                 .setSmallIcon(icon != 0 ? icon : android.R.drawable.stat_sys_download_done)
                 .setContentTitle(title).setContentText(text).setAutoCancel(true);

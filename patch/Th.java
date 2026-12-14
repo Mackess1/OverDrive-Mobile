@@ -6,7 +6,11 @@ import android.content.SharedPreferences;
 /**
  * Runtime colour theme. Every theme colour in the app is read from these fields
  * (the patched code loads them with sget instead of fixed constants), so picking
- * a theme in Settings repaints the whole app after a quick restart of the screen.
+ * a theme repaints the whole app after a quick restart of the screen.
+ *
+ * Themes 0-24 have hand-tuned palettes. Themes 25+ are built from a few key colours
+ * by derive(), and most of them have an animated or patterned background (see Bg).
+ * CUSTOM is the user's own theme, saved in preferences.
  */
 public final class Th {
     private Th() {}
@@ -15,11 +19,14 @@ public final class Th {
         ACCENT, ACCENT_DIM, BLUE, BLUE_DIM, AMBER, AMBER_DIM, ON_ACCENT, GOLD,
         GLASS_TOP, GLASS_BOTTOM, BG_TOP, BG_BOTTOM;
 
-    /** Picker groups: {title, first index, count}. Indexes never change, so saved choices stay valid. */
-    public static final Object[][] GROUPS = {
-        {"Classic", 0, 5}, {"Light", 5, 4}, {"True black", 9, 2}, {"Neon", 11, 3}, {"Nature", 14, 4},
-        {"Luxury", 18, 2}, {"Retro", 20, 2}, {"Sport", 22, 2}, {"Accessibility", 24, 1},
-    };
+    /** Background extras: pattern (Bg.*), its second colour and strength; photo background. */
+    public static int PATTERN, SECOND;
+    public static float STRENGTH = 1f;
+    public static boolean IMAGE, ORBS = true;
+    public static int DIM = 55;
+
+    public static final int CUSTOM = 999;
+    public static int current = 0;
 
     public static final String[] NAMES = {
         "Coxy Teal", "Midnight Blue", "Ember", "Violet", "Graphite",
@@ -31,10 +38,34 @@ public final class Th {
         "Terminal Amber", "Vaporwave",
         "Racing Red", "Electric Lime",
         "High Contrast",
+        // 25+
+        "Racing Stripes", "Polka Dots", "Checkered Flag", "Carbon Fibre", "Honeycomb",
+        "Tartan", "Zigzag", "Topographic", "Camo", "Circuit Board",
+        "Lightning Storm", "Inferno", "Ocean Waves", "Rainy Night", "Snowfall",
+        "Lava Lamp", "Frost", "Northern Lights",
+        "Starfield", "Galaxy", "Warp Speed",
+        "Digital Rain", "Bubblegum", "Confetti", "Candy Stripes", "Retro Grid", "8-Bit",
+        "Halloween", "Festive", "Valentine", "Summer", "Autumn",
     };
-    public static int current = 0;
 
-    /** {bg, surface, card, cardHi, stroke, text, muted, sub, accent, blue, amber, onAccent, gold, glassTop, glassBottom, bgTop, bgBottom} */
+    /** Theme page sections, in browsing order: {title, theme indexes...}. */
+    public static final Object[][] GROUPS = {
+        {"Classic", new int[]{0, 1, 2, 3, 4}},
+        {"Patterns", new int[]{25, 26, 27, 28, 29, 30, 31, 32, 33, 34}},
+        {"Elements", new int[]{35, 36, 37, 38, 39, 40, 41, 42}},
+        {"Space", new int[]{43, 44, 45}},
+        {"Light", new int[]{5, 6, 7, 8}},
+        {"True black", new int[]{9, 10}},
+        {"Neon", new int[]{11, 12, 13}},
+        {"Fun", new int[]{46, 47, 48, 49, 50, 51}},
+        {"Nature", new int[]{14, 15, 16, 17}},
+        {"Seasonal", new int[]{52, 53, 54, 55, 56}},
+        {"Retro", new int[]{20, 21}},
+        {"Sport", new int[]{22, 23}},
+        {"Luxury", new int[]{18, 19}},
+        {"Accessibility", new int[]{24}},
+    };
+
     static final int[][] P = {
         // ---- Classic
         // Coxy Teal: CoxyDash x Mobile Monitor
@@ -122,27 +153,114 @@ public final class Th {
          0xFFFFE600, 0xFF6CF0FF, 0xFFFFE600, 0xFF000000, 0xFFFFE600, 0xF2000000, 0xFA000000, 0xFF000000, 0xFF000000},
     };
 
-    /** True when the theme has a light background (dark text and dark system-bar icons). */
-    public static boolean light() { return lum(BG) > 0.5f; }
+    /** Themes 25+: {pattern, bgTop, bg, bgBottom, accent, second, highlight}. */
+    static final int[][] D = {
+        // Patterns
+        {Bg.STRIPES, 0xFF1C1C22, 0xFF121214, 0xFF08080A, 0xFFFF3B30, 0xFFF5F5F5, 0xFFFFCC00},
+        {Bg.DOTS, 0xFF1B2350, 0xFF141A3A, 0xFF0B0F24, 0xFFFF7AB6, 0xFFFFD1E6, 0xFFFFD166},
+        {Bg.CHECKER, 0xFF1A1A1A, 0xFF101010, 0xFF060606, 0xFFF5F5F5, 0xFFFF3B30, 0xFFFFCC00},
+        {Bg.CARBON, 0xFF181B1E, 0xFF111315, 0xFF0A0B0C, 0xFF4FC3F7, 0xFF9E9E9E, 0xFFFFC857},
+        {Bg.HEX, 0xFF241B0A, 0xFF1A1408, 0xFF0E0B04, 0xFFFFB300, 0xFFFFD54F, 0xFFFFE082},
+        {Bg.PLAID, 0xFF1A2E22, 0xFF13231A, 0xFF0B140F, 0xFFE53935, 0xFFFBC02D, 0xFFFFD166},
+        {Bg.ZIGZAG, 0xFF281B42, 0xFF1D1430, 0xFF120C1E, 0xFF00E5FF, 0xFFFF4081, 0xFFFFEA00},
+        {Bg.TOPO, 0xFF142326, 0xFF0F1A1C, 0xFF0A1214, 0xFF80CBC4, 0xFFA5D6A7, 0xFFFFD166},
+        {Bg.CAMO, 0xFF22271A, 0xFF1B1F14, 0xFF12150D, 0xFFA5C46A, 0xFF6B7F3A, 0xFFE0C068},
+        {Bg.CIRCUIT, 0xFF061C15, 0xFF04140F, 0xFF020B08, 0xFF00E676, 0xFF18FFFF, 0xFFFFD740},
+        // Elements
+        {Bg.LIGHTNING, 0xFF1F1A3D, 0xFF0D0B1E, 0xFF05040C, 0xFFB388FF, 0xFFE1F5FE, 0xFFFFD54F},
+        {Bg.FIRE, 0xFF0B0403, 0xFF170806, 0xFF3A0D04, 0xFFFF6D00, 0xFFFFAB00, 0xFFFFD54F},
+        {Bg.WAVES, 0xFF062A44, 0xFF031A2C, 0xFF010C16, 0xFF29B6F6, 0xFF00E5FF, 0xFFFFCA28},
+        {Bg.RAIN, 0xFF111A24, 0xFF0B1118, 0xFF06090D, 0xFF90CAF9, 0xFFB0BEC5, 0xFFFFCA28},
+        {Bg.SNOW, 0xFF16263D, 0xFF0E1A2B, 0xFF070D16, 0xFF81D4FA, 0xFFFFFFFF, 0xFFFFD54F},
+        {Bg.LAVA, 0xFF2A0F30, 0xFF1A0A1F, 0xFF0E0511, 0xFFFF5722, 0xFFFF4081, 0xFFFFC107},
+        {Bg.FROST, 0xFFFFFFFF, 0xFFE8F4FB, 0xFFD3E9F6, 0xFF0277BD, 0xFF4FA3D1, 0xFFB26A00},
+        {Bg.NORTHERN, 0xFF0A1426, 0xFF050B16, 0xFF02050C, 0xFF69F0AE, 0xFFB388FF, 0xFFFFD54F},
+        // Space
+        {Bg.STARS, 0xFF0A0C1A, 0xFF04050C, 0xFF010103, 0xFF82B1FF, 0xFFFFFFFF, 0xFFFFD54F},
+        {Bg.GALAXY, 0xFF160B2E, 0xFF0A0618, 0xFF04020A, 0xFFEA80FC, 0xFF8C9EFF, 0xFFFFD54F},
+        {Bg.WARP, 0xFF060818, 0xFF02030A, 0xFF000000, 0xFF40C4FF, 0xFFE1F5FE, 0xFFFFD740},
+        // Fun
+        {Bg.MATRIX, 0xFF021205, 0xFF010A03, 0xFF000400, 0xFF00FF66, 0xFFB9FFCF, 0xFFC8FF4D},
+        {Bg.BUBBLES, 0xFFFFF3F8, 0xFFFDE7F1, 0xFFF8D3E4, 0xFFC2185B, 0xFFF06292, 0xFF8E24AA},
+        {Bg.CONFETTI, 0xFFFFFFFF, 0xFFFBF8F2, 0xFFF1EBDF, 0xFF3D5AFE, 0xFFE91E63, 0xFFE65100},
+        {Bg.STRIPES, 0xFFFFFFFF, 0xFFFFF5F7, 0xFFFBE0E7, 0xFFD81B60, 0xFFF48FB1, 0xFFAD1457},
+        {Bg.GRID, 0xFF2A0845, 0xFF12052A, 0xFF0B0118, 0xFFFF2BD6, 0xFF00F0FF, 0xFFFFB84D},
+        {Bg.PIXELS, 0xFF181E3A, 0xFF10142A, 0xFF0A0D1C, 0xFF00E676, 0xFFFF5252, 0xFFFFEB3B},
+        // Seasonal
+        {Bg.WEB, 0xFF1E1022, 0xFF120A14, 0xFF08040A, 0xFFFF7518, 0xFFB388FF, 0xFFFFC107},
+        {Bg.SNOW, 0xFF14301F, 0xFF0D1F16, 0xFF07110C, 0xFFE53935, 0xFFFFFFFF, 0xFFFFD54F},
+        {Bg.HEARTS, 0xFF3A0C18, 0xFF24070F, 0xFF140308, 0xFFFF4D6D, 0xFFFF8FA3, 0xFFFFD166},
+        {Bg.SUNRAYS, 0xFFFFFDF5, 0xFFFFF6E0, 0xFFFFE9BF, 0xFFE65100, 0xFFFFB300, 0xFFBF360C},
+        {Bg.LEAVES, 0xFF2A1A0E, 0xFF1C120A, 0xFF100A05, 0xFFFF8F00, 0xFFD84315, 0xFFFFC107},
+    };
 
-    static float lum(int c) { return (0.299f * ((c >> 16) & 0xFF) + 0.587f * ((c >> 8) & 0xFF) + 0.114f * (c & 0xFF)) / 255f; }
+    public static int count() { return P.length + D.length; }
 
-    /** A translucent tint of the text colour: card fills and hairlines that work on dark and light themes. */
-    public static int veil(int alpha) { return (TEXT & 0x00FFFFFF) | (alpha << 24); }
+    /** The 17-colour palette of a built-in theme. */
+    public static int[] palette(int i) {
+        if (i == CUSTOM) return Custom.palette();
+        if (i < P.length) return P[i];
+        int[] d = D[i - P.length];
+        return derive(d[1], d[2], d[3], d[4], d[5], d[6], 0);
+    }
 
-    static { set(0); }
+    public static int patternOf(int i) {
+        if (i == CUSTOM) return Custom.pattern;
+        return i < P.length ? Bg.NONE : D[i - P.length][0];
+    }
+
+    public static int secondOf(int i) {
+        if (i == CUSTOM) return Custom.second;
+        return i < P.length ? P[i][9] : D[i - P.length][5];
+    }
+
+    public static String nameOf(int i) { return i == CUSTOM ? "Custom" : NAMES[Math.max(0, Math.min(NAMES.length - 1, i))]; }
+
+    // ------------------------------------------------------------ colour maths
+
+    static float lin(int c) { double x = (c & 0xFF) / 255.0; return (float) (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); }
+    public static float luminance(int c) { return 0.2126f * lin(c >> 16) + 0.7152f * lin(c >> 8) + 0.0722f * lin(c); }
+    public static float contrast(int a, int b) {
+        float x = luminance(a), y = luminance(b);
+        return (Math.max(x, y) + 0.05f) / (Math.min(x, y) + 0.05f);
+    }
+
+    /**
+     * A full palette from a few key colours. text: 0 auto, 1 light text, 2 dark text.
+     * On light backgrounds the accent is darkened until it reads.
+     */
+    public static int[] derive(int top, int bg, int bottom, int accent, int second, int highlight, int text) {
+        boolean light = text == 0 ? luminance(bg) > 0.35f : text == 2;
+        int tx = light ? blend(bg, 0xFF000000, 0.88f) : blend(bg, 0xFFFFFFFF, 0.93f);
+        int acc = accent, hi = highlight, sec = second;
+        for (int k = 0; k < 8 && contrast(acc, bg) < 3f; k++) acc = blend(acc, light ? 0xFF000000 : 0xFFFFFFFF, 0.15f);
+        for (int k = 0; k < 8 && contrast(hi, bg) < 2.6f; k++) hi = blend(hi, light ? 0xFF000000 : 0xFFFFFFFF, 0.15f);
+        for (int k = 0; k < 8 && contrast(sec, bg) < 2.4f; k++) sec = blend(sec, light ? 0xFF000000 : 0xFFFFFFFF, 0.15f);
+        int onAcc = contrast(0xFFFFFFFF, acc) >= contrast(0xFF101010, acc) ? 0xFFFFFFFF : blend(acc, 0xFF000000, 0.88f);
+        int surface = blend(bg, tx, 0.03f), card = blend(bg, tx, 0.06f), cardHi = blend(bg, tx, 0.10f), stroke = blend(bg, tx, 0.16f);
+        int muted = blend(bg, tx, 0.52f), sub = blend(bg, tx, 0.70f);
+        int gTop = light ? 0xF2FFFFFF : (blend(bg, tx, 0.13f) & 0x00FFFFFF) | 0xF2000000;
+        int gBot = light ? (blend(bg, 0xFFFFFFFF, 0.5f) & 0x00FFFFFF) | 0xFA000000 : (blend(bg, 0xFF000000, 0.35f) & 0x00FFFFFF) | 0xFA000000;
+        return new int[]{bg, surface, card, cardHi, stroke, tx, muted, sub, acc, sec, hi, onAcc, hi, gTop, gBot, top, bottom};
+    }
+
+    // ------------------------------------------------------------ apply
 
     static int dim(int c) { return (c & 0x00FFFFFF) | 0x26000000; }
 
     static void set(int i) {
-        if (i < 0 || i >= P.length) i = 0;
+        if (i != CUSTOM && (i < 0 || i >= count())) i = 0;
         current = i;
-        int[] p = P[i];
+        int[] p = palette(i);
         BG = p[0]; SURFACE = p[1]; CARD = p[2]; CARD_HI = p[3]; STROKE = p[4]; TEXT = p[5]; MUTED = p[6]; SUB = p[7];
         ACCENT = p[8]; BLUE = p[9]; AMBER = p[10]; ON_ACCENT = p[11]; GOLD = p[12];
         GLASS_TOP = p[13]; GLASS_BOTTOM = p[14]; BG_TOP = p[15]; BG_BOTTOM = p[16];
         MUTED2 = blend(MUTED, TEXT, 0.25f);
         ACCENT_DIM = dim(ACCENT); BLUE_DIM = dim(BLUE); AMBER_DIM = dim(AMBER);
+        PATTERN = patternOf(i);
+        SECOND = secondOf(i);
+        if (i == CUSTOM) { STRENGTH = Custom.strength / 100f; IMAGE = Custom.image; DIM = Custom.dim; ORBS = Custom.orbs; }
+        else { STRENGTH = 1f; IMAGE = false; ORBS = true; }
     }
 
     static int blend(int a, int b, float t) {
@@ -152,15 +270,66 @@ public final class Th {
         return 0xFF000000 | (r << 16) | (g << 8) | bl;
     }
 
+    /** True when the theme has a light background (dark text and dark system-bar icons). */
+    public static boolean light() { return luminance(TEXT) < 0.3f; }
+
+    /** A translucent tint of the text colour: card fills and hairlines that work on dark and light themes. */
+    public static int veil(int alpha) { return (TEXT & 0x00FFFFFF) | (alpha << 24); }
+
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_theme", Context.MODE_PRIVATE); }
 
-    /** Loads the saved theme. Called as the main screen starts. */
+    /** Loads the saved theme. Called as the app and the main screen start. */
     public static void load(Context c) {
-        try { set(sp(c).getInt("theme", 0)); } catch (Throwable ignored) {}
+        try {
+            Custom.load(c);
+            set(sp(c).getInt("theme", 0));
+            if (current == CUSTOM && IMAGE) Bg.loadImage(c);
+        } catch (Throwable ignored) {}
     }
 
     public static void save(Context c, int i) {
         sp(c).edit().putInt("theme", i).apply();
         set(i);
+        if (i == CUSTOM && IMAGE) Bg.loadImage(c);
+    }
+
+    static { set(0); }
+
+    /** The user's own theme. */
+    public static final class Custom {
+        public static int top = 0xFF0E2A33, bottom = 0xFF07141A, accent = 0xFF5EEAD4, second = 0xFF68DEFF, highlight = 0xFFFFD166;
+        public static int pattern = Bg.NONE, strength = 100, dim = 55, text = 0;
+        public static boolean gradient = true, image, orbs = true, blur;
+
+        static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_custom", Context.MODE_PRIVATE); }
+
+        public static void load(Context c) {
+            SharedPreferences p = sp(c);
+            top = p.getInt("top", top); bottom = p.getInt("bottom", bottom); accent = p.getInt("accent", accent);
+            second = p.getInt("second", second); highlight = p.getInt("highlight", highlight);
+            pattern = p.getInt("pattern", pattern); strength = p.getInt("strength", strength); dim = p.getInt("dim", dim);
+            text = p.getInt("text", text); gradient = p.getBoolean("gradient", gradient); image = p.getBoolean("image", image);
+            orbs = p.getBoolean("orbs", orbs); blur = p.getBoolean("blur", blur);
+        }
+
+        public static void save(Context c) {
+            sp(c).edit().putInt("top", top).putInt("bottom", bottom).putInt("accent", accent).putInt("second", second)
+                .putInt("highlight", highlight).putInt("pattern", pattern).putInt("strength", strength).putInt("dim", dim)
+                .putInt("text", text).putBoolean("gradient", gradient).putBoolean("image", image).putBoolean("orbs", orbs)
+                .putBoolean("blur", blur).apply();
+        }
+
+        public static int[] palette() {
+            int b = gradient ? bottom : top;
+            int mid = blend(top, b, 0.45f);
+            return derive(top, mid, b, accent, second, highlight, text);
+        }
+
+        /** Copies the colours of a built-in theme as a starting point. */
+        public static void from(int i) {
+            int[] p = Th.palette(i);
+            top = p[15]; bottom = p[16]; accent = p[8]; second = secondOf(i); highlight = p[12];
+            pattern = patternOf(i); gradient = true; image = false; text = 0;
+        }
     }
 }

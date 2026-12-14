@@ -7,6 +7,9 @@ process.
   extras (theme, language, updates, Car data) and tunnel support
 - [`Dash1.java`](Dash1.java): the Home dashboard
 - [`Th.java`](Th.java): colour themes, read at runtime by every themed colour in the app
+- [`Bg.java`](Bg.java): patterned and animated backgrounds, and the custom photo background
+- [`ThemePage.java`](ThemePage.java), [`CustomThemePage.java`](CustomThemePage.java), [`PickActivity.java`](PickActivity.java): the Theme page, the custom theme editor and its photo picker
+- [`Pop.java`](Pop.java): the More pop-up
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
 - [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check and automatic install

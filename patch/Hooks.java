@@ -48,9 +48,22 @@ public final class Hooks {
     public static void rootBg(final View v) {
         Th.load(v.getContext());
         final GlowDrawable d = new GlowDrawable();
+        d.dp = v.getResources().getDisplayMetrics().density;
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
         v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); } });
+        if (v.getContext() instanceof com.overdrive.remote.MainActivity && reopen != 0) {
+            final com.overdrive.remote.MainActivity m = (com.overdrive.remote.MainActivity) v.getContext();
+            final int what = reopen, y = reopenScroll;
+            reopen = 0;
+            v.postDelayed(new Runnable() { public void run() {
+                try {
+                    m.push(new com.overdrive.remote.pages.AppSettingsPage(m));
+                    m.push(new ThemePage(m, y));
+                    if (what == REOPEN_CUSTOM) m.push(new CustomThemePage(m));
+                } catch (Throwable ignored) {}
+            } }, 60);
+        }
         if (v.getContext() instanceof android.app.Activity) {
             final android.app.Activity act = (android.app.Activity) v.getContext();
             Tr.attach(act);
@@ -87,7 +100,7 @@ public final class Hooks {
     }
 
     static final class GlowDrawable extends Drawable {
-        float t;
+        float t, dp = 3f;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final float[][] orbs = { {0.20f, 0.10f, 0.75f, 0.06f, 0.05f}, {0.90f, 0.38f, 0.60f, 0.05f, 0.08f}, {0.30f, 0.88f, 0.70f, 0.07f, 0.04f} };
         int[] colors() { return new int[]{ a(Th.ACCENT, 0x40), a(Th.BLUE, 0x2E), a(Th.AMBER, 0x1A) }; }
@@ -97,7 +110,13 @@ public final class Hooks {
             if (w <= 0 || h <= 0) return;
             p.setShader(new LinearGradient(0, 0, 0, h, new int[]{Th.BG_TOP, Th.BG, Th.BG_BOTTOM}, new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
             c.drawRect(b, p);
-            for (int i = 0; i < orbs.length; i++) {
+            p.setShader(null);
+            if (Th.IMAGE && Bg.image != null) {
+                p.setAlpha(255);
+                Bg.drawCover(c, Bg.image, w, h, p);
+                p.setColor((Th.BG & 0x00FFFFFF) | ((int) (2.55f * Th.DIM) << 24));
+                c.drawRect(b, p);
+            } else if (Th.ORBS) for (int i = 0; i < orbs.length; i++) {
                 float[] o = orbs[i];
                 float x = w * (o[0] + o[3] * (float) Math.sin(t + i * 2.1f));
                 float y = h * (o[1] + o[4] * (float) Math.cos(t * 0.8f + i));
@@ -106,6 +125,11 @@ public final class Hooks {
                 c.drawCircle(x, y, r, p);
             }
             p.setShader(null);
+            try {
+                Bg.base = Th.BG;
+                Bg.draw(c, w, h, Th.PATTERN, Th.ACCENT, Th.SECOND, Th.GOLD, Th.TEXT, Th.STRENGTH, dp,
+                    android.os.SystemClock.uptimeMillis(), false);
+            } catch (Throwable e) { Th.PATTERN = Bg.NONE; } // never let a pattern take the app down
         }
         public void setAlpha(int a) {}
         public void setColorFilter(ColorFilter f) {}
@@ -113,6 +137,10 @@ public final class Hooks {
     }
 
     // ------------------------------------------------------------------ top-bar status
+
+    /** After a theme change the screen restarts; these bring you back to where you were. */
+    public static final int REOPEN_THEMES = 1, REOPEN_CUSTOM = 2;
+    public static int reopen, reopenScroll;
 
     static android.widget.TextView statusText;
     static Dash1.Pulse statusDot;
@@ -182,7 +210,7 @@ public final class Hooks {
     /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
     public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
         final android.content.Context c = page.getHost();
-        themePicker(page);
+        themeRow(page);
         android.widget.LinearLayout box = new android.widget.LinearLayout(c);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         final android.widget.TextView b = new android.widget.TextView(c);
@@ -326,141 +354,46 @@ public final class Hooks {
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
     }
 
-    /** Settings section: themes in groups, two per row; each card previews the theme's colours. */
-    static void themePicker(final com.overdrive.remote.ux.ScrollPage page) {
-        final android.app.Activity act = page.getHost();
-        android.widget.LinearLayout list = new android.widget.LinearLayout(act);
-        list.setOrientation(android.widget.LinearLayout.VERTICAL);
-        for (int gi = 0; gi < Th.GROUPS.length; gi++) {
-            Object[] g = Th.GROUPS[gi];
-            int first = (Integer) g[1], count = (Integer) g[2];
-            android.widget.TextView head = new android.widget.TextView(act);
-            head.setText(Tr.ts((String) g[0]).toUpperCase(java.util.Locale.getDefault()));
-            head.setTextSize(11f);
-            head.setLetterSpacing(Tr.rtl() ? 0f : 0.12f);
-            head.setTextColor(Th.MUTED2);
-            head.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-            android.widget.LinearLayout.LayoutParams hl = new android.widget.LinearLayout.LayoutParams(-1, -2);
-            hl.topMargin = (int) dp(list, gi == 0 ? 2 : 16);
-            hl.bottomMargin = (int) dp(list, 8);
-            list.addView(head, hl);
-            for (int i = 0; i < count; i += 2) {
-                android.widget.LinearLayout line = new android.widget.LinearLayout(act);
-                line.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-                line.setBaselineAligned(false);
-                for (int k = 0; k < 2; k++) {
-                    View cell = i + k < count ? themeCard(act, list, first + i + k) : new View(act);
-                    android.widget.LinearLayout.LayoutParams cl = new android.widget.LinearLayout.LayoutParams(0, -1, 1f);
-                    if (k == 1) cl.setMarginStart((int) dp(list, 10));
-                    line.addView(cell, cl);
-                }
-                android.widget.LinearLayout.LayoutParams ll = new android.widget.LinearLayout.LayoutParams(-1, -2);
-                if (i > 0) ll.topMargin = (int) dp(list, 10);
-                list.addView(line, ll);
-            }
-        }
-        com.overdrive.remote.ux.ScrollPage.section$default(page, "Theme", list, 0, 4, null);
-    }
-
-    /** A mini preview of one theme: its background with a card, a button and its accent dots. */
-    static View themeCard(final android.app.Activity act, View ref, final int idx) {
-        int[] p = Th.P[idx];
-        boolean sel = Th.current == idx;
-        android.widget.LinearLayout card = new android.widget.LinearLayout(act);
-        card.setOrientation(android.widget.LinearLayout.VERTICAL);
-        int pad = (int) dp(ref, 8);
-        card.setPadding(pad, pad, pad, (int) dp(ref, 10));
-        android.graphics.drawable.GradientDrawable cb = new android.graphics.drawable.GradientDrawable();
-        cb.setCornerRadius(dp(ref, 18));
-        cb.setColor(sel ? a(Th.ACCENT, 0x1C) : Th.veil(0x0A));
-        cb.setStroke((int) dp(ref, sel ? 2 : 1), sel ? Th.ACCENT : Th.veil(0x1A));
-        card.setBackground(new android.graphics.drawable.RippleDrawable(
-            android.content.res.ColorStateList.valueOf(Th.veil(0x22)), cb, null));
-
-        // preview: theme background, a card strip with three dots, and an accent "button"
-        android.widget.FrameLayout prev = new android.widget.FrameLayout(act);
-        android.graphics.drawable.GradientDrawable pb = new android.graphics.drawable.GradientDrawable(
-            android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{p[15], p[0], p[16]});
-        pb.setCornerRadius(dp(ref, 12));
-        pb.setStroke((int) dp(ref, 1), p[4]);
-        prev.setBackground(pb);
-        android.widget.LinearLayout inner = new android.widget.LinearLayout(act);
-        inner.setOrientation(android.widget.LinearLayout.VERTICAL);
-        int ip = (int) dp(ref, 8);
-        inner.setPadding(ip, ip, ip, ip);
-        android.widget.LinearLayout strip = new android.widget.LinearLayout(act);
-        strip.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        int sp = (int) dp(ref, 6);
-        strip.setPadding(sp, sp, sp, sp);
-        android.graphics.drawable.GradientDrawable sbg = new android.graphics.drawable.GradientDrawable();
-        sbg.setCornerRadius(dp(ref, 8));
-        sbg.setColor(p[2]);
-        sbg.setStroke((int) dp(ref, 1), p[4]);
-        strip.setBackground(sbg);
-        int[] dots = {p[8], p[9], p[10]};
-        for (int k = 0; k < 3; k++) {
-            View d = new View(act);
-            android.graphics.drawable.GradientDrawable dg = new android.graphics.drawable.GradientDrawable();
-            dg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-            dg.setColor(dots[k]);
-            d.setBackground(dg);
-            int ds = (int) dp(ref, 9);
-            android.widget.LinearLayout.LayoutParams dl = new android.widget.LinearLayout.LayoutParams(ds, ds);
-            if (k > 0) dl.setMarginStart((int) dp(ref, 4));
-            strip.addView(d, dl);
-        }
-        View line = new View(act);
-        android.graphics.drawable.GradientDrawable lg = new android.graphics.drawable.GradientDrawable();
-        lg.setCornerRadius(dp(ref, 3));
-        lg.setColor((p[5] & 0x00FFFFFF) | 0x55000000);
-        line.setBackground(lg);
-        android.widget.LinearLayout.LayoutParams lnp = new android.widget.LinearLayout.LayoutParams(0, (int) dp(ref, 5), 1f);
-        lnp.setMarginStart((int) dp(ref, 8));
-        strip.addView(line, lnp);
-        inner.addView(strip, new android.widget.LinearLayout.LayoutParams(-1, -2));
-        View btn = new View(act);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setCornerRadius(dp(ref, 100));
-        bg.setColor(p[8]);
-        btn.setBackground(bg);
-        android.widget.LinearLayout.LayoutParams bp = new android.widget.LinearLayout.LayoutParams((int) dp(ref, 46), (int) dp(ref, 10));
-        bp.topMargin = (int) dp(ref, 7);
-        inner.addView(btn, bp);
-        prev.addView(inner, new android.widget.FrameLayout.LayoutParams(-1, -2));
-        card.addView(prev, new android.widget.LinearLayout.LayoutParams(-1, (int) dp(ref, 64)));
-
-        android.widget.LinearLayout nameRow = new android.widget.LinearLayout(act);
-        nameRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    /** Settings section: the current theme with a preview; tap to open the Theme page. */
+    static void themeRow(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int pad = (int) dp(row, 8);
+        row.setPadding(pad, pad, (int) dp(row, 14), pad);
+        android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
+        rb.setCornerRadius(dp(row, 18));
+        rb.setColor(Th.veil(0x0A));
+        rb.setStroke((int) dp(row, 1), Th.veil(0x1A));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
+        ThemePage.Prev pv = new ThemePage.Prev(act, Th.current, true);
+        row.addView(pv, new android.widget.LinearLayout.LayoutParams((int) dp(row, 64), (int) dp(row, 84)));
+        android.widget.LinearLayout info = new android.widget.LinearLayout(act);
+        info.setOrientation(android.widget.LinearLayout.VERTICAL);
         android.widget.TextView name = new android.widget.TextView(act);
-        name.setText(Th.NAMES[idx]);
-        name.setTextSize(13.5f);
-        name.setMaxLines(1);
-        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        name.setTextColor(sel ? Th.ACCENT : Th.TEXT);
+        name.setText(Th.nameOf(Th.current));
+        name.setTextSize(16f);
+        name.setTextColor(Th.TEXT);
         name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-        nameRow.addView(name, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
-        if (sel) {
-            android.widget.TextView tick = new android.widget.TextView(act);
-            tick.setText("✓");
-            tick.setTextSize(15f);
-            tick.setTextColor(Th.ACCENT);
-            nameRow.addView(tick);
-        }
-        android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
-        nl.topMargin = (int) dp(ref, 8);
-        nl.setMarginStart((int) dp(ref, 4));
-        nl.setMarginEnd((int) dp(ref, 4));
-        card.addView(nameRow, nl);
-
-        card.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (Th.current == idx) return;
-                Th.save(act, idx);
-                statusText = null; statusDot = null;
-                act.recreate();
-            }
+        info.addView(name);
+        android.widget.TextView sub = new android.widget.TextView(act);
+        sub.setText(Tr.ts("57 themes, patterns, animations and your own"));
+        sub.setTextSize(12.5f);
+        sub.setTextColor(Th.MUTED2);
+        info.addView(sub);
+        android.widget.LinearLayout.LayoutParams il = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+        il.setMarginStart((int) dp(row, 14));
+        row.addView(info, il);
+        android.widget.TextView chev = new android.widget.TextView(act);
+        chev.setText("›");
+        chev.setTextSize(24f);
+        chev.setTextColor(Th.MUTED2);
+        if (Tr.rtl()) chev.setScaleX(-1f);
+        row.addView(chev);
+        row.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { page.push(new ThemePage(act)); }
         });
-        return card;
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Theme", row, 0, 4, null);
     }
 
     // ------------------------------------------------------------------ nav bar
@@ -469,6 +402,9 @@ public final class Hooks {
     public static void navBar(View v) {
         final GlassDrawable d = new GlassDrawable(v);
         v.setBackground(d);
+        // the More button opens the shortcut pop-up (once the buttons exist)
+        final View bar = v;
+        v.post(new Runnable() { public void run() { Pop.install(bar); } });
         v.setElevation(0f);
         ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
         a.setDuration(8000);

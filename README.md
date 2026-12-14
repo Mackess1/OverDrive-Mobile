@@ -21,7 +21,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.3.0 (APK)](release/OverdriveMobile-2.3.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.4.0 (APK)](release/OverdriveMobile-2.4.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -42,9 +42,9 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **Live cameras** | The car's cameras streamed live: all four, or front, right, rear or left on their own |
 | **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app |
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
-| **More** | Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
+| **More** | Tap for a pop-up of shortcuts (Charging, Trips, Battery, Sentry, Assistant, Theme, Settings), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Three home-screen widgets: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
-| **Themes** | 25 themes in nine groups: classic darks, light themes, true black for OLED, neon, nature, luxury, retro, sport and high contrast. [Themes guide](docs/themes.md) |
+| **Themes** | 57 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
 | **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
 | **Updates** | Checks this repo once a day. Turn on *Update automatically* and new versions download, are checksum-verified and install by themselves. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
@@ -59,9 +59,9 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 ## Colour themes
 
-<p align="center"><img src="docs/images/themes.png" width="760" alt="All 25 themes"></p>
+<p align="center"><img src="docs/images/themes.png" width="760" alt="Colour themes"></p>
 
-Pick one in *More → App settings → Theme*. **[Themes →](docs/themes.md)**
+Open *More → Theme* to browse all 57 by category, or build your own. **[Themes →](docs/themes.md)**
 
 ## Guides
 

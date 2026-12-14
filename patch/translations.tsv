@@ -648,3 +648,108 @@ Tap to finish updating Overdrive Mobile.	Toca para terminar de actualizar Overdr
 Update failed	Error al actualizar	Échec de la mise à jour	فشل التحديث
 Installing update…	Instalando actualización…	Installation de la mise à jour…	جارٍ تثبيت التحديث…
 Downloading update 	Descargando actualización 	Téléchargement de la mise à jour 	جارٍ تنزيل التحديث 
+# ---- 2.4.0: theme page, new themes, patterns, custom theme, More pop-up
+Patterns	Patrones	Motifs	أنماط
+Elements	Elementos	Éléments	العناصر
+Space	Espacio	Espace	الفضاء
+Fun	Divertidos	Fun	مرح
+Seasonal	De temporada	Saisonniers	موسمي
+Racing Stripes	Franjas de carreras	Bandes de course	خطوط السباق
+Polka Dots	Lunares	Pois	نقاط بولكا
+Checkered Flag	Bandera a cuadros	Drapeau à damier	العلم المربع
+Carbon Fibre	Fibra de carbono	Fibre de carbone	ألياف الكربون
+Honeycomb	Panal	Nid d’abeille	خلية النحل
+Tartan	Tartán	Tartan	ترتان
+Zigzag	Zigzag	Zigzag	متعرج
+Topographic	Topográfico	Topographique	طبوغرافي
+Camo	Camuflaje	Camouflage	مموه
+Circuit Board	Placa de circuito	Circuit imprimé	لوحة دوائر
+Lightning Storm	Tormenta eléctrica	Orage	عاصفة رعدية
+Inferno	Infierno	Brasier	جحيم
+Ocean Waves	Olas del océano	Vagues	أمواج المحيط
+Rainy Night	Noche lluviosa	Nuit pluvieuse	ليلة ممطرة
+Snowfall	Nevada	Chute de neige	تساقط الثلوج
+Lava Lamp	Lámpara de lava	Lampe à lave	مصباح الحمم
+Frost	Escarcha	Givre	صقيع
+Northern Lights	Aurora boreal	Aurores boréales	الشفق القطبي
+Starfield	Campo de estrellas	Champ d’étoiles	حقل النجوم
+Galaxy	Galaxia	Galaxie	مجرة
+Warp Speed	Velocidad warp	Distorsion	سرعة الالتواء
+Digital Rain	Lluvia digital	Pluie numérique	مطر رقمي
+Bubblegum	Chicle	Chewing-gum	علكة
+Confetti	Confeti	Confettis	قصاصات ملونة
+Candy Stripes	Rayas de caramelo	Rayures bonbon	خطوط الحلوى
+Retro Grid	Cuadrícula retro	Grille rétro	شبكة ريترو
+8-Bit	8 bits	8 bits	8 بت
+Halloween	Halloween	Halloween	الهالوين
+Festive	Festivo	Festif	احتفالي
+Valentine	San Valentín	Saint-Valentin	عيد الحب
+Summer	Verano	Été	صيف
+Autumn	Otoño	Automne	خريف
+Stripes	Rayas	Rayures	خطوط
+Dots	Puntos	Points	نقاط
+Checkers	Cuadros	Damier	مربعات
+Carbon	Carbono	Carbone	كربون
+Hexagons	Hexágonos	Hexagones	سداسيات
+Plaid	Cuadros escoceses	Écossais	مربعات اسكتلندية
+Contours	Curvas de nivel	Courbes de niveau	خطوط كنتورية
+Camouflage	Camuflaje	Camouflage	تمويه
+Circuits	Circuitos	Circuits	دوائر
+Lightning	Rayos	Éclairs	برق
+Fire	Fuego	Feu	نار
+Water	Agua	Eau	ماء
+Rain	Lluvia	Pluie	مطر
+Snow	Nieve	Neige	ثلج
+Lava	Lava	Lave	حمم
+Aurora lights	Luces de aurora	Lumières d’aurore	أضواء الشفق
+Stars	Estrellas	Étoiles	نجوم
+Warp	Warp	Distorsion	التواء
+Code rain	Lluvia de código	Pluie de code	مطر الرموز
+Bubbles	Burbujas	Bulles	فقاعات
+Retro grid	Cuadrícula retro	Grille rétro	شبكة ريترو
+Pixels	Píxeles	Pixels	بكسلات
+Cobwebs	Telarañas	Toiles d’araignée	خيوط العنكبوت
+Hearts	Corazones	Cœurs	قلوب
+Sun rays	Rayos de sol	Rayons de soleil	أشعة الشمس
+Leaves	Hojas	Feuilles	أوراق
+None	Ninguno	Aucun	بلا
+Custom	Personalizado	Personnalisé	مخصص
+Custom theme	Tema personalizado	Thème personnalisé	مظهر مخصص
+Your own colours, pattern or photo	Tus colores, patrón o foto	Vos couleurs, motif ou photo	ألوانك أو نمطك أو صورتك
+Edit	Editar	Modifier	تعديل
+Use	Usar	Utiliser	استخدام
+In use	En uso	Utilisé	قيد الاستخدام
+Start from	Empezar desde	Partir de	البدء من
+Copy the current theme	Copiar el tema actual	Copier le thème actuel	نسخ المظهر الحالي
+Background	Fondo	Arrière-plan	الخلفية
+Solid	Sólido	Uni	لون واحد
+Gradient	Degradado	Dégradé	تدرج
+Photo	Foto	Photo	صورة
+Colour	Color	Couleur	اللون
+Top	Arriba	Haut	الأعلى
+Bottom	Abajo	Bas	الأسفل
+Choose photo	Elegir foto	Choisir une photo	اختيار صورة
+Change photo	Cambiar foto	Changer de photo	تغيير الصورة
+Tint	Tono	Teinte	الصبغة
+Darken photo	Oscurecer foto	Assombrir la photo	تعتيم الصورة
+Blur photo	Desenfocar foto	Flouter la photo	تمويه الصورة
+Colours	Colores	Couleurs	الألوان
+Accent	Acento	Accent	لون التمييز
+Second colour	Segundo color	Deuxième couleur	اللون الثاني
+Highlight	Resaltado	Surbrillance	لون الإبراز
+Pattern	Patrón	Motif	النمط
+Strength	Intensidad	Intensité	القوة
+Text	Texto	Texte	النص
+Auto	Automático	Auto	تلقائي
+Light text	Texto claro	Texte clair	نص فاتح
+Dark text	Texto oscuro	Texte foncé	نص داكن
+Soft glow	Brillo suave	Lueur douce	توهج ناعم
+Apply theme	Aplicar tema	Appliquer le thème	تطبيق المظهر
+Choose a photo first	Primero elige una foto	Choisissez d’abord une photo	اختر صورة أولًا
+Couldn't use that photo	No se pudo usar esa foto	Impossible d’utiliser cette photo	تعذّر استخدام هذه الصورة
+Hue	Tono	Teinte	تدرج اللون
+Saturation	Saturación	Saturation	التشبع
+Brightness	Brillo	Luminosité	السطوع
+57 themes, patterns, animations and your own	57 temas, patrones, animaciones y el tuyo	57 thèmes, motifs, animations et le vôtre	57 مظهرًا وأنماط ورسوم متحركة ومظهرك الخاص
+All features	Todas las funciones	Toutes les fonctions	كل الميزات
+Assistant	Asistente	Assistant	المساعد

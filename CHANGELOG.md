@@ -5,6 +5,29 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.4.0 — 14 Dec 2026
+
+**A new icon, a proper theme page with 57 themes, custom themes and a More pop-up.**
+
+### Added
+- **New app icon**: the gauge "D". It adapts to round, square and themed (Android 13+) launcher icons.
+- **Theme page**: themes now have their own page (*More → Theme*) with category tabs and live previews, instead of
+  a long list in Settings.
+- **32 new themes** with patterns and animations: Patterns (stripes, dots, checkers, carbon fibre, honeycomb,
+  tartan, zigzag, contours, camo, circuits), Elements (lightning, fire, waves, rain, snow, lava, frost, northern
+  lights), Space (stars, galaxy, warp speed), Fun (digital rain, bubbles, confetti, candy stripes, retro grid,
+  8-bit) and Seasonal (Halloween, festive, Valentine, summer, autumn). [Guide](docs/themes.md)
+- **Custom theme**: your own background (colour, gradient or a photo from your phone), accent, second and
+  highlight colours, any pattern with adjustable strength, and light or dark text.
+- **More pop-up**: tapping *More* opens round shortcuts above the button, like the Mobile Monitor dashboard
+  (Charging, Trips, Battery health, Sentry, Assistant, Theme, App settings, All features).
+
+### Changed
+- After picking a theme the app brings you back to the Theme page, so you can try another.
+- The update notification uses the new icon.
+
+---
+
 ## 2.3.0 — 14 Dec 2026
 
 **25 themes, automatic updates and a tidier dashboard in every language.**
