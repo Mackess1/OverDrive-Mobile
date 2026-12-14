@@ -64,9 +64,14 @@ import kotlin.jvm.functions.Function2;
  */
 public final class Dash1 extends Page {
     // CoxyDash x Mobile Monitor palette
-    static final int TEXT = 0xFFE9FFFB, MUTED = 0xFF8FB3B3, ACCENT = 0xFF5EEAD4, CYAN = 0xFF68DEFF,
-        AMBER = 0xFFFFC857, GOLD = 0xFFFFD166, RED = 0xFFFF8A80, ON_ACCENT = 0xFF06231F,
-        CARD = 0x14FFFFFF, STROKE = 0x1FFFFFFF, TRACK = 0x1FFFFFFF;
+    static int TEXT, MUTED, ACCENT, CYAN, AMBER, GOLD, ON_ACCENT;
+    static final int RED = 0xFFFF8A80, CARD = 0x14FFFFFF, STROKE = 0x1FFFFFFF, TRACK = 0x1FFFFFFF;
+
+    /** Pull the current theme's colours (Settings > Theme). */
+    static void syncTheme() {
+        TEXT = Th.TEXT; MUTED = Th.MUTED2; ACCENT = Th.ACCENT; CYAN = Th.BLUE; AMBER = Th.AMBER; GOLD = Th.GOLD; ON_ACCENT = Th.ON_ACCENT;
+    }
+    static { syncTheme(); }
 
     private final MainActivity act;
     private CarSnapshot snap;
@@ -85,6 +90,8 @@ public final class Dash1 extends Page {
     public Dash1(MainActivity host) {
         super(host);
         act = host;
+        Th.load(host);
+        syncTheme();
     }
 
     @Override public String getTitle() {
@@ -258,17 +265,11 @@ public final class Dash1 extends Page {
 
         carName = text("", 1, TEXT, false); // name lives in the top bar only
 
-        LinearLayout subRow = hbox();
-        subRow.setGravity(Gravity.CENTER);
+        // status lives in the top bar (top right, beside the car name)
         live = new Pulse(act);
-        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(12), dp(12));
-        dl.setMarginEnd(dp(8));
-        subRow.addView(live, dl);
-        sub = text("Connecting…", 13, MUTED, false);
-        subRow.addView(sub);
-        // tap the status line to refresh
-        subRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { refresh(false); } });
-        col.addView(subRow, full(4));
+        sub = text("", 1, MUTED, false);
+        Hooks.onStatusTap = new Runnable() { public void run() { toast("Refreshing…"); refresh(false); } };
+        Hooks.status("Connecting…", MUTED);
 
         LinearLayout metrics = hbox();
         metrics.setGravity(Gravity.CENTER);
@@ -279,7 +280,7 @@ public final class Dash1 extends Page {
         metrics.addView(text("  |  ", 26, MUTED, false));
         metrics.addView(socText);
         metrics.addView(socUnit);
-        col.addView(metrics, full(24));
+        col.addView(metrics, full(6));
         TextView cap = text("Estimated range · Battery", 12, MUTED, false);
         cap.setGravity(Gravity.CENTER);
         col.addView(cap, full(4));
@@ -468,7 +469,7 @@ public final class Dash1 extends Page {
         public void run() {
             if (!shown) return;
             if (!refreshing && !error && snap != null)
-                sub.setText(snap.getAccOn() ? "Car on" : "Parked");
+                Hooks.status(snap.getAccOn() ? "Car on" : "Parked", live.color);
             if (++ticks % 2 == 0 && !refreshing) refresh(true);
             live.postDelayed(this, 15000);
         }
@@ -483,10 +484,9 @@ public final class Dash1 extends Page {
                 refreshing = false;
                 if (e != null) {
                     error = true;
-                    sub.setText(e.getMessage() != null ? e.getMessage() : "Offline");
-                    sub.setTextColor(AMBER);
                     live.color = AMBER;
-                    live.invalidate();
+                    Hooks.status("Offline", AMBER);
+                    toast(e.getMessage() != null ? e.getMessage() : "Couldn't reach the car");
                 } else if (s != null) apply(s, true);
                 return Unit.INSTANCE;
             }
@@ -533,9 +533,8 @@ public final class Dash1 extends Page {
         snap = s;
         error = false;
         sub.setTextColor(MUTED);
-        sub.setText(s.getAccOn() ? "Car on" : "Parked");
         live.color = System.currentTimeMillis() - s.getUpdatedAt() < 120000 ? ACCENT : MUTED;
-        live.invalidate();
+        Hooks.status(s.getAccOn() ? "Car on" : "Parked", live.color);
 
         try { carName.setText(VehicleProfile.INSTANCE.name(act)); } catch (Throwable ignored) {}
         Bitmap art = null;

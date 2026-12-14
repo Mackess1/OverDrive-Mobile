@@ -1,14 +1,16 @@
-# OverDrive Remote (Android)
+# Overdrive Mobile (Android)
 
 A native Android companion app for the open-source [OverDrive](https://github.com/yash-srivastava/Overdrive-release)
 app on BYD head units. It talks to the same HTTP API as the OverDrive web page; nothing changes on the car.
 
-**Download:** [`release/OverDriveRemote-2.0.3.apk`](release/OverDriveRemote-2.0.3.apk) (Android 8.0+)
+**Download:** [`release/OverdriveMobile-2.1.0.apk`](release/OverdriveMobile-2.1.0.apk) (Android 8.0+)
 
-2.0.3 is the 2.0.0 app (Charging, Trips, Parking, Automations, Assistant, Sessions and more) with the new look,
+2.1.0 is the 2.0.0 app (Charging, Trips, Parking, Automations, Assistant, Sessions and more) with the new look,
 motion and any-tunnel support patched in; see [`v2-patch/`](v2-patch/). The Kotlin source in this folder is the older 1.2 line.
 
 ## Look and feel
+Five colour themes, picked in Settings > Theme: Coxy Teal, Midnight Blue, Ember, Violet and Graphite.
+
 Styled after CoxyDash and the Mobile Monitor dashboard: deep teal glass cards, a living glow background that
 drifts slowly, a floating glass nav bar with a light sheen and an amber glowing active tab, the car hovering over
 an underglow that pulses amber while charging, numbers that count up, and an animated charge gauge with flowing

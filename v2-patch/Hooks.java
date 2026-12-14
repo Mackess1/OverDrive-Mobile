@@ -29,8 +29,7 @@ import java.util.regex.Pattern;
 public final class Hooks {
     private Hooks() {}
 
-    static final int BG = 0xFF0B1C22;
-    static final int GOLD = 0xFFFFD166;
+    static int a(int c, int alpha) { return (c & 0x00FFFFFF) | (alpha << 24); }
 
     static float dp(View v, float x) { return x * v.getResources().getDisplayMetrics().density; }
 
@@ -47,10 +46,11 @@ public final class Hooks {
 
     /** Root background: teal-black base with three soft glows drifting slowly. */
     public static void rootBg(final View v) {
+        Th.load(v.getContext());
         final GlowDrawable d = new GlowDrawable();
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
-        v.post(new Runnable() { public void run() { hideBarRefresh(v); } });
+        v.post(new Runnable() { public void run() { installStatus(v); } });
         ValueAnimator a = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2));
         a.setDuration(26000);
         a.setRepeatCount(ValueAnimator.INFINITE);
@@ -65,19 +65,19 @@ public final class Hooks {
         float t;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final float[][] orbs = { {0.20f, 0.10f, 0.75f, 0.06f, 0.05f}, {0.90f, 0.38f, 0.60f, 0.05f, 0.08f}, {0.30f, 0.88f, 0.70f, 0.07f, 0.04f} };
-        final int[] colors = { 0x405EEAD4, 0x2E68DEFF, 0x1AFFC857 };
+        int[] colors() { return new int[]{ a(Th.ACCENT, 0x40), a(Th.BLUE, 0x2E), a(Th.AMBER, 0x1A) }; }
         public void draw(Canvas c) {
             Rect b = getBounds();
             float w = b.width(), h = b.height();
             if (w <= 0 || h <= 0) return;
-            p.setShader(new LinearGradient(0, 0, 0, h, new int[]{0xFF0E2A33, BG, 0xFF07141A}, new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+            p.setShader(new LinearGradient(0, 0, 0, h, new int[]{Th.BG_TOP, Th.BG, Th.BG_BOTTOM}, new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
             c.drawRect(b, p);
             for (int i = 0; i < orbs.length; i++) {
                 float[] o = orbs[i];
                 float x = w * (o[0] + o[3] * (float) Math.sin(t + i * 2.1f));
                 float y = h * (o[1] + o[4] * (float) Math.cos(t * 0.8f + i));
                 float r = w * o[2];
-                p.setShader(new RadialGradient(x, y, r, colors[i], Color.TRANSPARENT, Shader.TileMode.CLAMP));
+                p.setShader(new RadialGradient(x, y, r, colors()[i], Color.TRANSPARENT, Shader.TileMode.CLAMP));
                 c.drawCircle(x, y, r, p);
             }
             p.setShader(null);
@@ -87,36 +87,90 @@ public final class Hooks {
         public int getOpacity() { return PixelFormat.OPAQUE; }
     }
 
-    /** The top bar is the root's first child; its refresh button is the last child, an icon in a FrameLayout. */
-    static void hideBarRefresh(View root) {
+    // ------------------------------------------------------------------ top-bar status
+
+    static android.widget.TextView statusText;
+    static Dash1.Pulse statusDot;
+    static String pendingText = "";
+    static int pendingDot = 0;
+    public static Runnable onStatusTap;
+
+    /** Home reports "Parked" / "Car on" and the dot colour here; shown top right beside the car name. */
+    public static void status(String text, int dotColor) {
+        pendingText = text; pendingDot = dotColor;
+        if (statusText != null) {
+            statusText.setText(text);
+            statusText.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+            statusDot.color = dotColor;
+            statusDot.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+            statusDot.invalidate();
+        }
+    }
+
+    /**
+     * The top bar is the root's first child; its last child was the refresh icon (an icon in a
+     * FrameLayout). Hide that and put a compact live status chip (dot + "Parked") in its place.
+     */
+    static void installStatus(View root) {
         if (!(root instanceof android.view.ViewGroup)) return;
         android.view.ViewGroup r = (android.view.ViewGroup) root;
-        if (r.getChildCount() == 0 || !(r.getChildAt(0) instanceof android.view.ViewGroup)) return;
-        android.view.ViewGroup bar = (android.view.ViewGroup) r.getChildAt(0);
+        if (r.getChildCount() == 0 || !(r.getChildAt(0) instanceof android.widget.LinearLayout)) return;
+        android.widget.LinearLayout bar = (android.widget.LinearLayout) r.getChildAt(0);
         if (bar.getChildCount() == 0) return;
         View last = bar.getChildAt(bar.getChildCount() - 1);
         if (last instanceof android.widget.FrameLayout && ((android.widget.FrameLayout) last).getChildCount() == 1
                 && ((android.widget.FrameLayout) last).getChildAt(0) instanceof android.widget.ImageView) {
             last.setVisibility(View.GONE);
         }
+        if (statusText != null && statusText.getParent() != null) return;
+        android.content.Context c = root.getContext();
+        android.widget.LinearLayout chip = new android.widget.LinearLayout(c);
+        chip.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int ph = (int) dp(root, 12), pv = (int) dp(root, 7);
+        chip.setPadding(ph, pv, ph, pv);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(dp(root, 100));
+        bg.setColor(0x14FFFFFF);
+        bg.setStroke((int) dp(root, 1), 0x1FFFFFFF);
+        chip.setBackground(bg);
+        statusDot = new Dash1.Pulse(c);
+        int ds = (int) dp(root, 12);
+        android.widget.LinearLayout.LayoutParams dl = new android.widget.LinearLayout.LayoutParams(ds, ds);
+        dl.setMarginEnd((int) dp(root, 7));
+        chip.addView(statusDot, dl);
+        statusText = new android.widget.TextView(c);
+        statusText.setTextSize(13.5f);
+        statusText.setTextColor(Th.SUB);
+        statusText.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        chip.addView(statusText);
+        chip.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { if (onStatusTap != null) onStatusTap.run(); }
+        });
+        android.widget.LinearLayout.LayoutParams cl = new android.widget.LinearLayout.LayoutParams(-2, -2);
+        cl.setMarginEnd((int) dp(root, 8));
+        cl.gravity = android.view.Gravity.CENTER_VERTICAL;
+        bar.addView(chip, cl);
+        status(pendingText, pendingDot == 0 ? Th.ACCENT : pendingDot);
     }
 
     /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
     public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
         final android.content.Context c = page.getHost();
+        themePicker(page);
         android.widget.LinearLayout box = new android.widget.LinearLayout(c);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         final android.widget.TextView b = new android.widget.TextView(c);
         b.setText("Refresh car data now");
         b.setTextSize(15.5f);
-        b.setTextColor(0xFF5EEAD4);
+        b.setTextColor(Th.ACCENT);
         b.setGravity(android.view.Gravity.CENTER);
         b.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         int p = (int) dp(b, 14);
         b.setPadding(p, p, p, p);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setCornerRadius(dp(b, 100));
-        g.setStroke((int) dp(b, 1), 0x665EEAD4);
+        g.setStroke((int) dp(b, 1), a(Th.ACCENT, 0x66));
         b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x335EEAD4), g, null));
         b.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -133,13 +187,85 @@ public final class Hooks {
         });
         box.addView(b);
         android.widget.TextView note = new android.widget.TextView(c);
-        note.setText("The app also refreshes by itself while Home is open, and you can tap the status line on Home.");
+        note.setText("The app also refreshes by itself while Home is open, and you can tap the status chip at the top right.");
         note.setTextSize(12f);
-        note.setTextColor(0xFF8FB3B3);
+        note.setTextColor(Th.MUTED2);
         android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = (int) dp(b, 8);
         box.addView(note, lp);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
+    }
+
+    /** Settings section: a swatch per theme; picking one saves it and redraws the app. */
+    static void themePicker(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.app.Activity act = page.getHost();
+        android.widget.LinearLayout list = new android.widget.LinearLayout(act);
+        list.setOrientation(android.widget.LinearLayout.VERTICAL);
+        for (int i = 0; i < Th.NAMES.length; i++) {
+            final int idx = i;
+            int[] p = Th.P[i];
+            android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+            row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            int pad = (int) dp(list, 10);
+            row.setPadding(pad, pad, pad, pad);
+            boolean sel = Th.current == i;
+            android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
+            rb.setCornerRadius(dp(list, 16));
+            rb.setColor(sel ? a(p[8], 0x22) : 0);
+            if (sel) rb.setStroke((int) dp(list, 1), a(p[8], 0x99));
+            row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), rb, null));
+            // swatch: background with accent and highlight dots
+            android.widget.FrameLayout sw = new android.widget.FrameLayout(act);
+            android.graphics.drawable.GradientDrawable sb = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{p[15], p[0]});
+            sb.setCornerRadius(dp(list, 12));
+            sb.setStroke((int) dp(list, 1), p[4]);
+            sw.setBackground(sb);
+            int[] dots = {p[8], p[9], p[10]};
+            android.widget.LinearLayout dr = new android.widget.LinearLayout(act);
+            dr.setGravity(android.view.Gravity.CENTER);
+            for (int k = 0; k < dots.length; k++) {
+                View d = new View(act);
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                g.setColor(dots[k]);
+                d.setBackground(g);
+                int ds = (int) dp(list, 9);
+                android.widget.LinearLayout.LayoutParams l = new android.widget.LinearLayout.LayoutParams(ds, ds);
+                l.setMargins((int) dp(list, 2), 0, (int) dp(list, 2), 0);
+                dr.addView(d, l);
+            }
+            sw.addView(dr, new android.widget.FrameLayout.LayoutParams(-1, -1));
+            row.addView(sw, new android.widget.LinearLayout.LayoutParams((int) dp(list, 64), (int) dp(list, 38)));
+            android.widget.TextView name = new android.widget.TextView(act);
+            name.setText(Th.NAMES[i]);
+            name.setTextSize(15.5f);
+            name.setTextColor(Th.TEXT);
+            name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+            nl.setMarginStart((int) dp(list, 14));
+            row.addView(name, nl);
+            if (sel) {
+                android.widget.TextView tick = new android.widget.TextView(act);
+                tick.setText("✓");
+                tick.setTextSize(18f);
+                tick.setTextColor(p[8]);
+                row.addView(tick);
+            }
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (Th.current == idx) return;
+                    Th.save(act, idx);
+                    statusText = null; statusDot = null;
+                    act.recreate();
+                }
+            });
+            android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = i == 0 ? 0 : (int) dp(list, 6);
+            list.addView(row, rl);
+        }
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Theme", list, 0, 4, null);
     }
 
     // ------------------------------------------------------------------ nav bar
@@ -188,18 +314,18 @@ public final class Hooks {
             c.restore();
             c.save();
             c.clipPath(path);
-            p.setShader(new LinearGradient(r.left, r.top, r.left + r.width() * 0.4f, r.bottom, 0xF226424E, 0xFA081620, Shader.TileMode.CLAMP));
+            p.setShader(new LinearGradient(r.left, r.top, r.left + r.width() * 0.4f, r.bottom, Th.GLASS_TOP, Th.GLASS_BOTTOM, Shader.TileMode.CLAMP));
             c.drawRect(r, p);
             float k = Math.min(s * 2f, 1f);
             float x = r.left - r.width() * 0.6f + k * r.width() * 2.2f;
             p.setShader(new LinearGradient(x, 0, x + r.width() * 0.35f, r.bottom,
-                new int[]{Color.TRANSPARENT, 0x2478DCFF, Color.TRANSPARENT}, null, Shader.TileMode.CLAMP));
+                new int[]{Color.TRANSPARENT, a(Th.BLUE, 0x24), Color.TRANSPARENT}, null, Shader.TileMode.CLAMP));
             c.drawRect(r, p);
             c.restore();
             p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(dp(v, 1));
-            p.setColor(0x47A0DCEB);
+            p.setColor(a(Th.SUB, 0x47));
             c.drawPath(path, p);
         }
         public void setAlpha(int a) {}
@@ -242,7 +368,7 @@ public final class Hooks {
             dot.setTag("od_dot");
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-            g.setColor(GOLD);
+            g.setColor(Th.GOLD);
             dot.setBackground(g);
             int s4 = (int) dp(pill, 4);
             android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(s4, s4);
@@ -260,7 +386,7 @@ public final class Hooks {
             Rect b = getBounds();
             float cx = b.exactCenterX(), cy = b.exactCenterY();
             float r = Math.min(b.width(), b.height()) * (0.62f + 0.22f * f);
-            p.setShader(new RadialGradient(cx, cy, r, new int[]{0x8CFFC440, 0x2EFFA028, 0x00FFA028},
+            p.setShader(new RadialGradient(cx, cy, r, new int[]{a(Th.GOLD, 0x8C), a(Th.AMBER, 0x2E), a(Th.AMBER, 0)},
                 new float[]{0f, 0.6f, 1f}, Shader.TileMode.CLAMP));
             c.drawCircle(cx, cy, r, p);
         }

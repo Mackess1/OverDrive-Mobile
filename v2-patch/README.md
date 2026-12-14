@@ -1,6 +1,6 @@
 # 2.0.x patch
 
-OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.0.3 is that APK
+OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.1.0 (Overdrive Mobile) is that APK
 patched in place, so every 2.0.0 feature is unchanged:
 
 - **Palette** remapped to CoxyDash × Mobile Monitor (teal-black, `#5EEAD4` accent, `#68DEFF` blue, `#FFC857` amber).
@@ -13,6 +13,10 @@ patched in place, so every 2.0.0 feature is unchanged:
   quick actions (incl. Charging and Trips), status, Explore (Battery health, Sentry, Charging, Trips) and location.
   - `normalizeUrl`, `tunnelHeaders`, `withTunnel`: any tunnel (zrok, Cloudflare, ngrok, Tailscale,
     localtunnel, pinggy, own domain) or LAN IP; warning-page bypass headers on every request and in the web pages.
+- **`Th.java`**: runtime themes. All 288 theme colour loads in the app read `Th` fields (patched `const` → `sget`);
+  Settings gets a Theme picker (Coxy Teal, Midnight Blue, Ember, Violet, Graphite) and a Car data refresh.
+- Status chip (live dot + Parked / Car on) in the top bar beside the car name; tap to refresh.
+- Renamed to Overdrive Mobile (package unchanged so it updates in place).
 - New adaptive app icon.
 
 Steps: `apktool d` 2.0.0 → patch smali (MainActivity `onCreate`/`buildNav`/`selectTab`, `Api.open`/`authHeaders`,
