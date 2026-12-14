@@ -73,6 +73,8 @@ data.
 Open from **More → App settings**.
 
 - **Theme**: pick a colour theme (see [Themes](themes.md))
+- **Language**: System default, English, Español, Français or العربية (see [Languages](languages.md))
+- **Updates**: installed version, *Check for updates* and *Check automatically* (see [Updates](updates.md))
 - **Connection**: car address and backup address
 - **Live view quality**: Low, Medium or High
 - **Widgets**: refresh interval, *Refresh widgets now*, *Ask before unlocking from a widget*. Each widget's look and

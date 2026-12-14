@@ -1,0 +1,31 @@
+# Languages
+
+Overdrive Mobile speaks **English**, **Español**, **Français** and **العربية** (Arabic).
+
+## Change the language
+
+1. Open **More → App settings**.
+2. Scroll to **Language**.
+3. Tap a language. The app redraws straight away.
+
+**System default** follows your phone's language: Spanish, French or Arabic if your phone uses one of them,
+otherwise English.
+
+## Arabic
+
+With Arabic chosen, the layout is mirrored right-to-left: the bottom bar, the back arrow, rows and switches all
+flip.
+
+## What gets translated
+
+- Every screen of the app: Home, Controls, Climate, Clips, Charging, Trips, More and all their settings pages
+- Messages, confirmations and pop-ups
+- Home-screen widget text (refreshes on the widgets' next update, or tap **Refresh widgets now** in Settings)
+
+**Not translated:** a few pages that come straight from OverDrive on the car (shown inside the app as web pages) stay
+in English, and so do names you typed yourself, such as your car's name or saved seat positions.
+
+## Spotted a wrong or missing translation?
+
+The translations live in one file, [`patch/translations.tsv`](../patch/translations.tsv): one line per phrase, with
+English, Spanish, French and Arabic separated by tabs. Open an issue or a pull request with the fix.

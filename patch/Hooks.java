@@ -51,6 +51,11 @@ public final class Hooks {
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
         v.post(new Runnable() { public void run() { installStatus(v); } });
+        if (v.getContext() instanceof android.app.Activity) {
+            final android.app.Activity act = (android.app.Activity) v.getContext();
+            Tr.attach(act);
+            v.postDelayed(new Runnable() { public void run() { try { Up.autoCheck(act); } catch (Throwable ignored) {} } }, 4000);
+        }
         ValueAnimator a = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2));
         a.setDuration(26000);
         a.setRepeatCount(ValueAnimator.INFINITE);
@@ -178,7 +183,7 @@ public final class Hooks {
                 com.overdrive.remote.CarRepo.INSTANCE.refresh(c, new kotlin.jvm.functions.Function2<Object, Exception, kotlin.Unit>() {
                     public kotlin.Unit invoke(Object s, Exception e) {
                         b.setText("Refresh car data now");
-                        android.widget.Toast.makeText(c, e != null ? (e.getMessage() != null ? e.getMessage() : "Couldn't reach the car")
+                        Tr.makeText(c, e != null ? (e.getMessage() != null ? e.getMessage() : "Couldn't reach the car")
                             : "Car data updated", android.widget.Toast.LENGTH_SHORT).show();
                         return kotlin.Unit.INSTANCE;
                     }
@@ -194,6 +199,101 @@ public final class Hooks {
         lp.topMargin = (int) dp(b, 8);
         box.addView(note, lp);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
+        languagePicker(page);
+        updatesSection(page);
+    }
+
+    static android.widget.LinearLayout choiceRow(android.app.Activity act, View ref, String label, boolean sel) {
+        android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int pad = (int) dp(ref, 13);
+        row.setPadding(pad, pad, pad, pad);
+        android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
+        rb.setCornerRadius(dp(ref, 16));
+        rb.setColor(sel ? a(Th.ACCENT, 0x22) : 0);
+        if (sel) rb.setStroke((int) dp(ref, 1), a(Th.ACCENT, 0x99));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), rb, null));
+        android.widget.TextView name = new android.widget.TextView(act);
+        name.setText(label);
+        name.setTextSize(15.5f);
+        name.setTextColor(Th.TEXT);
+        name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        row.addView(name, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        if (sel) {
+            android.widget.TextView tick = new android.widget.TextView(act);
+            tick.setText("✓");
+            tick.setTextSize(18f);
+            tick.setTextColor(Th.ACCENT);
+            row.addView(tick);
+        }
+        return row;
+    }
+
+    /** Settings section: app language. Arabic also mirrors the layout. */
+    static void languagePicker(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.app.Activity act = page.getHost();
+        android.widget.LinearLayout list = new android.widget.LinearLayout(act);
+        list.setOrientation(android.widget.LinearLayout.VERTICAL);
+        String cur = Tr.lang == null ? "" : Tr.lang;
+        for (int i = 0; i < Tr.CODES.length; i++) {
+            final String code = Tr.CODES[i];
+            android.widget.LinearLayout row = choiceRow(act, list, Tr.NAMES[i], code.equals(cur));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (code.equals(Tr.lang)) return;
+                    Tr.setLang(act, code);
+                    statusText = null; statusDot = null;
+                    act.recreate();
+                }
+            });
+            android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = i == 0 ? 0 : (int) dp(list, 6);
+            list.addView(row, rl);
+        }
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Language", list, 0, 4, null);
+    }
+
+    /** Settings section: installed version, check button and the daily automatic check. */
+    static void updatesSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.app.Activity act = page.getHost();
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        final android.widget.TextView st = new android.widget.TextView(act);
+        st.setText(Tr.ts("Installed version ") + Up.installedName(act));
+        st.setTextSize(14f);
+        st.setTextColor(Th.SUB);
+        box.addView(st);
+        final android.widget.TextView b = new android.widget.TextView(act);
+        b.setText("Check for updates");
+        b.setTextSize(15.5f);
+        b.setTextColor(Th.ACCENT);
+        b.setGravity(android.view.Gravity.CENTER);
+        b.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        int p = (int) dp(box, 14);
+        b.setPadding(p, p, p, p);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setCornerRadius(dp(box, 100));
+        g.setStroke((int) dp(box, 1), a(Th.ACCENT, 0x66));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x335EEAD4), g, null));
+        b.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Up.checkNow(act, st); }
+        });
+        android.widget.LinearLayout.LayoutParams bl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        bl.topMargin = (int) dp(box, 10);
+        box.addView(b, bl);
+        final android.widget.LinearLayout auto = choiceRow(act, box, "Check automatically", false);
+        final android.widget.Switch sw = new android.widget.Switch(act);
+        sw.setChecked(Up.auto(act));
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton x, boolean on) { Up.setAuto(act, on); }
+        });
+        auto.addView(sw);
+        auto.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sw.toggle(); } });
+        android.widget.LinearLayout.LayoutParams al = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        al.topMargin = (int) dp(box, 6);
+        box.addView(auto, al);
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
     }
 
     /** Settings section: a swatch per theme; picking one saves it and redraws the app. */

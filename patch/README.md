@@ -4,6 +4,9 @@ Source for the code added to Overdrive Mobile 2.x. See [How the app is built](..
 process.
 
 - [`Hooks.java`](Hooks.java): living background, glass bottom bar, active-tab halo, top-bar status chip, Settings
-  extras (theme picker, Car data) and tunnel support
+  extras (theme, language, updates, Car data) and tunnel support
 - [`Dash1.java`](Dash1.java): the Home dashboard
 - [`Th.java`](Th.java): colour themes, read at runtime by every themed colour in the app
+- [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
+- [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
+- [`Up.java`](Up.java): the update checker

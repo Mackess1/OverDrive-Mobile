@@ -1,0 +1,28 @@
+{
+  "versionCode": 12,
+  "versionName": "2.2.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.2.0.apk",
+  "sha256": "1e3b6792478725c4231b1edade4a38b9019a48b41bf1bad531b415c18af7a627",
+  "notes": {
+    "en": [
+      "Languages: English, Spanish, French and Arabic (Settings → Language)",
+      "Arabic mirrors the layout right-to-left",
+      "Check for updates from Settings, plus a quiet daily check"
+    ],
+    "es": [
+      "Idiomas: inglés, español, francés y árabe (Ajustes → Idioma)",
+      "El árabe muestra la interfaz de derecha a izquierda",
+      "Busca actualizaciones en Ajustes, con una comprobación diaria automática"
+    ],
+    "fr": [
+      "Langues : anglais, espagnol, français et arabe (Réglages → Langue)",
+      "L’arabe affiche l’interface de droite à gauche",
+      "Recherche de mises à jour dans Réglages, avec une vérification quotidienne"
+    ],
+    "ar": [
+      "اللغات: الإنجليزية والإسبانية والفرنسية والعربية (الإعدادات ← اللغة)",
+      "العربية تعرض الواجهة من اليمين إلى اليسار",
+      "التحقق من التحديثات من الإعدادات، مع فحص يومي تلقائي"
+    ]
+  }
+}

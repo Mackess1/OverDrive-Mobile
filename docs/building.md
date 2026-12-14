@@ -14,6 +14,11 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
    - **Hooks**: calls into [`Hooks`](../patch/Hooks.java) for the living background, the glass bottom bar, the
      active-tab halo, the top-bar status chip, the Settings extras (theme picker, Car data) and tunnel support (address
      handling and warning-page headers).
+   - **Languages**: toasts, dialogs and widget text go through [`Tr`](../patch/Tr.java). A start-up provider
+     ([`TrInit`](../patch/TrInit.java)) translates every screen as it's drawn, using `assets/i18n.json` (built from
+     [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic.
+   - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json`, downloads the APK, checks its SHA-256 and
+     opens Android's installer. The manifest gains `REQUEST_INSTALL_PACKAGES`.
    - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
    - App name and icon.
 3. Rebuild with `apktool b`.

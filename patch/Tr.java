@@ -1,0 +1,209 @@
+package com.overdrive.remote.alive;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.Window;
+import android.widget.EditText;
+import android.widget.RemoteViews;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONObject;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * App translations: English (built in), Spanish, French and Arabic.
+ *
+ * The app's text is written in English in its code, so translation happens on screen: every
+ * TextView is checked as layouts change and known English text is swapped for the chosen language.
+ * Toasts, dialogs and widget text are routed through here by the patch. Arabic also flips the
+ * layout right-to-left. Strings are in assets/i18n.json.
+ */
+public final class Tr {
+    private Tr() {}
+
+    public static final String[] CODES = {"", "en", "es", "fr", "ar"};
+    public static final String[] NAMES = {"System default", "English", "Español", "Français", "العربية"};
+
+    static Context app;
+    static String lang = "";
+    static final Map<String, String> map = new HashMap<String, String>();
+    static final List<String> frags = new ArrayList<String>();
+    static final Map<String, String> cache = new HashMap<String, String>();
+    static boolean loaded;
+
+    static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_lang", Context.MODE_PRIVATE); }
+
+    public static void init(Context c) {
+        if (c == null) return;
+        app = c.getApplicationContext();
+        try { lang = sp(app).getString("lang", ""); } catch (Throwable t) { lang = ""; }
+        load();
+    }
+
+    /** The language actually in use: the chosen one, or the phone's language if supported. */
+    public static String effective() {
+        if (lang != null && !lang.isEmpty()) return lang;
+        String sys = Locale.getDefault().getLanguage();
+        if ("es".equals(sys) || "fr".equals(sys) || "ar".equals(sys)) return sys;
+        return "en";
+    }
+
+    public static boolean rtl() { return "ar".equals(effective()); }
+
+    public static void setLang(Context c, String code) {
+        sp(c).edit().putString("lang", code).apply();
+        lang = code;
+        load();
+    }
+
+    static synchronized void load() {
+        map.clear(); frags.clear(); cache.clear(); loaded = true;
+        String l = effective();
+        if ("en".equals(l) || app == null) return;
+        try {
+            InputStream in = app.getAssets().open("i18n.json");
+            byte[] buf = new byte[in.available()];
+            int off = 0, n;
+            while (off < buf.length && (n = in.read(buf, off, buf.length - off)) > 0) off += n;
+            in.close();
+            JSONObject all = new JSONObject(new String(buf, 0, off, "UTF-8"));
+            Iterator<String> keys = all.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                String v = all.getJSONObject(k).optString(l, "");
+                if (v.isEmpty()) continue;
+                map.put(k, v);
+                // Fragments are pieces the app joins with live values ("Fan " + 3, 45 + "% open"),
+                // and multi-word phrases. Single words are only replaced when they are the whole text.
+                char a = k.charAt(0), z = k.charAt(k.length() - 1);
+                boolean edge = !Character.isLetterOrDigit(a) || !Character.isLetterOrDigit(z);
+                if (k.length() >= 3 && (edge || k.trim().indexOf(' ') > 0)) frags.add(k);
+            }
+            Collections.sort(frags, new Comparator<String>() {
+                public int compare(String x, String y) { return y.length() - x.length(); }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    static boolean letter(char c) { return Character.isLetter(c); }
+
+    /** Translates English UI text; anything unknown is returned unchanged. */
+    public static CharSequence t(CharSequence cs) {
+        if (cs == null || map.isEmpty()) return cs;
+        String s = cs.toString();
+        if (s.isEmpty()) return cs;
+        String hit = map.get(s);
+        if (hit != null) return hit;
+        String c = cache.get(s);
+        if (c != null) return c.equals(s) ? cs : c;
+        String out = s;
+        for (String k : frags) {
+            int i = out.indexOf(k);
+            while (i >= 0) {
+                boolean okL = i == 0 || !letter(out.charAt(i - 1)) || !letter(k.charAt(0));
+                int e = i + k.length();
+                boolean okR = e >= out.length() || !letter(out.charAt(e)) || !letter(k.charAt(k.length() - 1));
+                if (okL && okR) {
+                    String v = map.get(k);
+                    out = out.substring(0, i) + v + out.substring(e);
+                    i = out.indexOf(k, i + v.length());
+                } else i = out.indexOf(k, i + 1);
+            }
+        }
+        if (cache.size() > 2000) cache.clear();
+        cache.put(s, out);
+        return out.equals(s) ? cs : out;
+    }
+
+    public static String ts(String s) { CharSequence r = t(s); return r == null ? null : r.toString(); }
+
+    // ------------------------------------------------------------ on-screen translation
+
+    static final int TAG = 0x7f0f0f1e;
+
+    static void walk(View v) {
+        if (v instanceof TextView) {
+            TextView tv = (TextView) v;
+            if (!(tv instanceof EditText)) {
+                CharSequence cur = tv.getText();
+                if (cur != null && cur.length() > 0 && !(cur.toString().equals(tv.getTag(TAG)))) {
+                    CharSequence tr = t(cur);
+                    if (tr != cur && !tr.toString().equals(cur.toString())) tv.setText(tr);
+                    tv.setTag(TAG, tv.getText().toString());
+                }
+            }
+            CharSequence hint = tv.getHint();
+            if (hint != null && hint.length() > 0) {
+                CharSequence th = t(hint);
+                if (th != hint && !th.toString().equals(hint.toString())) tv.setHint(th);
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) walk(g.getChildAt(i));
+        }
+    }
+
+    /** Keeps everything under [root] translated as screens are built and change. */
+    static void watch(final View root) {
+        if (root == null || root.getTag(TAG + 1) != null) return;
+        root.setTag(TAG + 1, Boolean.TRUE);
+        if (rtl()) root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        final boolean[] pending = {false};
+        final Runnable run = new Runnable() { public void run() { pending[0] = false; if (!map.isEmpty()) walk(root); } };
+        root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            public void onGlobalLayout() {
+                if (map.isEmpty() || pending[0]) return;
+                pending[0] = true;
+                root.post(run);
+            }
+        });
+        root.post(run);
+    }
+
+    public static void attach(Activity a) {
+        if (!loaded) init(a);
+        Window w = a.getWindow();
+        if (w != null) watch(w.getDecorView());
+    }
+
+    // ------------------------------------------------------------ routed by the patch
+
+    public static Toast makeText(Context c, CharSequence s, int d) {
+        if (!loaded) init(c);
+        return Toast.makeText(c, t(s), d);
+    }
+
+    public static AlertDialog show(AlertDialog.Builder b) {
+        AlertDialog d = b.create();
+        if (d.getWindow() != null) watch(d.getWindow().getDecorView());
+        d.show();
+        return d;
+    }
+
+    public static AlertDialog create(AlertDialog.Builder b) {
+        AlertDialog d = b.create();
+        if (d.getWindow() != null) watch(d.getWindow().getDecorView());
+        return d;
+    }
+
+    public static void rvText(RemoteViews rv, int id, CharSequence s) {
+        if (!loaded && app != null) init(app);
+        rv.setTextViewText(id, t(s));
+    }
+}

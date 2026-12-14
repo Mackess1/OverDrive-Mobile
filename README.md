@@ -21,7 +21,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.1.0 (APK)](release/OverdriveMobile-2.1.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.2.0 (APK)](release/OverdriveMobile-2.2.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -45,6 +45,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **More** | Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Three home-screen widgets: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
 | **Themes** | Coxy Teal, Midnight Blue, Ember, Violet and Graphite |
+| **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
+| **Updates** | *Check for updates* in Settings, plus a quiet daily check. Downloads from this repo, verifies the checksum, then Android installs it. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
 
 ## Home-screen widgets
@@ -68,8 +70,10 @@ Pick one in *More → App settings → Theme*. **[Themes →](docs/themes.md)**
 3. [Using the app](docs/using-the-app.md) (a tour of every tab)
 4. [Home-screen widgets](docs/widgets.md)
 5. [Colour themes](docs/themes.md)
-6. [Troubleshooting](docs/troubleshooting.md)
-7. [FAQ](docs/faq.md)
+6. [Languages](docs/languages.md)
+7. [Updates](docs/updates.md)
+8. [Troubleshooting](docs/troubleshooting.md)
+9. [FAQ](docs/faq.md)
 
 For developers: [how the app is built](docs/building.md).
 

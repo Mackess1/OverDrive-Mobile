@@ -209,7 +209,7 @@ public final class Dash1 extends Page {
         return root;
     }
 
-    void toast(String s) { Toast.makeText(act, s, Toast.LENGTH_SHORT).show(); }
+    void toast(String s) { Tr.makeText(act, s, Toast.LENGTH_SHORT).show(); }
 
     interface Cmd { JSONObject run(Api a); }
 
@@ -228,12 +228,12 @@ public final class Dash1 extends Page {
     }
 
     void confirm(String title, String msg, String yes, final Runnable r) {
-        new AlertDialog.Builder(act, android.R.style.Theme_Material_Dialog_Alert)
+        Tr.show(new AlertDialog.Builder(act, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(title).setMessage(msg)
             .setPositiveButton(yes, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { r.run(); }
             })
-            .setNegativeButton("Cancel", null).show();
+            .setNegativeButton("Cancel", null));
     }
 
     static String ago(long ms) {

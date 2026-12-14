@@ -1,0 +1,612 @@
+# English	Español	Français	العربية
+ · Charging	 · Cargando	 · En charge	 · يشحن
+ · adapter connected	 · adaptador conectado	 · adaptateur connecté	 · المحوّل متصل
+ · cabin 	 · cabina 	 · habitacle 	 · المقصورة
+ · climate running	 · climatización activa	 · climatisation active	 · التكييف يعمل
+ · fan 	 · ventilador 	 · ventilation 	 · المروحة
+ · no adapter	 · sin adaptador	 · pas d’adaptateur	 · لا يوجد محوّل
+ action	 acción	 action	 إجراء
+ clips	 clips	 clips	 مقاطع
+ condition	 condición	 condition	 شرط
+ d ago	 d atrás	 j	 ي مضت
+ events	 eventos	 événements	 أحداث
+ fields	 campos	 champs	 حقول
+ h ago	 h atrás	 h	 س مضت
+ items	 elementos	 éléments	 عناصر
+ kW avg	 kW de media	 kW en moy.	 كيلوواط متوسط
+ min ago	 min atrás	 min	 د مضت
+ min left	 min restantes	 min restantes	 د متبقية
+ saved	 guardado	 enregistré	 محفوظ
+ seat	 asiento	 siège	 المقعد
+ seat & mirror axes	 ejes de asiento y espejo	 axes du siège et du rétroviseur	 محاور المقعد والمرآة
+ settings	 ajustes	 réglages	 الإعدادات
+ trigger	 disparador	 déclencheur	 مُشغِّل
+ window	 ventana	 vitre	 نافذة
+% battery	% batería	% batterie	% بطارية
+% open	% abierta	% ouverte	% مفتوحة
+. Review and save it from the car's Automations screen.	. Revísala y guárdala en la pantalla Automatizaciones del coche.	. Vérifiez-la et enregistrez-la dans l’écran Automatisations de la voiture.	. راجعها واحفظها من شاشة الأتمتة في السيارة.
+. Tap Reload or Browser.	. Toca Recargar o Navegador.	. Touchez Recharger ou Navigateur.	. اضغط إعادة التحميل أو المتصفح.
+: done	: hecho	: terminé	: تم
+1 h	1 h	1 h	1 س
+15 min	15 min	15 min	15 د
+30 days	30 días	30 jours	30 يومًا
+30 min	30 min	30 min	30 د
+7 days	7 días	7 jours	7 أيام
+90 days	90 días	90 jours	90 يومًا
+A Better Routeplanner	A Better Routeplanner	A Better Routeplanner	A Better Routeplanner
+AC charge	Carga AC	Charge AC	شحن AC
+AC charging current	Corriente de carga AC	Courant de charge AC	تيار شحن AC
+AC current	Corriente AC	Courant AC	تيار AC
+AC on	A/A encendido	Clim activée	المكيّف يعمل
+AI incident reports	Informes de incidentes con IA	Rapports d’incidents IA	تقارير الحوادث بالذكاء الاصطناعي
+AI incidents	Incidentes IA	Incidents IA	حوادث الذكاء الاصطناعي
+AI provider, model and routines used by the assistant.	Proveedor de IA, modelo y rutinas que usa el asistente.	Fournisseur d’IA, modèle et routines utilisés par l’assistant.	مزوّد الذكاء الاصطناعي والنموذج والإجراءات التي يستخدمها المساعد.
+About & updates	Acerca de y actualizaciones	À propos et mises à jour	حول التطبيق والتحديثات
+Access code	Código de acceso	Code d’accès	رمز الوصول
+Account	Cuenta	Compte	الحساب
+Account link	Vinculación de cuenta	Liaison du compte	ربط الحساب
+Active 	Activo 	Actif 	نشط
+Alert preferences	Preferencias de alertas	Préférences d’alertes	تفضيلات التنبيهات
+Alerts and remote commands through your Telegram bot.	Alertas y comandos remotos a través de tu bot de Telegram.	Alertes et commandes à distance via votre bot Telegram.	تنبيهات وأوامر عن بُعد عبر بوت تيليجرام الخاص بك.
+All	Todas	Toutes	الكل
+All closed	Todo cerrado	Tout est fermé	الكل مغلق
+All details	Todos los detalles	Tous les détails	كل التفاصيل
+All doors locked	Todas las puertas bloqueadas	Toutes les portes verrouillées	جميع الأبواب مقفلة
+All doors will unlock.	Se desbloquearán todas las puertas.	Toutes les portes seront déverrouillées.	سيتم فتح جميع الأبواب.
+All windows will open slightly.	Todas las ventanas se abrirán un poco.	Toutes les vitres s’ouvriront légèrement.	ستُفتح جميع النوافذ قليلًا.
+Anticipation	Anticipación	Anticipation	التوقّع
+App settings	Ajustes de la app	Réglages de l’app	إعدادات التطبيق
+Apply	Aplicar	Appliquer	تطبيق
+Apply anyway	Aplicar de todos modos	Appliquer quand même	تطبيق على أي حال
+Applying 	Aplicando 	Application 	جارٍ تطبيق
+Are you sure?	¿Seguro?	Êtes-vous sûr ?	هل أنت متأكد؟
+Arm sentry	Activar centinela	Activer la sentinelle	تفعيل الحراسة
+Arm, configure and review	Activar, configurar y revisar	Activer, configurer et consulter	تفعيل وضبط ومراجعة
+Arm, sensitivity and zones	Activación, sensibilidad y zonas	Activation, sensibilité et zones	التفعيل والحساسية والمناطق
+Armed	Activado	Activée	مفعّل
+Arming sentry…	Activando centinela…	Activation de la sentinelle…	جارٍ تفعيل الحراسة…
+Ask	Preguntar	Demander	اسأل
+Ask about your car…	Pregunta sobre tu coche…	Posez une question sur votre voiture…	اسأل عن سيارتك…
+Ask before unlocking from a widget	Preguntar antes de desbloquear desde un widget	Demander avant de déverrouiller depuis un widget	اسأل قبل فتح القفل من الأداة
+Assistant	Asistente	Assistant	المساعد
+Assistant settings	Ajustes del asistente	Réglages de l’assistant	إعدادات المساعد
+Automate	Automatizar	Automatiser	أتمتة
+Automatic	Automático	Automatique	تلقائي
+Automation	Automatización	Automatisation	الأتمتة
+Automations	Automatizaciones	Automatisations	الأتمتة
+Avg power	Potencia media	Puissance moy.	متوسط القدرة
+Avg speed	Velocidad media	Vitesse moy.	متوسط السرعة
+BYD cloud	Nube de BYD	Cloud BYD	سحابة BYD
+Background color	Color de fondo	Couleur de fond	لون الخلفية
+Background opacity: 	Opacidad del fondo: 	Opacité du fond : 	شفافية الخلفية:
+Background: 	Fondo: 	Fond : 	الخلفية:
+Backup address	Dirección de respaldo	Adresse de secours	العنوان الاحتياطي
+Backup address (optional)	Dirección de respaldo (opcional)	Adresse de secours (facultatif)	العنوان الاحتياطي (اختياري)
+Battery	Batería	Batterie	البطارية
+Battery health	Salud de la batería	Santé de la batterie	صحة البطارية
+Battery preheat	Precalentar batería	Préchauffage batterie	التسخين المسبق للبطارية
+Battery preheat off	Precalentamiento apagado	Préchauffage désactivé	التسخين المسبق متوقف
+Battery preheat on	Precalentamiento encendido	Préchauffage activé	التسخين المسبق يعمل
+Blind spot and cluster map	Punto ciego y mapa del cuadro	Angle mort et carte du combiné	النقطة العمياء وخريطة لوحة العدادات
+Blind-spot views, chimes and navigation map projection.	Vistas de punto ciego, avisos sonoros y proyección del mapa.	Vues d’angle mort, carillons et projection de la carte.	مشاهد النقطة العمياء والتنبيهات الصوتية وعرض خريطة الملاحة.
+Blink the hazards once	Parpadear las luces de emergencia una vez	Faire clignoter les warnings une fois	وميض أضواء التحذير مرة واحدة
+Bot alerts and commands	Alertas y comandos del bot	Alertes et commandes du bot	تنبيهات وأوامر البوت
+Bot status	Estado del bot	État du bot	حالة البوت
+Brokers the car publishes telemetry to (Home Assistant and others).	Servidores a los que el coche envía telemetría (Home Assistant y otros).	Serveurs auxquels la voiture envoie sa télémétrie (Home Assistant et autres).	الخوادم التي ترسل إليها السيارة بيانات القياس (Home Assistant وغيرها).
+Browser	Navegador	Navigateur	المتصفح
+Buttons and quick controls	Botones y controles rápidos	Boutons et commandes rapides	الأزرار وعناصر التحكم السريعة
+Cabin	Cabina	Habitacle	المقصورة
+Cabin 	Cabina 	Habitacle 	المقصورة
+Cabin light off	Luz de cabina apagada	Éclairage habitacle éteint	ضوء المقصورة مطفأ
+Cabin light on	Luz de cabina encendida	Éclairage habitacle allumé	ضوء المقصورة مضاء
+Cabin reading light	Luz de lectura	Liseuse	ضوء القراءة
+Can't connect to the car	No se puede conectar con el coche	Impossible de se connecter à la voiture	تعذّر الاتصال بالسيارة
+Can't connect to the car.	No se puede conectar con el coche.	Impossible de se connecter à la voiture.	تعذّر الاتصال بالسيارة.
+Can't find the car's address. Check the tunnel URL.	No se encuentra la dirección del coche. Revisa la URL del túnel.	Adresse de la voiture introuvable. Vérifiez l’URL du tunnel.	تعذّر العثور على عنوان السيارة. تحقّق من رابط النفق.
+Can't reach the car's address	No se puede acceder a la dirección del coche	Adresse de la voiture inaccessible	تعذّر الوصول إلى عنوان السيارة
+Cancel	Cancelar	Annuler	إلغاء
+Car address	Dirección del coche	Adresse de la voiture	عنوان السيارة
+Car address (Zrok URL)	Dirección del coche (URL del túnel)	Adresse de la voiture (URL du tunnel)	عنوان السيارة (رابط النفق)
+Car address scanned. Enter your access code, then tap Connect.	Dirección escaneada. Introduce tu código de acceso y toca Conectar.	Adresse scannée. Saisissez votre code d’accès, puis touchez Connecter.	تم مسح العنوان. أدخل رمز الوصول ثم اضغط اتصال.
+Car is locked	El coche está bloqueado	La voiture est verrouillée	السيارة مقفلة
+Car is unlocked	El coche está desbloqueado	La voiture est déverrouillée	السيارة غير مقفلة
+Car on	Coche encendido	Voiture allumée	السيارة تعمل
+Car page returned HTTP 	La página del coche devolvió HTTP 	La page de la voiture a renvoyé HTTP 	أعادت صفحة السيارة HTTP
+Car status	Estado del coche	État de la voiture	حالة السيارة
+Categories	Categorías	Catégories	الفئات
+Charge limit	Límite de carga	Limite de charge	حد الشحن
+Charge limit 	Límite de carga 	Limite de charge 	حد الشحن
+Charge limit off	Límite de carga desactivado	Limite de charge désactivée	حد الشحن متوقف
+Charge limit on	Límite de carga activado	Limite de charge activée	حد الشحن مفعّل
+Charge limit unavailable	Límite de carga no disponible	Limite de charge indisponible	حد الشحن غير متاح
+Charging	Carga	Recharge	الشحن
+Charging history	Historial de carga	Historique de recharge	سجل الشحن
+Charging session	Sesión de carga	Session de recharge	جلسة شحن
+Charging settings	Ajustes de carga	Réglages de recharge	إعدادات الشحن
+Chat with your car	Habla con tu coche	Discutez avec votre voiture	تحدّث مع سيارتك
+Clear	Borrar	Effacer	مسح
+Clear log	Borrar registro	Effacer le journal	مسح السجل
+Clear the notification log?	¿Borrar el registro de notificaciones?	Effacer le journal des notifications ?	مسح سجل الإشعارات؟
+Climate	Clima	Climat	التكييف
+Climate 	Clima 	Climat 	التكييف
+Climate is off	La climatización está apagada	La climatisation est arrêtée	التكييف متوقف
+Climate is on	La climatización está encendida	La climatisation est en marche	التكييف يعمل
+Climate off	Clima apagado	Clim arrêtée	إيقاف التكييف
+Climate on	Clima encendido	Clim en marche	التكييف يعمل
+Climate on / off	Clima encendido / apagado	Clim marche / arrêt	تشغيل / إيقاف التكييف
+Clip	Clip	Clip	مقطع
+Clips	Clips	Clips	المقاطع
+Close	Cerrar	Fermer	إغلاق
+Close all	Cerrar todas	Tout fermer	إغلاق الكل
+Close trunk	Cerrar maletero	Fermer le coffre	إغلاق الصندوق
+Close windows	Cerrar ventanas	Fermer les vitres	إغلاق النوافذ
+Cluster map	Mapa del cuadro	Carte du combiné	خريطة لوحة العدادات
+Comfort	Confort	Confort	راحة
+Comfort settings	Ajustes de confort	Réglages de confort	إعدادات الراحة
+Configuration	Configuración	Configuration	الإعداد
+Connect	Conectar	Connecter	اتصال
+Connect to the OverDrive app running on your car.	Conéctate a la app OverDrive de tu coche.	Connectez-vous à l’app OverDrive de votre voiture.	اتصل بتطبيق OverDrive الذي يعمل في سيارتك.
+Connected car	Coche conectado	Voiture connectée	السيارة المتصلة
+Connected, waiting for video…	Conectado, esperando vídeo…	Connecté, en attente de la vidéo…	متصل، بانتظار الفيديو…
+Connecting…	Conectando…	Connexion…	جارٍ الاتصال…
+Connection	Conexión	Connexion	الاتصال
+Connection closed	Conexión cerrada	Connexion fermée	تم إغلاق الاتصال
+Connection lost	Conexión perdida	Connexion perdue	انقطع الاتصال
+Connection, live view, widgets	Conexión, vista en directo, widgets	Connexion, vue en direct, widgets	الاتصال والبث المباشر والأدوات
+Connections	Conexiones	Connexions	الاتصالات
+Connectivity	Conectividad	Connectivité	الاتصال
+Consistency	Constancia	Régularité	الثبات
+Continue	Continuar	Continuer	متابعة
+Control 	Control 	Commande 	التحكم
+Controls	Controles	Commandes	التحكم
+Cool	Fresco	Frais	تبريد
+Cost	Coste	Coût	التكلفة
+Couldn't apply: 	No se pudo aplicar: 	Échec de l’application : 	تعذّر التطبيق:
+Couldn't change: 	No se pudo cambiar: 	Échec de la modification : 	تعذّر التغيير:
+Couldn't connect	No se pudo conectar	Connexion impossible	تعذّر الاتصال
+Couldn't load the car page. Check the connection and tap Reload or Browser.	No se pudo cargar la página del coche. Revisa la conexión y toca Recargar o Navegador.	Impossible de charger la page de la voiture. Vérifiez la connexion et touchez Recharger ou Navigateur.	تعذّر تحميل صفحة السيارة. تحقّق من الاتصال واضغط إعادة التحميل أو المتصفح.
+Couldn't load this	No se pudo cargar	Chargement impossible	تعذّر التحميل
+Couldn't play this clip	No se pudo reproducir este clip	Impossible de lire ce clip	تعذّر تشغيل هذا المقطع
+Couldn't reach the car	No se pudo contactar con el coche	Voiture injoignable	تعذّر الوصول إلى السيارة
+Couldn't read the car's device ID. Check the car address and try again.	No se pudo leer el ID del dispositivo del coche. Revisa la dirección e inténtalo de nuevo.	Impossible de lire l’identifiant de la voiture. Vérifiez l’adresse et réessayez.	تعذّر قراءة معرّف جهاز السيارة. تحقّق من العنوان وحاول مجددًا.
+Couldn't run: 	No se pudo ejecutar: 	Échec de l’exécution : 	تعذّر التشغيل:
+Couldn't save: 	No se pudo guardar: 	Échec de l’enregistrement : 	تعذّر الحفظ:
+Create rules on the car's OverDrive app or ask the assistant to draft one.	Crea reglas en la app OverDrive del coche o pide al asistente que redacte una.	Créez des règles dans l’app OverDrive de la voiture ou demandez à l’assistant d’en rédiger une.	أنشئ قواعد في تطبيق OverDrive بالسيارة أو اطلب من المساعد صياغة قاعدة.
+Critical	Crítico	Critique	حرج
+Customize this widget	Personalizar este widget	Personnaliser ce widget	تخصيص هذه الأداة
+DC fast charge	Carga rápida DC	Recharge rapide DC	شحن سريع DC
+DRL off	Luces diurnas apagadas	Feux de jour éteints	إيقاف أضواء النهار
+DRL on	Luces diurnas encendidas	Feux de jour allumés	تشغيل أضواء النهار
+Dashcam	Cámara de salpicadero	Dashcam	كاميرا القيادة
+Dashcam quality, codec, layout and audio. Changes apply on the car right away.	Calidad, códec, diseño y audio de la cámara. Los cambios se aplican al instante.	Qualité, codec, disposition et audio de la dashcam. Les changements s’appliquent tout de suite.	جودة كاميرا القيادة والترميز والتخطيط والصوت. تُطبّق التغييرات فورًا.
+Data usage	Uso de datos	Consommation de données	استخدام البيانات
+Daytime running lights	Luces de circulación diurna	Feux de jour	أضواء النهار
+Defaults for widgets without individual settings	Valores por defecto para widgets sin ajustes propios	Par défaut pour les widgets sans réglages propres	الإعدادات الافتراضية للأدوات دون إعدادات خاصة
+Delete	Eliminar	Supprimer	حذف
+Delete position?	¿Eliminar posición?	Supprimer la position ?	حذف الوضعية؟
+Deleted	Eliminado	Supprimé	تم الحذف
+Details	Detalles	Détails	التفاصيل
+Device	Dispositivo	Appareil	الجهاز
+Device 	Dispositivo 	Appareil 	الجهاز
+Devices	Dispositivos	Appareils	الأجهزة
+Disarm	Desactivar	Désactiver	إلغاء التفعيل
+Disarming sentry…	Desactivando centinela…	Désactivation de la sentinelle…	جارٍ إلغاء الحراسة…
+Distance	Distancia	Distance	المسافة
+Do	Hacer	Faire	تنفيذ
+Done	Hecho	Terminé	تم
+Doors	Puertas	Portes	الأبواب
+Draft automation ready: 	Borrador de automatización listo: 	Brouillon d’automatisation prêt : 	مسودة الأتمتة جاهزة:
+Drive time	Tiempo de conducción	Temps de conduite	مدة القيادة
+Driver	Conductor	Conducteur	السائق
+Driver presets	Perfiles del conductor	Préréglages conducteur	إعدادات السائق المسبقة
+Drives, efficiency and driving scores	Viajes, eficiencia y puntuación de conducción	Trajets, efficacité et scores de conduite	الرحلات والكفاءة وتقييم القيادة
+Drives, efficiency, driving scores	Viajes, eficiencia, puntuación	Trajets, efficacité, scores	الرحلات والكفاءة والتقييم
+Driving DNA	ADN de conducción	ADN de conduite	بصمة القيادة
+Driving score	Puntuación de conducción	Score de conduite	تقييم القيادة
+Driving scores	Puntuaciones de conducción	Scores de conduite	تقييمات القيادة
+Duration	Duración	Durée	المدة
+Efficiency	Eficiencia	Efficacité	الكفاءة
+Empty	Vacío	Vide	فارغ
+Energy	Energía	Énergie	الطاقة
+Energy added	Energía añadida	Énergie ajoutée	الطاقة المضافة
+Energy used	Energía usada	Énergie utilisée	الطاقة المستهلكة
+Enter the access code.	Introduce el código de acceso.	Saisissez le code d’accès.	أدخل رمز الوصول.
+Enter the car's address.	Introduce la dirección del coche.	Saisissez l’adresse de la voiture.	أدخل عنوان السيارة.
+Enter the same access code you use on the OverDrive web page. The app finds the device ID and combines them automatically.	Introduce el mismo código que usas en la web de OverDrive. La app encuentra el ID del dispositivo y los combina automáticamente.	Saisissez le même code que sur la page web OverDrive. L’app trouve l’identifiant de l’appareil et les combine automatiquement.	أدخل رمز الوصول نفسه الذي تستخدمه في صفحة OverDrive. يجد التطبيق معرّف الجهاز ويجمعهما تلقائيًا.
+Est. range	Autonomía est.	Autonomie est.	المدى المقدّر
+Events	Eventos	Événements	الأحداث
+Every field recorded for this trip	Todos los campos registrados en este viaje	Tous les champs enregistrés pour ce trajet	كل الحقول المسجّلة لهذه الرحلة
+Every other browser and app session will need the access code again.	Las demás sesiones de navegador y app necesitarán de nuevo el código.	Toutes les autres sessions devront saisir à nouveau le code.	ستحتاج جميع الجلسات الأخرى إلى رمز الوصول مجددًا.
+Every recorded clip	Todos los clips grabados	Tous les clips enregistrés	كل المقاطع المسجّلة
+Everything OverDrive can do, natively	Todo lo que OverDrive puede hacer, de forma nativa	Tout ce que fait OverDrive, en natif	كل ما يمكن لـ OverDrive فعله، بشكل أصلي
+Everything the car sent	Todo lo que envió el coche	Tout ce que la voiture a envoyé	كل ما أرسلته السيارة
+Explore	Explorar	Explorer	استكشاف
+External drive	Unidad externa	Disque externe	محرك خارجي
+Failed	Error	Échec	فشل
+Fan 	Ventilador 	Ventilation 	المروحة
+Fan speed	Velocidad del ventilador	Vitesse de ventilation	سرعة المروحة
+Find	Buscar	Localiser	العثور
+Find car	Buscar coche	Localiser	العثور على السيارة
+Find car / horn	Buscar coche / bocina	Localiser / klaxon	العثور على السيارة / البوق
+Find my car	Buscar mi coche	Localiser ma voiture	أين سيارتي
+Flash	Destello	Appel de phares	وميض
+Flash lights	Destellar luces	Faire clignoter les feux	وميض الأضواء
+Front	Delantera	Avant	الأمام
+Front L	Del. izq.	Av. G	أمامي أيسر
+Front R	Del. der.	Av. D	أمامي أيمن
+Front left	Delantera izquierda	Avant gauche	الأمامية اليسرى
+Front right	Delantera derecha	Avant droite	الأمامية اليمنى
+Full web dashboard	Panel web completo	Tableau de bord web complet	لوحة الويب الكاملة
+Geocoding and session tracking	Geocodificación y seguimiento de sesiones	Géocodage et suivi des sessions	تحديد المواقع وتتبع الجلسات
+Heat	Calor	Chauffage	تدفئة
+Hi! I can answer questions about your car, run actions, or draft automations. What do you need?	¡Hola! Puedo responder preguntas sobre tu coche, ejecutar acciones o redactar automatizaciones. ¿Qué necesitas?	Bonjour ! Je peux répondre à vos questions sur votre voiture, lancer des actions ou rédiger des automatisations. Que voulez-vous ?	مرحبًا! يمكنني الإجابة عن أسئلتك حول سيارتك أو تنفيذ إجراءات أو صياغة أتمتة. ماذا تحتاج؟
+High	Alta	Élevée	عالية
+History	Historial	Historique	السجل
+History, cost and settings	Historial, coste y ajustes	Historique, coût et réglages	السجل والتكلفة والإعدادات
+Home	Inicio	Accueil	الرئيسية
+Home Assistant telemetry	Telemetría de Home Assistant	Télémétrie Home Assistant	بيانات Home Assistant
+Hood	Capó	Capot	غطاء المحرك
+Horn and lights	Bocina y luces	Klaxon et feux	البوق والأضواء
+Hotspot	Punto de acceso	Point d’accès	نقطة الاتصال
+Hotspot settings	Ajustes del punto de acceso	Réglages du point d’accès	إعدادات نقطة الاتصال
+How often home-screen widgets update in the background.	Con qué frecuencia se actualizan los widgets en segundo plano.	Fréquence de mise à jour des widgets en arrière-plan.	عدد مرات تحديث أدوات الشاشة الرئيسية في الخلفية.
+Ice blue	Azul hielo	Bleu glacier	أزرق جليدي
+If updates stop, review battery and background activity permissions in your phone's app settings.	Si dejan de actualizarse, revisa los permisos de batería y actividad en segundo plano del móvil.	Si les mises à jour s’arrêtent, vérifiez les autorisations de batterie et d’activité en arrière-plan.	إذا توقفت التحديثات، راجع أذونات البطارية والنشاط في الخلفية في إعدادات الهاتف.
+Incidents	Incidentes	Incidents	الحوادث
+Insights	Análisis	Analyses	رؤى
+Invalid token	Token no válido	Jeton invalide	رمز غير صالح
+Item	Elemento	Élément	عنصر
+Item 	Elemento 	Élément 	عنصر
+Its actions will run on the car immediately.	Sus acciones se ejecutarán en el coche de inmediato.	Ses actions s’exécuteront immédiatement sur la voiture.	ستُنفّذ إجراءاتها على السيارة فورًا.
+Key mapping	Asignación de botones	Attribution des touches	تعيين الأزرار
+Leave empty to keep the current value.	Déjalo vacío para mantener el valor actual.	Laissez vide pour garder la valeur actuelle.	اتركه فارغًا للإبقاء على القيمة الحالية.
+Left	Izquierda	Gauche	يسار
+Level 	Nivel 	Niveau 	المستوى
+Lights	Luces	Feux	الأضواء
+Lights & signals	Luces y señales	Feux et signaux	الأضواء والإشارات
+Live	En directo	Direct	مباشر
+Live cameras	Cámaras en directo	Caméras en direct	الكاميرات المباشرة
+Live data and data usage	Datos en directo y uso de datos	Données en direct et consommation	البيانات المباشرة واستخدام البيانات
+Live performance data and data usage on the car.	Datos de rendimiento en directo y uso de datos del coche.	Performances en direct et consommation de données de la voiture.	بيانات الأداء المباشرة واستخدام البيانات في السيارة.
+Live telemetry to ABRP for accurate route planning.	Telemetría en directo a ABRP para planificar rutas con precisión.	Télémétrie en direct vers ABRP pour une planification précise.	بيانات مباشرة إلى ABRP لتخطيط دقيق للمسار.
+Live view	Vista en directo	Vue en direct	البث المباشر
+Live view quality	Calidad de la vista en directo	Qualité de la vue en direct	جودة البث المباشر
+Live view refused: 	Vista en directo rechazada: 	Vue en direct refusée : 	تم رفض البث المباشر:
+Load more	Cargar más	Charger plus	تحميل المزيد
+Loading car features…	Cargando funciones del coche…	Chargement des fonctions…	جارٍ تحميل ميزات السيارة…
+Location	Ubicación	Position	الموقع
+Location unavailable	Ubicación no disponible	Position indisponible	الموقع غير متاح
+Lock	Bloquear	Verrouiller	قفل
+Lock all doors	Bloquear todas las puertas	Verrouiller toutes les portes	قفل جميع الأبواب
+Lock doors	Bloquear puertas	Verrouiller les portes	قفل الأبواب
+Locked	Bloqueado	Verrouillée	مقفلة
+Locking…	Bloqueando…	Verrouillage…	جارٍ القفل…
+Long-press a position to rename or delete it.	Mantén pulsada una posición para renombrarla o eliminarla.	Appuyez longuement sur une position pour la renommer ou la supprimer.	اضغط مطولًا على وضعية لإعادة تسميتها أو حذفها.
+Low	Baja	Basse	منخفضة
+Low works best over the Zrok tunnel on mobile data.	Baja funciona mejor con datos móviles a través de un túnel.	Basse fonctionne mieux via un tunnel en données mobiles.	المنخفضة أفضل عبر النفق على بيانات الجوال.
+Lower current is gentler on home wiring	Menos corriente cuida mejor la instalación de casa	Un courant plus faible ménage l’installation électrique	التيار الأقل ألطف على أسلاك المنزل
+Manual	Manual	Manuel	يدوي
+Mappings	Asignaciones	Attributions	التعيينات
+Max	Máx.	Max	الأقصى
+Medium	Media	Moyenne	متوسطة
+Model	Modelo	Modèle	الطراز
+Model, VIN and software	Modelo, VIN y software	Modèle, VIN et logiciel	الطراز ورقم الهيكل والبرنامج
+More	Más	Plus	المزيد
+More controls	Más controles	Plus de commandes	المزيد من التحكم
+My car	Mi coche	Ma voiture	سيارتي
+Name this position	Nombra esta posición	Nommez cette position	سمِّ هذه الوضعية
+Navigate	Navegar	Naviguer	التنقل
+Network	Red	Réseau	الشبكة
+Network & hotspot	Red y punto de acceso	Réseau et point d’accès	الشبكة ونقطة الاتصال
+No GPS position from the car yet	El coche aún no ha enviado posición GPS	Pas encore de position GPS de la voiture	لا يوجد موقع GPS من السيارة بعد
+No automations yet	Aún no hay automatizaciones	Aucune automatisation pour l’instant	لا توجد أتمتة بعد
+No car address set	No hay dirección del coche	Aucune adresse de voiture	لم يُحدَّد عنوان السيارة
+No charging sessions in this period	No hay sesiones de carga en este periodo	Aucune session de recharge sur cette période	لا توجد جلسات شحن في هذه الفترة
+No clips here yet	Aún no hay clips	Aucun clip pour l’instant	لا توجد مقاطع بعد
+No maps app installed	No hay app de mapas instalada	Aucune app de cartes installée	لا يوجد تطبيق خرائط مثبت
+No notifications yet	Aún no hay notificaciones	Aucune notification pour l’instant	لا توجد إشعارات بعد
+No parking sessions yet	Aún no hay sesiones de aparcamiento	Aucune session de stationnement	لا توجد جلسات وقوف بعد
+No saved positions	No hay posiciones guardadas	Aucune position enregistrée	لا توجد وضعيات محفوظة
+No trips in this period	No hay viajes en este periodo	Aucun trajet sur cette période	لا توجد رحلات في هذه الفترة
+Not authorised for live view	Sin autorización para la vista en directo	Non autorisé pour la vue en direct	غير مصرّح بالبث المباشر
+Not available on this car	No disponible en este coche	Indisponible sur cette voiture	غير متاح في هذه السيارة
+Not confirmed for this car	No confirmado para este coche	Non confirmé pour cette voiture	غير مؤكد لهذه السيارة
+Not set	Sin configurar	Non défini	غير محدد
+Not supported on this car	No compatible con este coche	Non pris en charge sur cette voiture	غير مدعوم في هذه السيارة
+Not synced	Sin sincronizar	Non synchronisé	غير متزامن
+Nothing here	No hay nada	Rien ici	لا شيء هنا
+Nothing here yet	Aún no hay nada	Rien pour l’instant	لا شيء هنا بعد
+Nothing to show	Nada que mostrar	Rien à afficher	لا شيء للعرض
+Notification	Notificación	Notification	إشعار
+Notification log	Registro de notificaciones	Journal des notifications	سجل الإشعارات
+Notifications	Notificaciones	Notifications	الإشعارات
+OEM dashcam	Cámara de fábrica	Dashcam d’origine	كاميرا المصنع
+Off	Apagado	Arrêt	إيقاف
+Offline	Sin conexión	Hors ligne	غير متصل
+On	Encendido	Marche	تشغيل
+Open	Abrir	Ouvrir	فتح
+Open Overdrive Mobile to connect first	Abre Overdrive Mobile para conectarte primero	Ouvrez Overdrive Mobile pour vous connecter	افتح Overdrive Mobile للاتصال أولًا
+Open in Maps	Abrir en Mapas	Ouvrir dans Plans	فتح في الخرائط
+Open the trunk?	¿Abrir el maletero?	Ouvrir le coffre ?	فتح الصندوق؟
+Open trunk	Abrir maletero	Ouvrir le coffre	فتح الصندوق
+Other devices signed out	Otros dispositivos desconectados	Autres appareils déconnectés	تم تسجيل خروج الأجهزة الأخرى
+OverDrive on car	OverDrive en el coche	OverDrive dans la voiture	OverDrive في السيارة
+Parked	Aparcado	Garée	متوقفة
+Parked here	Aparcado aquí	Garée ici	متوقفة هنا
+Parking	Aparcamiento	Stationnement	الوقوف
+Parking session	Sesión de aparcamiento	Session de stationnement	جلسة وقوف
+Parking sessions and settings	Sesiones y ajustes de aparcamiento	Sessions et réglages de stationnement	جلسات وإعدادات الوقوف
+Parking settings	Ajustes de aparcamiento	Réglages de stationnement	إعدادات الوقوف
+Passenger	Pasajero	Passager	الراكب
+Pearl white	Blanco perla	Blanc nacré	أبيض لؤلؤي
+Performance	Rendimiento	Performances	الأداء
+Phone app settings	Ajustes de la app del móvil	Réglages de l’app mobile	إعدادات تطبيق الهاتف
+Phone key and trusted devices	Llave en el móvil y dispositivos de confianza	Clé sur téléphone et appareils de confiance	مفتاح الهاتف والأجهزة الموثوقة
+Phone-as-key, Bluetooth proximity and trusted devices.	Móvil como llave, proximidad Bluetooth y dispositivos de confianza.	Téléphone-clé, proximité Bluetooth et appareils de confiance.	الهاتف كمفتاح وقرب البلوتوث والأجهزة الموثوقة.
+Position 	Posición 	Position 	الوضعية
+Positions are applied only while the car is parked.	Las posiciones solo se aplican con el coche aparcado.	Les positions ne s’appliquent qu’à l’arrêt.	تُطبَّق الوضعيات فقط عندما تكون السيارة متوقفة.
+Power & battery	Energía y batería	Alimentation et batterie	الطاقة والبطارية
+Power off	Apagar	Éteindre	إيقاف التشغيل
+Power on	Encender	Allumer	تشغيل
+Powers the car down	Apaga el coche	Éteint la voiture	يُطفئ السيارة
+Preferences	Preferencias	Préférences	التفضيلات
+Price per kWh by location	Precio por kWh según ubicación	Prix du kWh selon le lieu	سعر الكيلوواط ساعة حسب الموقع
+Profile	Perfil	Profil	الملف الشخصي
+Provider, model, routines	Proveedor, modelo, rutinas	Fournisseur, modèle, routines	المزوّد والنموذج والإجراءات
+Proximity	Proximidad	Proximité	القرب
+Push alerts	Alertas push	Alertes push	تنبيهات فورية
+Quality, codec and layout	Calidad, códec y diseño	Qualité, codec et disposition	الجودة والترميز والتخطيط
+Quality, layout and modes	Calidad, diseño y modos	Qualité, disposition et modes	الجودة والتخطيط والأوضاع
+Quick actions	Acciones rápidas	Actions rapides	إجراءات سريعة
+Quick controls	Controles rápidos	Commandes rapides	تحكم سريع
+Ran 	Ejecutado 	Exécuté 	تم تشغيل
+Raw trip data	Datos brutos del viaje	Données brutes du trajet	بيانات الرحلة الخام
+Rear	Trasera	Arrière	الخلف
+Rear L	Tras. izq.	Arr. G	خلفي أيسر
+Rear R	Tras. der.	Arr. D	خلفي أيمن
+Rear left	Trasera izquierda	Arrière gauche	الخلفية اليسرى
+Rear right	Trasera derecha	Arrière droite	الخلفية اليمنى
+Recall and save driver presets	Recuperar y guardar perfiles del conductor	Rappeler et enregistrer les préréglages	استدعاء وحفظ إعدادات السائق
+Reconnecting…	Reconectando…	Reconnexion…	جارٍ إعادة الاتصال…
+Recording	Grabando	Enregistrement	تسجيل
+Recording settings	Ajustes de grabación	Réglages d’enregistrement	إعدادات التسجيل
+Recording space and cleanup	Espacio de grabación y limpieza	Espace d’enregistrement et nettoyage	مساحة التسجيل والتنظيف
+Recording stats	Estadísticas de grabación	Statistiques d’enregistrement	إحصاءات التسجيل
+Recording, units and range	Grabación, unidades y autonomía	Enregistrement, unités et autonomie	التسجيل والوحدات والمدى
+Recordings	Grabaciones	Enregistrements	التسجيلات
+Recordings from sentry and dashcam will show up here.	Aquí aparecerán las grabaciones del centinela y la cámara.	Les enregistrements de la sentinelle et de la dashcam apparaîtront ici.	ستظهر هنا تسجيلات الحراسة وكاميرا القيادة.
+Refresh failed	Error al actualizar	Échec de l’actualisation	فشل التحديث
+Refresh widgets now	Actualizar widgets ahora	Actualiser les widgets	تحديث الأدوات الآن
+Refreshing…	Actualizando…	Actualisation…	جارٍ التحديث…
+Reload	Recargar	Recharger	إعادة التحميل
+Remote access	Acceso remoto	Accès à distance	الوصول عن بُعد
+Rename	Renombrar	Renommer	إعادة تسمية
+Renamed	Renombrado	Renommé	تمت إعادة التسمية
+Reset usage counter	Reiniciar contador de uso	Réinitialiser le compteur	إعادة ضبط عدّاد الاستخدام
+Response	Respuesta	Réponse	الاستجابة
+Revoke	Revocar	Révoquer	إلغاء
+Right	Derecha	Droite	يمين
+Road sense	Lectura de la vía	Sens de la route	الوعي بالطريق
+Route planner telemetry	Telemetría del planificador de rutas	Télémétrie du planificateur	بيانات مخطط المسار
+Routines	Rutinas	Routines	الإجراءات الروتينية
+Routing	Rutas	Itinéraires	التوجيه
+Rules that run on the car	Reglas que se ejecutan en el coche	Règles exécutées sur la voiture	قواعد تعمل على السيارة
+Rules, modes and test runs	Reglas, modos y pruebas	Règles, modes et essais	القواعد والأوضاع والتجارب
+Run	Ejecutar	Exécuter	تشغيل
+Run “	Ejecutar «	Exécuter « 	تشغيل «
+Run it	Ejecutar	Exécuter	شغّلها
+Run now	Ejecutar ahora	Exécuter maintenant	تشغيل الآن
+Run this action?	¿Ejecutar esta acción?	Exécuter cette action ?	تنفيذ هذا الإجراء؟
+Save	Guardar	Enregistrer	حفظ
+Save addresses	Guardar direcciones	Enregistrer les adresses	حفظ العناوين
+Save current position	Guardar posición actual	Enregistrer la position actuelle	حفظ الوضعية الحالية
+Saved	Guardado	Enregistré	تم الحفظ
+Saved “	Guardado «	Enregistré « 	تم حفظ «
+Scan car QR code	Escanear código QR del coche	Scanner le QR code de la voiture	مسح رمز QR للسيارة
+Scan the QR code under Remote access in your car	Escanea el código QR de Acceso remoto en tu coche	Scannez le QR code sous Accès à distance dans la voiture	امسح رمز QR الموجود في الوصول عن بُعد بسيارتك
+Scanning fills in the car address. Enter the access code separately.	El escaneo rellena la dirección. Introduce el código aparte.	Le scan remplit l’adresse. Saisissez le code séparément.	المسح يملأ عنوان السيارة. أدخل رمز الوصول بشكل منفصل.
+Seat and mirror addresses were confirmed on a BYD Seal; your car may differ. The car must be parked. Apply anyway?	Las direcciones de asiento y espejo se confirmaron en un BYD Seal; tu coche puede variar. Debe estar aparcado. ¿Aplicar de todos modos?	Les adresses siège et rétroviseur ont été vérifiées sur une BYD Seal ; votre voiture peut différer. Elle doit être à l’arrêt. Appliquer quand même ?	تم التحقق من عناوين المقعد والمرآة على BYD Seal، وقد تختلف سيارتك. يجب أن تكون السيارة متوقفة. التطبيق على أي حال؟
+Seat positions	Posiciones del asiento	Positions du siège	وضعيات المقعد
+Seats	Asientos	Sièges	المقاعد
+Security & recording	Seguridad y grabación	Sécurité et enregistrement	الأمان والتسجيل
+See and revoke sessions on the car	Ver y revocar sesiones en el coche	Voir et révoquer les sessions de la voiture	عرض الجلسات وإلغاؤها في السيارة
+Send test push	Enviar notificación de prueba	Envoyer une notification test	إرسال إشعار تجريبي
+Sentry	Centinela	Sentinelle	الحراسة
+Sentry & surveillance	Centinela y vigilancia	Sentinelle et surveillance	الحراسة والمراقبة
+Sentry armed	Centinela activado	Sentinelle activée	الحراسة مفعّلة
+Sentry off	Centinela apagado	Sentinelle désactivée	الحراسة متوقفة
+Sentry on	Centinela activo	Sentinelle active	الحراسة تعمل
+Sentry on / off	Centinela on / off	Sentinelle marche / arrêt	تشغيل / إيقاف الحراسة
+Sentry recording	Centinela grabando	Sentinelle en enregistrement	الحراسة تسجّل
+Sentry settings	Ajustes del centinela	Réglages de la sentinelle	إعدادات الحراسة
+Sentry watches the cameras while parked and records anything that comes close.	El centinela vigila las cámaras con el coche aparcado y graba lo que se acerque.	La sentinelle surveille les caméras à l’arrêt et enregistre tout ce qui s’approche.	تراقب الحراسة الكاميرات أثناء الوقوف وتسجّل أي شيء يقترب.
+Session expired - sign in again	Sesión caducada: vuelve a iniciar sesión	Session expirée, reconnectez-vous	انتهت الجلسة - سجّل الدخول مجددًا
+Session expired — sign in again from App settings	Sesión caducada: inicia sesión desde Ajustes de la app	Session expirée : reconnectez-vous depuis Réglages	انتهت الجلسة — سجّل الدخول من إعدادات التطبيق
+Session not accepted. Sign in here or reconnect in the app.	Sesión no aceptada. Inicia sesión aquí o vuelve a conectar en la app.	Session refusée. Connectez-vous ici ou reconnectez l’app.	لم تُقبل الجلسة. سجّل الدخول هنا أو أعد الاتصال في التطبيق.
+Session revoked	Sesión revocada	Session révoquée	تم إلغاء الجلسة
+Sessions	Sesiones	Sessions	الجلسات
+Sessions and settings	Sesiones y ajustes	Sessions et réglages	الجلسات والإعدادات
+Sessions on the car	Sesiones en el coche	Sessions sur la voiture	الجلسات في السيارة
+Sessions, costs and charge limit	Sesiones, costes y límite de carga	Sessions, coûts et limite de charge	الجلسات والتكاليف وحد الشحن
+Sessions, energy and cost	Sesiones, energía y coste	Sessions, énergie et coût	الجلسات والطاقة والتكلفة
+Set 	Fijar 	Régler 	ضبط
+Settings	Ajustes	Réglages	الإعدادات
+Shown under Remote access in the car	Aparece en Acceso remoto en el coche	Affiché sous Accès à distance dans la voiture	يظهر ضمن الوصول عن بُعد في السيارة
+Sign in again	Volver a iniciar sesión	Se reconnecter	سجّل الدخول مجددًا
+Sign out	Cerrar sesión	Se déconnecter	تسجيل الخروج
+Sign out all other devices	Cerrar sesión en los demás dispositivos	Déconnecter les autres appareils	تسجيل خروج جميع الأجهزة الأخرى
+Sign out other devices?	¿Cerrar sesión en otros dispositivos?	Déconnecter les autres appareils ?	تسجيل خروج الأجهزة الأخرى؟
+Sign out?	¿Cerrar sesión?	Se déconnecter ?	تسجيل الخروج؟
+Signed in. The car didn't answer yet: 	Sesión iniciada. El coche aún no responde: 	Connecté. La voiture n’a pas encore répondu : 	تم تسجيل الدخول. لم تستجب السيارة بعد:
+Signed-in devices	Dispositivos con sesión	Appareils connectés	الأجهزة المسجّلة
+Sit how you like it, then tap “Save current position”.	Colócate a tu gusto y toca «Guardar posición actual».	Installez-vous, puis touchez « Enregistrer la position actuelle ».	اجلس كما تحب ثم اضغط «حفظ الوضعية الحالية».
+Smart features	Funciones inteligentes	Fonctions intelligentes	الميزات الذكية
+Smoothness	Suavidad	Douceur	السلاسة
+SoH, cells and temperatures	SoH, celdas y temperaturas	SoH, cellules et températures	صحة البطارية والخلايا والحرارة
+Space and drives	Espacio y unidades	Espace et disques	المساحة والمحركات
+Space used by recordings and trip data on the car and any USB/SD card.	Espacio usado por grabaciones y datos de viaje en el coche y en USB/SD.	Espace utilisé par les enregistrements et trajets sur la voiture et USB/SD.	المساحة التي تستخدمها التسجيلات وبيانات الرحلات في السيارة وأي USB/SD.
+Speed discipline	Control de la velocidad	Maîtrise de la vitesse	الالتزام بالسرعة
+Start charging	Iniciar carga	Démarrer la recharge	بدء الشحن
+Start charging now	Iniciar carga ahora	Démarrer la recharge maintenant	بدء الشحن الآن
+Starting at 	Iniciando a 	Démarrage à 	بدء عند
+Starting climate…	Encendiendo climatización…	Démarrage de la clim…	جارٍ تشغيل التكييف…
+Starting…	Iniciando…	Démarrage…	جارٍ البدء…
+State of health	Estado de salud	État de santé	الحالة الصحية
+State of health and cell data	Estado de salud y datos de celdas	État de santé et cellules	الحالة الصحية وبيانات الخلايا
+State of health, cell voltages and temperatures read from the battery management system.	Estado de salud, tensiones y temperaturas de las celdas leídas del sistema de gestión de batería.	État de santé, tensions et températures des cellules lus depuis le BMS.	الحالة الصحية وجهود الخلايا ودرجات الحرارة من نظام إدارة البطارية.
+Status	Estado	État	الحالة
+Status unavailable	Estado no disponible	État indisponible	الحالة غير متاحة
+Status unknown	Estado desconocido	État inconnu	الحالة غير معروفة
+Steering-wheel and button remaps configured on the car.	Reasignaciones del volante y botones configuradas en el coche.	Réattributions du volant et des boutons configurées sur la voiture.	إعادة تعيين أزرار المقود المضبوطة في السيارة.
+Still loading. Tap Reload to retry, or use your browser.	Aún cargando. Toca Recargar o usa el navegador.	Chargement en cours. Touchez Recharger ou utilisez le navigateur.	ما زال التحميل جاريًا. اضغط إعادة التحميل أو استخدم المتصفح.
+Stops charging at 	Detiene la carga al 	Arrête la recharge à 	يتوقف الشحن عند
+Storage	Almacenamiento	Stockage	التخزين
+Storage settings	Ajustes de almacenamiento	Réglages du stockage	إعدادات التخزين
+Suggested action	Acción sugerida	Action suggérée	إجراء مقترح
+Summaries the assistant wrote for events	Resúmenes que el asistente escribió sobre eventos	Résumés rédigés par l’assistant pour les événements	ملخصات كتبها المساعد للأحداث
+Sunroof	Techo solar	Toit ouvrant	فتحة السقف
+System	Sistema	Système	النظام
+Target cabin temperature	Temperatura objetivo de cabina	Température cible de l’habitacle	درجة حرارة المقصورة المطلوبة
+Tariffs	Tarifas	Tarifs	التعرفات
+Tariffs, detection and units	Tarifas, detección y unidades	Tarifs, détection et unités	التعرفات والاكتشاف والوحدات
+Telegram alerts	Alertas de Telegram	Alertes Telegram	تنبيهات تيليجرام
+Telemetry	Telemetría	Télémétrie	القياس عن بُعد
+Temperature unavailable	Temperatura no disponible	Température indisponible	درجة الحرارة غير متاحة
+Test chime	Probar aviso	Tester le carillon	تجربة التنبيه
+Test connection	Probar conexión	Tester la connexion	اختبار الاتصال
+Test provider	Probar proveedor	Tester le fournisseur	اختبار المزوّد
+The assistant isn't set up on the car yet. Add an AI provider under More › Assistant settings.	El asistente aún no está configurado. Añade un proveedor de IA en Más › Ajustes del asistente.	L’assistant n’est pas encore configuré. Ajoutez un fournisseur d’IA dans Plus › Réglages de l’assistant.	لم يتم إعداد المساعد بعد. أضف مزوّد ذكاء اصطناعي من المزيد › إعدادات المساعد.
+The car didn't answer in time	El coche no respondió a tiempo	La voiture n’a pas répondu à temps	لم تستجب السيارة في الوقت المحدد
+The car didn't answer in time. It may be asleep or offline.	El coche no respondió a tiempo. Puede estar en reposo o sin conexión.	La voiture n’a pas répondu à temps. Elle est peut-être en veille ou hors ligne.	لم تستجب السيارة في الوقت المحدد. ربما تكون نائمة أو غير متصلة.
+The car didn't return a login session. Try again.	El coche no devolvió una sesión. Inténtalo de nuevo.	La voiture n’a pas renvoyé de session. Réessayez.	لم تُرجع السيارة جلسة دخول. حاول مجددًا.
+The car is indexing clips — pull again in a moment	El coche está indexando clips; vuelve a intentarlo enseguida	La voiture indexe les clips, réessayez dans un instant	السيارة تفهرس المقاطع — حاول مجددًا بعد قليل
+The car will power down.	El coche se apagará.	La voiture va s’éteindre.	ستُطفأ السيارة.
+The car will power up its systems.	El coche encenderá sus sistemas.	La voiture va allumer ses systèmes.	ستشغّل السيارة أنظمتها.
+The car's Wi-Fi hotspot and data usage.	Punto de acceso Wi-Fi del coche y uso de datos.	Point d’accès Wi-Fi et consommation de la voiture.	نقطة اتصال Wi-Fi في السيارة واستخدام البيانات.
+The data usage counter will start again from zero.	El contador de datos volverá a cero.	Le compteur de données repartira de zéro.	سيبدأ عدّاد البيانات من الصفر.
+The tailgate will open.	Se abrirá el portón trasero.	Le hayon va s’ouvrir.	سيُفتح الباب الخلفي.
+This QR code isn't a car web address. Scan the code under Remote access.	Este código QR no es una dirección del coche. Escanea el de Acceso remoto.	Ce QR code n’est pas une adresse de voiture. Scannez celui d’Accès à distance.	رمز QR هذا ليس عنوان سيارة. امسح الرمز الموجود في الوصول عن بُعد.
+This clip has no video yet	Este clip aún no tiene vídeo	Ce clip n’a pas encore de vidéo	هذا المقطع بلا فيديو بعد
+This device	Este dispositivo	Cet appareil	هذا الجهاز
+This phone	Este móvil	Ce téléphone	هذا الهاتف
+This removes every logged notification from the car.	Esto elimina todas las notificaciones registradas del coche.	Cela supprime toutes les notifications enregistrées de la voiture.	سيؤدي هذا إلى حذف كل الإشعارات المسجّلة من السيارة.
+Today 	Hoy 	Aujourd’hui 	اليوم
+Top processes	Procesos principales	Processus principaux	أهم العمليات
+Total cost	Coste total	Coût total	التكلفة الإجمالية
+Trip	Viaje	Trajet	رحلة
+Trip data	Datos del viaje	Données du trajet	بيانات الرحلة
+Trip settings	Ajustes de viajes	Réglages des trajets	إعدادات الرحلات
+Trips	Viajes	Trajets	الرحلات
+Trunk	Maletero	Coffre	الصندوق
+Try again	Reintentar	Réessayer	حاول مجددًا
+Tunnel	Túnel	Tunnel	النفق
+Turn car off	Apagar coche	Éteindre la voiture	إطفاء السيارة
+Turn car on	Encender coche	Allumer la voiture	تشغيل السيارة
+Turn hotspot on	Activar punto de acceso	Activer le point d’accès	تشغيل نقطة الاتصال
+Turn off	Apagar	Désactiver	إيقاف
+Turn the car off?	¿Apagar el coche?	Éteindre la voiture ?	إطفاء السيارة؟
+Turn the car on?	¿Encender el coche?	Allumer la voiture ?	تشغيل السيارة؟
+Turning climate off…	Apagando climatización…	Arrêt de la clim…	جارٍ إيقاف التكييف…
+Turning off…	Apagando…	Arrêt…	جارٍ الإيقاف…
+Unavailable	No disponible	Indisponible	غير متاح
+Unknown error	Error desconocido	Erreur inconnue	خطأ غير معروف
+Unlock	Desbloquear	Déverrouiller	فتح القفل
+Unlock all doors	Desbloquear todas las puertas	Déverrouiller toutes les portes	فتح جميع الأبواب
+Unlock doors	Desbloquear puertas	Déverrouiller les portes	فتح الأبواب
+Unlock the car?	¿Desbloquear el coche?	Déverrouiller la voiture ?	فتح قفل السيارة؟
+Unlocked	Desbloqueado	Déverrouillée	غير مقفلة
+Unlocked: 	Desbloqueadas: 	Déverrouillées : 	غير مقفلة:
+Unlocking…	Desbloqueando…	Déverrouillage…	جارٍ فتح القفل…
+Update to current position	Actualizar a la posición actual	Mettre à jour avec la position actuelle	التحديث إلى الوضعية الحالية
+Updated	Actualizado	Mis à jour	تم التحديث
+Updated 	Actualizado 	Mis à jour 	تم التحديث
+Uses the currently connected car. Change its model in Car features → Vehicle & model.	Usa el coche conectado. Cambia el modelo en Funciones del coche → Vehículo y modelo.	Utilise la voiture connectée. Changez le modèle dans Fonctions → Véhicule et modèle.	يستخدم السيارة المتصلة حاليًا. غيّر طرازها من ميزات السيارة ← السيارة والطراز.
+V2L start	Iniciar V2L	Démarrer V2L	بدء V2L
+V2L stop	Detener V2L	Arrêter V2L	إيقاف V2L
+VPN tunnel	Túnel VPN	Tunnel VPN	نفق VPN
+VPN tunnel status on the car.	Estado del túnel VPN en el coche.	État du tunnel VPN de la voiture.	حالة نفق VPN في السيارة.
+Vehicle	Vehículo	Véhicule	المركبة
+Vehicle & model	Vehículo y modelo	Véhicule et modèle	السيارة والطراز
+Vehicle controls	Controles del vehículo	Commandes du véhicule	التحكم في المركبة
+Vehicle info	Información del vehículo	Infos véhicule	معلومات المركبة
+Vehicle status	Estado del vehículo	État du véhicule	حالة المركبة
+Vehicle-to-load	Vehicle-to-load (V2L)	Vehicle-to-load (V2L)	تغذية الأجهزة من السيارة
+Vent	Ventilar	Aérer	تهوية
+Vent all	Ventilar todas	Tout aérer	تهوية الكل
+Vent the windows?	¿Ventilar las ventanas?	Aérer les vitres ?	تهوية النوافذ؟
+Vent windows	Ventilar ventanas	Aérer les vitres	تهوية النوافذ
+Vent windows ✓	Ventanas ventiladas ✓	Vitres aérées ✓	تمت تهوية النوافذ ✓
+Vent windows failed	Error al ventilar	Échec de l’aération	فشلت تهوية النوافذ
+Ventilation	Ventilación	Ventilation	التهوية
+Version 	Versión 	Version 	الإصدار
+Versions and vehicle info	Versiones e información del vehículo	Versions et infos véhicule	الإصدارات ومعلومات المركبة
+Wakes the car into accessory mode	Activa el coche en modo accesorios	Réveille la voiture en mode accessoires	يوقظ السيارة في وضع الملحقات
+Waking the cameras…	Activando las cámaras…	Réveil des caméras…	جارٍ تشغيل الكاميرات…
+Warm	Cálido	Chaud	دافئ
+Warm the battery before driving or fast charging	Calienta la batería antes de conducir o de una carga rápida	Réchauffer la batterie avant de rouler ou de recharger vite	سخّن البطارية قبل القيادة أو الشحن السريع
+Warm yellow	Amarillo cálido	Jaune chaud	أصفر دافئ
+Which alerts the car sends and where.	Qué alertas envía el coche y adónde.	Quelles alertes la voiture envoie et où.	التنبيهات التي ترسلها السيارة وإلى أين.
+Wi-Fi hotspot and data	Punto de acceso Wi-Fi y datos	Point d’accès Wi-Fi et données	نقطة Wi-Fi والبيانات
+Widget refresh	Actualización de widgets	Actualisation des widgets	تحديث الأدوات
+Widget settings	Ajustes del widget	Réglages du widget	إعدادات الأداة
+Widgets	Widgets	Widgets	الأدوات
+Widgets updated	Widgets actualizados	Widgets actualisés	تم تحديث الأدوات
+Windows	Ventanas	Vitres	النوافذ
+Windows closed	Ventanas cerradas	Vitres fermées	النوافذ مغلقة
+Windows open	Ventanas abiertas	Vitres ouvertes	النوافذ مفتوحة
+Wisteria purple	Lila glicina	Violet glycine	بنفسجي وستيريا
+Year	Año	Année	السنة
+Yes	Sí	Oui	نعم
+Yesterday 	Ayer 	Hier 	أمس
+You'll need the access code to connect again	Necesitarás el código de acceso para volver a conectarte	Vous aurez besoin du code d’accès pour vous reconnecter	ستحتاج إلى رمز الوصول للاتصال مجددًا
+You'll need the access code to connect again.	Necesitarás el código de acceso para volver a conectarte.	Vous aurez besoin du code d’accès pour vous reconnecter.	ستحتاج إلى رمز الوصول للاتصال مجددًا.
+Your BYD account link for cloud lock, data merge and status.	Vinculación con tu cuenta BYD para bloqueo en la nube, datos y estado.	Liaison de votre compte BYD pour le verrouillage cloud, les données et l’état.	ربط حساب BYD للقفل السحابي ودمج البيانات والحالة.
+Your driving style over 30 days	Tu estilo de conducción en 30 días	Votre style de conduite sur 30 jours	أسلوب قيادتك خلال 30 يومًا
+°C inside	°C dentro	°C à l’intérieur	°م داخل السيارة
+” now?	» ahora?	 » maintenant ?	» الآن؟
+” will be removed.	» se eliminará.	 » sera supprimé.	» سيتم حذفه.
+‹ Back	‹ Atrás	‹ Retour	› رجوع
+⚠ No answer	⚠ Sin respuesta	⚠ Pas de réponse	⚠ لا استجابة
+⚡ Charging	⚡ Cargando	⚡ En charge	⚡ يشحن
+e.g. 192.168.1.50:8080 on home Wi-Fi	p. ej. 192.168.1.50:8080 en el Wi-Fi de casa	ex. 192.168.1.50:8080 sur le Wi-Fi maison	مثال: 192.168.1.50:8080 على شبكة المنزل
+just now	ahora mismo	à l’instant	الآن
+# ---- Home dashboard, theme picker, settings extras and updates (added by the patch)
+Estimated range · Battery	Autonomía estimada · Batería	Autonomie estimée · Batterie	المدى المقدّر · البطارية
+Live view 	Vista en directo 	Vue en direct 	البث المباشر
+Sentry on	Centinela activo	Sentinelle active	الحراسة تعمل
+Watching	Vigilando	Surveillance	يراقب
+Closed	Cerradas	Fermées	مغلقة
+Car	Coche	Voiture	السيارة
+Off / parked	Apagado / aparcado	Arrêtée / garée	متوقفة
+Unknown	Desconocido	Inconnu	غير معروف
+Not charging	Sin cargar	Pas en charge	لا يشحن
+⚡ Charging at 	⚡ Cargando a 	⚡ En charge à 	⚡ يشحن بقدرة
+State of health and cell data	Estado de salud y datos de celdas	État de santé et cellules	الحالة الصحية وبيانات الخلايا
+Theme	Tema	Thème	المظهر
+Coxy Teal	Verde azulado Coxy	Sarcelle Coxy	أزرق مخضر Coxy
+Midnight Blue	Azul medianoche	Bleu nuit	أزرق ليلي
+Ember	Brasa	Braise	جمر
+Violet	Violeta	Violet	بنفسجي
+Graphite	Grafito	Graphite	جرافيت
+Car data	Datos del coche	Données de la voiture	بيانات السيارة
+Refresh car data now	Actualizar datos del coche	Actualiser les données	تحديث بيانات السيارة الآن
+Car data updated	Datos del coche actualizados	Données mises à jour	تم تحديث بيانات السيارة
+The app also refreshes by itself while Home is open, and you can tap the status chip at the top right.	La app también se actualiza sola con Inicio abierto, y puedes tocar el indicador de estado arriba a la derecha.	L’app s’actualise aussi seule quand l’Accueil est ouvert, et vous pouvez toucher l’indicateur d’état en haut à droite.	يتحدث التطبيق تلقائيًا أثناء فتح الرئيسية، ويمكنك الضغط على مؤشر الحالة في الأعلى.
+Language	Idioma	Langue	اللغة
+System default	Idioma del sistema	Langue du système	لغة النظام
+Updates	Actualizaciones	Mises à jour	التحديثات
+Check for updates	Buscar actualizaciones	Rechercher des mises à jour	التحقق من التحديثات
+Checking…	Comprobando…	Vérification…	جارٍ التحقق…
+You're up to date	Tienes la última versión	Vous êtes à jour	لديك أحدث إصدار
+Couldn't check for updates	No se pudo comprobar	Vérification impossible	تعذّر التحقق من التحديثات
+Update available	Actualización disponible	Mise à jour disponible	يتوفر تحديث
+What's new	Novedades	Nouveautés	ما الجديد
+Update now	Actualizar ahora	Mettre à jour	التحديث الآن
+Later	Más tarde	Plus tard	لاحقًا
+Downloading… 	Descargando… 	Téléchargement… 	جارٍ التنزيل…
+Download failed	Error en la descarga	Échec du téléchargement	فشل التنزيل
+The download didn't match the release checksum, so it wasn't installed.	La descarga no coincide con la suma de verificación, así que no se instaló.	Le téléchargement ne correspond pas à la somme de contrôle : il n’a pas été installé.	لم يطابق التنزيل رمز التحقق، لذلك لم يُثبَّت.
+Allow Overdrive Mobile to install updates, then tap Update again.	Permite a Overdrive Mobile instalar actualizaciones y vuelve a tocar Actualizar.	Autorisez Overdrive Mobile à installer des mises à jour, puis touchez à nouveau Mettre à jour.	اسمح لـ Overdrive Mobile بتثبيت التحديثات ثم اضغط تحديث مجددًا.
+Check automatically	Comprobar automáticamente	Vérifier automatiquement	التحقق تلقائيًا
+Installed version 	Versión instalada 	Version installée 	الإصدار المثبت
+Latest version 	Última versión 	Dernière version 	أحدث إصدار

@@ -5,6 +5,23 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.2.0 — 14 Dec 2026
+
+**Languages and in-app updates.**
+
+### Added
+- **Languages**: English, Español, Français and العربية in *More → App settings → Language*, or follow the phone's
+  language. Covers every screen, pop-up and widget. Arabic mirrors the layout right-to-left. [Guide](docs/languages.md)
+- **Check for updates**: *More → App settings → Updates* checks this repo, shows what's new, downloads the APK,
+  verifies its checksum and opens Android's installer. A quiet daily check runs when you open the app (can be turned
+  off). [Guide](docs/updates.md)
+
+### Note
+- The app now asks for permission to install updates. Android only allows it after you say yes, and only for updates
+  signed with the same key.
+
+---
+
 ## 2.1.0 · Overdrive Mobile — 14 Dec 2026
 
 **New name, colour themes and a cleaner top bar.**
