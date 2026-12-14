@@ -3,7 +3,7 @@
 A native Android companion app for the open-source [OverDrive](https://github.com/yash-srivastava/Overdrive-release)
 app on BYD head units. It talks to the same HTTP API as the OverDrive web page; nothing changes on the car.
 
-**Download:** [`release/OverDriveRemote-1.2.apk`](release/OverDriveRemote-1.2.apk) (Android 8.0+)
+**Download:** [`release/OverDriveRemote-1.2.1.apk`](release/OverDriveRemote-1.2.1.apk) (Android 8.0+)
 
 ## Look and feel
 Styled after CoxyDash and the Mobile Monitor dashboard: deep teal glass cards, a living glow background that
@@ -34,7 +34,7 @@ Without Gradle, on Ubuntu/Debian: `sudo apt install aapt dalvik-exchange zipalig
 compiler and the android-33 and android-35 `android.jar`, then:
 
 ```
-AAPT_JAR=path/to/android-33/android.jar ./build.sh path/to/android-35/android.jar path/to/kotlinc OverDriveRemote.apk 3 1.2
+AAPT_JAR=path/to/android-33/android.jar ./build.sh path/to/android-35/android.jar path/to/kotlinc OverDriveRemote.apk 4 1.2.1
 ```
 
 Builds are signed with `keystore/overdrive-remote.jks` or the `KEYSTORE` env var. The signing key isn't in

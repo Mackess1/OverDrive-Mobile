@@ -17,7 +17,8 @@ mkdir -p "$W/gen" "$W/obj" "$W/dex"
 aapt package -f -m -J "$W/gen" -M "$W/AndroidManifest.xml" -S "$M/res" -I "${AAPT_JAR:-$JAR}" -F "$W/app.unsigned.apk" \
   --min-sdk-version 26 --target-sdk-version 35 --version-code "$VC" --version-name "$VN" -0 arsc
 
-"$KOTLINC/bin/kotlinc" -nowarn -jvm-target 1.8 -cp "$JAR" -d "$W/obj" \
+# Android has no LambdaMetafactory and dx does not desugar: compile lambdas/SAMs as classes
+"$KOTLINC/bin/kotlinc" -nowarn -jvm-target 1.8 -Xlambdas=class -Xsam-conversions=class -Xstring-concat=inline -cp "$JAR" -d "$W/obj" \
   $(find "$W/gen" -name '*.java') $(find "$M/java" -name '*.kt')
 javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath "$JAR" -cp "$W/obj" -d "$W/obj" \
   $(find "$W/gen" -name '*.java')
