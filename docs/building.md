@@ -1,0 +1,38 @@
+# How the app is built
+
+For developers and anyone curious.
+
+## 2.x (current)
+
+Version 2.0.0 was built separately; only its APK was available, not its source. Every 2.x release since is that APK
+**patched in place**, so all of its features are kept:
+
+1. Decompile with `apktool d`.
+2. Patch the bytecode (smali):
+   - **Theme**: every theme colour load (288 of them) reads a field of `Th` at runtime instead of a fixed constant
+     (`const` → `sget`).
+   - **Hooks**: calls into [`Hooks`](../patch/Hooks.java) for the living background, the glass bottom bar, the
+     active-tab halo, the top-bar status chip, the Settings extras (theme picker, Car data) and tunnel support (address
+     handling and warning-page headers).
+   - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
+   - App name and icon.
+3. Rebuild with `apktool b`.
+4. Compile [`patch/*.java`](../patch) with `javac -source 8` (against stubs of the app's classes) and
+   `dalvik-exchange --min-sdk-version=26`, then add the result as `classes3.dex`.
+5. `zipalign` and sign with `apksigner`.
+
+The patch code is plain Java with no lambdas. Lambdas compiled for newer Java can crash on Android when the build
+tools don't convert them. Every release is checked so that each method the patch calls exists in the app with the
+same signature, and vice versa.
+
+## 1.x (older)
+
+[`legacy-1.x/`](../legacy-1.x) holds the earlier Kotlin source. It's an Android project with no third-party libraries:
+build it with Gradle, or without Gradle using `build.sh` (aapt, kotlinc, dx, zipalign, apksigner). It's kept for
+reference; new work happens on 2.x.
+
+## Signing
+
+Releases are signed with the project's own key, which is kept out of this repository. If you build your own copy,
+sign it with your own key. Android then treats it as a separate app, and you'll need to uninstall the official
+build first.

@@ -1,0 +1,84 @@
+# Home-screen widgets
+
+Overdrive Mobile has three widgets, so you can see your car and control it without opening the app.
+
+| Widget | Default size | What it shows |
+|---|---|---|
+| **My car · compact** | 2 × 2 | Battery %, range and whether it's charging |
+| **My car · control strip** | 4 × 2 | Range, your car's picture and **four buttons you choose** |
+| **My car · control grid** | 4 × 2 | Your car's picture with a **2 × 2 grid of buttons you choose** |
+
+All three can be resized: long-press the widget and drag its edges.
+
+## Adding a widget
+
+1. Long-press an empty spot on your home screen and tap **Widgets**.
+2. Find **Overdrive Mobile** and pick a widget.
+3. Drag it onto your home screen.
+4. The **Customize this widget** screen opens. Choose a background and buttons (see below), then tap **Save**.
+   You can skip this; the widget then uses the defaults.
+
+> Sign in to the app before adding widgets. Until then a widget shows *Not synced*, and tapping it reminds you to
+> open the app first.
+
+## Customising a widget
+
+Each widget has its own settings. To change them later, long-press the widget and tap **Settings**, **Reconfigure**
+or the ✏️ pencil (the wording depends on your phone). This opens **Customize this widget** again.
+
+**Background colour**: Ice blue, Warm yellow, Pearl white or Wisteria purple.
+
+**Background opacity**: from fully see-through to solid, so the widget can blend into your wallpaper.
+
+**Vehicle controls**: choose what each button does:
+
+| Option | What it does |
+|---|---|
+| Unlock doors | Unlocks the car (asks first, see below) |
+| Lock doors | Locks the car |
+| Climate on / off | Starts the climate at your saved temperature, or turns it off |
+| Find car / horn | Sounds the horn and flashes the lights |
+| Flash lights | Flashes the lights only |
+| Open trunk | Opens the tailgate |
+| Sentry on / off | Arms or disarms sentry mode |
+
+The defaults are **Unlock, Lock, Climate, Find car**.
+
+The settings at the bottom of the customise screen are **defaults for widgets without individual settings**. Change
+those to restyle every widget you haven't customised separately.
+
+## Button feedback
+
+When you tap a widget button you'll see a short message such as *Locking…* or *Starting climate…*, then the result.
+Buttons that are switched on, like Climate or Sentry, are highlighted. The widget refreshes a few seconds after a
+command so it shows what the car actually did.
+
+Some commands, including lock, unlock and find car, go through BYD's cloud and can take **10 to 20 seconds**.
+
+## Unlock safety
+
+Unlocking from a widget **asks you to confirm** first, so a stray tap in your pocket can't open the car.
+To turn this off: **Settings → Ask before unlocking from a widget**.
+
+## How often widgets update
+
+Android only lets widgets refresh in the background every so often. Choose the interval in
+**Settings → Widget refresh**:
+
+| Setting | Notes |
+|---|---|
+| 15 min | Freshest; uses a little more battery and data |
+| 30 min | Default |
+| 1 h | Lightest |
+| Off | Widgets only update when you open the app or tap refresh |
+
+For an instant update, tap **Refresh widgets now** in Settings. Widgets also update whenever the app has fresh data.
+
+If your phone has aggressive battery saving (common on Samsung, Xiaomi, OnePlus and Huawei), set Overdrive Mobile's
+battery usage to **Unrestricted**. Otherwise background updates may stop. See
+[Troubleshooting](troubleshooting.md#widgets-dont-update).
+
+## Car picture
+
+The control strip and control grid show your car. The app picks the model your OverDrive is set to and uses its
+artwork; the BYD Atto 3 Evo has a built-in photo.

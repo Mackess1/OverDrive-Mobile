@@ -1,49 +1,69 @@
-# Overdrive Mobile (Android)
+# Overdrive Mobile
 
-A native Android companion app for the open-source [OverDrive](https://github.com/yash-srivastava/Overdrive-release)
-app on BYD head units. It talks to the same HTTP API as the OverDrive web page; nothing changes on the car.
+**A native Android app for controlling and monitoring your BYD through [OverDrive](https://github.com/yash-srivastava/Overdrive-release).**
 
-**Download:** [`release/OverdriveMobile-2.1.0.apk`](release/OverdriveMobile-2.1.0.apk) (Android 8.0+)
+OverDrive is an open-source app that runs on the BYD head unit. It adds sentry mode, dashcam recording, live
+cameras, remote control and more, and serves its own web page. **Overdrive Mobile** is a phone app for the same
+car. It's faster than the web page and adds home-screen widgets, a live dashboard and colour themes.
 
-2.1.0 is the 2.0.0 app (Charging, Trips, Parking, Automations, Assistant, Sessions and more) with the new look,
-motion and any-tunnel support patched in; see [`v2-patch/`](v2-patch/). The Kotlin source in this folder is the older 1.2 line.
+It talks to the OverDrive app already running on your car, so nothing changes on the car itself.
 
-## Look and feel
-Five colour themes, picked in Settings > Theme: Coxy Teal, Midnight Blue, Ember, Violet and Graphite.
+<p align="center">
+  <img src="docs/images/home.jpg" width="300" alt="Overdrive Mobile home screen: car photo, range and battery, lock, unlock, find and lights">
+</p>
 
-Styled after CoxyDash and the Mobile Monitor dashboard: deep teal glass cards, a living glow background that
-drifts slowly, a floating glass nav bar with a light sheen and an amber glowing active tab, the car hovering over
-an underglow that pulses amber while charging, numbers that count up, and an animated charge gauge with flowing
-current while charging. The home screen refreshes itself every 30 s while open.
+## Download
+
+**[⬇ Overdrive Mobile 2.1.0 (APK)](release/OverdriveMobile-2.1.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+
+New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
+
+## What you need
+
+- A BYD with **OverDrive** installed and running on the head unit
+- A way for your phone to reach the car: a tunnel such as **zrok**, **Cloudflare Tunnel**, **ngrok** or **Tailscale**,
+  or the same Wi-Fi network as the car
+- Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
-- **Home**: car photo, range and battery, live status dot, lock / unlock / find / lights, climate, sentry,
-  trunk, windows, location, status, tyres.
-- **Climate**: temperature, start/stop, fan, seat heating/cooling, battery preheat, daytime lights.
-- **Live**: hardware-decoded camera stream (All / Front / Right / Rear / Left).
-- **Clips**: sentry, proximity and dashcam recordings with thumbnails.
-- **Car features & settings**: the car's own OverDrive pages inside the app, using your session.
-- **Widgets**: Battery & range, Quick controls (choose the buttons), Car status; colour and opacity per widget.
 
-## Connecting
-- **Car address**: any tunnel or LAN address: zrok, Cloudflare Tunnel, ngrok, Tailscale (Funnel or tailnet),
-  localtunnel, pinggy, your own domain, or the car's IP. Hostnames default to https, IPs to `http://…:8080`.
-- **Access code**: the code you type into the OverDrive web login. The app reads the car's device ID,
-  combines them, and keeps a one-year session.
-- Tunnels with their own login (e.g. Cloudflare Access) can be given **extra headers** in Settings.
+| | |
+|---|---|
+| **Home dashboard** | Your car's photo hovering over a soft glow (amber while charging), range and battery that count up, a live status chip, lock / unlock / find / lights, quick actions, status and location |
+| **Controls** | Locks, windows, trunk, lights and signals, power and battery, driver presets, parking |
+| **Climate** | Temperature, start and stop, fan, seat heating and cooling, battery preheat |
+| **Live cameras** | The car's cameras streamed live: all four, or front, right, rear or left on their own |
+| **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app |
+| **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
+| **More** | Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
+| **Widgets** | Three home-screen widgets: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
+| **Themes** | Coxy Teal, Midnight Blue, Ember, Violet and Graphite |
+| **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
 
-## Building
-Gradle (Android Studio, or `gradlew assembleRelease`) works as usual.
+## Guides
 
-Without Gradle, on Ubuntu/Debian: `sudo apt install aapt dalvik-exchange zipalign apksigner`, get the Kotlin
-compiler and the android-33 and android-35 `android.jar`, then:
+1. [Install the app](docs/install.md)
+2. [Connect to your car](docs/connecting.md) (tunnels, Wi-Fi, the access code)
+3. [Using the app](docs/using-the-app.md) (a tour of every tab)
+4. [Home-screen widgets](docs/widgets.md)
+5. [Colour themes](docs/themes.md)
+6. [Troubleshooting](docs/troubleshooting.md)
+7. [FAQ](docs/faq.md)
 
-```
-AAPT_JAR=path/to/android-33/android.jar ./build.sh path/to/android-35/android.jar path/to/kotlinc OverDriveRemote.apk 4 1.2.1
-```
+For developers: [how the app is built](docs/building.md).
 
-Builds are signed with `keystore/overdrive-remote.jks` or the `KEYSTORE` env var. The signing key isn't in
-this repo; use your own.
+## Safety and privacy
 
-## Credits
-Icons: Material Icons (Apache 2.0). Not affiliated with BYD or the OverDrive project.
+- The app only talks to **your** car, at the address you enter. It has no accounts, analytics or ads, and no
+  server of its own.
+- Your access code is exchanged for a session on the car; the app doesn't store the code itself.
+- Unlocking asks for confirmation by default, including from widgets. You can change this in Settings.
+- Signing out in Settings removes the session from your phone. Settings > Signed-in devices lets you revoke
+  sessions on the car.
+
+## Status
+
+This is a personal, community project and is provided as is. Each release is checked so that every part of the app
+links up correctly, but please [report problems](docs/troubleshooting.md#reporting-a-problem) with a screenshot.
+
+Not affiliated with BYD or the OverDrive project. Icons: Material Icons (Apache 2.0).

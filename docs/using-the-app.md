@@ -1,0 +1,73 @@
+# Using the app
+
+The bottom bar has five tabs. The selected tab glows amber with a dot underneath.
+
+## Home
+
+Your car at a glance.
+
+- **Top bar**: your car's name, and a status chip on the right: **Parked** or **Car on**, with a live dot.
+  - Green dot: fresh data.
+  - Grey dot: data is a few minutes old.
+  - Amber dot and **Offline**: the car can't be reached right now.
+  - **Tap the chip to refresh.**
+- **Range | Battery**: these count up whenever they change.
+- **Your car**: hovers over a soft glow. The glow turns **amber and pulses while charging**, and the charging power
+  shows underneath.
+- **Vehicle status** with **Lock**, **Unlock**, **Find** and **Lights**. The current lock state is highlighted.
+- **Quick actions**: Climate, Sentry, Live view, Trunk, Close windows, Vent, Charging, Trips and Location.
+  Trunk, Vent and Unlock ask before they act.
+- **Status**: cabin temperature, climate, windows, sentry and whether the car is on.
+- **Explore**: Battery health, Sentry & surveillance, Charging and Trips.
+- **Location**: the car's last GPS position and an **Open in Maps** button.
+
+Home refreshes itself every 30 seconds while it's open.
+
+While a command is running, its button dims and pulses. A message then tells you whether it worked.
+
+## Controls
+
+Everything you can operate on the car: lock and unlock, windows (each one or all), trunk, lights and signals, power
+and battery (including battery preheat), driver presets and parking. Controls your car doesn't support are
+marked *Not supported on this car*.
+
+## Climate
+
+Set the target cabin temperature, start or stop the climate, change the fan speed, and set driver and passenger seat
+heating or ventilation. You'll also find quick comfort presets (Warm, Comfort, Cool), battery preheat and daytime
+running lights.
+
+## Clips
+
+Sentry, proximity and dashcam recordings from the car, with thumbnails and what was detected (people, vehicles,
+bikes, animals). Tap a clip to play it.
+
+## More
+
+Everything else OverDrive can do, grouped by topic:
+
+- **My car**: vehicle info (model, VIN, software), battery health, charging, trips, parking, performance
+- **Security & recording**: sentry and surveillance (arm, sensitivity, zones), recording quality, events, storage
+- **Smart features**: automations, the in-car assistant, driver presets, seat positions, key mapping
+- **Notifications**: alert preferences, Telegram, notification log
+- **Connectivity**: remote access, network and hotspot, VPN / WireGuard, MQTT and Home Assistant, ABRP route
+  planner
+- **System**: app settings, signed-in devices, versions and updates
+
+## Live cameras
+
+Open from **Quick actions → Live view**. Choose **All**, **Front**, **Right**, **Rear** or **Left**. Video is decoded
+by your phone's hardware, so it's smooth and light on battery. Pick **Low** quality in Settings if you're on mobile
+data.
+
+## Settings
+
+Open from **More → App settings**.
+
+- **Theme**: pick a colour theme (see [Themes](themes.md))
+- **Connection**: car address and backup address
+- **Live view quality**: Low, Medium or High
+- **Widgets**: refresh interval, *Refresh widgets now*, *Ask before unlocking from a widget*. Each widget's look and
+  buttons are set on the widget itself (long-press → Settings); see [Widgets](widgets.md).
+- **Car data**: *Refresh car data now*
+- **Signed-in devices** and **Sign out**

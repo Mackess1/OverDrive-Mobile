@@ -1,0 +1,102 @@
+# Changelog
+
+Every release of Overdrive Mobile and what changed. The newest is at the top.
+Download the latest from the [release folder](release).
+
+---
+
+## 2.1.0 · Overdrive Mobile — 14 Dec 2026
+
+**New name, colour themes and a cleaner top bar.**
+
+### Added
+- **Colour themes**: pick one in *More → App settings → Theme*: **Coxy Teal**, **Midnight Blue**, **Ember**,
+  **Violet** or **Graphite**. The whole app repaints instantly. [Guide](docs/themes.md)
+- **Status chip in the top bar**: *Parked* or *Car on* with a live dot sits beside the car name. Tap it to refresh.
+
+### Changed
+- Renamed from *OverDrive Remote* to **Overdrive Mobile**. It updates over earlier 2.x installs and keeps your login.
+- Range and battery move up on Home now that the status is in the top bar.
+
+---
+
+## 2.0.3 — 13 Dec 2026
+
+### Changed
+- Car name shows **once**, in the top bar.
+- Status shows just *Parked* or *Car on*, without the "updated …" text.
+- Removed the second battery gauge under the controls.
+- Removed the refresh button from the top bar.
+
+### Added
+- **Settings → Car data → Refresh car data now**. Home still refreshes itself every 30 seconds.
+
+---
+
+## 2.0.2 — 13 Dec 2026
+
+### Added
+- **New Home dashboard** (from 1.2.1): your car hovering over a glow that turns amber and pulses while charging,
+  count-up range and battery, live dot, Lock / Unlock / Find / Lights, quick actions (Climate, Sentry, Live view,
+  Trunk, Close windows, Vent, Charging, Trips, Location), status, Explore links and location.
+- **Floating glass bottom bar**: a rounded glass pill with a slow light sweep. The active tab's icon turns gold and
+  pops, with a pulsing amber halo and a gold dot.
+
+---
+
+## 2.0.1 — 13 Dec 2026
+
+### Added
+- **New look**: CoxyDash × Mobile Monitor colours (teal-black, teal accent, amber highlights).
+- **Living background**: soft glows drift slowly behind every page.
+- **Works with any tunnel**: zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the
+  car's IP. Hostnames use `https`, IPs use `http://…:8080`, and tunnel warning pages are skipped automatically.
+  [Guide](docs/connecting.md)
+- **New app icon**: a charge-gauge ring with an amber tip around a car.
+
+### Note
+- Signed with this project's key. If you had the original 2.0.0, uninstall it first.
+
+---
+
+## 2.0.0 — 13 Dec 2026
+
+**A big expansion of the app (built separately; later 2.x releases build on it).**
+
+### Added
+- **New tabs**: Home, **Controls**, Climate, Clips and **More**.
+- **Controls**: locks, windows, trunk, lights and signals, power and battery, driver presets, parking.
+- **Charging** (sessions, costs, charge limit), **Trips** (drives, efficiency, driving scores), **Parking** and
+  **Battery health** (state of health, cells, temperatures).
+- **More**: sentry and recording settings, automations, the in-car assistant, seat positions, notifications and
+  Telegram, MQTT and Home Assistant, remote access, network and VPN, storage, system info and signed-in devices.
+- **Widgets** redesigned: *My car · compact*, *control strip* and *control grid*, with car artwork, background colour
+  and opacity, and buttons you choose. [Guide](docs/widgets.md)
+- **Scan car QR code** on the setup screen.
+
+---
+
+## 1.2.1 — 13 Dec 2026
+### Fixed
+- The app closed immediately on launch. Fixed by compiling code in a form every Android version can run.
+
+## 1.2 — 13 Dec 2026
+### Added
+- CoxyDash and Mobile Monitor styling, the animated charge gauge, hovering car with underglow, glass bottom bar,
+  springy buttons, auto-refresh, and support for any tunnel.
+
+## 1.1 — 13 Dec 2026
+### Added
+- First styling pass: CoxyDash colours, new icon, living background.
+
+## 1.0.1 – 1.0.5 — 13 Dec 2026
+### Added
+- Sign in with the **access code** (the app reads the car's device ID automatically).
+- QR scanning of the car address, your car's name and picture, widget customisation, and the car's own OverDrive
+  pages inside the app.
+
+## 1.0 — 13 Dec 2026
+**First release.** A native Android app for OverDrive:
+- Home with battery, range, charging, lock state and quick actions; Climate; Live cameras; Clips; Settings.
+- Home-screen widgets: Battery & range, Quick controls, Car status.
+- Unlock confirmation, background widget refresh and a one-year sign-in.
