@@ -4,6 +4,8 @@ The bottom bar has five tabs. The selected tab glows amber with a dot underneath
 
 ## Home
 
+<img src="images/home.jpg" width="240" align="right" alt="Home screen">
+
 Your car at a glance.
 
 - **Top bar**: your car's name, and a status chip on the right: **Parked** or **Car on**, with a live dot.
@@ -25,11 +27,17 @@ Home refreshes itself every 30 seconds while it's open.
 
 While a command is running, its button dims and pulses. A message then tells you whether it worked.
 
+<br clear="right">
+
 ## Controls
+
+<img src="images/controls.jpg" width="240" align="right" alt="Controls screen">
 
 Everything you can operate on the car: lock and unlock, windows (each one or all), trunk, lights and signals, power
 and battery (including battery preheat), driver presets and parking. Controls your car doesn't support are
 marked *Not supported on this car*.
+
+<br clear="right">
 
 ## Climate
 

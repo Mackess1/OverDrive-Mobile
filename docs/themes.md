@@ -3,6 +3,8 @@
 Pick a theme in **More → App settings → Theme**. The whole app changes straight away: cards, text, buttons, the
 drifting background glow, the glass bottom bar and the Home dashboard. Your choice is remembered.
 
+<p align="center"><img src="images/themes.png" width="760" alt="All five themes side by side"></p>
+
 | Theme | Look |
 |---|---|
 | **Coxy Teal** (default) | Deep teal-black with a teal accent and amber highlights |

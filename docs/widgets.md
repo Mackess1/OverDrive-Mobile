@@ -2,6 +2,11 @@
 
 Overdrive Mobile has three widgets, so you can see your car and control it without opening the app.
 
+<p align="center"><img src="images/widget-compact-real.png" width="170" alt="The compact widget on a phone"><br>
+<sub>The compact widget on a phone, in Ice blue</sub></p>
+
+<p align="center"><img src="images/widgets.png" width="760" alt="Compact, control strip and control grid widgets"></p>
+
 | Widget | Default size | What it shows |
 |---|---|---|
 | **My car · compact** | 2 × 2 | Battery %, range and whether it's charging |
@@ -28,6 +33,8 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 
 **Background colour**: Ice blue, Warm yellow, Pearl white or Wisteria purple.
 
+<p align="center"><img src="images/widget-colours.png" width="760" alt="The four widget background colours"></p>
+
 **Background opacity**: from fully see-through to solid, so the widget can blend into your wallpaper.
 
 **Vehicle controls**: choose what each button does:
@@ -46,6 +53,9 @@ The defaults are **Unlock, Lock, Climate, Find car**.
 
 The settings at the bottom of the customise screen are **defaults for widgets without individual settings**. Change
 those to restyle every widget you haven't customised separately.
+
+<sub>Widget previews are drawn from the app's own widget layouts, colours and icons; your phone's font and
+wallpaper will make them look slightly different.</sub>
 
 ## Button feedback
 

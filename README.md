@@ -1,4 +1,6 @@
-# Overdrive Mobile
+<p align="center"><img src="docs/images/icon.png" width="110" alt="Overdrive Mobile app icon"></p>
+
+<h1 align="center">Overdrive Mobile</h1>
 
 **A native Android app for controlling and monitoring your BYD through [OverDrive](https://github.com/yash-srivastava/Overdrive-release).**
 
@@ -9,8 +11,13 @@ car. It's faster than the web page and adds home-screen widgets, a live dashboar
 It talks to the OverDrive app already running on your car, so nothing changes on the car itself.
 
 <p align="center">
-  <img src="docs/images/home.jpg" width="300" alt="Overdrive Mobile home screen: car photo, range and battery, lock, unlock, find and lights">
+  <img src="docs/images/home.jpg" width="260" alt="Home: car photo, range and battery, status chip, lock, unlock, find and lights">
+  &nbsp;
+  <img src="docs/images/controls.jpg" width="260" alt="Controls: lock, unlock, trunk and each window">
+  &nbsp;
+  <img src="docs/images/widget-compact-real.png" width="150" alt="Compact home-screen widget in Ice blue">
 </p>
+<p align="center"><sub>Home · Controls · a home-screen widget (Graphite theme)</sub></p>
 
 ## Download
 
@@ -39,6 +46,20 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **Widgets** | Three home-screen widgets: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
 | **Themes** | Coxy Teal, Midnight Blue, Ember, Violet and Graphite |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
+
+## Home-screen widgets
+
+Three widgets put your car on your home screen. Pick the buttons, colour and opacity for each one.
+
+<p align="center"><img src="docs/images/widgets.png" width="760" alt="The three widgets: compact, control strip and control grid, in different colours"></p>
+
+**[Widget guide →](docs/widgets.md)**
+
+## Colour themes
+
+<p align="center"><img src="docs/images/themes.png" width="760" alt="The five themes: Coxy Teal, Midnight Blue, Ember, Violet and Graphite"></p>
+
+Pick one in *More → App settings → Theme*. **[Themes →](docs/themes.md)**
 
 ## Guides
 
