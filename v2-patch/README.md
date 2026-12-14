@@ -1,6 +1,6 @@
 # 2.0.x patch
 
-OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.0.2 is that APK
+OverDrive Remote 2.0.0 was built separately (APK only, no source here). 2.0.3 is that APK
 patched in place, so every 2.0.0 feature is unchanged:
 
 - **Palette** remapped to CoxyDash × Mobile Monitor (teal-black, `#5EEAD4` accent, `#68DEFF` blue, `#FFC857` amber).

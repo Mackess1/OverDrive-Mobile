@@ -46,9 +46,11 @@ public final class Hooks {
     // ------------------------------------------------------------------ background
 
     /** Root background: teal-black base with three soft glows drifting slowly. */
-    public static void rootBg(View v) {
+    public static void rootBg(final View v) {
         final GlowDrawable d = new GlowDrawable();
         v.setBackground(d);
+        // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
+        v.post(new Runnable() { public void run() { hideBarRefresh(v); } });
         ValueAnimator a = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2));
         a.setDuration(26000);
         a.setRepeatCount(ValueAnimator.INFINITE);
@@ -83,6 +85,61 @@ public final class Hooks {
         public void setAlpha(int a) {}
         public void setColorFilter(ColorFilter f) {}
         public int getOpacity() { return PixelFormat.OPAQUE; }
+    }
+
+    /** The top bar is the root's first child; its refresh button is the last child, an icon in a FrameLayout. */
+    static void hideBarRefresh(View root) {
+        if (!(root instanceof android.view.ViewGroup)) return;
+        android.view.ViewGroup r = (android.view.ViewGroup) root;
+        if (r.getChildCount() == 0 || !(r.getChildAt(0) instanceof android.view.ViewGroup)) return;
+        android.view.ViewGroup bar = (android.view.ViewGroup) r.getChildAt(0);
+        if (bar.getChildCount() == 0) return;
+        View last = bar.getChildAt(bar.getChildCount() - 1);
+        if (last instanceof android.widget.FrameLayout && ((android.widget.FrameLayout) last).getChildCount() == 1
+                && ((android.widget.FrameLayout) last).getChildAt(0) instanceof android.widget.ImageView) {
+            last.setVisibility(View.GONE);
+        }
+    }
+
+    /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
+    public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.content.Context c = page.getHost();
+        android.widget.LinearLayout box = new android.widget.LinearLayout(c);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        final android.widget.TextView b = new android.widget.TextView(c);
+        b.setText("Refresh car data now");
+        b.setTextSize(15.5f);
+        b.setTextColor(0xFF5EEAD4);
+        b.setGravity(android.view.Gravity.CENTER);
+        b.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        int p = (int) dp(b, 14);
+        b.setPadding(p, p, p, p);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setCornerRadius(dp(b, 100));
+        g.setStroke((int) dp(b, 1), 0x665EEAD4);
+        b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x335EEAD4), g, null));
+        b.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                b.setText("Refreshing…");
+                com.overdrive.remote.CarRepo.INSTANCE.refresh(c, new kotlin.jvm.functions.Function2<Object, Exception, kotlin.Unit>() {
+                    public kotlin.Unit invoke(Object s, Exception e) {
+                        b.setText("Refresh car data now");
+                        android.widget.Toast.makeText(c, e != null ? (e.getMessage() != null ? e.getMessage() : "Couldn't reach the car")
+                            : "Car data updated", android.widget.Toast.LENGTH_SHORT).show();
+                        return kotlin.Unit.INSTANCE;
+                    }
+                });
+            }
+        });
+        box.addView(b);
+        android.widget.TextView note = new android.widget.TextView(c);
+        note.setText("The app also refreshes by itself while Home is open, and you can tap the status line on Home.");
+        note.setTextSize(12f);
+        note.setTextColor(0xFF8FB3B3);
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = (int) dp(b, 8);
+        box.addView(note, lp);
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
     }
 
     // ------------------------------------------------------------------ nav bar

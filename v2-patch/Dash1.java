@@ -256,10 +256,7 @@ public final class Dash1 extends Page {
     @Override public View build() {
         LinearLayout col = vbox(18);
 
-        carName = text(getTitle(), 22, TEXT, true);
-        carName.setGravity(Gravity.CENTER);
-        carName.setLetterSpacing(0.08f);
-        col.addView(carName, full(10));
+        carName = text("", 1, TEXT, false); // name lives in the top bar only
 
         LinearLayout subRow = hbox();
         subRow.setGravity(Gravity.CENTER);
@@ -269,7 +266,9 @@ public final class Dash1 extends Page {
         subRow.addView(live, dl);
         sub = text("Connecting…", 13, MUTED, false);
         subRow.addView(sub);
-        col.addView(subRow, full(8));
+        // tap the status line to refresh
+        subRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { refresh(false); } });
+        col.addView(subRow, full(4));
 
         LinearLayout metrics = hbox();
         metrics.setGravity(Gravity.CENTER);
@@ -325,13 +324,7 @@ public final class Dash1 extends Page {
         hero.add(tLock); hero.add(tUnlock); hero.add(find[0]); hero.add(lights[0]);
         col.addView(grid(4, hero));
 
-        LinearLayout gaugeCard = card(14);
-        TextView gl = label("Battery");
-        gl.setPadding(dp(6), dp(4), 0, 0);
-        gaugeCard.addView(gl);
-        gauge = new Gauge(act);
-        gaugeCard.addView(gauge, full(0));
-        col.addView(gaugeCard, full(14));
+        gauge = new Gauge(act); // kept off-screen; battery is shown once, at the top
 
         col.addView(label("Quick actions"), lp(-1, -2, 22, 10, 4, 0, 0));
         tClimate = new Tile(this, "ic_climate", "Climate", new View.OnClickListener() {
@@ -475,7 +468,7 @@ public final class Dash1 extends Page {
         public void run() {
             if (!shown) return;
             if (!refreshing && !error && snap != null)
-                sub.setText((snap.getAccOn() ? "Car on" : "Parked") + "  ·  updated " + ago(snap.getUpdatedAt()));
+                sub.setText(snap.getAccOn() ? "Car on" : "Parked");
             if (++ticks % 2 == 0 && !refreshing) refresh(true);
             live.postDelayed(this, 15000);
         }
@@ -484,7 +477,7 @@ public final class Dash1 extends Page {
     void refresh(boolean quiet) {
         if (refreshing) return;
         refreshing = true;
-        if (!quiet) sub.setText("Refreshing…");
+        // refreshes quietly; the live dot shows freshness
         CarRepo.INSTANCE.refresh(act, new Function2<CarSnapshot, Exception, Unit>() {
             public Unit invoke(CarSnapshot s, Exception e) {
                 refreshing = false;
@@ -540,7 +533,7 @@ public final class Dash1 extends Page {
         snap = s;
         error = false;
         sub.setTextColor(MUTED);
-        sub.setText((s.getAccOn() ? "Car on" : "Parked") + "  ·  updated " + ago(s.getUpdatedAt()));
+        sub.setText(s.getAccOn() ? "Car on" : "Parked");
         live.color = System.currentTimeMillis() - s.getUpdatedAt() < 120000 ? ACCENT : MUTED;
         live.invalidate();
 
