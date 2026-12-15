@@ -10,6 +10,8 @@ car. It's faster than the web page and adds home-screen widgets, a live dashboar
 
 It talks to the OverDrive app already running on your car, so nothing changes on the car itself.
 
+<sub>This app used to live in the <code>android-app</code> folder of <a href="https://github.com/Mackess1/Coxnificent-Overdrive">Coxnificent-Overdrive</a>, which is the Home Assistant integration. It has its own repo now.</sub>
+
 <p align="center">
   <img src="docs/images/home.jpg" width="260" alt="Home: car photo, range and battery, status chip, lock, unlock, find and lights">
   &nbsp;
@@ -21,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.9.1 (APK)](release/OverdriveMobile-2.9.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.9.2 (APK)](release/OverdriveMobile-2.9.2.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 

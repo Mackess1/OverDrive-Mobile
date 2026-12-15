@@ -48,7 +48,7 @@ import java.security.MessageDigest;
 public final class Up {
     private Up() {}
 
-    static final String LATEST = "https://raw.githubusercontent.com/Mackess1/Coxnificent-Overdrive/main/android-app/release/latest.json";
+    static final String LATEST = "https://raw.githubusercontent.com/Mackess1/Overdrive-Mobile/main/release/latest.json";
     static final String ACTION_STATUS = "com.overdrive.remote.UPDATE_STATUS";
     static final String CHANNEL = "updates";
     static final int JOB_ID = 0x0D0A7E;

@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.9.2 — 14 Dec 2026
+
+**Its own repo, and swiping that responds to a short swipe.**
+
+### Changed
+- Overdrive Mobile now lives in its own repository, **[Mackess1/Overdrive-Mobile](https://github.com/Mackess1/Overdrive-Mobile)**
+  (it used to be the `android-app` folder of Coxnificent-Overdrive). The app now checks this repo for updates.
+  Phones on an older version get this update from the old location, then follow the new repo.
+- **Style preview** and the **Glance** cards: a short swipe (about a fifth of a card) or a quick flick now moves to the
+  next card. Before, a flick could snap back, so you had to drag all the way across.
+
+---
+
 ## 2.9.1 — 14 Dec 2026
 
 **No repeats, and a smoother style preview.**

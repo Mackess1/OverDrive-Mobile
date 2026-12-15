@@ -1,24 +1,24 @@
 {
-  "versionCode": 21,
-  "versionName": "2.9.1",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.9.1.apk",
-  "sha256": "7af1bee074d07653642b62e8bd1286e407eadfbcb621997069ce78d049412a91",
+  "versionCode": 22,
+  "versionName": "2.9.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.9.2.apk",
+  "sha256": "54ed5453c913f41c037706a4c7ddc1bcce84f50b81acf6cdb422af2e5a8ce244",
   "notes": {
     "en": [
-      "Cleaner Home: the Vehicle status card is gone and nothing is shown twice (the top bar shows Parked / Charging)",
-      "Style preview swipes smoothly"
+      "Overdrive Mobile has its own home now: github.com/Mackess1/Overdrive-Mobile",
+      "Style preview and Glance cards: a short swipe or flick moves to the next card"
     ],
     "es": [
-      "Inicio más limpio: se quitó la tarjeta de estado y nada se repite (la barra superior muestra Aparcado / Cargando)",
-      "La vista previa de estilos se desliza con fluidez"
+      "Overdrive Mobile tiene su propio repositorio: github.com/Mackess1/Overdrive-Mobile",
+      "Vista previa de estilos y tarjetas de Vistazo: un deslizamiento corto pasa a la siguiente"
     ],
     "fr": [
-      "Accueil épuré : plus de carte d’état et rien n’apparaît deux fois (la barre du haut indique Garée / En charge)",
-      "L’aperçu des styles défile en douceur"
+      "Overdrive Mobile a son propre dépôt : github.com/Mackess1/Overdrive-Mobile",
+      "Aperçu des styles et cartes Aperçu : un court glissement passe à la suivante"
     ],
     "ar": [
-      "رئيسية أنظف: أزيلت بطاقة الحالة ولا يتكرر أي شيء (الشريط العلوي يعرض مركونة / يشحن)",
-      "معاينة الأنماط تنزلق بسلاسة"
+      "أصبح لـ Overdrive Mobile مستودعه الخاص: github.com/Mackess1/Overdrive-Mobile",
+      "معاينة الأنماط وبطاقات لمحة: سحبة قصيرة تنتقل إلى البطاقة التالية"
     ]
   }
 }

@@ -377,7 +377,7 @@ public final class FindCarPage extends Page {
                     File f = new File(dir, k + ".png");
                     if (!f.exists() || System.currentTimeMillis() - f.lastModified() > 30L * 24 * 3600 * 1000) {
                         HttpURLConnection con = (HttpURLConnection) new URL("https://tile.openstreetmap.org/" + z + "/" + xx + "/" + y + ".png").openConnection();
-                        con.setRequestProperty("User-Agent", "OverdriveMobile/2.7 (+https://github.com/Mackess1/Coxnificent-Overdrive)");
+                        con.setRequestProperty("User-Agent", "OverdriveMobile/2.9 (+https://github.com/Mackess1/Overdrive-Mobile)");
                         con.setConnectTimeout(8000); con.setReadTimeout(10000);
                         if (con.getResponseCode() == 200) {
                             InputStream in = con.getInputStream();

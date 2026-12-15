@@ -61,14 +61,19 @@ public final class StylePreviewPage extends Page {
         col.setPadding(0, dp(4), 0, dp(110));
 
         pager = new HorizontalScrollView(act) {
+            @Override public boolean onInterceptTouchEvent(MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN) down(e);
+                return super.onInterceptTouchEvent(e);
+            }
             @Override public boolean onTouchEvent(MotionEvent e) {
-                if (e.getActionMasked() == MotionEvent.ACTION_DOWN && glide != null) glide.cancel();
-                boolean r = super.onTouchEvent(e);
                 int a = e.getActionMasked();
-                if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) settle(0);
+                if (a == MotionEvent.ACTION_DOWN) down(e);
+                flung = false;
+                boolean r = super.onTouchEvent(e);
+                if ((a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) && !flung) settle(0);
                 return r;
             }
-            @Override public void fling(int vx) { settle(vx); }
+            @Override public void fling(int vx) { flung = true; settle(vx); }
         };
         pager.setHorizontalScrollBarEnabled(false);
         pager.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -147,12 +152,21 @@ public final class StylePreviewPage extends Page {
         return sv;
     }
 
-    boolean flinging;
+    boolean flung;
+    int downIndex;
+
+    void down(MotionEvent e) {
+        if (glide != null) glide.cancel();
+        downIndex = Math.round(pager.getScrollX() / (float) (pageW() + gap()));
+    }
 
     void settle(int vx) {
         int pw = pageW() + gap();
-        float pos = pager.getScrollX() / (float) pw;
-        int to = Math.abs(vx) > 500 ? (vx > 0 ? (int) Math.floor(pos) + 1 : (int) Math.ceil(pos) - 1) : Math.round(pos);
+        float moved = (pager.getScrollX() - downIndex * pw) / (float) pw;
+        int to = downIndex;
+        if (vx > 300 || (vx == 0 && moved > 0.18f)) to = downIndex + 1;
+        else if (vx < -300 || (vx == 0 && moved < -0.18f)) to = downIndex - 1;
+        else if (vx != 0) to = Math.round(pager.getScrollX() / (float) pw);
         to = Math.max(0, Math.min(Sty.NAMES.length - 1, to));
         final int target = to * pw;
         // eased glide to the card, instead of HorizontalScrollView's fixed snap

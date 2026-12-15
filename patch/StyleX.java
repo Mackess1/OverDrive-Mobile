@@ -910,19 +910,31 @@ final class StyleX {
         h.alertBox = h.vbox();
         col.addView(h.alertBox, h.lp(-1, -2, 0, 0, 0, 0, 0));
         pager = new HorizontalScrollView(act) {
+            boolean flung;
+            int from;
+            @Override public boolean onInterceptTouchEvent(MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN) from = Math.round(getScrollX() / (float) (pageW() + dp(12)));
+                return super.onInterceptTouchEvent(e);
+            }
             @Override public boolean onTouchEvent(MotionEvent e) {
-                boolean r = super.onTouchEvent(e);
                 int a = e.getActionMasked();
-                if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) snap();
+                if (a == MotionEvent.ACTION_DOWN) from = Math.round(getScrollX() / (float) (pageW() + dp(12)));
+                flung = false;
+                boolean r = super.onTouchEvent(e);
+                if ((a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) && !flung) {
+                    int pw = pageW() + dp(12);
+                    float moved = (getScrollX() - from * pw) / (float) pw;
+                    go(moved > 0.18f ? from + 1 : moved < -0.18f ? from - 1 : from);
+                }
                 return r;
             }
             @Override public void fling(int vx) {
-                int pw = pageW() + dp(12);
-                int cur = Math.round(getScrollX() / (float) pw);
-                int to = vx > 600 ? cur + 1 : vx < -600 ? cur - 1 : cur;
-                if (Math.abs(vx) > 600) to = Math.round((getScrollX() + (vx > 0 ? pw * 0.5f : -pw * 0.5f)) / pw);
+                flung = true;
+                go(vx > 300 ? from + 1 : vx < -300 ? from - 1 : from);
+            }
+            void go(int to) {
                 to = Math.max(0, Math.min(3, to));
-                smoothScrollTo(to * pw, 0);
+                smoothScrollTo(to * (pageW() + dp(12)), 0);
                 dotsAt(to);
             }
         };
