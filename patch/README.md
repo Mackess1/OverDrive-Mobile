@@ -22,3 +22,13 @@ process.
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
 - [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check and automatic install
+
+## 3D Home artwork
+
+The Home patch uses VehicleStage to host a local WebView in each existing car slot. Keep the original ImageView for custom photos, unsupported model IDs, preview thumbnails and fallback. Widgets are unchanged. No remote URLs, device identifiers, coordinates or control commands are passed to the renderer.
+
+When rebuilding 2.x, copy the entire patch/assets/garage directory to the decoded APK's assets/garage before running apktool b. Keep existing assets and use the normal patch Java compilation step including VehicleStage.java and GarageSettings.java. Verify that the rebuilt APK contains assets/garage/index.html, models and vendor libraries. The 2.11.0 build includes these assets.
+
+The browser needs WebGL 2, ES module import maps, workers and WebAssembly. The renderer loads only the chosen model, uses the saved paint colour, and supports drag to turn. Dashboard snapshots drive the unlocked handle, window openings, climate, sentry, charging and yellow tyre warnings using the existing notification threshold. No independent critical-pressure flag or door/trunk open state is available in the 2.10.0 CarSnapshot interface. Do not infer open panels from lock state. The renderer is illustrative and does not replace the app's native status text.
+
+Before release, verify on a real device that the image switches after first render, that vertical scrolling and tab swipes still work, and that changing the car or setting a custom photo restores the correct artwork. Check all Home layouts and resume from background. Review garage/MODELS.md before distribution. Some models carry noncommercial share-alike terms and others have no explicit redistribution license listed in the catalog.

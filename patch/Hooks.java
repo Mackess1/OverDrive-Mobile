@@ -667,6 +667,7 @@ public final class Hooks {
         photoRow.addView(btns, bl);
         android.widget.LinearLayout.LayoutParams prl = new android.widget.LinearLayout.LayoutParams(-1, -2);
         prl.topMargin = (int) (16 * d);
+        GarageSettings.add(box);
         box.addView(photoRow, prl);
         android.widget.TextView how = new android.widget.TextView(act);
         how.setText("How to get a clean picture: take a photo of your car from the front corner, upload it to ChatGPT and ask it to “remove the background and give me a transparent PNG”. Save the PNG to your phone, then tap Choose car picture.");

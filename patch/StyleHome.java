@@ -116,8 +116,9 @@ public final class StyleHome extends Page {
         if (d == null || carImage.getWidth() == 0) return;
         RectF r = new RectF(0, 0, Math.max(1, d.getIntrinsicWidth()), Math.max(1, d.getIntrinsicHeight()));
         carImage.getImageMatrix().mapRect(r);
-        float cx = carImage.getLeft() + carImage.getPaddingLeft() + r.centerX();
-        float top = carImage.getTop() + carImage.getPaddingTop() + r.top + carImage.getTranslationY();
+        View slot = carImage.getParent() instanceof VehicleStage ? (View)carImage.getParent() : carImage;
+        float cx = slot.getLeft() + carImage.getPaddingLeft() + r.centerX();
+        float top = slot.getTop() + carImage.getPaddingTop() + r.top + carImage.getTranslationY();
         for (int i = 0; i < anchors.size(); i++) {
             View v = anchors.get(i);
             if (v.getWidth() == 0) continue;
@@ -362,7 +363,7 @@ public final class StyleHome extends Page {
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, dp(180), Gravity.TOP);
         cl.topMargin = dp(16);
-        stage.addView(carImage, cl);
+        stage.addView(preview ? carImage : new VehicleStage(carImage), cl);
         col.addView(stage, lp(-1, dp(244), 4, 0, 0, 0, 0));
 
         col.addView(addressRow(false), lp(-1, -2, 0, 0, 0, 0, 0));
@@ -435,7 +436,7 @@ public final class StyleHome extends Page {
         stage.addView(shadow, sl);
         carImage = new ImageView(act);
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        stage.addView(carImage, new FrameLayout.LayoutParams(-1, dp(188), Gravity.TOP));
+        stage.addView(preview ? carImage : new VehicleStage(carImage), new FrameLayout.LayoutParams(-1, dp(188), Gravity.TOP));
         col.addView(stage, lp(-1, dp(206), 6, 0, 0, 0, 0));
 
         col.addView(addressRow(true), lp(-1, -2, 2, 0, 0, 0, 0));
@@ -657,7 +658,7 @@ public final class StyleHome extends Page {
         col.addView(top, lp(-1, -2, 8, 0, 0, 0, 0));
         carImage = new ImageView(act);
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        col.addView(carImage, lp(-1, dp(190), 6, 0, 0, 0, 0));
+        col.addView(preview ? carImage : new VehicleStage(carImage), lp(-1, dp(190), 6, 0, 0, 0, 0));
         sideRow = hbox();
         sideRow.setGravity(Gravity.CENTER);
         col.addView(sideRow, lp(-1, -2, 4, 0, 0, 0, 0));
@@ -807,7 +808,7 @@ public final class StyleHome extends Page {
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, dp(170), Gravity.TOP);
         cl.topMargin = dp(10);
-        stage.addView(carImage, cl);
+        stage.addView(preview ? carImage : new VehicleStage(carImage), cl);
         pctOnCar = text("", 26, Th.ACCENT, true);
         pctOnCar.setGravity(Gravity.CENTER);
         pctOnCar.setPadding(dp(16), dp(7), dp(16), dp(7));
@@ -933,7 +934,7 @@ public final class StyleHome extends Page {
         stage.addView(ring, rl);
         carImage = new ImageView(act);
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        stage.addView(carImage, new FrameLayout.LayoutParams(-1, dp(190), Gravity.TOP));
+        stage.addView(preview ? carImage : new VehicleStage(carImage), new FrameLayout.LayoutParams(-1, dp(190), Gravity.TOP));
         reflection = new ImageView(act);
         reflection.setScaleType(ImageView.ScaleType.FIT_CENTER);
         reflection.setScaleY(-1f);
@@ -1088,6 +1089,7 @@ public final class StyleHome extends Page {
         Bitmap art = null;
         try { art = VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
         if (art != null) carImage.setImageBitmap(art); else carImage.setImageResource(icon("ic_car"));
+        VehicleStage.bind(carImage, s, reflection);
         carImage.post(new Runnable() { public void run() { placeAnchors(); } });
         Double socD = s.getSoc();
         int soc = socD == null ? -1 : (int) Math.round(socD);

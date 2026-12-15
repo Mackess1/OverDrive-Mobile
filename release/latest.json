@@ -1,24 +1,24 @@
 {
-  "versionCode": 23,
-  "versionName": "2.10.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.10.0.apk",
-  "sha256": "6b9ad30f1fe95e8c21f0c7df27eba3ff8e345be6a8ecea77f3f6b0d691aee07d",
+  "versionCode": 24,
+  "versionName": "2.11.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.0.apk",
+  "sha256": "778b3f2eb3a3ea8a15b707436166b4fcab365802bc7b8e2f2f0fa64acf35d9b6",
   "notes": {
     "en": [
-      "Every widget can now be customised: colour, background opacity and your own buttons",
-      "New: Settings → Widgets lists the widgets on your home screen, tap one to customise it"
+      "Drag your car to rotate it on Home. 14 BYD models are included.",
+      "Choose one of eight paint colours or switch back to your photo in More → App settings → Your car."
     ],
     "es": [
-      "Ahora todos los widgets se pueden personalizar: color, opacidad del fondo y tus propios botones",
-      "Nuevo: Ajustes → Widgets muestra tus widgets; toca uno para personalizarlo"
+      "Arrastra tu coche para girarlo en Inicio. Incluye 14 modelos BYD.",
+      "Elige entre ocho colores o vuelve a tu foto en Más → Ajustes de la app → Tu coche."
     ],
     "fr": [
-      "Tous les widgets sont personnalisables : couleur, opacité du fond et vos propres boutons",
-      "Nouveau : Réglages → Widgets liste vos widgets ; touchez-en un pour le personnaliser"
+      "Faites glisser la voiture pour la faire pivoter sur l’accueil. 14 modèles BYD sont inclus.",
+      "Choisissez parmi huit couleurs ou revenez à votre photo dans Plus → Paramètres de l’application → Votre voiture."
     ],
     "ar": [
-      "يمكن الآن تخصيص كل الأدوات: اللون وشفافية الخلفية وأزرارك الخاصة",
-      "جديد: الإعدادات ← الأدوات تعرض أدواتك؛ انقر على واحدة لتخصيصها"
+      "اسحب السيارة لتدويرها على الشاشة الرئيسية. يتوفر 14 طرازًا من BYD.",
+      "اختر من بين ثمانية ألوان أو ارجع إلى صورتك من المزيد ← إعدادات التطبيق ← سيارتك."
     ]
   }
 }

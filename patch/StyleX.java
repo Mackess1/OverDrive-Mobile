@@ -84,10 +84,10 @@ final class StyleX {
 
     String name() { try { return VehicleProfile.INSTANCE.name(act); } catch (Throwable t) { return ts("My car"); } }
 
-    ImageView car(int heightDp) {
+    View car(int heightDp) {
         h.carImage = new ImageView(act);
         h.carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        return h.carImage;
+        return h.preview ? h.carImage : new VehicleStage(h.carImage);
     }
 
     ImageView ic(String name, int color) {
@@ -364,7 +364,7 @@ final class StyleX {
         t3.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         t3.setGravity(Gravity.CENTER);
         col.addView(t3, h.lp(-1, -2, 2, 0, 0, 0, 0));
-        ImageView cv = car(150);
+        View cv = car(150);
         cv.setAlpha(0.92f);
         col.addView(cv, h.lp(-1, dp(150), 22, 0, 16, 16, 0));
         col.addView(h.addressRow(true), h.lp(-1, -2, 6, 0, 0, 0, 0));
@@ -648,7 +648,7 @@ final class StyleX {
         tt.setGravity(Gravity.CENTER);
         bar0.addView(tt, h.lp(0, -2, 0, 0, 0, 26, 1f));
         term.addView(bar0);
-        ImageView cv = car(110);
+        View cv = car(110);
         ColorMatrix gray = new ColorMatrix();
         gray.setSaturation(0);
         int ac = Th.ACCENT;
@@ -661,7 +661,7 @@ final class StyleX {
         ColorMatrix boost = new ColorMatrix();
         boost.setScale(1.5f, 1.5f, 1.5f, 1f);
         gray.postConcat(boost);
-        cv.setColorFilter(new ColorMatrixColorFilter(gray));
+        h.carImage.setColorFilter(new ColorMatrixColorFilter(gray));
         term.addView(cv, h.lp(-1, dp(110), 12, 0, 20, 20, 0));
         t1 = mono("", 13, 0xFFD8E2E4);
         t1.setLineSpacing(dp(3), 1f);

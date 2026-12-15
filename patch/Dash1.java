@@ -304,7 +304,7 @@ public final class Dash1 extends Page {
         stage.addView(glow, new FrameLayout.LayoutParams(-1, -1));
         carImage = new ImageView(act);
         carImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        stage.addView(carImage, new FrameLayout.LayoutParams(-1, -1));
+        stage.addView(new VehicleStage(carImage), new FrameLayout.LayoutParams(-1, -1));
         col.addView(stage, lp(-1, dp(220), 10, 0, 0, 0, 0));
 
         chargeText = text("", 13, MUTED, false);
@@ -556,6 +556,7 @@ public final class Dash1 extends Page {
         Bitmap art = null;
         try { art = VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
         if (art != null) carImage.setImageBitmap(art); else carImage.setImageResource(icon("ic_car"));
+        VehicleStage.bind(carImage, s, null);
 
         Double soc = s.getSoc();
         Integer range = s.getRangeKm();
