@@ -5,6 +5,11 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.2 — 14 Dec 2026
+
+- Restored the original Atto 3 Evo perspective and viewing angle while keeping the larger Home preview.
+- Added [Coxnificent Black](docs/your-car.md#coxnificent-black) as a separate Atto 3 Evo paint option. Plain Black remains available.
+
 ## 2.11.1 — 14 Dec 2026
 
 - Enlarged the car and aligned the tyre shadows with the Hero ring.

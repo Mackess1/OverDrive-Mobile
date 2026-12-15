@@ -1,24 +1,20 @@
 {
-  "versionCode": 25,
-  "versionName": "2.11.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.1.apk",
-  "sha256": "3e5a60321a8b23349d3a00497ecc9a7fe17c76326f3b3b2d032e44042e3c2321",
+  "versionCode": 26,
+  "versionName": "2.11.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.2.apk",
+  "sha256": "14d853a50b549d0d77a33ba1239c3b04a86a2d999666d594aad9b79714f55d16",
   "notes": {
     "en": [
-      "Larger 3D car with the tyres resting on the Home ring.",
-      "Fixed yellow low-pressure rings for all four wheels. Doors, windows and the trunk now follow reported opening states when available."
+      "Restored the Atto 3 Evo’s original 3D perspective. Choose Coxnificent Black under Your car for wolf, bonnet and tailgate decals."
     ],
     "es": [
-      "El coche 3D es más grande y las ruedas descansan sobre el aro de Inicio.",
-      "Corregimos los aros amarillos de baja presión en las cuatro ruedas. Las puertas, ventanillas y el maletero reflejan la apertura cuando el coche la indica."
+      "Vuelve la perspectiva 3D original del Atto 3 Evo. Elige Coxnificent Black en Tu coche para añadir los diseños del lobo, el capó y el portón trasero."
     ],
     "fr": [
-      "La voiture 3D est plus grande et ses roues reposent sur l’anneau de l’accueil.",
-      "Correction des anneaux jaunes de sous-gonflage sur les quatre roues. Les portes, les vitres et le coffre suivent les données d’ouverture disponibles."
+      "Retour à la perspective 3D originale de l’Atto 3 Evo. Sélectionnez Coxnificent Black dans Votre voiture pour ajouter les motifs sur les côtés, le capot et le hayon."
     ],
     "ar": [
-      "أصبحت السيارة ثلاثية الأبعاد أكبر وتستقر عجلاتها على حلقة الشاشة الرئيسية.",
-      "أصلحنا حلقات انخفاض الضغط الصفراء للعجلات الأربع. تظهر حالة فتح الأبواب والنوافذ والصندوق عندما توفرها السيارة."
+      "استعدنا زاوية العرض الأصلية لسيارة Atto 3 Evo ثلاثية الأبعاد. اختر Coxnificent Black ضمن سيارتك لإضافة رسومات على الجانبين وغطاء المحرك والباب الخلفي."
     ]
   }
 }

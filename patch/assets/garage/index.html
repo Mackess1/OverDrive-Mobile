@@ -248,7 +248,8 @@ R.toneMapping = THREE.ACESFilmicToneMapping;
 R.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const homeStyle=Number(new URLSearchParams(location.search).get("style"))
-const cam = new THREE.OrthographicCamera(-3,3,2,-2,.1,60);
+const isEvo=current.id==="atto3-evo"
+const cam = isEvo ? new THREE.PerspectiveCamera(32,1,.1,60) : new THREE.OrthographicCamera(-3,3,2,-2,.1,60);
 scene.add(new THREE.HemisphereLight(0xdffcff, 0x6b727c, 1.85));
 const fill=new THREE.DirectionalLight(0xfff8ed,1.15);fill.position.set(3,3,5);scene.add(fill);
 const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 6, -3); scene.add(key);
@@ -383,6 +384,11 @@ function rig(){
        }
        return part(indices,joints[0],accent)
      }
+     if(isEvo && id===5 && n.name==='14'){
+       const hatch=bodyMat(n.material,true)
+       bodyMats.push(hatch)
+       return part(indices,joints[4],hatch)
+     }
      if(id<6)return part(indices,id?joints[id-1]:car,n.material)
      for(let section=0;section<3;section++){
        const i=id-6+section*2,down={value:0}
@@ -466,10 +472,107 @@ function lining(){
 
 
 
-function bodyMat(m) {
+// One atlas for the Evo. Coordinates are in the closed panel's frame,
+// so a door or the tailgate carries its own section of the vinyl.
+const vinylOn={value:false}, vinylMap={value:null}
+function makeVinyl(){
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=1024
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle='black';ctx.fillRect(0,0,1024,1024)
+ const fill=(d,color='white')=>{ctx.fillStyle=color;ctx.fill(new Path2D(d))}
+ const stroke=(d,w)=>{ctx.lineWidth=w;ctx.strokeStyle='white';ctx.stroke(new Path2D(d))}
+ ctx.save();ctx.scale(2,2)
+ // Forward-facing wolf, both rear quarters
+ stroke('M35 128 L25 112 Q5 114 3 82 Q0 65 17 68 L44 66 Q57 40 93 19 L98 10 L102 17 L120 6 L122 15 L143 10 L147 2 L153 12 L190 20 L174 23 L210 40 L194 38 L236 80 M35 128 L35 110 L42 117 L48 111 L56 147 L49 162 L43 154 L44 173 L31 164 Q34 188 45 199 L75 179 L70 178 Q95 155 117 180',2.6)
+ fill('M10 91 Q26 95 34 76 L48 73 L58 81 Q58 69 69 69 L91 66 Q74 57 109 50 L84 49 L115 39 L108 47 L127 39 Q118 64 145 53 Q132 65 161 61 L141 72 Q130 87 115 77 L125 89 L102 98 L101 89 L97 104 L93 96 L82 100 Q78 92 70 97 L62 103 L51 99 L40 102 L31 98 Q15 112 10 91')
+ fill('M30 91 Q40 75 54 90 Q43 85 30 91 M55 68 L90 53 L76 66Z','black')
+ fill('M60 75 Q67 65 81 65 L74 73Z','red')
+ fill('M49 64 Q66 24 110 20 L102 28 L116 22 Q115 35 87 37 L95 29 L75 39 L81 32Z M123 34 Q129 20 148 22 L146 26 Q133 25 123 34 M136 53 Q161 36 157 17 L165 30 L183 28 L177 34 Q205 45 222 67 L199 55 Q221 76 232 93 L204 80 L217 106 L188 86 L199 111 L172 78 Q159 65 174 65 L152 57 L161 43Z')
+ fill('M114 101 Q141 67 173 79 L197 113 L181 110 Q162 80 132 96 L143 91Z M99 127 Q101 92 129 94 L152 99 L132 103 L143 107 Q125 116 119 139 L141 120 L133 135 L164 110 L177 114 Q142 131 117 169 L105 157 L99 158 L103 163 L80 153 L84 161 Q66 164 45 190 L41 182 L62 164 L59 162 Q91 139 91 106 L99 100Z M128 148 Q93 137 105 109 Q104 132 128 148','white')
+ fill('M103 108 Q99 135 127 141 Q100 129 103 108','black')
+ fill('M28 104 L32 119 L34 103 L39 111 L42 103 L48 108 L51 102 L58 130 L58 103 L64 136 L65 102 L70 129 L73 101 L79 116 L81 102 L87 101 Q88 130 66 145 L73 132 L60 152 L56 134 L54 161 L65 154 L51 170 L44 163 L45 176 L38 171 L44 182 L67 161 L65 157 Q98 134 89 100 L80 99 L78 109 L73 98 L68 118 L64 97 L62 119 L57 98 L55 114 L51 99 L40 99Z')
+ ctx.restore()
+ // Bonnet
+ ctx.save();ctx.translate(512,0);ctx.scale(2,2)
+ fill('M12 37 L113 91 Q69 95 50 64Z M141 91 L244 33 L219 62 Q207 94 141 91 M6 121 L35 161 L25 136 L52 165 L45 139 L73 168 L70 138 L92 170 L97 141 L112 176 L126 141 L137 177 L155 140 L160 169 L181 137 L180 166 L207 136 L200 162 L228 132 L220 148 L249 108 L212 178 L214 164 L187 189 L192 163 L169 191 L169 166 L152 196 L151 173 L134 203 L125 170 L110 202 L100 170 L87 194 L79 166 L64 190 L60 162 L40 182 L40 165 L29 171Z')
+ for(let i=0;i<3;i++){
+   ctx.save();ctx.translate(i*58,i===1?0:12)
+   fill('M113 5 L104 45 L106 43 L77 106 L79 99 L59 150 L58 146 L17 226 L39 156 L37 158 L64 96 L65 101 L84 48 L86 53Z')
+   ctx.restore()
+ }
+ ctx.restore()
+ // Hand-lettered COXNIFICENT
+ ctx.save();ctx.translate(14,560);ctx.scale(2,2.6)
+ const letters={
+ C:'M42 33 L32 1 L31 6 Q-17 44 35 91 L30 77 L41 44 L25 63 Q8 45 26 19Z',
+ O:'M1 35 L20 13 L24 17 Q57 34 17 73 L18 69 Q0 63 3 33Z M15 39 Q12 50 19 59 Q35 39 22 26Z',
+ X:'M0 12 L18 20 L26 34 L55 0 L34 44 L48 83 L24 53 L-9 86 L16 43Z',
+ N:'M1 76 L9 16 L11 22 L17 12 L29 46 L34 20 L45 6 L35 79 L30 65 L30 72 L16 38 L7 67 L7 61Z',
+ I:'M0 78 L8 23 L21 4 L7 73 L6 66Z',
+ F:'M-1 91 L9 24 L5 25 L13 14 L43 13 L52 5 L39 24 L22 25 L18 38 L35 35 L29 43 L32 42 L16 48 L5 82 L5 72Z',
+ E:'M-3 74 L5 51 L0 50 L8 43 L12 23 L7 17 L45 15 L36 24 L40 23 L23 27 L20 38 L39 35 L31 43 L34 43 L17 48 L12 60 L38 55 L31 63 L34 63Z',
+ T:'M-3 20 L23 11 L20 9 L59 0 L48 9 L52 8 L30 18 L27 87 L17 55 L15 23 L-4 26 L2 21Z'}
+ for(const l of 'COXNIFICENT'){
+   fill(letters[l]);ctx.translate(({I:21,X:47,F:37,T:54})[l]||44,0)
+ }
+ ctx.restore()
+ const tex=new THREE.CanvasTexture(canvas)
+ tex.anisotropy=4
+ return tex
+}
+
+function vinylShader(sh,tailgate){
+ if(tailgate)sh.defines.EVO_TAILGATE=1
+ Object.assign(sh.uniforms,{vinylOn,vinylMap})
+ sh.vertexShader='varying vec3 vinylP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvinylP=position;')
+ sh.fragmentShader='varying vec3 vinylP; uniform bool vinylOn; uniform sampler2D vinylMap;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+ if(vinylOn){
+   vec3 q=vinylP;
+   float ax=abs(q.x);
+   vec2 uv=vec2(-1.);
+   vec2 origin=vec2(0.);
+   vec3 ink=vec3(0.);
+   if(ax>.72 && q.z>.35){
+     uv=vec2((q.z-.43)/1.30,(.385-q.y)/.79);
+   }
+   #ifdef EVO_TAILGATE
+   else if(q.z>2.02){
+     uv=vec2(.475+q.x/.90,(.175-q.y)/.211);
+     origin=vec2(0.,.547);
+   }
+   #endif
+   else if(q.y>.10 && q.z< -1.){
+     uv=vec2(.5-q.x/1.06,(-q.z-1.13)/1.08);
+     origin=vec2(.5,0.);
+   }
+   if(all(greaterThan(uv,vec2(0.))) && all(lessThan(uv,vec2(1.)))){
+     vec2 tc=origin+uv*(q.z>2.02?vec2(1.,.24):vec2(.5));
+     ink=texture2D(vinylMap,vec2(tc.x,1.-tc.y)).rgb;
+   }
+   if(q.z< -1.75 && ax>.52 && q.y>-.15 && q.y<.24){
+     float h=(q.y+.15)/.39;
+     float d=ax+.17*h+.32*(q.z+2.)-.81;
+     float line=min(abs(d),abs(abs(d)-.052));
+     float w=.016*min(1.,min(h*3.,(1.-h)*4.));
+     ink+=vec3(1.-smoothstep(w,w+.004,line));
+   }
+   vec3 white=vec3(.78,.86,.97)+outgoingLight*.24;
+   outgoingLight=mix(outgoingLight,white,min(1.,ink.g));
+   outgoingLight=mix(outgoingLight,vec3(1.45,.008,.018),max(0.,ink.r-ink.g));
+ }
+ #include <opaque_fragment>`)
+}
+
+
+
+
+function bodyMat(m,tailgate=false) {
   m = m.clone();
+  if(tailgate)m.customProgramCacheKey=()=>"evoHatch";
   m.onBeforeCompile = sh => {
     localPos(sh);
+    if(isEvo)vinylShader(sh,tailgate);
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       float p = 0.55 + 0.45 * sin(uT * 5.0);
 
@@ -539,6 +642,8 @@ const tyreRings=WIN.map(([name,i])=>{
 })
 
 window.updateVehicle=data=>{
+ vinylOn.value=isEvo && data.decals===true
+ if(vinylOn.value&&!vinylMap.value)vinylMap.value=makeVinyl()
  if(Number.isInteger(data.paint))for(const material of bodyMats)material.color.setHex(data.paint)
  S.locked=data.lock!==2
  S.win=data.windows
@@ -551,7 +656,7 @@ window.updateVehicle=data=>{
  const side = (data.tyres[0] || data.tyres[2] || S.door[0] || S.door[2] ? 1 : 0) | (data.tyres[1] || data.tyres[3] || S.door[1] || S.door[3] ? 2 : 0) || (S.trunk ? 4 : ((S.win[0]||S.win[2]?1:0)|(S.win[1]||S.win[3]?2:0)))
  if(side!==lastAlertSide && !dragging && (side===1 || side===2 || side===4)){
    yawV=0
-   yaw=side===4?.72:(side===2?-1:1)*(Math.PI-1.12)
+   yaw=side===4?.72:(side===2?-1:1)*(Math.PI-startAngle)
  }
  lastAlertSide=side
  tyreRings.forEach((ring,i)=>{
@@ -562,7 +667,8 @@ window.updateVehicle=data=>{
  resize()
 }
 let lastAlertSide=0
-let yaw = Math.PI - 1.12, yawV = 0, dragging = false, lastX = 0, idle = 0;
+const startAngle=isEvo?1.02:1.12
+let yaw = Math.PI - startAngle, yawV = 0, dragging = false, lastX = 0, idle = 0;
 stage.addEventListener('pointerdown', e => { yawV=0; dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
 stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yaw += dx * 0.01; yawV = dx * 0.01; idle = 0; });
 stage.addEventListener('pointerup', () => dragging = false);
@@ -580,6 +686,19 @@ function resize() {
   const height=Math.max((S.trunk?6.56:S.door.some(Boolean)?5.45:4.78)/aspect, maxHeight*Math.cos(angle)+(S.trunk?1.42:.93))
   const floor=hero?.734:sport?.755:homeStyle===4?.686:.72
   const contact=Math.max((maxHeight*Math.cos(angle)+.43)/height,Math.min(floor,1-.54/height))
+  if(isEvo){
+    // Keep the original perspective and place the tyre plane on the dashboard ring.
+    const distance=6.1, target=-.08
+    cam.position.set(0,distance*.24,distance)
+    cam.lookAt(0,target,0)
+    cam.aspect=aspect
+    cam.zoom=2*cam.position.distanceTo(new THREE.Vector3(0,target,0))*Math.tan(cam.fov*Math.PI/360)/(height*1.075)
+    cam.clearViewOffset()
+    cam.updateMatrixWorld()
+    const ground=new THREE.Vector3(0,groundY,0).project(cam)
+    cam.setViewOffset(w,h,0,h*((1-ground.y)/2-contact+.075),w,h)
+    wake();return
+  }
   cam.top=height*contact;cam.bottom=cam.top-height
   cam.left=-height*aspect/2;cam.right=-cam.left
   cam.position.set(0,groundY+10*Math.sin(angle),10*Math.cos(angle))

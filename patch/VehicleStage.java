@@ -28,7 +28,7 @@ final class VehicleStage extends FrameLayout {
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener listener =
         new android.content.SharedPreferences.OnSharedPreferenceChangeListener() {
             public void onSharedPreferenceChanged(android.content.SharedPreferences p, String key) {
-                if (last != null && ("home3d".equals(key) || "paintIndex".equals(key))) bind(photo, last, reflection);
+                if (last != null && ("home3d".equals(key) || "paintIndex".equals(key) || "evoDecals".equals(key))) bind(photo, last, reflection);
             }
         };
 
@@ -44,10 +44,7 @@ final class VehicleStage extends FrameLayout {
         stage.reflection = mirror;
         stage.last = snapshot;
         try {
-            Prefs prefs = new Prefs(image.getContext());
-            String id = prefs.getVehicleModel();
-            if (id == null || id.isEmpty()) id = prefs.getVehicleName();
-            String key = id == null ? "" : id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "").replaceFirst("^byd", "");
+            String key = modelKey(image.getContext());
             String selected = "";
             for (String item : "atto2 atto3 atto3-evo destroyer dolphin han m6 seagull seal seal-u seal-u-dmi seal6-gt sealion7 tang".split(" ")) {
                 if (item.replace("-", "").equals(key)) selected = item;
@@ -63,9 +60,18 @@ final class VehicleStage extends FrameLayout {
         } catch (Exception ignored) { stage.release(); }
     }
 
+    static String modelKey(Context context) {
+        Prefs prefs = new Prefs(context);
+        String id = prefs.getVehicleModel();
+        if (id == null || id.isEmpty()) id = prefs.getVehicleName();
+        return id == null ? "" : id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "").replaceFirst("^byd", "");
+    }
+
     private static String encode(Context c, CarSnapshot s) throws Exception {
         JSONObject out = new JSONObject();
-        out.put("paint", GarageSettings.COLORS[GarageSettings.selection(c)]);
+        int paint = GarageSettings.selection(c);
+        out.put("paint", GarageSettings.COLORS[paint]);
+        out.put("decals", paint == GarageSettings.EVO_BLACK);
         out.put("lock", s.getLockOverall()).put("ac", s.getAcOn())
            .put("charging", s.getCharging()).put("sentry", s.getSentryEnabled());
         PanelState.encode(s, out);

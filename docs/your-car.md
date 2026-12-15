@@ -22,6 +22,14 @@ The app uses your connected model ID. If it cannot match that ID or your Android
 
 ![Eight paint options rendered on an Atto 3 Evo](images/home-paints.png)
 
+### Coxnificent Black
+
+On the **Atto 3 Evo**, turn on **3D car on Home** and tap **Coxnificent Black** below the eight standard colours. Rotate the car to see the wolf on both sides, the bonnet and headlight graphics, and the tailgate lettering. Tap the plain black swatch to remove the graphics.
+
+<p align="center"><img src="images/evo-home.png" width="45%" alt="Evo with wolf and bonnet decals"> <img src="images/evo-rear.png" width="45%" alt="Coxnificent lettering on the tailgate"></p>
+
+*3D viewer previews with a simulated Home background.*
+
 ### Dashboard indicators
 
 An unlocked car shows a red light at the front left handle. A yellow tyre ring marks a low reading using your configured warning threshold. The display also responds to reported window positions, climate, charging and sentry status. Check the native status readings for details. A missing ring does not confirm a normal reading.
