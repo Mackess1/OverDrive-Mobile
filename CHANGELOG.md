@@ -5,6 +5,30 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.7.0 — 14 Dec 2026
+
+**Home styles, Find my car, five new widgets, and your own car name and picture.**
+
+<p align="center"><img src="docs/images/styles.png" width="760" alt="The six Home styles"></p>
+
+### Added
+- **Home styles** (separate from themes): **Classic**, **Hero**, **Cards**, **Tesla**, **BYD** and **Sport**.
+  Pick one in *Settings → Home style*, the More pop-up or the Theme page. [Guide](docs/styles.md)
+- **Find my car**: map with your car and a P sign, your position and a walking line, parked time, distance, walking
+  time, battery, **Flash & horn** and **Navigate**. [Guide](docs/find-my-car.md)
+- **Five new widgets**: Range card, Range & controls, Quick pills, Big battery and Status card.
+  [Guide](docs/widgets.md#more-widgets-270)
+- **Your car**: give the car a **nickname** and use **your own picture** (with steps to make a transparent PNG with
+  ChatGPT). Both show everywhere, widgets included. [Guide](docs/your-car.md)
+- Alerts on Home (Cards, BYD, Hero, Sport): open windows, unlocked while parked, sentry recording, low battery and
+  low tyre pressure.
+
+### Changed
+- The More pop-up now has **Find my car** and **Home style** (Battery health is under *All features*).
+- Classic's *Location* tile opens Find my car.
+
+---
+
 ## 2.6.0 — 14 Dec 2026
 
 **Charging and tyre-pressure notifications.**

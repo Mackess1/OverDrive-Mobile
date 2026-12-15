@@ -95,6 +95,11 @@ public final class ThemePage extends Page {
         scroll.addView(col, new ViewGroup.LayoutParams(-1, -2));
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
 
+        // shortcut to the Home style picker (layouts live beside the colours)
+        LinearLayout sty = Hooks.navRow(act, new Sty.Prev(act, Sty.get(act)), Tr.ts("Home style") + ": " + Tr.ts(Sty.NAMES[Sty.get(act)]),
+            Tr.ts("Change the layout of Home"));
+        sty.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { push(new StylePage(act)); } });
+        col.addView(sty, new LinearLayout.LayoutParams(-1, -2));
         addChip(Tr.ts("Custom"), 0);
         View customHead = header(Tr.ts("Custom"), "");
         col.addView(customHead);

@@ -20,9 +20,13 @@ import java.io.InputStream;
  */
 public final class PickActivity extends Activity {
     public static Runnable onPicked;
+    /** "car": the picture becomes the car image (kept as PNG so a transparent background stays). */
+    public static final String EXTRA_MODE = "mode";
+    boolean car;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        car = "car".equals(getIntent().getStringExtra(EXTRA_MODE));
         if (b != null) return;
         Intent i;
         if (Build.VERSION.SDK_INT >= 33) i = new Intent(MediaStore.ACTION_PICK_IMAGES).setType("image/*");
@@ -40,7 +44,10 @@ public final class PickActivity extends Activity {
         if (uri == null) { finish(); return; }
         new Thread(new Runnable() { public void run() {
             boolean ok = false;
-            try { save(uri); Bg.loadImage(PickActivity.this); ok = true; } catch (Throwable ignored) {}
+            try {
+                if (car) saveCar(uri); else { save(uri); Bg.loadImage(PickActivity.this); }
+                ok = true;
+            } catch (Throwable ignored) {}
             final boolean fok = ok;
             runOnUiThread(new Runnable() { public void run() {
                 if (!fok) Toast.makeText(PickActivity.this, Tr.ts("Couldn't use that photo"), Toast.LENGTH_SHORT).show();
@@ -48,6 +55,30 @@ public final class PickActivity extends Activity {
                 finish();
             } });
         } }).start();
+    }
+
+    void saveCar(Uri uri) throws Exception {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        InputStream in = getContentResolver().openInputStream(uri);
+        BitmapFactory.decodeStream(in, null, o);
+        in.close();
+        int s = 1;
+        while (Math.max(o.outWidth, o.outHeight) / (s * 2) >= 1400) s *= 2;
+        BitmapFactory.Options o2 = new BitmapFactory.Options();
+        o2.inSampleSize = s;
+        o2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        in = getContentResolver().openInputStream(uri);
+        Bitmap b = BitmapFactory.decodeStream(in, null, o2);
+        in.close();
+        if (b == null) throw new Exception("decode");
+        b = Car.trim(b);
+        float scale = Math.min(1f, 1400f / Math.max(b.getWidth(), b.getHeight()));
+        if (scale < 1f) b = Bitmap.createScaledBitmap(b, Math.round(b.getWidth() * scale), Math.round(b.getHeight() * scale), true);
+        FileOutputStream out = new FileOutputStream(Car.imageFile(this));
+        b.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+        Car.cached = null;
     }
 
     void save(Uri uri) throws Exception {

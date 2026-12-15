@@ -777,3 +777,68 @@ range	de autonomía	d’autonomie	مدى
 Full in about	Completa en unos	Pleine dans environ	تمتلئ خلال حوالي
 Low tyre pressure	Presión baja de neumático	Pneu sous-gonflé	ضغط إطار منخفض
 Tyre losing pressure	Neumático perdiendo presión	Pneu qui perd de la pression	إطار يفقد الضغط
+
+# ---- 2.7.0: styles, Find my car, widgets, your car
+PARKED	APARCADO	GARÉE	متوقفة
+CHARGING	CARGANDO	EN CHARGE	يشحن
+CAR ON	COCHE ENCENDIDO	VOITURE ALLUMÉE	السيارة تعمل
+Remaining range	Autonomía restante	Autonomie restante	المدى المتبقي
+Quick control	Control rápido	Commandes rapides	تحكم سريع
+A/C	A/A	Clim	المكيّف
+Range	Autonomía	Autonomie	المدى
+Fan	Ventilador	Ventilation	المروحة
+The front-left window is open	La ventana delantera izquierda está abierta	La vitre avant gauche est ouverte	النافذة الأمامية اليسرى مفتوحة
+The front-right window is open	La ventana delantera derecha está abierta	La vitre avant droite est ouverte	النافذة الأمامية اليمنى مفتوحة
+The rear-left window is open	La ventana trasera izquierda está abierta	La vitre arrière gauche est ouverte	النافذة الخلفية اليسرى مفتوحة
+The rear-right window is open	La ventana trasera derecha está abierta	La vitre arrière droite est ouverte	النافذة الخلفية اليمنى مفتوحة
+The car is unlocked	El coche está desbloqueado	La voiture est déverrouillée	السيارة غير مقفلة
+Sentry is recording	El centinela está grabando	La sentinelle enregistre	الحراسة تسجّل
+Battery is low	Batería baja	Batterie faible	البطارية منخفضة
+Tyres	Neumáticos	Pneus	الإطارات
+Heat battery	Calentar batería	Chauffer batterie	تسخين البطارية
+Time remaining	Tiempo restante	Temps restant	الوقت المتبقي
+alerts	avisos	alertes	تنبيهات
+Driving	Conduciendo	En route	قيد القيادة
+Door and window states	Puertas y ventanas	Portes et vitres	حالة الأبواب والنوافذ
+Window open	Ventana abierta	Vitre ouverte	نافذة مفتوحة
+Normal	Normal	Normal	طبيعي
+Seat	Asiento	Siège	المقعد
+Heating on	Calefacción activa	Chauffage actif	التدفئة تعمل
+Ventilation on	Ventilación activa	Ventilation active	التهوية تعمل
+A/C temperature	Temperatura del A/A	Température de la clim	حرارة المكيّف
+Hello	Hola	Bonjour	مرحبًا
+Miles	Millas	Miles	ميل
+Range km	Km de autonomía	Km d’autonomie	كم مدى
+Start	Iniciar	Démarrer	تشغيل
+Stop	Detener	Arrêter	إيقاف
+away	de distancia	de distance	بعيدًا
+walk	a pie	à pied	سيرًا
+battery	batería	batterie	البطارية
+Flash & horn	Luces y bocina	Feux et klaxon	الأضواء والبوق
+Home style	Estilo de inicio	Style de l’accueil	نمط الرئيسية
+Styles change the layout of Home. Themes change the colours: every style works with every theme.	Los estilos cambian el diseño de Inicio. Los temas cambian los colores: cada estilo funciona con cada tema.	Les styles changent la disposition de l’Accueil. Les thèmes changent les couleurs : chaque style fonctionne avec chaque thème.	الأنماط تغيّر تخطيط الرئيسية، والمظاهر تغيّر الألوان: كل نمط يعمل مع كل مظهر.
+Hero	Protagonista	Héros	بارز
+Cards	Tarjetas	Cartes	بطاقات
+Tesla	Tesla	Tesla	تسلا
+BYD	BYD	BYD	BYD
+6 Home layouts: Classic, Hero, Cards, Tesla, BYD and Sport	6 diseños de Inicio: Clásico, Protagonista, Tarjetas, Tesla, BYD y Deportivo	6 dispositions : Classique, Héros, Cartes, Tesla, BYD et Sport	6 تخطيطات للرئيسية: كلاسيكي وبارز وبطاقات وتسلا وBYD ورياضي
+Change the layout of Home	Cambia el diseño de Inicio	Changer la disposition de l’Accueil	غيّر تخطيط الرئيسية
+Nickname	Apodo	Surnom	اللقب
+Shown on Home, in the top bar and on widgets. Leave empty to use the car's own name.	Se muestra en Inicio, en la barra superior y en los widgets. Déjalo vacío para usar el nombre del coche.	Affiché sur l’Accueil, dans la barre du haut et sur les widgets. Laissez vide pour le nom de la voiture.	يظهر في الرئيسية والشريط العلوي والأدوات. اتركه فارغًا لاستخدام اسم السيارة.
+Using the car's own name	Usando el nombre del coche	Nom de la voiture utilisé	يُستخدم اسم السيارة
+Nickname saved	Apodo guardado	Surnom enregistré	تم حفظ اللقب
+Change car picture	Cambiar foto del coche	Changer la photo	تغيير صورة السيارة
+Choose car picture	Elegir foto del coche	Choisir une photo	اختيار صورة السيارة
+Use the built-in picture	Usar la imagen incluida	Utiliser l’image intégrée	استخدام الصورة المضمّنة
+Car picture saved	Foto del coche guardada	Photo enregistrée	تم حفظ صورة السيارة
+Your car	Tu coche	Votre voiture	سيارتك
+NOT SYNCED	SIN SINCRONIZAR	NON SYNCHRONISÉ	غير متزامن
+ALL GOOD	TODO BIEN	TOUT VA BIEN	كل شيء بخير
+CHECK CAR	REVISA EL COCHE	VÉRIFIER	افحص السيارة
+Range and battery up top, the car, and a grid of actions	Autonomía y batería arriba, el coche y una cuadrícula de acciones	Autonomie et batterie en haut, la voiture et une grille d’actions	المدى والبطارية في الأعلى، السيارة، وشبكة إجراءات
+Big status, your car on a glowing ring, battery and round controls	Estado grande, tu coche sobre un anillo luminoso, batería y controles redondos	Grand statut, voiture sur un anneau lumineux, batterie et boutons ronds	حالة كبيرة، سيارتك على حلقة مضيئة، البطارية وأزرار دائرية
+Range first, alerts, quick-control tiles, A/C and seat cards	Autonomía primero, avisos, botones rápidos, tarjetas de A/A y asientos	Autonomie d’abord, alertes, boutons rapides, cartes clim et sièges	المدى أولًا، تنبيهات، أزرار سريعة، بطاقات المكيّف والمقاعد
+Minimal: battery and range, the car, three buttons and a list	Minimalista: batería y autonomía, el coche, tres botones y una lista	Minimal : batterie et autonomie, la voiture, trois boutons et une liste	بسيط: البطارية والمدى، السيارة، ثلاثة أزرار وقائمة
+Big range, the car on a lit disc, four buttons, A/C and states	Gran autonomía, el coche sobre un disco iluminado, cuatro botones, A/A y estados	Grande autonomie, voiture sur un disque lumineux, quatre boutons, clim et états	مدى كبير، السيارة على قرص مضيء، أربعة أزرار، المكيّف والحالات
+Hello, your car with a reflection, stats and a glowing climate button	Saludo, tu coche con reflejo, datos y un botón de clima luminoso	Bonjour, votre voiture avec reflet, chiffres et un bouton clim lumineux	ترحيب، سيارتك مع انعكاس، أرقام وزر تكييف مضيء
+How to get a clean picture: take a photo of your car from the front corner, upload it to ChatGPT and ask it to “remove the background and give me a transparent PNG”. Save the PNG to your phone, then tap Choose car picture.	Cómo conseguir una imagen limpia: haz una foto de tu coche desde la esquina delantera, súbela a ChatGPT y pídele “quita el fondo y dame un PNG transparente”. Guarda el PNG en tu móvil y toca Elegir foto del coche.	Pour une image propre : photographiez votre voiture depuis l’angle avant, envoyez-la à ChatGPT et demandez « retire l’arrière-plan et donne-moi un PNG transparent ». Enregistrez le PNG sur votre téléphone, puis touchez Choisir une photo.	للحصول على صورة نظيفة: صوّر سيارتك من الزاوية الأمامية، ارفعها إلى ChatGPT واطلب «أزل الخلفية وأعطني صورة PNG شفافة». احفظ الصورة على هاتفك ثم اضغط اختيار صورة السيارة.

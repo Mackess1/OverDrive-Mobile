@@ -59,10 +59,11 @@ public final class Pop {
         return new Item[]{
             new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
             new Item("Trips", "ux_route", new Make() { public Page make(MainActivity m) { return new TripsPage(m); } }),
-            new Item("Battery health", "ux_battery", new Make() { public Page make(MainActivity m) { return MorePageKt.BatteryPage(m); } }),
+            new Item("Find my car", "ic_pin", new Make() { public Page make(MainActivity m) { return new FindCarPage(m); } }),
             new Item("Sentry", "ux_shield", new Make() { public Page make(MainActivity m) { return MorePageKt.SentryPage(m); } }),
             new Item("Assistant", "ux_spark", new Make() { public Page make(MainActivity m) { return new AssistantPage(m); } }),
             new Item("Theme", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
+            new Item("Home style", "ux_widgets", new Make() { public Page make(MainActivity m) { return new StylePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
             new Item("All features", "ux_apps", null),
         };

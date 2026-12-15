@@ -1,28 +1,32 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.6.0.apk",
-  "sha256": "f6d019be86195dc7ecd55cf5e8a9c01c8b877490c5ca365f77be89bf88da82c3",
+  "versionCode": 18,
+  "versionName": "2.7.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.7.0.apk",
+  "sha256": "4dceb91150e5122baa78728fd32d6656ab7fdff828a227f6d205e93000c339f3",
   "notes": {
     "en": [
-      "Charging notifications: live progress while charging, then complete or stopped",
-      "Tyre pressure alerts when a tyre is low or losing pressure",
-      "Turn them on or off and set the low-pressure limit in Settings"
+      "Home styles: Classic, Hero, Cards, Tesla, BYD and Sport (Settings → Home style)",
+      "Find my car: map, distance, walking time, Navigate",
+      "5 new widgets: Range card, Range & controls, Quick pills, Big battery, Status card",
+      "Give your car a nickname and your own picture"
     ],
     "es": [
-      "Notificaciones de carga: progreso en directo y aviso al completar o detenerse",
-      "Alertas de presión cuando un neumático está bajo o pierde presión",
-      "Actívalas o desactívalas y ajusta el límite de presión en Ajustes"
+      "Estilos de Inicio: Clásico, Protagonista, Tarjetas, Tesla, BYD y Deportivo (Ajustes → Estilo de inicio)",
+      "Buscar mi coche: mapa, distancia, tiempo a pie y Navegar",
+      "5 widgets nuevos",
+      "Ponle un apodo a tu coche y tu propia foto"
     ],
     "fr": [
-      "Notifications de recharge : progression en direct, puis terminée ou arrêtée",
-      "Alertes de pression quand un pneu est sous-gonflé ou perd de la pression",
-      "Activez-les ou non et réglez le seuil dans Réglages"
+      "Styles d’accueil : Classique, Héros, Cartes, Tesla, BYD et Sport (Réglages → Style de l’accueil)",
+      "Localiser ma voiture : carte, distance, temps à pied, Naviguer",
+      "5 nouveaux widgets",
+      "Donnez un surnom et votre propre photo à votre voiture"
     ],
     "ar": [
-      "إشعارات الشحن: تقدم مباشر أثناء الشحن ثم الاكتمال أو التوقف",
-      "تنبيهات عند انخفاض ضغط إطار أو تناقصه",
-      "فعّلها أو أوقفها واضبط حد الضغط من الإعدادات"
+      "أنماط الرئيسية: كلاسيكي، بارز، بطاقات، تسلا، BYD ورياضي (الإعدادات ← نمط الرئيسية)",
+      "أين سيارتي: خريطة، المسافة، وقت المشي، التنقل",
+      "5 أدوات جديدة",
+      "لقب وصورة خاصة لسيارتك"
     ]
   }
 }

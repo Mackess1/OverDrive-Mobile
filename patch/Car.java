@@ -1,0 +1,64 @@
+package com.overdrive.remote.alive;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
+import java.io.File;
+
+/**
+ * Your own name and picture for the car. VehicleProfile.name() and .image() are patched to
+ * ask here first, so the nickname and picture show everywhere: Home, the top bar, widgets.
+ */
+public final class Car {
+    private Car() {}
+
+    static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_car", Context.MODE_PRIVATE); }
+
+    /** The nickname, or null to use the car's own name. */
+    public static String nickname(Context c) {
+        try {
+            String n = sp(c).getString("nick", "");
+            return n == null || n.trim().isEmpty() ? null : n.trim();
+        } catch (Throwable t) { return null; }
+    }
+
+    public static void setNickname(Context c, String n) { sp(c).edit().putString("nick", n == null ? "" : n.trim()).apply(); }
+
+    public static File imageFile(Context c) { return new File(c.getFilesDir(), "custom_car.png"); }
+
+    static Bitmap cached;
+    static long cachedAt;
+
+    /** The custom car picture, or null to use the built-in one. */
+    public static Bitmap image(Context c) {
+        try {
+            File f = imageFile(c);
+            if (!f.exists()) { cached = null; return null; }
+            if (cached != null && cachedAt == f.lastModified()) return cached;
+            cached = BitmapFactory.decodeFile(f.getAbsolutePath());
+            cachedAt = f.lastModified();
+            return cached;
+        } catch (Throwable t) { return null; }
+    }
+
+    public static void clearImage(Context c) {
+        try { imageFile(c).delete(); } catch (Throwable ignored) {}
+        cached = null;
+    }
+
+    /** Crops away fully transparent edges so every picture sits the same way in the layouts. */
+    static Bitmap trim(Bitmap b) {
+        if (!b.hasAlpha()) return b;
+        int w = b.getWidth(), h = b.getHeight();
+        int[] px = new int[w * h];
+        b.getPixels(px, 0, w, 0, 0, w, h);
+        int l = w, t = h, r = -1, bt = -1;
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+            if ((px[y * w + x] >>> 24) > 12) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > bt) bt = y; }
+        }
+        if (r < l || bt < t) return b;
+        return Bitmap.createBitmap(b, l, t, r - l + 1, bt - t + 1);
+    }
+}

@@ -50,7 +50,7 @@ public final class Notif {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
-            if (!charging(c) && !tyres(c)) { js.cancel(JOB_ID); return; }
+            if (!charging(c) && !tyres(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
             if (js.getPendingJob(JOB_ID) != null) return;
             js.schedule(new JobInfo.Builder(JOB_ID, new ComponentName(c, NotifJob.class))
                 .setPeriodic(QUARTER)
@@ -65,9 +65,21 @@ public final class Notif {
         if (c == null || s == null) return;
         try {
             Tr.init(c);
+            parked(c, s);
+            Wid.updateAll(c, s);
             if (charging(c)) checkCharging(c, s);
             if (tyres(c)) checkTyres(c, s);
         } catch (Throwable ignored) {}
+    }
+
+    /** Remembers when the car was switched off, for "Parked · 2 h 14 min". */
+    static void parked(Context c, CarSnapshot s) {
+        SharedPreferences p = sp(c);
+        boolean on = s.getAccOn();
+        boolean wasOn = p.getBoolean("accOn", true);
+        if (!on && (wasOn || p.getLong("parkedAt", 0) == 0) && p.contains("accOn")) p.edit().putLong("parkedAt", System.currentTimeMillis()).apply();
+        if (on) p.edit().putLong("parkedAt", 0).apply();
+        p.edit().putBoolean("accOn", on).apply();
     }
 
     // ------------------------------------------------------------ charging

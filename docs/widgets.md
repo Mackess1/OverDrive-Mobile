@@ -15,6 +15,21 @@ Overdrive Mobile has three widgets, so you can see your car and control it witho
 
 All three can be resized: long-press the widget and drag its edges.
 
+## More widgets (2.7.0)
+
+<p align="center"><img src="images/widgets-2.png" width="760" alt="Range card, Range & controls, Big battery, Status card and Quick pills widgets"></p>
+
+| Widget | Size | Shows | Buttons |
+|---|---|---|---|
+| **Range card** | 2×2 | Name, big range, last update, battery bar and %, your car | Tap to open the app |
+| **Range & controls** | 4×2 | The same, plus *Full in about…* while charging | Lock, Unlock, Climate, Find (horn) |
+| **Quick pills** | 4×2 | Name, battery and range, your car on a dark card | Climate, Lock, Unlock |
+| **Big battery** | 2×2 | Name and time, your car, a big battery % (green, amber while charging, red when low) and range | Tap to open the app |
+| **Status card** | 2×2 | **ALL GOOD**, **CHARGING** or **CHECK CAR** (an alert such as an open window), your car, the time and the lock state | Tap to open the app |
+
+They use your car's nickname and picture ([Your car](your-car.md)), update whenever the app has fresh data and in the
+background every 15 minutes. Unlock and trunk ask first, like the other widgets.
+
 ## Adding a widget
 
 1. Long-press an empty spot on your home screen and tap **Widgets**.
@@ -90,5 +105,5 @@ battery usage to **Unrestricted**. Otherwise background updates may stop. See
 
 ## Car picture
 
-The control strip and control grid show your car. The app picks the model your OverDrive is set to and uses its
+The widgets show your car; you can use your own picture, see [Your car](your-car.md). The app picks the model your OverDrive is set to and uses its
 artwork; the BYD Atto 3 Evo has a built-in photo.

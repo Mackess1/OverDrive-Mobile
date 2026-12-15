@@ -59,8 +59,11 @@ public final class Hooks {
             v.postDelayed(new Runnable() { public void run() {
                 try {
                     m.push(new com.overdrive.remote.pages.AppSettingsPage(m));
-                    m.push(new ThemePage(m, y));
-                    if (what == REOPEN_CUSTOM) m.push(new CustomThemePage(m));
+                    if (what == REOPEN_STYLES) m.push(new StylePage(m, y));
+                    else {
+                        m.push(new ThemePage(m, y));
+                        if (what == REOPEN_CUSTOM) m.push(new CustomThemePage(m));
+                    }
                 } catch (Throwable ignored) {}
             } }, 60);
         }
@@ -146,7 +149,7 @@ public final class Hooks {
     // ------------------------------------------------------------------ top-bar status
 
     /** After a theme change the screen restarts; these bring you back to where you were. */
-    public static final int REOPEN_THEMES = 1, REOPEN_CUSTOM = 2;
+    public static final int REOPEN_THEMES = 1, REOPEN_CUSTOM = 2, REOPEN_STYLES = 3;
     public static int reopen, reopenScroll;
 
     static android.widget.TextView statusText;
@@ -217,7 +220,9 @@ public final class Hooks {
     /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
     public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
         final android.content.Context c = page.getHost();
+        carSection(page);
         themeRow(page);
+        styleRow(page);
         android.widget.LinearLayout box = new android.widget.LinearLayout(c);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         final android.widget.TextView b = new android.widget.TextView(c);
@@ -453,6 +458,170 @@ public final class Hooks {
         nl.topMargin = (int) dp(box, 8);
         box.addView(note, nl);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
+    }
+
+    /** Settings section: Home style, with a preview; tap to open the Style page. */
+    static void styleRow(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        android.widget.LinearLayout row = navRow(act, new Sty.Prev(act, Sty.get(act)), Tr.ts(Sty.NAMES[Sty.get(act)]),
+            Tr.ts("6 Home layouts: Classic, Hero, Cards, Tesla, BYD and Sport"));
+        row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { page.push(new StylePage(act)); } });
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", row, 0, 4, null);
+    }
+
+    static android.widget.LinearLayout navRow(android.app.Activity act, View preview, String title, String sub) {
+        android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        View ref = preview;
+        int pad = (int) (8 * act.getResources().getDisplayMetrics().density);
+        row.setPadding(pad, pad, (int) (14 * act.getResources().getDisplayMetrics().density), pad);
+        android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
+        rb.setCornerRadius(18 * act.getResources().getDisplayMetrics().density);
+        rb.setColor(Th.veil(0x0A));
+        rb.setStroke((int) act.getResources().getDisplayMetrics().density, Th.veil(0x1A));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
+        float d = act.getResources().getDisplayMetrics().density;
+        row.addView(preview, new android.widget.LinearLayout.LayoutParams((int) (64 * d), (int) (100 * d)));
+        android.widget.LinearLayout info = new android.widget.LinearLayout(act);
+        info.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.widget.TextView name = new android.widget.TextView(act);
+        name.setText(title);
+        name.setTextSize(16f);
+        name.setTextColor(Th.TEXT);
+        name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        info.addView(name);
+        android.widget.TextView s2 = new android.widget.TextView(act);
+        s2.setText(sub);
+        s2.setTextSize(12.5f);
+        s2.setTextColor(Th.MUTED2);
+        info.addView(s2);
+        android.widget.LinearLayout.LayoutParams il = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+        il.setMarginStart((int) (14 * d));
+        row.addView(info, il);
+        android.widget.TextView chev = new android.widget.TextView(act);
+        chev.setText("›");
+        chev.setTextSize(24f);
+        chev.setTextColor(Th.MUTED2);
+        if (Tr.rtl()) chev.setScaleX(-1f);
+        row.addView(chev);
+        return row;
+    }
+
+    /** Settings section: your car's nickname and picture, with how to make a clean PNG. */
+    static void carSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        final float d = act.getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.widget.TextView nl = new android.widget.TextView(act);
+        nl.setText("Nickname");
+        nl.setTextSize(13f);
+        nl.setTextColor(Th.MUTED2);
+        box.addView(nl);
+        final android.widget.EditText nick = new android.widget.EditText(act);
+        nick.setSingleLine(true);
+        String cur = Car.nickname(act);
+        nick.setText(cur == null ? "" : cur);
+        String real = "";
+        try { real = new com.overdrive.remote.Prefs(act).getVehicleName(); } catch (Throwable ignored) {}
+        nick.setHint(real == null || real.isEmpty() ? "My car" : real);
+        nick.setTextColor(Th.TEXT);
+        nick.setHintTextColor(Th.MUTED);
+        nick.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Th.ACCENT));
+        nick.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        final Runnable saveNick = new Runnable() { public void run() {
+            String v = nick.getText().toString().trim();
+            String old = Car.nickname(act);
+            if ((old == null ? "" : old).equals(v)) return;
+            Car.setNickname(act, v);
+            Tr.makeText(act, v.isEmpty() ? Tr.ts("Using the car's own name") : Tr.ts("Nickname saved"), android.widget.Toast.LENGTH_SHORT).show();
+            try { com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act); } catch (Throwable ignored) {}
+            Wid.updateAll(act, com.overdrive.remote.CarRepo.INSTANCE.cached(act));
+        } };
+        nick.setOnEditorActionListener(new android.widget.TextView.OnEditorActionListener() {
+            public boolean onEditorAction(android.widget.TextView v, int a, android.view.KeyEvent e) { saveNick.run(); v.clearFocus(); return false; }
+        });
+        nick.setOnFocusChangeListener(new View.OnFocusChangeListener() { public void onFocusChange(View v, boolean f) { if (!f) saveNick.run(); } });
+        box.addView(nick, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        android.widget.TextView nh = new android.widget.TextView(act);
+        nh.setText("Shown on Home, in the top bar and on widgets. Leave empty to use the car's own name.");
+        nh.setTextSize(12f);
+        nh.setTextColor(Th.MUTED);
+        box.addView(nh);
+
+        android.widget.LinearLayout photoRow = new android.widget.LinearLayout(act);
+        photoRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        final android.widget.ImageView pv = new android.widget.ImageView(act);
+        pv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        android.graphics.Bitmap bm = null;
+        try { bm = com.overdrive.remote.VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
+        if (bm != null) pv.setImageBitmap(bm);
+        android.graphics.drawable.GradientDrawable pb = new android.graphics.drawable.GradientDrawable();
+        pb.setCornerRadius(14 * d);
+        pb.setColor(Th.veil(0x0C));
+        pv.setBackground(pb);
+        pv.setPadding((int) (6 * d), (int) (6 * d), (int) (6 * d), (int) (6 * d));
+        photoRow.addView(pv, new android.widget.LinearLayout.LayoutParams((int) (120 * d), (int) (72 * d)));
+        android.widget.LinearLayout btns = new android.widget.LinearLayout(act);
+        btns.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.widget.TextView pick = smallPill(act, Car.imageFile(act).exists() ? "Change car picture" : "Choose car picture", true);
+        pick.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            PickActivity.onPicked = new Runnable() { public void run() {
+                android.graphics.Bitmap b = Car.image(act);
+                if (b != null) pv.setImageBitmap(b);
+                Tr.makeText(act, Tr.ts("Car picture saved"), android.widget.Toast.LENGTH_SHORT).show();
+                try { com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act); } catch (Throwable ignored) {}
+                Wid.updateAll(act, com.overdrive.remote.CarRepo.INSTANCE.cached(act));
+            } };
+            act.startActivity(new android.content.Intent(act, PickActivity.class).putExtra(PickActivity.EXTRA_MODE, "car"));
+        } });
+        btns.addView(pick, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        if (Car.imageFile(act).exists()) {
+            android.widget.TextView reset = smallPill(act, "Use the built-in picture", false);
+            reset.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                Car.clearImage(act);
+                android.graphics.Bitmap b = null;
+                try { b = com.overdrive.remote.VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
+                if (b != null) pv.setImageBitmap(b); else pv.setImageDrawable(null);
+                try { com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act); } catch (Throwable ignored) {}
+                Wid.updateAll(act, com.overdrive.remote.CarRepo.INSTANCE.cached(act));
+            } });
+            android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = (int) (8 * d);
+            btns.addView(reset, rl);
+        }
+        android.widget.LinearLayout.LayoutParams bl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+        bl.setMarginStart((int) (12 * d));
+        photoRow.addView(btns, bl);
+        android.widget.LinearLayout.LayoutParams prl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        prl.topMargin = (int) (16 * d);
+        box.addView(photoRow, prl);
+        android.widget.TextView how = new android.widget.TextView(act);
+        how.setText("How to get a clean picture: take a photo of your car from the front corner, upload it to ChatGPT and ask it to “remove the background and give me a transparent PNG”. Save the PNG to your phone, then tap Choose car picture.");
+        how.setTextSize(12f);
+        how.setTextColor(Th.MUTED);
+        how.setLineSpacing(0f, 1.15f);
+        android.widget.LinearLayout.LayoutParams hl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        hl.topMargin = (int) (10 * d);
+        box.addView(how, hl);
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Your car", box, 0, 4, null);
+    }
+
+    static android.widget.TextView smallPill(android.app.Activity act, String s, boolean filled) {
+        float d = act.getResources().getDisplayMetrics().density;
+        android.widget.TextView t = new android.widget.TextView(act);
+        t.setText(s);
+        t.setTextSize(13.5f);
+        t.setGravity(android.view.Gravity.CENTER);
+        t.setTextColor(filled ? Th.ON_ACCENT : Th.ACCENT);
+        t.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        t.setPadding((int) (12 * d), (int) (10 * d), (int) (12 * d), (int) (10 * d));
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setCornerRadius(100 * d);
+        g.setColor(filled ? Th.ACCENT : 0);
+        if (!filled) g.setStroke((int) d, (Th.ACCENT & 0x00FFFFFF) | 0x88000000);
+        t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), g, null));
+        return t;
     }
 
     /** Settings section: the current theme with a preview; tap to open the Theme page. */

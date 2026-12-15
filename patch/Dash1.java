@@ -381,8 +381,8 @@ public final class Dash1 extends Page {
                         return last; } }); } });
             }
         });
-        Tile tMap = new Tile(this, "ic_car", "Location", new View.OnClickListener() {
-            public void onClick(View v) { openMap(); }
+        Tile tMap = new Tile(this, "ic_pin", "Find my car", new View.OnClickListener() {
+            public void onClick(View v) { push(new FindCarPage(act)); }
         });
         Tile tCharge = new Tile(this, "ic_bolt", "Charging", new View.OnClickListener() {
             public void onClick(View v) { push(new ChargingPage(act)); }

@@ -1,0 +1,191 @@
+package com.overdrive.remote.alive;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+
+import com.overdrive.remote.MainActivity;
+import com.overdrive.remote.VehicleProfile;
+import com.overdrive.remote.ux.Page;
+
+/**
+ * Home styles: the layout of the Home tab, separate from the colour theme.
+ * 0 Classic (the 1.2.1-style dashboard), 1 Hero (big status, car on a glowing ring),
+ * 2 Cards (range up top, quick-control tiles, A/C and seat cards).
+ */
+public final class Sty {
+    private Sty() {}
+
+    public static final int CLASSIC = 0, HERO = 1, CARDS = 2, TESLA = 3, BYD = 4, SPORT = 5;
+    public static final String[] NAMES = {"Classic", "Hero", "Cards", "Tesla", "BYD", "Sport"};
+    public static final String[] DESCS = {
+        "Range and battery up top, the car, and a grid of actions",
+        "Big status, your car on a glowing ring, battery and round controls",
+        "Range first, alerts, quick-control tiles, A/C and seat cards",
+        "Minimal: battery and range, the car, three buttons and a list",
+        "Big range, the car on a lit disc, four buttons, A/C and states",
+        "Hello, your car with a reflection, stats and a glowing climate button",
+    };
+
+    static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_style", Context.MODE_PRIVATE); }
+
+    public static int get(Context c) {
+        int s = sp(c).getInt("style", CLASSIC);
+        return s < 0 || s > 5 ? CLASSIC : s;
+    }
+
+    public static void set(Context c, int s) { sp(c).edit().putInt("style", s).apply(); }
+
+    /** The Home tab's page, in the chosen style (patched into MainActivity.rootFor). */
+    public static Page home(MainActivity m) {
+        try {
+            int s = get(m);
+            if (s >= HERO && s <= SPORT) return new StyleHome(m, s);
+        } catch (Throwable ignored) {}
+        return new Dash1(m);
+    }
+
+    /** A small schematic of a style, drawn in the current theme's colours with the car picture. */
+    public static final class Prev extends View {
+        final int style;
+        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final RectF r = new RectF();
+        final Path clip = new Path();
+        Bitmap car;
+
+        public Prev(Context c, int style) {
+            super(c);
+            this.style = style;
+            try { car = VehicleProfile.INSTANCE.image(c); } catch (Throwable ignored) {}
+        }
+
+        void rr(Canvas c, float l, float t, float rgt, float b, float rad, int color) {
+            p.setStyle(Paint.Style.FILL); p.setShader(null); p.setColor(color);
+            r.set(l, t, rgt, b); c.drawRoundRect(r, rad, rad, p);
+        }
+
+        void carAt(Canvas c, float cx, float cy, float w) {
+            if (car == null) { rr(c, cx - w / 2, cy - w * 0.22f, cx + w / 2, cy + w * 0.2f, w * 0.1f, Th.veil(0x40)); return; }
+            float h = w * car.getHeight() / car.getWidth();
+            r.set(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
+            p.setShader(null); p.setAlpha(255);
+            c.drawBitmap(car, null, r, p);
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight(), d = getResources().getDisplayMetrics().density;
+            if (w <= 0 || h <= 0) return;
+            clip.reset(); clip.addRoundRect(new RectF(0, 0, w, h), 14 * d, 14 * d, Path.Direction.CW);
+            c.save(); c.clipPath(clip);
+            try { Bg.paintTheme(c, w, h, Th.current, d * 0.5f, 0, true, true); } catch (Throwable e) { c.drawColor(Th.BG); }
+            float pad = 10 * d;
+            int text = Th.TEXT, muted = Th.veil(0x66), acc = Th.ACCENT, card = Th.light() ? 0xF2FFFFFF : Th.veil(0x16);
+            if (style == HERO) {
+                rr(c, pad, pad, w * 0.62f, pad + 11 * d, 3 * d, text);
+                rr(c, pad, pad + 16 * d, w * 0.42f, pad + 23 * d, 4 * d, muted);
+                float cy = h * 0.36f;
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.6f * d); p.setColor(acc);
+                r.set(w * 0.12f, cy + 10 * d, w * 0.88f, cy + 24 * d); c.drawOval(r, p);
+                carAt(c, w / 2, cy + 4 * d, w * 0.72f);
+                p.setStyle(Paint.Style.FILL); p.setColor((Th.BG & 0x00FFFFFF) | 0xCC000000); c.drawCircle(w / 2, cy, 7 * d, p);
+                p.setColor(acc); c.drawCircle(w / 2, cy, 3 * d, p);
+                float by = h * 0.56f;
+                rr(c, pad, by, w - pad, by + h * 0.17f, 8 * d, card);
+                rr(c, pad + 7 * d, by + 7 * d, pad + 30 * d, by + 15 * d, 2 * d, text);
+                rr(c, w - pad - 34 * d, by + 7 * d, w - pad - 7 * d, by + 15 * d, 2 * d, text);
+                rr(c, pad + 7 * d, by + h * 0.17f - 12 * d, w - pad - 7 * d, by + h * 0.17f - 7 * d, 3 * d, Th.veil(0x22));
+                rr(c, pad + 7 * d, by + h * 0.17f - 12 * d, pad + 7 * d + (w - 2 * pad - 14 * d) * 0.72f, by + h * 0.17f - 7 * d, 3 * d, acc);
+                float cyy = h * 0.82f;
+                for (int i = 0; i < 5; i++) {
+                    float x = pad + 8 * d + i * (w - 2 * pad - 16 * d) / 4f;
+                    p.setColor(i == 0 ? ((acc & 0x00FFFFFF) | 0x44000000) : Th.veil(0x18)); c.drawCircle(x, cyy, 8 * d, p);
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(d); p.setColor(i == 0 ? acc : Th.veil(0x40)); c.drawCircle(x, cyy, 8 * d, p);
+                    p.setStyle(Paint.Style.FILL);
+                }
+            } else if (style == CARDS) {
+                rr(c, pad, pad, pad + 34 * d, pad + 15 * d, 3 * d, text);
+                rr(c, pad + 38 * d, pad + 8 * d, pad + 52 * d, pad + 15 * d, 2 * d, muted);
+                rr(c, pad, pad + 20 * d, pad + 30 * d, pad + 24 * d, 2 * d, Th.veil(0x22));
+                rr(c, pad, pad + 20 * d, pad + 22 * d, pad + 24 * d, 2 * d, acc);
+                carAt(c, w / 2, h * 0.33f, w * 0.66f);
+                rr(c, pad, h * 0.47f, w - pad, h * 0.53f, 5 * d, card);
+                float qy = h * 0.57f;
+                rr(c, pad, qy, w - pad, qy + h * 0.16f, 8 * d, card);
+                for (int i = 0; i < 4; i++) {
+                    float x0 = pad + 6 * d + i * (w - 2 * pad - 12 * d) / 4f;
+                    rr(c, x0 + 2 * d, qy + 6 * d, x0 + (w - 2 * pad - 12 * d) / 4f - 2 * d, qy + h * 0.16f - 6 * d, 4 * d, i == 0 ? ((acc & 0x00FFFFFF) | 0x33000000) : Th.veil(0x12));
+                }
+                float cy2 = h * 0.76f;
+                rr(c, pad, cy2, w / 2 - 3 * d, h - pad, 8 * d, card);
+                rr(c, w / 2 + 3 * d, cy2, w - pad, h - pad, 8 * d, card);
+                rr(c, w / 2 - 22 * d, cy2 + 6 * d, w / 2 - 9 * d, cy2 + 13 * d, 4 * d, acc);
+                rr(c, pad + 6 * d, cy2 + 18 * d, pad + 30 * d, cy2 + 27 * d, 2 * d, text);
+            } else if (style == TESLA) {
+                rr(c, w * 0.3f, pad + 2 * d, w * 0.4f, pad + 9 * d, 2 * d, 0xFF3DDC84);
+                rr(c, w * 0.44f, pad, w * 0.7f, pad + 11 * d, 3 * d, text);
+                rr(c, w * 0.4f, pad + 15 * d, w * 0.6f, pad + 19 * d, 2 * d, muted);
+                carAt(c, w / 2, h * 0.3f, w * 0.7f);
+                for (int i = 0; i < 3; i++) {
+                    float x = w / 2 + (i - 1) * 22 * d;
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(d); p.setColor(Th.veil(0x66)); c.drawCircle(x, h * 0.46f, 7 * d, p);
+                    p.setStyle(Paint.Style.FILL);
+                }
+                for (int i = 0; i < 5; i++) {
+                    float y = h * 0.56f + i * h * 0.085f;
+                    rr(c, pad + 2 * d, y, pad + 8 * d, y + 6 * d, 2 * d, muted);
+                    rr(c, pad + 14 * d, y, pad + 14 * d + (w * 0.34f) * (i % 2 == 0 ? 1f : 0.7f), y + 6 * d, 2 * d, text);
+                    rr(c, pad, y + h * 0.06f, w - pad, y + h * 0.06f + Math.max(1, 0.6f * d), 0, Th.veil(0x22));
+                }
+            } else if (style == BYD) {
+                rr(c, pad, pad, pad + 40 * d, pad + 22 * d, 3 * d, text);
+                rr(c, pad + 44 * d, pad + 14 * d, pad + 56 * d, pad + 20 * d, 2 * d, muted);
+                p.setShader(new android.graphics.RadialGradient(w / 2, h * 0.4f, w * 0.45f, (Th.BLUE & 0x00FFFFFF) | 0x55000000, 0, android.graphics.Shader.TileMode.CLAMP));
+                c.save(); c.scale(1f, 0.4f, w / 2, h * 0.4f); c.drawCircle(w / 2, h * 0.4f, w * 0.45f, p); c.restore(); p.setShader(null);
+                carAt(c, w / 2, h * 0.32f, w * 0.66f);
+                rr(c, w * 0.42f, h * 0.31f, w * 0.58f, h * 0.35f, 2 * d, acc);
+                for (int i = 0; i < 4; i++) {
+                    float x = pad + 12 * d + i * (w - 2 * pad - 24 * d) / 3f;
+                    p.setColor(Th.veil(0x22)); c.drawCircle(x, h * 0.56f, 7 * d, p);
+                }
+                rr(c, pad, h * 0.65f, w - pad, h * 0.75f, 6 * d, card);
+                rr(c, w - pad - 16 * d, h * 0.665f, w - pad - 5 * d, h * 0.735f, 3 * d, acc);
+                rr(c, pad, h * 0.79f, w - pad, h - pad, 6 * d, card);
+            } else if (style == SPORT) {
+                rr(c, pad, pad, w * 0.68f, pad + 11 * d, 3 * d, text);
+                rr(c, pad, pad + 15 * d, w * 0.4f, pad + 19 * d, 2 * d, muted);
+                p.setShader(new android.graphics.RadialGradient(w / 2, h * 0.38f, w * 0.42f, (acc & 0x00FFFFFF) | 0x44000000, 0, android.graphics.Shader.TileMode.CLAMP));
+                c.drawCircle(w / 2, h * 0.38f, w * 0.42f, p); p.setShader(null);
+                carAt(c, w / 2, h * 0.34f, w * 0.78f);
+                p.setAlpha(50); if (car != null) { c.save(); c.scale(1, -1, w / 2, h * 0.45f); carAt(c, w / 2, h * 0.34f, w * 0.78f); c.restore(); } p.setAlpha(255);
+                for (int i = 0; i < 3; i++) rr(c, pad + 8 * d + i * (w - 2 * pad) / 3f, h * 0.62f, pad + 26 * d + i * (w - 2 * pad) / 3f, h * 0.66f, 2 * d, text);
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * d); p.setColor(acc); p.setShadowLayer(6 * d, 0, 0, acc);
+                c.drawCircle(w / 2, h * 0.83f, 15 * d, p); p.clearShadowLayer(); p.setStyle(Paint.Style.FILL);
+            } else {
+                rr(c, w * 0.2f, pad + 2 * d, w * 0.44f, pad + 14 * d, 3 * d, text);
+                rr(c, w * 0.56f, pad + 2 * d, w * 0.8f, pad + 14 * d, 3 * d, text);
+                rr(c, w * 0.3f, pad + 19 * d, w * 0.7f, pad + 23 * d, 2 * d, muted);
+                p.setShader(new android.graphics.RadialGradient(w / 2, h * 0.36f, w * 0.4f, (acc & 0x00FFFFFF) | 0x55000000, 0, android.graphics.Shader.TileMode.CLAMP));
+                c.drawCircle(w / 2, h * 0.36f, w * 0.4f, p); p.setShader(null);
+                carAt(c, w / 2, h * 0.33f, w * 0.66f);
+                float ty = h * 0.5f;
+                for (int i = 0; i < 4; i++) {
+                    float x0 = pad + i * (w - 2 * pad) / 4f;
+                    rr(c, x0 + 2 * d, ty, x0 + (w - 2 * pad) / 4f - 2 * d, ty + h * 0.12f, 6 * d, i == 0 ? ((acc & 0x00FFFFFF) | 0x33000000) : Th.veil(0x14));
+                }
+                for (int row = 0; row < 3; row++) for (int i = 0; i < 3; i++) {
+                    float x0 = pad + i * (w - 2 * pad) / 3f, y0 = h * 0.66f + row * h * 0.105f;
+                    rr(c, x0 + 2 * d, y0, x0 + (w - 2 * pad) / 3f - 2 * d, y0 + h * 0.09f, 6 * d, Th.veil(0x12));
+                }
+            }
+            c.restore();
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(d); p.setColor(Th.STROKE);
+            r.set(0.5f * d, 0.5f * d, w - 0.5f * d, h - 0.5f * d); c.drawRoundRect(r, 14 * d, 14 * d, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+    }
+}
