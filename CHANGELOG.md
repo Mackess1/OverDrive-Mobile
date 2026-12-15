@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.6.0 — 14 Dec 2026
+
+**Charging and tyre-pressure notifications.**
+
+### Added
+- **Live charging notification**: battery %, progress bar, power, % added, time charging and an estimate of when
+  it will be full; then **Charging complete** or **Charging stopped** when it ends. [Guide](docs/notifications.md)
+- **Tyre pressure alerts**: when a tyre is below your limit, or is losing pressure quickly.
+- **Settings → Car notifications**: turn each on or off and set the low-pressure limit.
+- Background checks every 15 minutes (every 5 while charging).
+
+---
+
 ## 2.5.0 — 14 Dec 2026
 
 **Redesigned pop-ups.**

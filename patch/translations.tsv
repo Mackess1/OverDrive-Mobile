@@ -763,3 +763,17 @@ Assistant	Asistente	Assistant	المساعد
   ·  low	  ·  baja	  ·  basse	  ·  منخفضة
   ·  medium	  ·  media	  ·  moyenne	  ·  متوسطة
   ·  high	  ·  alta	  ·  élevée	  ·  عالية
+# ---- 2.6.0: charging and tyre notifications
+Car notifications	Notificaciones del coche	Notifications de la voiture	إشعارات السيارة
+Live progress while charging, and when it stops	Progreso en directo durante la carga y aviso al terminar	Progression en direct pendant la recharge, et à l’arrêt	التقدم المباشر أثناء الشحن وعند توقفه
+Tyre pressure	Presión de neumáticos	Pression des pneus	ضغط الإطارات
+When a tyre is low or losing pressure	Cuando un neumático está bajo o pierde presión	Quand un pneu est sous-gonflé ou perd de la pression	عندما يكون ضغط إطار منخفضًا أو يتناقص
+Low-pressure limit	Límite de presión baja	Seuil de pression basse	حد الضغط المنخفض
+Your car's recommended pressure is on the sticker inside the driver's door. Tyre sensors usually report only after a short drive. The app checks every 15 minutes, or every 5 while charging.	La presión recomendada está en la etiqueta del marco de la puerta del conductor. Los sensores suelen informar solo tras un breve trayecto. La app comprueba cada 15 minutos, o cada 5 durante la carga.	La pression recommandée figure sur l’étiquette de la porte conducteur. Les capteurs ne transmettent souvent qu’après un court trajet. L’app vérifie toutes les 15 minutes, ou toutes les 5 pendant la recharge.	الضغط الموصى به مكتوب على الملصق داخل باب السائق. عادةً لا ترسل الحساسات القراءة إلا بعد قيادة قصيرة. يتحقق التطبيق كل 15 دقيقة، أو كل 5 دقائق أثناء الشحن.
+Charging started	Carga iniciada	Recharge démarrée	بدأ الشحن
+Charging stopped	Carga detenida	Recharge arrêtée	توقف الشحن
+Charging complete	Carga completa	Recharge terminée	اكتمل الشحن
+range	de autonomía	d’autonomie	مدى
+Full in about	Completa en unos	Pleine dans environ	تمتلئ خلال حوالي
+Low tyre pressure	Presión baja de neumático	Pneu sous-gonflé	ضغط إطار منخفض
+Tyre losing pressure	Neumático perdiendo presión	Pneu qui perd de la pression	إطار يفقد الضغط

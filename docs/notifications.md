@@ -1,0 +1,42 @@
+# Car notifications
+
+Overdrive Mobile can tell you about charging and tyre pressure, even when the app is closed.
+
+<p align="center"><img src="images/notifications.png" width="640" alt="Charging and tyre pressure notifications"></p>
+
+## Charging
+
+- **While charging** a notification stays in your shade and updates: battery %, a progress bar, charging power,
+  how much has been added, how long it has been charging and an estimate of when it will be full. It makes a sound
+  once, when charging starts, then updates quietly.
+- **When charging ends** it changes to **Charging complete** (at 100%) or **Charging stopped**, with the final
+  battery %, how much was added, how long it took and your range.
+
+## Tyre pressure
+
+- **Low tyre pressure**: a tyre is below your low-pressure limit. You're told once; if it goes back up and drops
+  again you're told again.
+- **Tyre losing pressure**: a tyre has dropped by 0.2 bar (3 psi) or more since the last reading in the past few
+  hours, even if it's still above the limit, which can be an early sign of a puncture.
+
+Pressures are shown in bar, or in psi if your car is set to miles.
+
+## Settings
+
+**More → App settings → Car notifications**:
+
+- **Charging** on / off
+- **Tyre pressure** on / off
+- **Low-pressure limit**: 1.6 to 3.0 bar (23 to 44 psi). The default is 2.2 bar (32 psi). Your car's recommended
+  pressure is on the sticker inside the driver's door; a sensible limit is about 0.3 bar (4 psi) below it.
+
+On Android 13 and later the app asks for permission to show notifications the first time you open it.
+
+## How often it checks
+
+The app checks your car every **15 minutes** in the background, every **5 minutes** while it's charging, and
+every time it refreshes while the app is open. Android may delay background checks a little to save battery,
+especially when the phone has been idle for a long time.
+
+Tyre sensors usually only report after the car has been driven for a short while, so tyre alerts come from the
+most recent reading the car has.

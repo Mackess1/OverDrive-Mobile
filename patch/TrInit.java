@@ -18,6 +18,7 @@ public final class TrInit extends ContentProvider {
             Tr.init(getContext());
             Th.load(getContext());
             Up.schedule(getContext());
+            Notif.schedule(getContext());
             ((Application) getContext().getApplicationContext()).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 public void onActivityCreated(Activity a, Bundle b) { Tr.attach(a); }
                 public void onActivityStarted(Activity a) { Tr.attach(a); Insets.fit(a); }

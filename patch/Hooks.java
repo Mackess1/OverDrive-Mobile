@@ -68,6 +68,13 @@ public final class Hooks {
             final android.app.Activity act = (android.app.Activity) v.getContext();
             Tr.attach(act);
             v.postDelayed(new Runnable() { public void run() { try { Up.autoCheck(act); } catch (Throwable ignored) {} } }, 4000);
+            v.postDelayed(new Runnable() { public void run() {
+                android.content.SharedPreferences p = act.getSharedPreferences("od_notif", 0);
+                if (!p.getBoolean("asked", false) && (Notif.charging(act) || Notif.tyres(act))) {
+                    p.edit().putBoolean("asked", true).apply();
+                    askNotifications(act);
+                }
+            } }, 2500);
         }
         ValueAnimator a = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2));
         a.setDuration(26000);
@@ -247,6 +254,7 @@ public final class Hooks {
         lp.topMargin = (int) dp(b, 8);
         box.addView(note, lp);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
+        alertsSection(page);
         languagePicker(page);
         updatesSection(page);
     }
@@ -276,6 +284,99 @@ public final class Hooks {
             row.addView(tick);
         }
         return row;
+    }
+
+    /** Settings section: charging and tyre-pressure notifications, and the low-pressure limit. */
+    static void alertsSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.addView(switchRow(act, box, "Charging", "Live progress while charging, and when it stops", Notif.charging(act), new Toggle() {
+            public void set(boolean on) { Notif.setCharging(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Tyre pressure", "When a tyre is low or losing pressure", Notif.tyres(act), new Toggle() {
+            public void set(boolean on) { Notif.setTyres(act, on); if (on) askNotifications(act); } }));
+        // low-pressure limit
+        android.widget.LinearLayout lim = new android.widget.LinearLayout(act);
+        lim.setOrientation(android.widget.LinearLayout.VERTICAL);
+        lim.setPadding(0, (int) dp(box, 12), 0, 0);
+        android.widget.LinearLayout top = new android.widget.LinearLayout(act);
+        android.widget.TextView lt = new android.widget.TextView(act);
+        lt.setText("Low-pressure limit");
+        lt.setTextSize(15f);
+        lt.setTextColor(Th.TEXT);
+        top.addView(lt, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        final android.widget.TextView val = new android.widget.TextView(act);
+        val.setTextSize(14f);
+        val.setTextColor(Th.ACCENT);
+        val.setText(limitText(Notif.lowKpa(act)));
+        top.addView(val);
+        lim.addView(top);
+        android.widget.SeekBar sb = new android.widget.SeekBar(act);
+        final int min = 160, step = 5;
+        sb.setMax((300 - min) / step);
+        sb.setProgress((Notif.lowKpa(act) - min) / step);
+        sb.setProgressTintList(android.content.res.ColorStateList.valueOf(Th.ACCENT));
+        sb.setThumbTintList(android.content.res.ColorStateList.valueOf(Th.ACCENT));
+        sb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Th.veil(0x40)));
+        sb.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(android.widget.SeekBar s, int p, boolean u) { val.setText(limitText(min + p * step)); }
+            public void onStartTrackingTouch(android.widget.SeekBar s) {}
+            public void onStopTrackingTouch(android.widget.SeekBar s) { Notif.setLowKpa(act, min + s.getProgress() * step); }
+        });
+        lim.addView(sb, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        android.widget.TextView note = new android.widget.TextView(act);
+        note.setText("Your car's recommended pressure is on the sticker inside the driver's door. Tyre sensors usually report only after a short drive. The app checks every 15 minutes, or every 5 while charging.");
+        note.setTextSize(12f);
+        note.setTextColor(Th.MUTED2);
+        android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        nl.topMargin = (int) dp(box, 6);
+        lim.addView(note, nl);
+        box.addView(lim);
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Car notifications", box, 0, 4, null);
+    }
+
+    static String limitText(int kpa) {
+        return String.format(java.util.Locale.getDefault(), "%.1f bar · %d psi", kpa / 100.0, Math.round(kpa / 6.89476));
+    }
+
+    interface Toggle { void set(boolean on); }
+
+    static android.widget.LinearLayout switchRow(android.app.Activity act, View ref, String title, String sub, boolean on, final Toggle t) {
+        android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(0, (int) dp(ref, 8), 0, (int) dp(ref, 8));
+        android.widget.LinearLayout txt = new android.widget.LinearLayout(act);
+        txt.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.widget.TextView a = new android.widget.TextView(act);
+        a.setText(title);
+        a.setTextSize(15.5f);
+        a.setTextColor(Th.TEXT);
+        a.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        txt.addView(a);
+        android.widget.TextView b = new android.widget.TextView(act);
+        b.setText(sub);
+        b.setTextSize(12.5f);
+        b.setTextColor(Th.MUTED2);
+        txt.addView(b);
+        row.addView(txt, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        final android.widget.Switch sw = new android.widget.Switch(act);
+        sw.setChecked(on);
+        sw.setThumbTintList(android.content.res.ColorStateList.valueOf(Th.ACCENT));
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton x, boolean v) { t.set(v); }
+        });
+        row.addView(sw);
+        row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sw.toggle(); } });
+        return row;
+    }
+
+    /** Asks for permission to show notifications (Android 13+), once. */
+    static void askNotifications(android.app.Activity a) {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33
+                && a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                a.requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 0x0E);
+        } catch (Throwable ignored) {}
     }
 
     /** Settings section: app language. Arabic also mirrors the layout. */

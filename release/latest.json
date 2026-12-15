@@ -1,28 +1,28 @@
 {
-  "versionCode": 16,
-  "versionName": "2.5.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.5.0.apk",
-  "sha256": "aa39293da39d51e44c7e1601ea1e4d9abc5f6a2c8c86e4b5ec3342f30d0c4b38",
+  "versionCode": 17,
+  "versionName": "2.6.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.6.0.apk",
+  "sha256": "f6d019be86195dc7ecd55cf5e8a9c01c8b877490c5ca365f77be89bf88da82c3",
   "notes": {
     "en": [
-      "New look for every pop-up: a glass card in your theme over a blurred screen",
-      "An icon for each action, big pill buttons, and red buttons for risky actions",
-      "Lists and options use your theme colours too"
+      "Charging notifications: live progress while charging, then complete or stopped",
+      "Tyre pressure alerts when a tyre is low or losing pressure",
+      "Turn them on or off and set the low-pressure limit in Settings"
     ],
     "es": [
-      "Nuevo aspecto para todas las ventanas emergentes: una tarjeta de cristal con tu tema sobre la pantalla difuminada",
-      "Un icono para cada acción, botones grandes y botones rojos para las acciones delicadas",
-      "Las listas y opciones también usan los colores de tu tema"
+      "Notificaciones de carga: progreso en directo y aviso al completar o detenerse",
+      "Alertas de presión cuando un neumático está bajo o pierde presión",
+      "Actívalas o desactívalas y ajusta el límite de presión en Ajustes"
     ],
     "fr": [
-      "Nouveau style pour toutes les fenêtres : une carte en verre aux couleurs de votre thème sur un écran flouté",
-      "Une icône pour chaque action, de grands boutons, et des boutons rouges pour les actions sensibles",
-      "Les listes et options utilisent aussi les couleurs de votre thème"
+      "Notifications de recharge : progression en direct, puis terminée ou arrêtée",
+      "Alertes de pression quand un pneu est sous-gonflé ou perd de la pression",
+      "Activez-les ou non et réglez le seuil dans Réglages"
     ],
     "ar": [
-      "شكل جديد لكل النوافذ المنبثقة: بطاقة زجاجية بألوان مظهرك فوق شاشة ضبابية",
-      "أيقونة لكل إجراء وأزرار كبيرة وأزرار حمراء للإجراءات الحساسة",
-      "القوائم والخيارات تستخدم ألوان مظهرك أيضًا"
+      "إشعارات الشحن: تقدم مباشر أثناء الشحن ثم الاكتمال أو التوقف",
+      "تنبيهات عند انخفاض ضغط إطار أو تناقصه",
+      "فعّلها أو أوقفها واضبط حد الضغط من الإعدادات"
     ]
   }
 }
