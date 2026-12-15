@@ -5,6 +5,11 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.4 — 15 Dec 2026
+
+- **Live view** can be opened from every Home style. It was only on the Classic and Tesla styles; now it's the first
+  link under Home in the other styles, and the first item in the **More** pop-up.
+
 ## 2.11.3 — 14 Dec 2026
 
 - Enlarged and centred the Atto 3 Evo on the Hero dashboard. The camera adjusts as you rotate the car and leaves room for open doors and the tailgate.

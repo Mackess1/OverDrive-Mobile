@@ -1,20 +1,20 @@
 {
-  "versionCode": 27,
-  "versionName": "2.11.3",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.3.apk",
-  "sha256": "365bf045fe528cacdb6dd0f59ff94513064a4c17a080d37f2cf4ff6c029397c2",
+  "versionCode": 28,
+  "versionName": "2.11.4",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.4.apk",
+  "sha256": "9137b1bf475c100573c8a9c762b692bf0bf5d1a1684745c068d744c18b9a7c9d",
   "notes": {
     "en": [
-      "The Atto 3 Evo now fills more of the Hero dashboard. The view adjusts as you rotate the car to keep the bumpers in frame."
+      "Live view is back in every Home style (in the links under Home) and in the More pop-up"
     ],
     "es": [
-      "El Atto 3 Evo ocupa más espacio en el panel Hero. La vista se ajusta al girar el coche para mantener los parachoques dentro del encuadre."
+      "La vista en directo vuelve a estar en todos los estilos de Inicio (en los enlaces de abajo) y en el menú Más"
     ],
     "fr": [
-      "L’Atto 3 Evo est plus grande sur le tableau de bord Hero. Le cadrage s’adapte à la rotation pour garder les pare-chocs visibles."
+      "La vue en direct est de retour dans tous les styles d’accueil (dans les liens en bas) et dans le menu Plus"
     ],
     "ar": [
-      "تظهر سيارة Atto 3 Evo بحجم أكبر في لوحة Hero. يتكيّف العرض عند تدوير السيارة لإبقاء المصدّات داخل الإطار."
+      "العرض المباشر متاح الآن في كل أنماط الرئيسية (في الروابط بالأسفل) وفي قائمة المزيد"
     ]
   }
 }

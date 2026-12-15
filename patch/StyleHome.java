@@ -550,6 +550,7 @@ public final class StyleHome extends Page {
 
     void buildExplore(LinearLayout col) {
         LinearLayout ex = card(12, 22);
+        ex.addView(row("ic_camera", "Live view", Th.AMBER, new Runnable() { public void run() { act.openLive(0); } }));
         ex.addView(row("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
         ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
         ex.addView(row("ux_route", "Trips", Th.BLUE, new Runnable() { public void run() { push(new TripsPage(act)); } }));

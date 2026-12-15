@@ -57,6 +57,7 @@ public final class Pop {
 
     static Item[] items() {
         return new Item[]{
+            new Item("Live view", "ic_camera", null),
             new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
             new Item("Trips", "ux_route", new Make() { public Page make(MainActivity m) { return new TripsPage(m); } }),
             new Item("Find my car", "ic_pin", new Make() { public Page make(MainActivity m) { return new FindCarPage(m); } }),
@@ -137,7 +138,7 @@ public final class Pop {
             ImageView ic = new ImageView(m);
             int id = m.getResources().getIdentifier(it.icon, "drawable", m.getPackageName());
             if (id != 0) ic.setImageResource(id);
-            ic.setImageTintList(ColorStateList.valueOf(it.make == null ? Th.GOLD : Th.ACCENT));
+            ic.setImageTintList(ColorStateList.valueOf(it.make == null && !"Live view".equals(it.label) ? Th.GOLD : Th.ACCENT));
             circle.addView(ic, new FrameLayout.LayoutParams(dp(ov, 24), dp(ov, 24), Gravity.CENTER));
             LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-2, -2);
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(btn, btn);
@@ -186,6 +187,7 @@ public final class Pop {
             }
         }).start();
         if (chosen == null) return;
+        if ("Live view".equals(chosen.label)) { try { m.openLive(0); } catch (Throwable ignored) {} return; }
         try {
             m.selectTab(MORE_TAB);
             MainActivity.access$popToRoot(m);

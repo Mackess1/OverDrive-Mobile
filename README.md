@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.11.3 (APK)](release/OverdriveMobile-2.11.3.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.11.4 (APK)](release/OverdriveMobile-2.11.4.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -36,7 +36,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
-### New in 2.11.3 · Your car in 3D
+### New in 2.11.4 · Your car in 3D
 
 The larger car sits on the Hero ring. A yellow ring marks each tyre below your configured warning threshold. [See an example](docs/your-car.md#dashboard-indicators).
 

@@ -80,7 +80,7 @@ Mobile Monitor dashboard: **Charging**, **Trips**, **Battery health**, **Sentry*
 
 ## Live cameras
 
-Open from **Quick actions → Live view**. Choose **All**, **Front**, **Right**, **Rear** or **Left**. Video is decoded
+Open from **More → Live view**, the **Live view** link under Home in most styles, or **Quick actions → Live view** in the Classic style. Choose **All**, **Front**, **Right**, **Rear** or **Left**. Video is decoded
 by your phone's hardware, so it's smooth and light on battery. Pick **Low** quality in Settings if you're on mobile
 data.
 
