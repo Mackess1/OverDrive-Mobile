@@ -1,8 +1,34 @@
-# Your car: nickname and picture
+# Your car: 3D, paint, nickname and picture
 
 <p align="center"><img src="images/your-car.png" width="320" alt="Your car settings"></p>
 
 **More → App settings → Your car**
+
+## 3D or static
+
+Turn on **3D car on Home** to show the model selected by your car. Tap a colour swatch, then return to Home and drag the car sideways to rotate it. The check mark identifies your saved paint. Switching back to a still picture keeps your choice.
+
+![Settings illustration with the 3D switch on and off and Ruby red selected](images/home-mode.png)
+
+If you already have a custom photo, Home starts in static mode until you enable 3D. Otherwise, 3D is on by default. Widgets, Find my car and style thumbnails keep their existing artwork. Camera angle and paint only affect the dashboard.
+
+### Supported models
+
+Atto 2, Atto 3, Atto 3 Evo, Dolphin, Han, King GS / Destroyer 05, M6, Seagull, Seal, Seal 6 GT, Seal U, Seal U DM-i, Sealion 7 and Tang.
+
+The app uses your connected model ID. If it cannot match that ID or your Android WebView cannot render the model, the original image stays in place. For a missing 3D view, check the selected car in OverDrive and update Android System WebView.
+
+### Paint colours
+
+![Eight paint options rendered on an Atto 3 Evo](images/home-paints.png)
+
+### Dashboard indicators
+
+An unlocked car shows a red light at the front left handle. A yellow tyre ring marks a low reading using your configured warning threshold. The display also responds to reported window positions, climate, charging and sentry status. Check the native status readings for details. A missing ring does not confirm a normal reading.
+
+The current dashboard data doesn't report open doors or trunk position. Lock status alone does not animate them.
+
+[Model sources and credits](../patch/assets/garage/MODELS.md) · Atto 3 Evo artwork by [Ddiaz Design](https://sketchfab.com/ddiaz-design), adapted under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Nickname
 
@@ -11,7 +37,7 @@ on every widget. Leave it empty to go back to the car's own name.
 
 ## Your own car picture
 
-The app has a built-in picture for the BYD Atto 3 Evo. You can use a photo of **your** car instead; it shows on Home,
+The app has a built-in picture for the BYD Atto 3 Evo. You can use a photo of **your** car instead; it shows in static mode on Home,
 Find my car and all widgets.
 
 The picture looks best as a **PNG with a transparent background**. The easiest way to make one:

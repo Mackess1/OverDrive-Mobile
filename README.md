@@ -19,7 +19,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
   &nbsp;
   <img src="docs/images/widget-compact-real.png" width="150" alt="Compact home-screen widget in Ice blue">
 </p>
-<p align="center"><sub>Home · Controls · a home-screen widget (Graphite theme)</sub></p>
+<p align="center"><sub>Home in static mode · Controls · a home-screen widget (Graphite theme)</sub></p>
 
 ## Download
 
@@ -36,9 +36,18 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 2.11.0 · Your car in 3D
+
+Drag the car on Home to see it from another angle. Choose a paint colour in **More → App settings → Your car**, or turn off **3D car on Home** to return to your photo. The app saves your colour for next time.
+
+<p align="center"><img src="docs/images/home-paints.png" width="800" alt="BYD Atto 3 Evo rendered in the eight available paint colours"></p>
+
+[See the switch and all 14 supported cars →](docs/your-car.md#3d-or-static)
+
+
 | | |
 |---|---|
-| **Home dashboard** | Your car's photo hovering over a soft glow (amber while charging), range and battery that count up, a live status chip, lock / unlock / find / lights, quick actions, status and location |
+| **Home dashboard** | A rotatable 3D car or your photo over a soft glow (amber while charging), range and battery that count up, a live status chip, lock / unlock / find / lights, quick actions, status and location |
 | **Controls** | Locks, windows, trunk, lights and signals, power and battery, driver presets, parking |
 | **Climate** | Temperature, start and stop, fan, seat heating and cooling, battery preheat |
 | **Live cameras** | The car's cameras streamed live: all four, or front, right, rear or left on their own |
@@ -49,7 +58,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts when a tyre is low or losing pressure. [Notifications guide](docs/notifications.md) |
 | **Home styles** | 16 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
-| **Your car** | Your own nickname and car picture, shown in the app and on widgets. [Guide](docs/your-car.md) |
+| **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
 | **Themes** | 57 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
 | **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
 | **Updates** | Checks this repo once a day. Turn on *Update automatically* and new versions download, are checksum-verified and install by themselves. [Updates guide](docs/updates.md) |

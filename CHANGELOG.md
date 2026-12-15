@@ -7,6 +7,8 @@ Download the latest from the [release folder](release).
 
 ## 2.11.0 — 14 Dec 2026
 
+[![Home display settings with the colour palette and static option](docs/images/home-mode.png)](docs/your-car.md#3d-or-static)
+
 - Rotate 14 supported BYD models on Home by dragging the car.
 - Open **More → App settings → Your car** to switch between a still picture and 3D or choose one of eight paint colours.
 - Photos remain available for widgets and as a fallback on devices without 3D support.
