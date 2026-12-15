@@ -34,9 +34,9 @@ On the **Atto 3 Evo**, turn on **3D car on Home** and tap **Coxnificent Black** 
 
 An unlocked car shows a red light at the front left handle. A yellow tyre ring marks a low reading using your configured warning threshold. The display also responds to reported window positions, climate, charging and sentry status. Check the native status readings for details. A missing ring does not confirm a normal reading.
 
-![Hero layout illustration with a front left tyre warning and the unlocked handle](images/hero-tyre.png)
+![Hero layout illustration with a rear left tyre warning and the unlocked handle](images/hero-tyre.png)
 
-*Renderer preview with a simulated low reading on the front left tyre.*
+*Renderer preview with a simulated low reading on the rear left tyre.*
 
 If only one side reports a low tyre or open door, the viewer turns to that side. Drag to inspect the opposite wheels. When both sides have warnings, the far side can be hidden by the body.
 

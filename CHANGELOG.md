@@ -5,6 +5,10 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.3 — 14 Dec 2026
+
+- Enlarged and centred the Atto 3 Evo on the Hero dashboard. The camera adjusts as you rotate the car and leaves room for open doors and the tailgate.
+
 ## 2.11.2 — 14 Dec 2026
 
 - Restored the original Atto 3 Evo perspective and viewing angle while keeping the larger Home preview.

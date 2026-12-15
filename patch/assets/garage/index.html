@@ -618,6 +618,7 @@ loadModel(g => {
     if (!axles[kz]) { const p = new THREE.Group(); p.position.set(0, -0.47, cc.z < 0 ? -1.33 : 1.39); car.add(p); axles[kz] = p; wheels.push(p); }
     axles[kz].attach(n);
   }
+  if(isEvo && homeStyle===1) collectOutline();
   rig(); paint(1);
   $('load').remove();
   resize();
@@ -674,6 +675,46 @@ stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e
 stage.addEventListener('pointerup', () => dragging = false);
 stage.addEventListener('pointercancel', () => dragging = false);
 
+// Sample the closed body before rigging. Keep the outermost point of each
+// angular sector at each height, so dragging only projects a small outline.
+let outline=[], heroSize=null, fittedYaw=NaN
+function collectOutline(){
+  const bins=new Map(), v=new THREE.Vector3()
+  model.traverse(n=>{
+    if(!n.isMesh)return
+    const pos=n.geometry.attributes.position
+    for(let i=0;i<pos.count;i++){
+      v.fromBufferAttribute(pos,i).applyMatrix4(n.matrixWorld)
+      const id=Math.round(v.y*12)*128+Math.round(Math.atan2(v.x,v.z)*18)
+      const old=bins.get(id)
+      if(!old)bins.set(id,v.clone())
+      else if(v.lengthSq()>old.lengthSq())old.copy(v)
+    }
+  })
+  outline=Array.from(bins.values())
+}
+const projection=new THREE.Matrix4(), point=new THREE.Vector3()
+function fitHero(){
+  if(!heroSize||yaw===fittedYaw)return
+  fittedYaw=yaw
+  const {w,h}=heroSize
+  cam.zoom=1
+  cam.clearViewOffset()
+  projection.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).multiply(car.matrixWorld)
+  let left=0,right=0,top=0,bottom=0
+  for(const v of outline){
+    point.copy(v).applyMatrix4(projection)
+    left=Math.min(left,point.x);right=Math.max(right,point.x)
+    top=Math.max(top,point.y);bottom=Math.min(bottom,point.y)
+  }
+  // Nearly fill the slot at three-quarter angles. Limit zoom for head-on views.
+  cam.zoom=Math.min(1.93/(right-left),1.89/(top-bottom),1.43)
+  const centerX=(left+right)*cam.zoom/4
+  const ground=point.set(0,groundY,0).project(cam).y
+  const shift=Math.max((.055-bottom*cam.zoom-1)/2,
+                       Math.min((.945-top*cam.zoom)/2,(1-ground*cam.zoom)/2-.748))
+  cam.setViewOffset(w,h,w*centerX,h*shift,w,h)
+}
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   if(!w||!h)return
@@ -692,11 +733,17 @@ function resize() {
     cam.position.set(0,distance*.24,distance)
     cam.lookAt(0,target,0)
     cam.aspect=aspect
+    heroSize=null
+    if(hero && outline.length && !S.trunk && !S.door.some(Boolean)){
+      cam.updateMatrixWorld()
+      heroSize={w,h};fittedYaw=NaN
+      wake();return
+    }
     cam.zoom=2*cam.position.distanceTo(new THREE.Vector3(0,target,0))*Math.tan(cam.fov*Math.PI/360)/(height*1.075)
     cam.clearViewOffset()
     cam.updateMatrixWorld()
     const ground=new THREE.Vector3(0,groundY,0).project(cam)
-    cam.setViewOffset(w,h,0,h*((1-ground.y)/2-contact+.075),w,h)
+    cam.setViewOffset(w,h,0,h*((1-ground.y)/2-(hero ? .76 : contact-.075)),w,h)
     wake();return
   }
   cam.top=height*contact;cam.bottom=cam.top-height
@@ -777,6 +824,7 @@ function loop() {
   road.visible = A.driving > 0.01;
   queued=false
   if(!model)return
+  if(heroSize)fitHero()
   R.render(scene,cam)
   if(!ready){ready=true;document.title='vehicle-ready'}
   if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}

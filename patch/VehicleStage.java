@@ -106,6 +106,20 @@ final class VehicleStage extends FrameLayout {
         if (ready && web != null) web.evaluateJavascript("window.updateVehicle(" + state + ")", null);
     }
 
+    private int originalHeight;
+    private void expandHero(boolean expand) {
+        android.view.ViewGroup.LayoutParams slot = getLayoutParams();
+        if (slot == null) return;
+        if (expand && originalHeight == 0 && slot.height > 0) {
+            originalHeight = slot.height;
+            slot.height = Math.round(224 * getResources().getDisplayMetrics().density);
+        } else if (!expand && originalHeight != 0) {
+            slot.height = originalHeight;
+            originalHeight = 0;
+        } else return;
+        setLayoutParams(slot);
+    }
+
     private void showModel() {
         if (!isAttachedToWindow() || model.isEmpty() || web != null) return;
         try {
@@ -129,7 +143,9 @@ final class VehicleStage extends FrameLayout {
                     photo.setVisibility(INVISIBLE);
                     // Hero uses a 180dp slot at y=16 in a 244dp stage. Its ring is centred at y=203.
                     int style = Sty.get(getContext());
-                    float offset = style == Sty.HERO ? 49f : style == Sty.SPORT ? 28f : 0f;
+                    boolean large = style == Sty.HERO && "atto3-evo".equals(model);
+                    expandHero(large);
+                    float offset = large ? 4f : style == Sty.HERO ? 49f : style == Sty.SPORT ? 28f : 0f;
                     setTranslationY(offset * getResources().getDisplayMetrics().density);
                 }
             });
@@ -148,6 +164,7 @@ final class VehicleStage extends FrameLayout {
     }
 
     private void release() {
+        expandHero(false);
         ready = false;
         setTranslationY(0f);
         photo.setVisibility(VISIBLE);
