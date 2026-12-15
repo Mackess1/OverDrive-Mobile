@@ -191,6 +191,7 @@ public final class Tr {
 
     public static AlertDialog show(AlertDialog.Builder b) {
         AlertDialog d = b.create();
+        Dlg.prepare(d);
         if (d.getWindow() != null) watch(d.getWindow().getDecorView());
         d.show();
         return d;
@@ -198,6 +199,7 @@ public final class Tr {
 
     public static AlertDialog create(AlertDialog.Builder b) {
         AlertDialog d = b.create();
+        Dlg.prepare(d);
         if (d.getWindow() != null) watch(d.getWindow().getDecorView());
         return d;
     }

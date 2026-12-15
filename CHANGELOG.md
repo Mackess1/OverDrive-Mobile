@@ -5,6 +5,25 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.5.0 — 14 Dec 2026
+
+**Redesigned pop-ups.**
+
+<p align="center"><img src="docs/images/dialogs.png" width="760" alt="The new confirmation pop-ups"></p>
+
+### Changed
+- Every confirmation and pop-up (unlock, trunk, power, sign out, delete, seat positions, list choices, updates,
+  and the widget's unlock and trunk confirmations) now uses a new design:
+  - a rounded glass card in your theme's colours, over a dimmed and blurred screen (blur on Android 12+);
+  - a round icon badge that matches the action;
+  - a centred title and message;
+  - two large pill buttons side by side; risky actions (unlock all, power off, delete, sign out, clear, revoke)
+    get a red button;
+  - lists and options, text fields and checkmarks use your theme too (including light themes);
+  - a short pop-in animation.
+
+---
+
 ## 2.4.1 — 14 Dec 2026
 
 ### Fixed

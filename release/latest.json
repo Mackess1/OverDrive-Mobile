@@ -1,28 +1,28 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4.1",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.4.1.apk",
-  "sha256": "fef50e610f52dad3f71a46bff33ac2322a3e58ddcae070c0d97f228572380a9e",
+  "versionCode": 16,
+  "versionName": "2.5.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.5.0.apk",
+  "sha256": "aa39293da39d51e44c7e1601ea1e4d9abc5f6a2c8c86e4b5ec3342f30d0c4b38",
   "notes": {
     "en": [
-      "Live view: camera buttons sit above the phone's navigation buttons, and the title is no longer under the status bar",
-      "Same fix for the clip player, sign-in, web pages and widget settings",
-      "Live view status line is translated"
+      "New look for every pop-up: a glass card in your theme over a blurred screen",
+      "An icon for each action, big pill buttons, and red buttons for risky actions",
+      "Lists and options use your theme colours too"
     ],
     "es": [
-      "Vista en directo: los botones de cámara quedan por encima de los botones de navegación del móvil y el título ya no queda bajo la barra de estado",
-      "El mismo arreglo para el reproductor, el inicio de sesión, las páginas web y los ajustes de widgets",
-      "La línea de estado de la vista en directo se traduce"
+      "Nuevo aspecto para todas las ventanas emergentes: una tarjeta de cristal con tu tema sobre la pantalla difuminada",
+      "Un icono para cada acción, botones grandes y botones rojos para las acciones delicadas",
+      "Las listas y opciones también usan los colores de tu tema"
     ],
     "fr": [
-      "Vue en direct : les boutons de caméra sont au-dessus des boutons de navigation du téléphone et le titre n’est plus sous la barre d’état",
-      "Même correction pour le lecteur, la connexion, les pages web et les réglages des widgets",
-      "La ligne d’état de la vue en direct est traduite"
+      "Nouveau style pour toutes les fenêtres : une carte en verre aux couleurs de votre thème sur un écran flouté",
+      "Une icône pour chaque action, de grands boutons, et des boutons rouges pour les actions sensibles",
+      "Les listes et options utilisent aussi les couleurs de votre thème"
     ],
     "ar": [
-      "البث المباشر: أزرار الكاميرا أصبحت فوق أزرار التنقل في الهاتف ولم يعد العنوان تحت شريط الحالة",
-      "الإصلاح نفسه لمشغل المقاطع وتسجيل الدخول وصفحات الويب وإعدادات الأدوات",
-      "تُرجمت سطر حالة البث المباشر"
+      "شكل جديد لكل النوافذ المنبثقة: بطاقة زجاجية بألوان مظهرك فوق شاشة ضبابية",
+      "أيقونة لكل إجراء وأزرار كبيرة وأزرار حمراء للإجراءات الحساسة",
+      "القوائم والخيارات تستخدم ألوان مظهرك أيضًا"
     ]
   }
 }

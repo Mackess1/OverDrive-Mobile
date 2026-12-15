@@ -372,7 +372,7 @@ public final class CustomThemePage extends Page {
             hexE.setTypeface(Typeface.MONOSPACE);
             hexE.setSingleLine(true);
             hexE.setFilters(new InputFilter[]{new InputFilter.LengthFilter(7)});
-            hexE.setTextColor(0xFFEFEFEF);
+            hexE.setTextColor(Th.TEXT);
             box.addView(hexE, new LinearLayout.LayoutParams(-1, -2));
             final SeekBar[] bars = new SeekBar[3];
             final boolean[] lock = {false};
@@ -392,7 +392,7 @@ public final class CustomThemePage extends Page {
                     GradientDrawable g = new GradientDrawable();
                     g.setShape(GradientDrawable.OVAL);
                     g.setColor(c);
-                    g.setStroke((int) dpx, 0x55FFFFFF);
+                    g.setStroke((int) dpx, Th.veil(0x55));
                     dot.setBackground(g);
                     dot.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                         Color.colorToHSV(c, hsv);
@@ -417,7 +417,7 @@ public final class CustomThemePage extends Page {
                 final int idx = i;
                 TextView t = new TextView(act);
                 t.setText(names[i]);
-                t.setTextColor(0xFFBBBBBB);
+                t.setTextColor(Th.MUTED2);
                 t.setTextSize(12);
                 LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-2, -2);
                 tl.topMargin = (int) (10 * dpx);

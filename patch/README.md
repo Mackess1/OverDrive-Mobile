@@ -10,6 +10,7 @@ process.
 - [`Bg.java`](Bg.java): patterned and animated backgrounds, and the custom photo background
 - [`ThemePage.java`](ThemePage.java), [`CustomThemePage.java`](CustomThemePage.java), [`PickActivity.java`](PickActivity.java): the Theme page, the custom theme editor and its photo picker
 - [`Pop.java`](Pop.java): the More pop-up
+- [`Dlg.java`](Dlg.java): the pop-up / confirmation design
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic

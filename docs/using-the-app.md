@@ -50,6 +50,13 @@ running lights.
 Sentry, proximity and dashcam recordings from the car, with thumbnails and what was detected (people, vehicles,
 bikes, animals). Tap a clip to play it.
 
+## Confirmations
+
+Actions that need a second look (unlocking, opening the trunk, turning the car on or off, signing out, deleting)
+ask first in a pop-up card. The icon shows what's about to happen, and risky actions have a red button.
+
+<p align="center"><img src="images/dialogs.png" width="640" alt="Confirmation pop-ups"></p>
+
 ## More
 
 Tapping **More** in the bottom bar opens a pop-up of round shortcuts above the button, like the Home Assistant
