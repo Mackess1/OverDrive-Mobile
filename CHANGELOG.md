@@ -5,6 +5,23 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.9.1 — 14 Dec 2026
+
+**No repeats, and a smoother style preview.**
+
+<p align="center"><img src="docs/images/styles.png" width="760" alt="Home styles"></p>
+
+### Changed
+- **Nothing is shown twice on Home.** The car's state (Parked / Charging / Car on) is only in the top bar, so:
+  - the **Vehicle status** card is removed from every style, and Classic's *Vehicle status* line too;
+  - Hero's big *PARKED* title, its *Vehicle status* chip and the extra lock button are gone (the lock is the first round button);
+  - BYD, Tesla, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings and Story no longer repeat the state,
+    the car's name or the lock state; Sport greets you by time of day;
+  - where the address already opens Find my car, the second "Find car" button is now **Horn**.
+- **Style preview swipes smoothly**: cards are still images while you swipe and the one you stop on comes alive.
+
+---
+
 ## 2.9.0 — 14 Dec 2026
 
 **Preview all styles, swipe between tabs, update alerts on open, and livelier styles.**

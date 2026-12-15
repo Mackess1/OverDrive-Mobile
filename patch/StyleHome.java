@@ -346,13 +346,12 @@ public final class StyleHome extends Page {
         badge.addView(badgeIcon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
         badge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleLock(); } });
         trow.addView(badge, new LinearLayout.LayoutParams(dp(50), dp(50)));
-        col.addView(trow, lp(-1, -2, 6, 0, 0, 0, 0));
+        // title and lock button are kept for applyHero but not shown: the top bar already shows the
+        // state, and the first round control is the lock
         TextView chip = text(Tr.ts("Vehicle status") + "  ›", 13, Th.SUB, false);
         chip.setPadding(dp(14), dp(9), dp(14), dp(9));
         chip.setBackground(press(round(Th.veil(0x10), 100, Th.veil(0x1C))));
-        chip.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (statusCard != null) scroll.smoothScrollTo(0, statusCard.getTop() - dp(12)); } });
-        col.addView(chip, lp(-2, -2, 12, 0, 0, 0, 0));
+
 
         FrameLayout stage = new FrameLayout(act);
         ring = new Ring(act);
@@ -533,7 +532,12 @@ public final class StyleHome extends Page {
         return r;
     }
 
+    /** Below the main part: Explore links only (the old Status card repeated what's already shown). */
     void buildBelow(LinearLayout col) {
+        buildExplore(col);
+    }
+
+    void buildStatusCard(LinearLayout col) {
         LinearLayout st = card(16, 22);
         st.addView(label("Status"), lp(-1, -2, 0, 6, 0, 0, 0));
         statusBox = vbox();
@@ -549,7 +553,6 @@ public final class StyleHome extends Page {
         ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
         ex.addView(row("ux_route", "Trips", Th.BLUE, new Runnable() { public void run() { push(new TripsPage(act)); } }));
         ex.addView(row("ux_shield", "Sentry & surveillance", 0xFFFF8A80, new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
-        ex.addView(row("ic_pin", "Find my car", Th.AMBER, new Runnable() { public void run() { findCar(); } }));
         col.addView(ex, lp(-1, -2, 12, 0, 0, 0, 0));
     }
 
@@ -710,7 +713,8 @@ public final class StyleHome extends Page {
         batIcon.set(soc, charging);
         if (range >= 0) count(bigRange, range, "", " " + unit(s)); else count(bigRange, soc, "", "%");
         boolean locked = lk == 1;
-        subStatus.setText(Notif.join(Tr.ts(charging ? "Charging" : s.getAccOn() ? "Car on" : "Parked"), soc >= 0 ? soc + "%" : ""));
+        subStatus.setText(range >= 0 && soc >= 0 ? soc + "%" : "");
+        subStatus.setVisibility(range >= 0 && soc >= 0 ? View.VISIBLE : View.GONE);
         sideRow.removeAllViews();
         sideRow.addView(outline("ic_climate", "A/C", s.getAcOn(), Th.BLUE, new Runnable() { public void run() { toggleClimate(); } }), lp(dp(52), dp(52), 0, 0, 0, 0, 0));
         sideRow.addView(outline("ux_trunk", "Trunk", false, Th.ACCENT, new Runnable() { public void run() { trunk(); } }), lp(dp(52), dp(52), 0, 0, 22, 0, 0));
@@ -719,7 +723,10 @@ public final class StyleHome extends Page {
         Double cab = s.getInsideTempC();
         rowsBox.addView(listRow("ic_climate", "Climate", Notif.join(s.getAcOn() ? Tr.ts("On") : Tr.ts("Off"), cab != null ? Tr.ts("Cabin") + " " + Math.round(cab) + "°C" : ""), new Runnable() { public void run() { act.selectTab(2); } }));
         rowsBox.addView(divider());
-        rowsBox.addView(listRow("ic_tune", "Controls", locked ? Tr.ts("Locked") : Tr.ts("Unlocked"), new Runnable() { public void run() { act.selectTab(1); } }));
+        boolean wOpen = false;
+        Map wm = s.getWindowsPercent();
+        if (wm != null) for (Object v : wm.values()) if (v instanceof Number && ((Number) v).intValue() > 0) wOpen = true;
+        rowsBox.addView(listRow("ic_tune", "Controls", Tr.ts("Windows") + " " + Tr.ts(wOpen ? "Open" : "Closed").toLowerCase(Locale.getDefault()), new Runnable() { public void run() { act.selectTab(1); } }));
         rowsBox.addView(divider());
         String ch = charging && s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) : charging ? Tr.ts("Charging") : Tr.ts("Not charging");
         rowsBox.addView(listRow("ic_bolt", "Charging", ch, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
@@ -813,6 +820,7 @@ public final class StyleHome extends Page {
         col.addView(pr, lp(-1, -2, -4, 6, 0, 0, 0));
         greet = text("", 14, Th.MUTED2, false);
         greet.setGravity(Gravity.CENTER);
+        greet.setVisibility(View.GONE);
         col.addView(greet, lp(-1, -2, 0, 0, 0, 0, 0));
         sideRow = new LinearLayout(act);
         sideRow.setBaselineAligned(false);
@@ -869,7 +877,7 @@ public final class StyleHome extends Page {
         sideRow.addView(circle("ic_unlock", "Unlock", !locked && lk == 2, Th.AMBER, new Runnable() { public void run() {
             Runnable go = new Runnable() { public void run() { send("Unlock", new Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
             if (new Prefs(act).getConfirmUnlock()) confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
-        sideRow.addView(circle("ux_horn", "Find car", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
+        sideRow.addView(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ic_light", "Flash lights", false, Th.ACCENT, new Runnable() { public void run() {
             send("Flash lights", new Cmd() { public JSONObject run(Api a) { return a.flash(); } }); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         acTempBig.setText(new Prefs(act).getClimateTemp() + "°C");
@@ -893,8 +901,8 @@ public final class StyleHome extends Page {
         rowsBox.addView(bydRow("ux_seat", "Seat", ht ? Tr.ts("Heating on") : cl ? Tr.ts("Ventilation on") : Tr.ts("Off"), new Runnable() { public void run() { act.selectTab(2); } }));
         boolean tyreLow = false;
         for (String x : al) if (x.startsWith(Tr.ts("Low tyre pressure"))) tyreLow = true;
-        rowsBox.addView(bydRow("ic_tyre", "Tyre pressure", tyreLow ? Tr.ts("Low tyre pressure") : Tr.ts("Normal"), new Runnable() { public void run() {
-            if (statusCard != null) scroll.smoothScrollTo(0, statusCard.getTop() - dp(12)); } }));
+        final List<String> alf = al;
+        rowsBox.addView(bydRow("ic_tyre", "Tyre pressure", tyreLow ? Tr.ts("Low tyre pressure") : Tr.ts("Normal"), new Runnable() { public void run() { showAlerts(alf); } }));
         rowsBox.addView(bydRow("ic_shield", "Sentry", Tr.ts(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Armed" : "Off"), new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
     }
 
@@ -966,8 +974,8 @@ public final class StyleHome extends Page {
     }
 
     void applySport(CarSnapshot s, int soc, int range, boolean charging, int lk) {
-        String name = getTitle();
-        greet.setText(Tr.ts("Hello") + ", " + name + "!");
+        int hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        greet.setText(Tr.ts(hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening"));
         ring.color = charging ? Th.AMBER : Th.ACCENT;
         Bitmap art = null;
         try { art = VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
@@ -999,7 +1007,7 @@ public final class StyleHome extends Page {
         big.setContentDescription(Tr.ts(s.getAcOn() ? "Climate off" : "Climate on"));
         big.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleClimate(); } });
         sideRow.addView(big, lp(dp(128), dp(128), 0, 0, 26, 26, 0));
-        sideRow.addView(outline("ic_pin", "Find car", false, Th.ACCENT, new Runnable() { public void run() { findCar(); } }), lp(dp(54), dp(54), 0, 0, 0, 0, 0));
+        sideRow.addView(outline("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), lp(dp(54), dp(54), 0, 0, 0, 0, 0));
     }
 
     // ------------------------------------------------------------ lifecycle
@@ -1135,13 +1143,13 @@ public final class StyleHome extends Page {
             cs.add(circle("ic_climate", "A/C", s.getAcOn(), Th.BLUE, new Runnable() { public void run() { toggleClimate(); } }));
             cs.add(circle("ic_flame", "Heat battery", false, warm, new Runnable() { public void run() { batteryHeat(); } }));
             cs.add(circle(locked ? "ic_lock" : "ic_unlock", locked ? "Locked" : "Unlocked", true, locked ? Th.ACCENT : warm, new Runnable() { public void run() { toggleLock(); } }));
-            cs.add(circle("ic_pin", "Find car", false, Th.ACCENT, new Runnable() { public void run() { findCar(); } }));
+            cs.add(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }));
         } else {
             cs.add(circle(locked ? "ic_lock" : "ic_unlock", locked ? "Locked" : "Unlocked", true, locked ? Th.ACCENT : warm, new Runnable() { public void run() { toggleLock(); } }));
             cs.add(circle("ic_climate", "A/C", s.getAcOn(), Th.BLUE, new Runnable() { public void run() { toggleClimate(); } }));
             cs.add(circle("ic_window", "Close windows", false, Th.ACCENT, new Runnable() { public void run() { closeWindows(); } }));
             cs.add(circle("ux_trunk", "Trunk", false, Th.ACCENT, new Runnable() { public void run() { trunk(); } }));
-            cs.add(circle("ic_pin", "Find car", false, Th.ACCENT, new Runnable() { public void run() { findCar(); } }));
+            cs.add(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }));
         }
         for (View v : cs) controls.addView(v, new LinearLayout.LayoutParams(0, -2, 1f));
     }

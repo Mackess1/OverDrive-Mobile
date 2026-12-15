@@ -1,40 +1,24 @@
 {
-  "versionCode": 20,
-  "versionName": "2.9.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.9.0.apk",
-  "sha256": "49ce9a4e911bade259e99f2b605c9dba193fd7b6cbed04238f996f63d0528762",
+  "versionCode": 21,
+  "versionName": "2.9.1",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.9.1.apk",
+  "sha256": "7af1bee074d07653642b62e8bd1286e407eadfbcb621997069ce78d049412a91",
   "notes": {
     "en": [
-      "Preview all styles: swipe through live previews and pick one",
-      "Choosing a style takes you straight to Home",
-      "Swipe left or right to move between tabs",
-      "The app tells you about a new update as soon as you open it",
-      "Hero, BYD, HUD and Blueprint: nothing sits on top of the car any more",
-      "Every style is more alive: animated entrance, counting numbers and moving effects"
+      "Cleaner Home: the Vehicle status card is gone and nothing is shown twice (the top bar shows Parked / Charging)",
+      "Style preview swipes smoothly"
     ],
     "es": [
-      "Ver todos los estilos: desliza entre vistas previas en vivo y elige uno",
-      "Al elegir un estilo vas directo a Inicio",
-      "Desliza a izquierda o derecha para cambiar de pestaña",
-      "La app te avisa de una actualización nueva en cuanto la abres",
-      "Protagonista, BYD, HUD y Plano: ya nada tapa el coche",
-      "Todos los estilos tienen más vida: entrada animada, números que cuentan y efectos"
+      "Inicio más limpio: se quitó la tarjeta de estado y nada se repite (la barra superior muestra Aparcado / Cargando)",
+      "La vista previa de estilos se desliza con fluidez"
     ],
     "fr": [
-      "Aperçu de tous les styles : faites défiler des aperçus en direct et choisissez",
-      "Choisir un style vous ramène directement à l’accueil",
-      "Glissez à gauche ou à droite pour changer d’onglet",
-      "L’app signale une nouvelle mise à jour dès son ouverture",
-      "Héros, BYD, HUD et Plan : plus rien ne recouvre la voiture",
-      "Tous les styles sont plus vivants : entrée animée, chiffres qui défilent et effets"
+      "Accueil épuré : plus de carte d’état et rien n’apparaît deux fois (la barre du haut indique Garée / En charge)",
+      "L’aperçu des styles défile en douceur"
     ],
     "ar": [
-      "معاينة كل الأنماط: اسحب بين معاينات حية واختر واحداً",
-      "اختيار نمط ينقلك مباشرة إلى الرئيسية",
-      "اسحب يميناً أو يساراً للتنقل بين التبويبات",
-      "يخبرك التطبيق بالتحديث الجديد فور فتحه",
-      "بارز وBYD وHUD والمخطط: لا شيء فوق السيارة بعد الآن",
-      "كل الأنماط أكثر حيوية: دخول متحرك وأرقام تعدّ وتأثيرات"
+      "رئيسية أنظف: أزيلت بطاقة الحالة ولا يتكرر أي شيء (الشريط العلوي يعرض مركونة / يشحن)",
+      "معاينة الأنماط تنزلق بسلاسة"
     ]
   }
 }

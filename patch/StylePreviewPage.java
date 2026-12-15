@@ -30,7 +30,6 @@ public final class StylePreviewPage extends Page {
     HorizontalScrollView pager;
     LinearLayout strip;
     FrameLayout[] holders;
-    boolean[] built;
     TextView name, desc, use;
     View[] dots;
     int index;
@@ -57,13 +56,13 @@ public final class StylePreviewPage extends Page {
     @Override public View build() {
         int n = Sty.NAMES.length;
         holders = new FrameLayout[n];
-        built = new boolean[n];
         LinearLayout col = new LinearLayout(act);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(0, dp(4), 0, dp(110));
 
         pager = new HorizontalScrollView(act) {
             @Override public boolean onTouchEvent(MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN && glide != null) glide.cancel();
                 boolean r = super.onTouchEvent(e);
                 int a = e.getActionMasked();
                 if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) settle(0);
@@ -144,27 +143,40 @@ public final class StylePreviewPage extends Page {
         sv.addView(col, new ViewGroup.LayoutParams(-1, -2));
         index = Math.max(0, Math.min(n - 1, start));
         select(index);
-        pager.post(new Runnable() { public void run() { pager.scrollTo(index * (pageW() + gap()), 0); } });
+        pager.post(new Runnable() { public void run() { pager.scrollTo(index * (pageW() + gap()), 0); goLive(index); } });
         return sv;
     }
+
+    boolean flinging;
 
     void settle(int vx) {
         int pw = pageW() + gap();
         float pos = pager.getScrollX() / (float) pw;
-        int to = Math.abs(vx) > 700 ? (vx > 0 ? (int) Math.floor(pos) + 1 : (int) Math.ceil(pos) - 1) : Math.round(pos);
+        int to = Math.abs(vx) > 500 ? (vx > 0 ? (int) Math.floor(pos) + 1 : (int) Math.ceil(pos) - 1) : Math.round(pos);
         to = Math.max(0, Math.min(Sty.NAMES.length - 1, to));
-        pager.smoothScrollTo(to * pw, 0);
+        final int target = to * pw;
+        // eased glide to the card, instead of HorizontalScrollView's fixed snap
+        if (glide != null) glide.cancel();
+        glide = android.animation.ValueAnimator.ofInt(pager.getScrollX(), target);
+        glide.setDuration(Math.max(180, Math.min(420, Math.abs(target - pager.getScrollX()) / 3)));
+        glide.setInterpolator(new android.view.animation.DecelerateInterpolator(2.2f));
+        glide.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(android.animation.ValueAnimator a) { pager.scrollTo((Integer) a.getAnimatedValue(), 0); } });
+        final int ti = to;
+        glide.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator a) { goLive(ti); } });
+        glide.start();
         if (to != index) { pager.performHapticFeedback(1); select(to); }
     }
 
+    android.animation.ValueAnimator glide;
+    int live = -1;
+    View liveView;
+    final android.util.SparseArray<android.graphics.Bitmap> shots = new android.util.SparseArray<android.graphics.Bitmap>();
+
+    /** Updates the name, description, button and dots; prepares still images around the card. */
     void select(int i) {
         index = i;
-        // keep only the neighbours built, so animated previews don't pile up
-        for (int k = 0; k < holders.length; k++) if (built[k] && Math.abs(k - i) > 1) {
-            while (holders[k].getChildCount() > 1) holders[k].removeViewAt(1);
-            built[k] = false;
-        }
-        for (int k = i - 1; k <= i + 1; k++) ensure(k);
         name.setText(Tr.ts(Sty.NAMES[i]));
         desc.setText(Tr.ts(Sty.DESCS[i]));
         boolean cur = i == Sty.get(act);
@@ -184,25 +196,40 @@ public final class StylePreviewPage extends Page {
             l.width = dp(k == i ? 16 : 6);
             dots[k].setLayoutParams(l);
         }
+        // free far-away images, then make the near ones one per frame so swiping never stalls
+        for (int k = 0; k < holders.length; k++) if (Math.abs(k - i) > 2 && shots.get(k) != null) {
+            for (int c = holders[k].getChildCount() - 1; c >= 1; c--) if (holders[k].getChildAt(c) != liveView) holders[k].removeViewAt(c);
+            shots.remove(k);
+        }
+        queue(i); queue(i + 1); queue(i - 1); queue(i + 2); queue(i - 2);
     }
 
-    /** Builds the live preview of style i (once), scaled down to fit its card. */
-    void ensure(int i) {
-        if (i < 0 || i >= holders.length || built[i]) return;
-        built[i] = true;
-        FrameLayout f = holders[i];
-        View content;
-        try {
-            if (i == Sty.CLASSIC) content = null;
-            else content = StyleHome.forPreview(act, i).build();
-        } catch (Throwable t) { content = null; }
-        if (content == null) {
-            f.addView(new Sty.Prev(act, i), new FrameLayout.LayoutParams(-1, -1));
-            return;
+    final java.util.ArrayList<Integer> pending = new java.util.ArrayList<Integer>();
+    boolean pumping;
+
+    void queue(int k) {
+        if (k < 0 || k >= holders.length || shots.get(k) != null || pending.contains(k)) return;
+        pending.add(k);
+        if (!pumping) { pumping = true; pager.postOnAnimation(pump); }
+    }
+
+    final Runnable pump = new Runnable() { public void run() {
+        if (pending.isEmpty() || glideRunning()) {
+            if (pending.isEmpty()) { pumping = false; return; }
+            pager.postDelayed(this, 60); return;
         }
-        float scale = pageW() / (float) screenW();
-        int fullH = (int) (((LinearLayout.LayoutParams) f.getLayoutParams()).height / scale);
-        // top bar look-alike, so the preview reads like the app
+        int k = pending.remove(0);
+        if (shots.get(k) == null && Math.abs(k - index) <= 2) shoot(k);
+        pager.postOnAnimation(this);
+    } };
+
+    boolean glideRunning() { return glide != null && glide.isRunning(); }
+
+    /** The page for style i: a live StyleHome view (or the schematic for Classic). */
+    View makeContent(int i) {
+        View content = null;
+        try { if (i != Sty.CLASSIC) content = StyleHome.forPreview(act, i).build(); } catch (Throwable t) { content = null; }
+        if (content == null) return new Sty.Prev(act, i);
         LinearLayout inner = new LinearLayout(act);
         inner.setOrientation(LinearLayout.VERTICAL);
         LinearLayout bar = new LinearLayout(act);
@@ -213,12 +240,56 @@ public final class StylePreviewPage extends Page {
         bar.addView(text(title, 20, Th.TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
         inner.addView(bar);
         inner.addView(content, new LinearLayout.LayoutParams(-1, -1));
-        FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(screenW(), fullH);
-        inner.setPivotX(0); inner.setPivotY(0);
-        inner.setScaleX(scale); inner.setScaleY(scale);
-        f.addView(inner, l);
-        inner.setAlpha(0f);
-        inner.animate().alpha(1f).setDuration(350).start();
+        return inner;
+    }
+
+    int frameH() { return ((LinearLayout.LayoutParams) holders[0].getLayoutParams()).height; }
+
+    /** Draws style i once into a half-resolution still image for smooth swiping. */
+    void shoot(int i) {
+        try {
+            View v = makeContent(i);
+            float scale = pageW() / (float) screenW();
+            int fw = screenW(), fh = (int) (frameH() / scale);
+            boolean prev = v instanceof Sty.Prev;
+            if (prev) { fw = pageW(); fh = frameH(); }
+            v.measure(View.MeasureSpec.makeMeasureSpec(fw, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(fh, View.MeasureSpec.EXACTLY));
+            v.layout(0, 0, fw, fh);
+            float q = 0.5f;
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(Math.max(1, (int) (pageW() * q)), Math.max(1, (int) (frameH() * q)), android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(b);
+            c.scale(q, q);
+            float d = act.getResources().getDisplayMetrics().density;
+            try { Bg.paintTheme(c, pageW(), frameH(), Th.current, d, 0, true, true); } catch (Throwable e) { c.drawColor(Th.BG); }
+            if (!prev) c.scale(scale, scale);
+            v.draw(c);
+            shots.put(i, b);
+            android.widget.ImageView iv = new android.widget.ImageView(act);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
+            iv.setImageBitmap(b);
+            FrameLayout f = holders[i];
+            for (int k = f.getChildCount() - 1; k >= 1; k--) if (f.getChildAt(k) != liveView) f.removeViewAt(k);
+            f.addView(iv, 1, new FrameLayout.LayoutParams(-1, -1));
+        } catch (Throwable ignored) {}
+    }
+
+    /** When the swipe stops, the card in front comes alive (animations running); the others stay still. */
+    void goLive(int i) {
+        if (live == i) return;
+        if (liveView != null && liveView.getParent() != null) ((ViewGroup) liveView.getParent()).removeView(liveView);
+        liveView = null;
+        live = i;
+        View v = makeContent(i);
+        FrameLayout f = holders[i];
+        if (v instanceof Sty.Prev) { f.addView(v, new FrameLayout.LayoutParams(-1, -1)); liveView = v; return; }
+        float scale = pageW() / (float) screenW();
+        FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(screenW(), (int) (frameH() / scale));
+        v.setPivotX(0); v.setPivotY(0);
+        v.setScaleX(scale); v.setScaleY(scale);
+        v.setAlpha(0f);
+        f.addView(v, l);
+        v.animate().alpha(1f).setDuration(220).start();
+        liveView = v;
     }
 
     /** The current theme's background, as on Home. */

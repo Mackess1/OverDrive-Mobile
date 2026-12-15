@@ -311,11 +311,7 @@ public final class Dash1 extends Page {
         chargeText.setGravity(Gravity.CENTER);
         col.addView(chargeText, lp(-1, -2, 0, 14, 0, 0, 0));
 
-        LinearLayout stateRow = hbox();
-        stateRow.addView(text("Vehicle status", 13, MUTED, false), lp(0, -2, 0, 0, 0, 0, 1f));
-        lockTitle = text("Unknown", 14, TEXT, true);
-        stateRow.addView(lockTitle);
-        col.addView(stateRow, lp(-1, -2, 0, 12, 0, 0, 0));
+        lockTitle = text("Unknown", 14, TEXT, true); // not shown: the Lock/Unlock tiles already show it
 
         tLock = new Tile(this, "ic_lock", "Lock", new View.OnClickListener() {
             public void onClick(View v) { send(tLock, "Lock", new Cmd() { public JSONObject run(Api a) { return a.lock(); } }); }
@@ -328,7 +324,7 @@ public final class Dash1 extends Page {
             }
         });
         final Tile[] find = new Tile[1];
-        find[0] = new Tile(this, "ic_pin", "Find", new View.OnClickListener() {
+        find[0] = new Tile(this, "ux_horn", "Horn", new View.OnClickListener() {
             public void onClick(View v) { send(find[0], "Find car", new Cmd() { public JSONObject run(Api a) { return a.findCar(); } }); }
         });
         final Tile[] lights = new Tile[1];
@@ -576,8 +572,9 @@ public final class Dash1 extends Page {
         String clLow = cl.toLowerCase();
         boolean useful = !cl.isEmpty() && !(clLow.equals("unavailable") || clLow.equals("unknown") || clLow.equals("n/a")
             || clLow.equals("null") || clLow.equals("none") || clLow.equals("--") || clLow.equals("-"));
-        String ct = charging && s.getChargingKw() > 0.05 ? String.format("⚡ Charging at %.1f kW", s.getChargingKw())
-            : charging ? "⚡ Charging" : useful ? cl : "";
+        // the top bar already says "Charging": only the power is new information here
+        String ct = charging && s.getChargingKw() > 0.05 ? String.format(java.util.Locale.getDefault(), "⚡ %.1f kW", s.getChargingKw())
+            : charging ? "" : useful ? cl : "";
         chargeText.setText(ct);
         chargeText.setTextColor(charging ? ACCENT : MUTED);
         chargeText.setVisibility(ct.isEmpty() ? View.GONE : View.VISIBLE);

@@ -273,11 +273,11 @@ final class StyleX {
         boxA.addView(pill("ic_climate", s.getAcOn() ? "A/C on" : "A/C", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
         boxB.removeAllViews();
         boxB.addView(pill("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
-        boxB.addView(pill("ux_horn", "Find car", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
+        boxB.addView(pill("ux_horn", "Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
         t1.setText(cabin(s) + (s.getAcOn() ? "  →  " + new Prefs(act).getClimateTemp() + "°" : ""));
         if (charging) {
             String eta = h.eta(s, soc);
-            t2.setText(s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) + (eta.isEmpty() ? "" : " · " + eta) : ts("Charging"));
+            t2.setText(s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) + (eta.isEmpty() ? "" : " · " + eta) : eta.isEmpty() ? "--" : eta);
             t2.setTextColor(Th.AMBER);
         } else { t2.setText(ts("Not charging")); t2.setTextColor(Th.MUTED2); }
     }
@@ -334,9 +334,7 @@ final class StyleX {
             p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             p.setTextSize(17 * d); p.setColor(Th.TEXT);
             c.drawText(range, cx, cy + 30 * d, p);
-            p.setTextSize(11 * d); p.setColor(color); p.setLetterSpacing(0.15f);
-            c.drawText(sub.toUpperCase(Locale.getDefault()), cx, cy + 52 * d, p);
-            p.setLetterSpacing(0f);
+
             p.setTextSize(10 * d); p.setColor(Th.MUTED);
             float ly = cy + rad * 0.82f + 18 * d;
             c.drawText("0", cx - rad * 0.72f, ly, p);
@@ -351,6 +349,7 @@ final class StyleX {
         col.setGravity(Gravity.CENTER_HORIZONTAL);
         t1 = h.label("");
         t1.setGravity(Gravity.CENTER);
+        t1.setVisibility(View.GONE);
         col.addView(t1, h.lp(-1, -2, 18, 0, 0, 0, 0));
         LinearLayout big = h.hbox();
         big.setGravity(Gravity.CENTER | Gravity.TOP);
@@ -403,7 +402,7 @@ final class StyleX {
         boxA.removeAllViews();
         boxA.addView(link(s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn() ? Th.BLUE : Th.ACCENT, climR()));
         boxA.addView(h.text("·", 14, Th.MUTED, false));
-        boxA.addView(link("Find my car", Th.ACCENT, findR()));
+        boxA.addView(link("Horn", Th.ACCENT, hornR()));
         boxA.addView(h.text("·", 14, Th.MUTED, false));
         boxA.addView(link("Trunk", Th.ACCENT, trunkR()));
     }
@@ -487,7 +486,6 @@ final class StyleX {
     void buildBlueprint(LinearLayout col) {
         car(0); // picture not shown in this style
         t1 = h.label("");
-        col.addView(t1, h.lp(-1, -2, 6, 0, 0, 0, 0));
         FrameLayout stage = new FrameLayout(act);
         stage.setBackground(h.round(h.cardFill(), 24, Th.veil(0x1C)));
         stage.setClipToOutline(true);
@@ -646,7 +644,7 @@ final class StyleX {
             v.setBackground(g);
             bar0.addView(v, h.lp(dp(10), dp(10), 0, 0, 0, 6, 0));
         }
-        TextView tt = mono("overdrive — " + name(), 11, 0xFF7C8A8F);
+        TextView tt = mono("overdrive", 11, 0xFF7C8A8F);
         tt.setGravity(Gravity.CENTER);
         bar0.addView(tt, h.lp(0, -2, 0, 0, 0, 26, 1f));
         term.addView(bar0);
@@ -729,13 +727,11 @@ final class StyleX {
         bar.append("]");
         kv(b, "battery", (soc >= 0 ? soc + "%" : "--") + " " + bar, charging ? warn : soc >= 0 && soc < 20 ? 0xFFFF6B6B : ok, key);
         kv(b, "range", range >= 0 ? range + " " + StyleHome.unit(s) : "--", val, key);
-        kv(b, "state", state(s).toLowerCase(Locale.getDefault()), charging ? warn : val, key);
         if (charging) {
             String eta = h.eta(s, soc);
             kv(b, "power", s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) : "--", warn, key);
             if (!eta.isEmpty()) kv(b, "full in", eta, warn, key);
         }
-        kv(b, "locks", ts(lk == 1 ? "Locked" : "Unlocked").toLowerCase(Locale.getDefault()), lk == 1 ? ok : warn, key);
         kv(b, "windows", ts(anyOpen(s) ? "Open" : "Closed").toLowerCase(Locale.getDefault()), anyOpen(s) ? warn : val, key);
         kv(b, "cabin", cabin(s) + "C" + (s.getAcOn() ? "  (" + ts("A/C on").toLowerCase(Locale.getDefault()) + ")" : ""), val, key);
         String ty = tyreSummary(s, null, null);
@@ -803,7 +799,6 @@ final class StyleX {
         tr.setGravity(Gravity.TOP);
         LinearLayout tl = h.vbox();
         t1 = h.label("");
-        tl.addView(t1);
         LinearLayout rr = h.hbox();
         rr.setGravity(Gravity.BOTTOM);
         rr.setBaselineAligned(false);
@@ -988,7 +983,7 @@ final class StyleX {
         Calendar cal = Calendar.getInstance();
         int hr = cal.get(Calendar.HOUR_OF_DAY);
         t1.setText(ts(hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening"));
-        t2.setText(name() + "  ·  " + state(s) + "  ·  " + ts("Swipe the cards"));
+        t2.setText(ts("Swipe the cards"));
         int sx = pager.getScrollX();
         boxA.removeAllViews();
         int pw = pageW();
@@ -1114,8 +1109,8 @@ final class StyleX {
 
     void applyFob(CarSnapshot s, int soc, int range, boolean charging, int lk) {
         final boolean locked = lk == 1;
-        t1.setText(Notif.join(ts(locked ? "Locked" : "Unlocked"), soc >= 0 ? soc + "%" : "", range >= 0 ? range + " " + StyleHome.unit(s) : ""));
-        t1.setTextColor(lockColor(lk));
+        t1.setText(Notif.join(soc >= 0 ? soc + "%" : "", range >= 0 ? range + " " + StyleHome.unit(s) : ""));
+        t1.setTextColor(charging ? Th.AMBER : Th.SUB);
         boxA.removeAllViews();
         TextView brand = h.text("OVERDRIVE", 10, 0xFF8E989E, true);
         brand.setLetterSpacing(0.4f);
@@ -1151,14 +1146,13 @@ final class StyleX {
             la.start();
         }
         boxA.addView(led, h.lp(dp(6), dp(6), 14, 0, 0, 0, 0));
-        t2.setText(ts(charging ? "Charging" : "Tip: Unlock asks first if confirmations are on"));
+        t2.setText(ts("Tip: Unlock asks first if confirmations are on"));
     }
 
     // ================================================================ 8. Rings
 
     void buildRings(LinearLayout col) {
         t1 = h.text("", 24, Th.TEXT, true);
-        col.addView(t1, h.lp(-1, -2, 4, 0, 0, 0, 0));
         col.addView(h.addressRow(false), h.lp(-1, -2, 0, 0, 0, 0, 0));
         LinearLayout r = h.hbox();
         rings = new Rings(act);
@@ -1183,7 +1177,6 @@ final class StyleX {
     }
 
     void applyRings(CarSnapshot s, int soc, int range, boolean charging, int lk) {
-        t1.setText(name() + " · " + state(s));
         int target = new Prefs(act).getClimateTemp();
         Double cab = s.getInsideTempC();
         float comfort = cab == null ? 0f : (float) Math.max(0.05, Math.min(1, 1 - Math.abs(cab - target) / 14.0));
@@ -1191,7 +1184,7 @@ final class StyleX {
         float tyre = k < 0 ? 0f : (float) Math.max(0.05, Math.min(1, k / 250.0));
         int c0 = charging ? Th.AMBER : soc >= 0 && soc < 20 ? 0xFFFF6B6B : Th.ACCENT;
         int c2 = k > 0 && k < Notif.lowKpa(act) ? 0xFFFF6B6B : 0xFFB9A4FF;
-        rings.set(new float[]{soc < 0 ? 0 : soc / 100f, comfort, tyre}, new int[]{c0, Th.BLUE, c2}, soc >= 0 ? soc + "%" : "--");
+        rings.set(new float[]{soc < 0 ? 0 : soc / 100f, comfort, tyre}, new int[]{c0, Th.BLUE, c2}, "");
         legend[0].setText((soc >= 0 ? soc + "%" : "--") + (range >= 0 ? "  ·  " + range + " " + StyleHome.unit(s) : ""));
         legend[0].setTextColor(c0);
         legend[1].setText(cab != null ? Math.round(cab) + "° → " + target + "°" : "--");
@@ -1204,7 +1197,7 @@ final class StyleX {
         boxA.addView(h.circle(locked ? "ic_lock" : "ic_unlock", locked ? "Locked" : "Unlocked", true, lockColor(lk), lockR()), new LinearLayout.LayoutParams(0, -2, 1f));
         boxA.addView(h.circle("ic_climate", "A/C", s.getAcOn(), Th.BLUE, climR()), new LinearLayout.LayoutParams(0, -2, 1f));
         boxA.addView(h.circle("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), new LinearLayout.LayoutParams(0, -2, 1f));
-        boxA.addView(h.circle("ic_pin", "Find car", false, Th.ACCENT, findR()), new LinearLayout.LayoutParams(0, -2, 1f));
+        boxA.addView(h.circle("ux_horn", "Horn", false, Th.ACCENT, hornR()), new LinearLayout.LayoutParams(0, -2, 1f));
     }
 
     /** Three concentric progress rings. */
@@ -1412,10 +1405,7 @@ final class StyleX {
         boolean locked = lk == 1;
         int ac = Th.ACCENT, warn = Th.AMBER;
         SpannableStringBuilder b = new SpannableStringBuilder();
-        String nm = name();
-        if (charging) sentence(b, "%s is charging.", Th.TEXT, nm);
-        else if (s.getAccOn()) sentence(b, "%s is switched on.", Th.TEXT, nm);
-        else sentence(b, locked ? "%s is parked and locked." : "%s is parked and unlocked.", Th.TEXT, nm);
+        sentence(b, "The doors are %s.", locked ? ac : warn, ts(locked ? "locked" : "unlocked"));
         if (soc >= 0) {
             if (range >= 0) sentence(b, "The battery is at %s, about %s of range.", charging ? warn : ac, soc + "%", range + " " + StyleHome.unit(s));
             else sentence(b, "The battery is at %s.", charging ? warn : ac, soc + "%");
@@ -1434,7 +1424,7 @@ final class StyleX {
         boxA.addView(pill("ic_climate", s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
         boxB.removeAllViews();
         boxB.addView(pill("ic_window", "Close the windows", anyOpen(s), Th.AMBER, winR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
-        boxB.addView(pill("ic_pin", "Find my car", false, Th.ACCENT, findR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
+        boxB.addView(pill("ux_horn", "Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
     }
 
     // ================================================================ previews (StylePage)

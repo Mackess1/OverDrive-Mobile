@@ -6,6 +6,11 @@ Choose one in **More → App settings → Home style**, from the More pop-up (**
 Theme page. There are **16 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
 takes you straight to **Home** so you see the change.
 
+### No repeats
+
+Every style follows one rule: nothing is shown twice. The car's state (**Parked**, **Charging**, **Car on**) is shown
+once, in the top-right of the top bar; the car's name is in the top bar; and each button appears once.
+
 ### Preview all styles
 
 <p align="center"><img src="images/style-preview.png" width="300" alt="Preview styles: swipe through live previews"></p>
@@ -25,11 +30,11 @@ arrows shimmer.
 | Style | What it looks like |
 |---|---|
 | **Classic** | The original dashboard: range and battery up top, your car over a glow, Lock / Unlock / Find / Lights, a grid of quick actions, status and Explore. |
-| **Hero** | A big **PARKED / CHARGING / CAR ON** title, your car on a glowing ring, a **lock button beside the title** (tap it to lock or unlock), the address, a battery card with remaining range and a row of round buttons. While charging the ring turns amber, the bar shows moving stripes and the right side shows **time to full**. |
+| **Hero** | Your car on a glowing ring, the address, a battery card with remaining range and a row of round buttons (lock, A/C, windows, trunk, horn). While charging the ring turns amber, the bar shows moving stripes and the right side shows **time to full**. |
 | **Cards** | Range first with a small battery bar, the car, the address, an alert row (for example *The rear-left window is open*), a **Quick control** card, and **A/C** (switch, temperature − / +) and **Seats** cards. |
-| **Tesla** | Minimal: battery icon and range, *Parked · 75%*, the car, three round buttons (A/C, trunk, lock) and a list: Climate, Controls, Charging, Location, Live view, Sentry, Trips, Battery health. |
-| **BYD** | A big range number (with time remaining while charging) and an alert chip, the car on a gently pulsing lit disc, the **battery % just below the car** (tap it for Charging), the state, four round buttons (lock, unlock, find, flash), an A/C temperature card with a power button, and door/window, seat, tyre and sentry rows. |
-| **Sport** | *Hello, [your car's nickname]!*, the address, your car on a glowing ring with a reflection, cabin / range / battery, and a large glowing **Climate start** button between lock and Find my car. |
+| **Tesla** | Minimal: battery icon and range, the car, three round buttons (A/C, trunk, lock) and a list: Climate, Controls, Charging, Location, Live view, Sentry, Trips, Battery health. |
+| **BYD** | A big range number (with time remaining while charging) and an alert chip, the car on a gently pulsing lit disc, the **battery % just below the car** (tap it for Charging), the state, four round buttons (lock, unlock, horn, flash), an A/C temperature card with a power button, and door/window, seat, tyre and sentry rows. |
+| **Sport** | A greeting for the time of day, the address, your car on a glowing ring with a reflection, cabin / range / battery, and a large glowing **Climate start** button between lock and horn. |
 
 <p align="center">
 <img src="images/style-hero.png" width="240" alt="Hero style">
@@ -52,7 +57,7 @@ arrows shimmer.
 | **Key fob** | Your phone becomes the car key: a glossy fob with a big Lock button, Unlock, Trunk, Horn and A/C. |
 | **Rings** | Battery, comfort (cabin vs your set temperature) and tyres as three activity rings with a legend. |
 | **HUD** | A sci-fi heads-up display: corner brackets, scan lines, readouts in each corner (BAT, RNG, CAB, TYR), and bracket buttons for lock, climate, trunk, horn, lights and windows. |
-| **Story** | *Good evening.* Your car's status written as a short story, with the numbers highlighted, then quick actions. |
+| **Story** | *Good evening.* The status as a few sentences (doors, battery and range, cabin), with the numbers highlighted, then quick actions. |
 
 <p align="center">
 <img src="images/style-blueprint.png" width="240" alt="Blueprint style">
@@ -65,7 +70,6 @@ arrows shimmer.
 <img src="images/style-story.png" width="240" alt="Story style">
 </p>
 
-Below the main part, most styles also show a **Status** card (cabin, climate, windows, sentry, tyres)
-and links to Battery health, Charging, Trips, Sentry and Find my car.
+Below the main part, most styles show links to Battery health, Charging, Trips and Sentry.
 
 Address lines come from your phone's map service. If it isn't available, the car's coordinates are shown instead.
