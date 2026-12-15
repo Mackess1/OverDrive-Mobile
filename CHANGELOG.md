@@ -5,6 +5,14 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.1 — 14 Dec 2026
+
+- Enlarged the car and aligned the tyre shadows with the Hero ring.
+- Fixed missing low-pressure rings for the app’s Front L, Front R, Rear L and Rear R labels.
+- Preserved live door and trunk sensor data and added support for windows that report only open or closed.
+
+<p align="center"><img src="docs/images/hero-tyre.png" width="440" alt="Hero renderer preview with a simulated low-pressure ring"></p>
+
 ## 2.11.0 — 14 Dec 2026
 
 [![Home display settings with the colour palette and static option](docs/images/home-mode.png)](docs/your-car.md#3d-or-static)

@@ -27,7 +27,11 @@ process.
 
 The Home patch uses VehicleStage to host a local WebView in each existing car slot. Keep the original ImageView for custom photos, unsupported model IDs, preview thumbnails and fallback. Widgets are unchanged. No remote URLs, device identifiers, coordinates or control commands are passed to the renderer.
 
-When rebuilding 2.x, copy the entire patch/assets/garage directory to the decoded APK's assets/garage before running apktool b. Keep existing assets and use the normal patch Java compilation step including VehicleStage.java and GarageSettings.java. Verify that the rebuilt APK contains assets/garage/index.html, models and vendor libraries. The 2.11.0 build includes these assets.
+When rebuilding 2.x, copy the entire patch/assets/garage directory to the decoded APK's assets/garage before running apktool b. Keep existing assets and use the normal patch Java compilation step including VehicleStage.java, GarageSettings.java and PanelState.java. Verify that the rebuilt APK contains assets/garage/index.html, models and vendor libraries. In CarRepo.refreshBlocking insert the following call immediately after CarSnapshot.Companion.fromApi returns v1, before v2 (the vehicle state JSONObject) is reused. The register numbers refer to the 2.10.0 base.
+
+    invoke-static {v1, v2}, Lcom/overdrive/remote/alive/PanelState;->capture(Lcom/overdrive/remote/api/CarSnapshot;Lorg/json/JSONObject;)V
+
+The compatibility build wraps existing dashboard images via TestSlot instead of replacing the complete dashboard classes. Use the direct VehicleStage constructors and bind calls in the Java sources when recompiling the whole patch.
 
 The browser needs WebGL 2, ES module import maps, workers and WebAssembly. The renderer loads only the chosen model, uses the saved paint colour, and supports drag to turn. Dashboard snapshots drive the unlocked handle, window openings, climate, sentry, charging and yellow tyre warnings using the existing notification threshold. No independent critical-pressure flag or door/trunk open state is available in the 2.10.0 CarSnapshot interface. Do not infer open panels from lock state. The renderer is illustrative and does not replace the app's native status text.
 

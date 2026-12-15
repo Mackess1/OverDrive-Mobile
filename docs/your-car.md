@@ -26,7 +26,13 @@ The app uses your connected model ID. If it cannot match that ID or your Android
 
 An unlocked car shows a red light at the front left handle. A yellow tyre ring marks a low reading using your configured warning threshold. The display also responds to reported window positions, climate, charging and sentry status. Check the native status readings for details. A missing ring does not confirm a normal reading.
 
-The current dashboard data doesn't report open doors or trunk position. Lock status alone does not animate them.
+![Hero layout illustration with a front left tyre warning and the unlocked handle](images/hero-tyre.png)
+
+*Renderer preview with a simulated low reading on the front left tyre.*
+
+If only one side reports a low tyre or open door, the viewer turns to that side. Drag to inspect the opposite wheels. When both sides have warnings, the far side can be hidden by the body.
+
+On supported head units, Home follows the physical door and trunk sensors separately from the locks. A reported window percentage sets the opening. A small gap represents an open window when only a yes/no reading is available. With no sensor report the viewer uses the closed pose, which does not confirm closure. Check the vehicle directly if a reading is missing.
 
 [Model sources and credits](../patch/assets/garage/MODELS.md) · Atto 3 Evo artwork by [Ddiaz Design](https://sketchfab.com/ddiaz-design), adapted under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 

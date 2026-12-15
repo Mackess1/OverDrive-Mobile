@@ -12,7 +12,7 @@ import com.overdrive.remote.Prefs;
 import com.overdrive.remote.api.CarSnapshot;
 import java.io.InputStream;
 import java.util.Locale;
-import java.util.Map;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -68,23 +68,31 @@ final class VehicleStage extends FrameLayout {
         out.put("paint", GarageSettings.COLORS[GarageSettings.selection(c)]);
         out.put("lock", s.getLockOverall()).put("ac", s.getAcOn())
            .put("charging", s.getCharging()).put("sentry", s.getSentryEnabled());
-        JSONArray windows = new JSONArray();
-        Map values = s.getWindowsPercent();
-        for (String key : new String[]{"lf","rf","lr","rr"}) {
-            Object v = values == null ? null : values.get(key);
-            windows.put(v instanceof Number ? Math.max(0, Math.min(100, ((Number)v).intValue())) / 100.0 : 0);
-        }
+        PanelState.encode(s, out);
         int[] levels = new int[4];
         if (s.getTyres() != null) for (CarSnapshot.Tyre tyre : s.getTyres()) {
             if (tyre == null || tyre.getName() == null) continue;
-            String key = tyre.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
-            int i = key.matches("frontleft|fl|lf") ? 0 : key.matches("frontright|fr|rf") ? 1 :
-                    key.matches("rearleft|rl|lr") ? 2 : key.matches("rearright|rr") ? 3 : -1;
-            Double k = tyre.getKPa();
-            if (k == null && tyre.getPsi() != null) k = tyre.getPsi() * 6.89476;
-            if (i >= 0 && k != null && k >= 20 && k < Notif.lowKpa(c)) levels[i] = 1;
+            int i = wheelIndex(tyre.getName());
+            if (i >= 0 && lowPressure(tyre.getKPa(), tyre.getPsi(), Notif.lowKpa(c))) levels[i] = 1;
         }
-        return out.put("windows", windows).put("tyres", new JSONArray(levels)).toString();
+        return out.put("tyres", new JSONArray(levels)).toString();
+    }
+
+    // The live CarSnapshot parser uses Front L, Front R, Rear L and Rear R.
+    static int wheelIndex(String name) {
+        String key = name.toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
+        switch (key) {
+            case "frontl": case "frontleft": case "fl": case "lf": return 0;
+            case "frontr": case "frontright": case "fr": case "rf": return 1;
+            case "rearl": case "rearleft": case "rl": case "lr": return 2;
+            case "rearr": case "rearright": case "rr": return 3;
+            default: return -1;
+        }
+    }
+
+    static boolean lowPressure(Double kpa, Double psi, int threshold) {
+        if (kpa == null && psi != null) kpa = psi * 6.89476;
+        return kpa != null && kpa > 20 && kpa < threshold;
     }
 
     private void update() {
@@ -113,6 +121,10 @@ final class VehicleStage extends FrameLayout {
                     update();
                     v.setAlpha(1f);
                     photo.setVisibility(INVISIBLE);
+                    // Hero uses a 180dp slot at y=16 in a 244dp stage. Its ring is centred at y=203.
+                    int style = Sty.get(getContext());
+                    float offset = style == Sty.HERO ? 49f : style == Sty.SPORT ? 28f : 0f;
+                    setTranslationY(offset * getResources().getDisplayMetrics().density);
                 }
             });
             web.setOnTouchListener(new OnTouchListener() {
@@ -125,12 +137,13 @@ final class VehicleStage extends FrameLayout {
                 }
             });
             addView(web, new LayoutParams(-1,-1));
-            web.loadUrl(ORIGIN + "index.html#" + model);
+            web.loadUrl(ORIGIN + "index.html?style=" + Sty.get(getContext()) + "#" + model);
         } catch (RuntimeException ignored) { release(); }
     }
 
     private void release() {
         ready = false;
+        setTranslationY(0f);
         photo.setVisibility(VISIBLE);
         if (reflection != null) reflection.setVisibility(VISIBLE);
         if (web != null) {

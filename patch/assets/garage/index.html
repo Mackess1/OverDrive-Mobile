@@ -247,7 +247,8 @@ R.outputColorSpace = THREE.SRGBColorSpace;
 R.toneMapping = THREE.ACESFilmicToneMapping;
 R.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+const homeStyle=Number(new URLSearchParams(location.search).get("style"))
+const cam = new THREE.OrthographicCamera(-3,3,2,-2,.1,60);
 scene.add(new THREE.HemisphereLight(0xdffcff, 0x6b727c, 1.85));
 const fill=new THREE.DirectionalLight(0xfff8ed,1.15);fill.position.set(3,3,5);scene.add(fill);
 const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 6, -3); scene.add(key);
@@ -266,6 +267,24 @@ scene.environment = pm.fromScene(envScene, 0.04).texture;
 // ground: glow disc + ring
 const car = new THREE.Group(); scene.add(car);
 const groundY = -0.82;
+// Soft grounding directly below the chassis and the four tyre contact patches.
+const shadeCanvas=document.createElement('canvas')
+shadeCanvas.width=shadeCanvas.height=128
+const ctx=shadeCanvas.getContext('2d')
+const gradient=ctx.createRadialGradient(64,64,0,64,64,64)
+gradient.addColorStop(0,'rgba(0,0,0,.96)')
+gradient.addColorStop(.55,'rgba(0,0,0,.64)')
+gradient.addColorStop(1,'rgba(0,0,0,0)')
+ctx.fillStyle=gradient;ctx.fillRect(0,0,128,128)
+const shadeTexture=new THREE.CanvasTexture(shadeCanvas)
+function shadow(x,z,w,l,alpha){
+ const mat=new THREE.MeshBasicMaterial({map:shadeTexture,transparent:true,depthWrite:false,opacity:alpha})
+ const patch=new THREE.Mesh(new THREE.PlaneGeometry(w,l),mat)
+ patch.rotation.x=-Math.PI/2;patch.position.set(x,groundY-.004,z);car.add(patch)
+}
+shadow(0,0,2.75,5.15,.75)
+const axle=profile?profile[4]:[-133.26,138.77,-46.57,35.2,91]
+for(const side of [-1,1])for(const z of axle.slice(0,2))shadow(side*(axle[4]-10)/100,z/100,.68,1.08,.94)
 const ringMat = new THREE.ShaderMaterial({transparent:true, depthWrite:false, uniforms:{uC:{value:new THREE.Color(0x5eead4)}, uT:{value:0}, uP:{value:1}},
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec2 vU;uniform vec3 uC;uniform float uT,uP;void main(){vec2 p=vU*2.-1.;float r=length(p);
@@ -523,17 +542,27 @@ window.updateVehicle=data=>{
  if(Number.isInteger(data.paint))for(const material of bodyMats)material.color.setHex(data.paint)
  S.locked=data.lock!==2
  S.win=data.windows
+ S.door=(data.doors||[false,false,false,false]).map(Number)
+ S.trunk=data.trunk?1:0
  S.ac=+data.ac
  S.sentry=+data.sentry
  S.charging=+data.charging
+ // Face a right-only warning on arrival. Refreshes must not fight a manual drag.
+ const side = (data.tyres[0] || data.tyres[2] || S.door[0] || S.door[2] ? 1 : 0) | (data.tyres[1] || data.tyres[3] || S.door[1] || S.door[3] ? 2 : 0) || (S.trunk ? 4 : ((S.win[0]||S.win[2]?1:0)|(S.win[1]||S.win[3]?2:0)))
+ if(side!==lastAlertSide && !dragging && (side===1 || side===2 || side===4)){
+   yawV=0
+   yaw=side===4?.72:(side===2?-1:1)*(Math.PI-1.12)
+ }
+ lastAlertSide=side
  tyreRings.forEach((ring,i)=>{
    const level=data.tyres[i]
    ring.visible=level>0
    if(level)ring.material.color.set(tyreColors[level])
  })
- wake()
+ resize()
 }
-let yaw = Math.PI - 1.02, yawV = 0, dragging = false, lastX = 0, idle = 0;
+let lastAlertSide=0
+let yaw = Math.PI - 1.12, yawV = 0, dragging = false, lastX = 0, idle = 0;
 stage.addEventListener('pointerdown', e => { yawV=0; dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
 stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yaw += dx * 0.01; yawV = dx * 0.01; idle = 0; });
 stage.addEventListener('pointerup', () => dragging = false);
@@ -541,12 +570,24 @@ stage.addEventListener('pointercancel', () => dragging = false);
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  R.setSize(w, h, false); cam.aspect = w / h;
-  const distance=Math.max(6.1,9.3/cam.aspect);
-  cam.position.set(0,distance*.24,distance); cam.lookAt(0,-.08,0); cam.updateProjectionMatrix();wake();
+  if(!w||!h)return
+  R.setSize(w,h,false)
+  // Project the tyre contact plane onto the native stage, independent of model height.
+  const hero=homeStyle===1, sport=homeStyle===5
+  const angle=hero?.246:.22
+  const aspect=w/h
+  const maxHeight=profile ? -2*profile[4][2]/100+2*profile[4][3]/100 : 1.64
+  const height=Math.max((S.trunk?6.56:S.door.some(Boolean)?5.45:4.78)/aspect, maxHeight*Math.cos(angle)+(S.trunk?1.42:.93))
+  const floor=hero?.734:sport?.755:homeStyle===4?.686:.72
+  const contact=Math.max((maxHeight*Math.cos(angle)+.43)/height,Math.min(floor,1-.54/height))
+  cam.top=height*contact;cam.bottom=cam.top-height
+  cam.left=-height*aspect/2;cam.right=-cam.left
+  cam.position.set(0,groundY+10*Math.sin(angle),10*Math.cos(angle))
+  cam.lookAt(0,groundY,0)
+  cam.updateProjectionMatrix();wake();
 }
 var frames=0,queued=false,ready=false
-function wake(){frames=48;if(!queued){queued=true;requestAnimationFrame(loop)}}
+function wake(){frames=90;if(!queued){queued=true;requestAnimationFrame(loop)}}
 new ResizeObserver(resize).observe(stage)
 stage.addEventListener('pointerdown',wake)
 stage.addEventListener('pointermove',()=>{if(dragging)wake()})
@@ -555,7 +596,7 @@ cv.addEventListener('webglcontextlost',()=>document.title='vehicle-failed')
 
 // ---------- animation loop
 const clock = new THREE.Clock();
-const ease = (cur, to, k) => cur + (to - cur) * k;
+const ease = (cur, to, k) => Math.abs(to-cur)<.002 ? to : cur+(to-cur)*k;
 function loop() {
   const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
   const k = 1 - Math.pow(0.002, dt);
@@ -619,7 +660,7 @@ function loop() {
   if(!model)return
   R.render(scene,cam)
   if(!ready){ready=true;document.title='vehicle-ready'}
-  if(--frames>0||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}
+  if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}
 }
 }
 </script>
