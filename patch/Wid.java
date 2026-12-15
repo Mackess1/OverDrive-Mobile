@@ -102,8 +102,76 @@ public final class Wid {
         return DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(s.getUpdatedAt()));
     }
 
+    // ---------------------------------------------------------------- per-widget look and buttons
+
+    static final String[] COLOR_NAMES = {"Original", "App theme", "White", "Ice blue", "Warm yellow", "Wisteria purple", "Graphite", "Black", "Midnight blue"};
+    /** top, bottom, dark text? (0 = dark background with light text) */
+    static final int[][] COLORS = {
+        {0, 0, 0}, {0, 0, 0},
+        {0xFFF7F9FB, 0xFFEDF1F4, 1}, {0xFFE6FBFF, 0xFFCAE6FF, 1}, {0xFFFFF7D6, 0xFFFFE3A8, 1}, {0xFFF1E8FF, 0xFFD9C6F7, 1},
+        {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0}};
+    static final int[] ORIGINAL = {2, 2, 6, 7, 6};
+    static final String[] ACTIONS = {"none", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry"};
+    static final String[] ACTION_NAMES = {"None", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off"};
+    static final String[] ACTION_ICONS = {"", "ic_lock", "ic_unlock", "ic_climate", "ux_horn", "ic_light", "ux_trunk", "ic_shield"};
+    static final int[] SLOTS = {2, 4, 3, 2, 2};
+    static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"lock", "unlock", "climate", "find"}, {"climate", "lock", "unlock"}, {"none", "none"}, {"none", "none"}};
+
+    static android.content.SharedPreferences sp(Context c) { return c.getSharedPreferences("od_w2", 0); }
+    static int color(Context c, int wid) { return Math.max(0, Math.min(COLORS.length - 1, sp(c).getInt(wid + ":color", 0))); }
+    static int opacity(Context c, int wid) { return Math.max(40, Math.min(255, sp(c).getInt(wid + ":opacity", 255))); }
+    static String button(Context c, int kind, int wid, int i) { return sp(c).getString(wid + ":b" + i, DEFAULT_BUTTONS[kind][i]); }
+    static int actionIndex(String a) { for (int i = 0; i < ACTIONS.length; i++) if (ACTIONS[i].equals(a)) return i; return 0; }
+
+    /** Resolved colours for one widget: background ends, light/dark text, accent. */
+    static final class Look {
+        int top, bottom, text, sub, muted, icon, accent;
+        boolean dark;
+    }
+
+    static Look look(Context c, int kind, int wid) {
+        int ci = color(c, wid);
+        Look l = new Look();
+        if (ci == 1) {
+            try { Th.load(c); } catch (Throwable ignored) {}
+            l.top = Th.blend(Th.BG, Th.ACCENT, 0.12f); l.bottom = Th.BG; l.dark = !Th.light(); l.accent = Th.ACCENT;
+        } else {
+            int[] p = COLORS[ci == 0 ? ORIGINAL[kind] : ci];
+            l.top = p[0]; l.bottom = p[1]; l.dark = p[2] == 0; l.accent = l.dark ? 0xFF5EEAD4 : 0xFF1FBF5C;
+        }
+        if (l.dark) { l.text = 0xFFFFFFFF; l.sub = 0xFFC9CFD4; l.muted = 0xFF9BA3AB; l.icon = 0xFFE6E9EC; }
+        else { l.text = 0xFF111417; l.sub = 0xFF5D6670; l.muted = 0xFF8A939C; l.icon = 0xFF111417; }
+        return l;
+    }
+
+    /** Rounded background in the widget's colour and opacity, sized to the widget. */
+    static Bitmap background(Context c, int wid, Look l, int alpha) {
+        float d = c.getResources().getDisplayMetrics().density;
+        int wDp = 260, hDp = 130;
+        try {
+            android.os.Bundle o = AppWidgetManager.getInstance(c).getAppWidgetOptions(wid);
+            if (o != null) {
+                int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0), h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+                if (w > 40) wDp = w;
+                if (h > 40) hDp = h;
+            }
+        } catch (Throwable ignored) {}
+        float q = Math.min(1.5f, d);
+        int w = Math.max(40, (int) (wDp * q)), h = Math.max(40, (int) (hDp * q));
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(b);
+        android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new android.graphics.LinearGradient(0, 0, 0, h, l.top, l.bottom, android.graphics.Shader.TileMode.CLAMP));
+        p.setAlpha(alpha);
+        float r = 24 * q;
+        cv.drawRoundRect(new android.graphics.RectF(0, 0, w, h), r, r, p);
+        return b;
+    }
+
     static RemoteViews render(Context c, int kind, int wid, CarSnapshot s) {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout(c, LAYOUT[kind]));
+        Look lk = look(c, kind, wid);
+        try { v.setImageViewBitmap(id(c, "w2_bg"), background(c, wid, lk, opacity(c, wid))); } catch (Throwable ignored) {}
         v.setOnClickPendingIntent(id(c, "w2_root"), open(c));
         Bitmap car = car(c);
         if (car != null) v.setImageViewBitmap(id(c, "w2_car"), car);
@@ -125,6 +193,12 @@ public final class Wid {
             case 0:
             case 1: {
                 v.setTextViewText(id(c, "w2_name"), nm);
+                v.setTextColor(id(c, "w2_name"), lk.muted);
+                v.setTextColor(id(c, "w2_range"), lk.text);
+                v.setTextColor(id(c, "w2_unit"), lk.text);
+                v.setTextColor(id(c, "w2_updated"), lk.sub);
+                v.setTextColor(id(c, "w2_pct"), kind == 0 ? lk.accent : lk.sub);
+                if (kind == 1) v.setTextColor(id(c, "w2_eta"), lk.muted);
                 v.setTextViewText(id(c, "w2_range"), rng);
                 v.setTextViewText(id(c, "w2_unit"), " " + unit);
                 v.setTextViewText(id(c, "w2_updated"), Tr.ts("Updated") + " " + time(s));
@@ -142,53 +216,96 @@ public final class Wid {
                         }
                     }
                     v.setTextViewText(id(c, "w2_eta"), eta);
-                    v.setOnClickPendingIntent(id(c, "w2_b1"), cmd(c, "lock", base + 1));
-                    v.setOnClickPendingIntent(id(c, "w2_b2"), cmd(c, "unlock", base + 2));
-                    v.setOnClickPendingIntent(id(c, "w2_b3"), cmd(c, "climate", base + 3));
-                    v.setOnClickPendingIntent(id(c, "w2_b4"), cmd(c, "find", base + 4));
-                    v.setInt(id(c, "w2_b1"), "setColorFilter", locked ? 0xFF1FBF5C : 0xFF111417);
-                    v.setInt(id(c, "w2_b2"), "setColorFilter", !locked && s != null && s.getLockOverall() == 2 ? 0xFFE08A00 : 0xFF111417);
-                    v.setInt(id(c, "w2_b3"), "setColorFilter", ac ? 0xFF0A84FF : 0xFF111417);
                 }
                 break;
             }
             case 2: {
                 v.setTextViewText(id(c, "w2_name"), nm);
+                v.setTextColor(id(c, "w2_name"), lk.text);
+                v.setTextColor(id(c, "w2_pct"), lk.sub);
                 v.setTextViewText(id(c, "w2_pct"), Notif.join((charging ? "⚡ " : "") + (soc >= 0 ? soc + "%" : "--"), range >= 0 ? range + " " + unit : ""));
-                v.setOnClickPendingIntent(id(c, "w2_b1"), cmd(c, "climate", base + 1));
-                v.setOnClickPendingIntent(id(c, "w2_b2"), cmd(c, "lock", base + 2));
-                v.setOnClickPendingIntent(id(c, "w2_b3"), cmd(c, "unlock", base + 3));
-                v.setInt(id(c, "w2_b1"), "setColorFilter", ac ? 0xFF5EB8FF : 0xFFE6E9EC);
-                v.setInt(id(c, "w2_b2"), "setColorFilter", locked ? 0xFF5EEAD4 : 0xFFE6E9EC);
-                v.setInt(id(c, "w2_b3"), "setColorFilter", !locked && s != null && s.getLockOverall() == 2 ? 0xFFFFC857 : 0xFFE6E9EC);
                 break;
             }
             case 3: {
                 v.setTextViewText(id(c, "w2_name"), nm.toUpperCase(java.util.Locale.getDefault()));
+                v.setTextColor(id(c, "w2_name"), lk.text);
+                v.setTextColor(id(c, "w2_updated"), lk.muted);
+                v.setTextColor(id(c, "w2_range"), lk.sub);
                 v.setTextViewText(id(c, "w2_updated"), time(s));
                 v.setProgressBar(id(c, "w2_bar"), 100, Math.max(0, soc), false);
                 v.setTextViewText(id(c, "w2_pct"), soc >= 0 ? soc + "%" : "--");
-                v.setTextColor(id(c, "w2_pct"), soc >= 0 && soc < 20 ? 0xFFFF6B6B : charging ? 0xFFFFC857 : 0xFF3DDC84);
+                v.setTextColor(id(c, "w2_pct"), soc >= 0 && soc < 20 ? 0xFFFF6B6B : charging ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : (lk.dark ? 0xFF3DDC84 : 0xFF1FA34F));
                 v.setTextViewText(id(c, "w2_range"), range >= 0 ? range + " " + unit : "");
                 break;
             }
             default: {
                 String title;
-                int col = 0xFFFFFFFF;
+                int col = lk.text;
                 List<String> alerts = s != null ? StyleHome.alertList(c, s) : null;
                 if (s == null) title = Tr.ts("NOT SYNCED");
-                else if (charging) { title = Tr.ts("CHARGING") + (soc >= 0 ? "\n" + soc + "%" : ""); col = 0xFFFFC857; }
-                else if (alerts != null && !alerts.isEmpty()) { title = Tr.ts("CHECK CAR"); col = 0xFFFFB15C; }
+                else if (charging) { title = Tr.ts("CHARGING") + (soc >= 0 ? "\n" + soc + "%" : ""); col = lk.dark ? 0xFFFFC857 : 0xFFE08A00; }
+                else if (alerts != null && !alerts.isEmpty()) { title = Tr.ts("CHECK CAR"); col = lk.dark ? 0xFFFFB15C : 0xFFD9480F; }
                 else title = Tr.ts("ALL GOOD");
                 v.setTextViewText(id(c, "w2_title"), title.replace("ALL GOOD", "ALL\nGOOD"));
                 v.setTextColor(id(c, "w2_title"), col);
                 v.setTextViewText(id(c, "w2_updated"), time(s));
+                v.setTextColor(id(c, "w2_updated"), lk.sub);
                 v.setImageViewResource(id(c, "w2_lock"), drawable(c, locked ? "ic_lock" : "ic_unlock"));
-                v.setInt(id(c, "w2_lock"), "setColorFilter", locked ? 0xFFC9CFD4 : 0xFFFFC857);
+                v.setInt(id(c, "w2_lock"), "setColorFilter", locked ? lk.sub : (lk.dark ? 0xFFFFC857 : 0xFFE08A00));
                 break;
             }
         }
+        buttons(c, v, kind, wid, s, lk, base);
         return v;
+    }
+
+    /** The widget's chosen buttons: icon, command, lit when that thing is on; hidden when set to None. */
+    static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base) {
+        boolean any = false;
+        int lock = s != null ? s.getLockOverall() : 0;
+        for (int i = 0; i < SLOTS[kind]; i++) {
+            int bid = id(c, "w2_b" + (i + 1));
+            String a = button(c, kind, wid, i);
+            int ai = actionIndex(a);
+            if (ai == 0) { v.setViewVisibility(bid, android.view.View.GONE); continue; }
+            any = true;
+            v.setViewVisibility(bid, android.view.View.VISIBLE);
+            v.setImageViewResource(bid, drawable(c, ACTION_ICONS[ai]));
+            v.setContentDescription(bid, Tr.ts(ACTION_NAMES[ai]));
+            v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i));
+            boolean on = s != null && (("lock".equals(a) && lock == 1) || ("unlock".equals(a) && lock == 2)
+                || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled()));
+            int onCol = "unlock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
+            v.setInt(bid, "setColorFilter", on ? onCol : lk.icon);
+            if (kind != 1) v.setInt(bid, "setBackgroundResource", drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));
+        }
+        int row = id(c, "w2_brow");
+        if (row != 0) {
+            v.setViewVisibility(row, any ? android.view.View.VISIBLE : android.view.View.GONE);
+            if (kind == 1) v.setInt(row, "setBackgroundResource", drawable(c, lk.dark ? "w2_btnrow_dark" : "w2_btnrow_bg"));
+        }
+    }
+
+    /** Redraws one widget (after its settings change). */
+    public static void redraw(Context c, int wid) {
+        try {
+            AppWidgetManager m = AppWidgetManager.getInstance(c);
+            android.appwidget.AppWidgetProviderInfo info = m.getAppWidgetInfo(wid);
+            if (info == null) return;
+            for (int k = 0; k < ALL.length; k++) if (ALL[k].getName().equals(info.provider.getClassName())) {
+                CarSnapshot s = null;
+                try { s = CarRepo.INSTANCE.cached(c); } catch (Throwable ignored) {}
+                m.updateAppWidget(wid, render(c, k, wid, s));
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    static int kindOf(Context c, int wid) {
+        try {
+            android.appwidget.AppWidgetProviderInfo info = AppWidgetManager.getInstance(c).getAppWidgetInfo(wid);
+            if (info != null) for (int k = 0; k < ALL.length; k++) if (ALL[k].getName().equals(info.provider.getClassName())) return k;
+        } catch (Throwable ignored) {}
+        return -1;
     }
 
     /** Shared provider: draws now, then refreshes the car's data in the background. */
@@ -206,5 +323,13 @@ public final class Wid {
         }
 
         @Override public void onEnabled(Context c) { Notif.schedule(c); }
+
+        @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int wid, android.os.Bundle o) { redraw(c, wid); }
+
+        @Override public void onDeleted(Context c, int[] ids) {
+            android.content.SharedPreferences.Editor e = sp(c).edit();
+            for (int wid : ids) for (String k : new String[]{"color", "opacity", "b0", "b1", "b2", "b3"}) e.remove(wid + ":" + k);
+            e.apply();
+        }
     }
 }

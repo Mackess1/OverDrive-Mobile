@@ -30,6 +30,25 @@ All three can be resized: long-press the widget and drag its edges.
 They use your car's nickname and picture ([Your car](your-car.md)), update whenever the app has fresh data and in the
 background every 15 minutes. Unlock and trunk ask first, like the other widgets.
 
+## Customise any widget
+
+<p align="center"><img src="images/widgets-custom.png" width="760" alt="The new widgets in different colours with their own buttons">
+<img src="images/widget-settings.png" width="260" alt="Widget settings: colour, opacity and buttons with a live preview"></p>
+
+All eight widgets can be customised, each one on its own:
+
+- **Colour**: the five newer widgets offer *Original* (their own look), *App theme* (matches your colour theme),
+  White, Ice blue, Warm yellow, Wisteria purple, Graphite, Black and Midnight blue. The first three widgets keep
+  their four colours.
+- **Background opacity**: from fully solid down to see-through.
+- **Buttons**: pick what each button does: lock, unlock, climate, horn, flash lights, trunk or sentry, or *None* to
+  hide it. Range & controls has 4 buttons and Quick pills 3; Range card, Big battery and Status card can show up to 2
+  (hidden until you choose them). Buttons light up when that thing is on, and unlock and trunk still ask first.
+
+**Where:** open the app, then *More → App settings → Widgets* and tap a widget. On Android 12 and newer you can
+also long-press the widget and tap the pencil (*Reconfigure*). The settings screen shows a live preview as you change
+things.
+
 ## Adding a widget
 
 1. Long-press an empty spot on your home screen and tap **Widgets**.

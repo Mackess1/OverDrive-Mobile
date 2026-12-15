@@ -228,6 +228,7 @@ public final class Hooks {
         carSection(page);
         themeRow(page);
         styleRow(page);
+        widgetsSection(page);
         android.widget.LinearLayout box = new android.widget.LinearLayout(c);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         final android.widget.TextView b = new android.widget.TextView(c);
@@ -469,9 +470,75 @@ public final class Hooks {
     static void styleRow(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
         android.widget.LinearLayout row = navRow(act, new Sty.Prev(act, Sty.get(act)), Tr.ts(Sty.NAMES[Sty.get(act)]),
-            Tr.ts("6 Home layouts: Classic, Hero, Cards, Tesla, BYD and Sport"));
+            Tr.ts("16 Home layouts, with a swipe-through preview"));
         row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { page.push(new StylePage(act)); } });
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", row, 0, 4, null);
+    }
+
+    /** Settings section: every widget on the home screen, tap one to change its colour, opacity and buttons. */
+    static void widgetsSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        final float d = act.getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.appwidget.AppWidgetManager m = android.appwidget.AppWidgetManager.getInstance(act);
+        String[] firstSet = {"com.overdrive.remote.widget.BatteryWidget", "com.overdrive.remote.widget.ControlsWidget", "com.overdrive.remote.widget.StatusWidget"};
+        java.util.List<String> classes = new java.util.ArrayList<String>(java.util.Arrays.asList(firstSet));
+        for (Class<?> k : Wid.ALL) classes.add(k.getName());
+        int n = 0;
+        for (final String cls : classes) {
+            int[] ids;
+            try { ids = m.getAppWidgetIds(new android.content.ComponentName(act, cls)); } catch (Throwable t) { ids = null; }
+            if (ids == null) continue;
+            for (final int wid : ids) {
+                android.appwidget.AppWidgetProviderInfo info = m.getAppWidgetInfo(wid);
+                String label = info != null ? info.loadLabel(act.getPackageManager()) : cls;
+                android.widget.LinearLayout r = new android.widget.LinearLayout(act);
+                r.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                r.setPadding((int) (16 * d), (int) (14 * d), (int) (14 * d), (int) (14 * d));
+                android.widget.TextView t = new android.widget.TextView(act);
+                t.setText(Tr.ts(label));
+                t.setTextSize(15f);
+                t.setTextColor(Th.TEXT);
+                r.addView(t, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+                android.widget.TextView e = new android.widget.TextView(act);
+                e.setText(Tr.ts("Customize") + "  ›");
+                e.setTextSize(13f);
+                e.setTextColor(Th.ACCENT);
+                r.addView(e);
+                android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
+                rb.setCornerRadius(16 * d);
+                rb.setColor(Th.veil(0x0A));
+                rb.setStroke((int) d, Th.veil(0x1A));
+                r.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
+                final boolean mine = cls.startsWith("com.overdrive.remote.alive.");
+                r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                    android.content.Intent i = new android.content.Intent().setClassName(act, mine ? "com.overdrive.remote.alive.W2Config" : "com.overdrive.remote.widget.WidgetConfigActivity")
+                        .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, wid);
+                    try { act.startActivity(i); } catch (Throwable ignored) {}
+                } });
+                android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+                if (n > 0) rl.topMargin = (int) (8 * d);
+                box.addView(r, rl);
+                n++;
+            }
+        }
+        if (n == 0) {
+            android.widget.TextView t = new android.widget.TextView(act);
+            t.setText(Tr.ts("No widgets on your home screen yet. Long-press your home screen, tap Widgets and find Overdrive Mobile."));
+            t.setTextSize(13f);
+            t.setTextColor(Th.MUTED2);
+            box.addView(t);
+        } else {
+            android.widget.TextView t = new android.widget.TextView(act);
+            t.setText(Tr.ts("Change each widget's colour, background opacity and buttons."));
+            t.setTextSize(12f);
+            t.setTextColor(Th.MUTED);
+            android.widget.LinearLayout.LayoutParams tl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            tl.topMargin = (int) (8 * d);
+            box.addView(t, tl);
+        }
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Widgets", box, 0, 4, null);
     }
 
     static android.widget.LinearLayout navRow(android.app.Activity act, View preview, String title, String sub) {

@@ -1,24 +1,24 @@
 {
-  "versionCode": 22,
-  "versionName": "2.9.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.9.2.apk",
-  "sha256": "54ed5453c913f41c037706a4c7ddc1bcce84f50b81acf6cdb422af2e5a8ce244",
+  "versionCode": 23,
+  "versionName": "2.10.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.10.0.apk",
+  "sha256": "6b9ad30f1fe95e8c21f0c7df27eba3ff8e345be6a8ecea77f3f6b0d691aee07d",
   "notes": {
     "en": [
-      "Overdrive Mobile has its own home now: github.com/Mackess1/Overdrive-Mobile",
-      "Style preview and Glance cards: a short swipe or flick moves to the next card"
+      "Every widget can now be customised: colour, background opacity and your own buttons",
+      "New: Settings → Widgets lists the widgets on your home screen, tap one to customise it"
     ],
     "es": [
-      "Overdrive Mobile tiene su propio repositorio: github.com/Mackess1/Overdrive-Mobile",
-      "Vista previa de estilos y tarjetas de Vistazo: un deslizamiento corto pasa a la siguiente"
+      "Ahora todos los widgets se pueden personalizar: color, opacidad del fondo y tus propios botones",
+      "Nuevo: Ajustes → Widgets muestra tus widgets; toca uno para personalizarlo"
     ],
     "fr": [
-      "Overdrive Mobile a son propre dépôt : github.com/Mackess1/Overdrive-Mobile",
-      "Aperçu des styles et cartes Aperçu : un court glissement passe à la suivante"
+      "Tous les widgets sont personnalisables : couleur, opacité du fond et vos propres boutons",
+      "Nouveau : Réglages → Widgets liste vos widgets ; touchez-en un pour le personnaliser"
     ],
     "ar": [
-      "أصبح لـ Overdrive Mobile مستودعه الخاص: github.com/Mackess1/Overdrive-Mobile",
-      "معاينة الأنماط وبطاقات لمحة: سحبة قصيرة تنتقل إلى البطاقة التالية"
+      "يمكن الآن تخصيص كل الأدوات: اللون وشفافية الخلفية وأزرارك الخاصة",
+      "جديد: الإعدادات ← الأدوات تعرض أدواتك؛ انقر على واحدة لتخصيصها"
     ]
   }
 }

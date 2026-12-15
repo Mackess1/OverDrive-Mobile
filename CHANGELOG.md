@@ -5,6 +5,24 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.10.0 — 14 Dec 2026
+
+**Customise every widget.**
+
+<p align="center"><img src="docs/images/widgets-custom.png" width="760" alt="Customised widgets"></p>
+
+### Added
+- The five newer widgets (Range card, Range & controls, Quick pills, Big battery, Status card) now have the same
+  options as the first three, and more: **colour** (Original, App theme, White, Ice blue, Warm yellow, Wisteria purple,
+  Graphite, Black, Midnight blue), **background opacity** and **your own buttons** (lock, unlock, climate, horn,
+  flash lights, trunk, sentry or none). The 2×2 widgets can now show up to two buttons.
+  [Widget guide](docs/widgets.md#customise-any-widget)
+- **Settings → Widgets** lists every widget on your home screen; tap one to customise it (works on all Android
+  versions). On Android 12+ you can also long-press a widget and choose *Reconfigure*.
+- Home style setting now describes all 16 layouts.
+
+---
+
 ## 2.9.2 — 14 Dec 2026
 
 **Its own repo, and swiping that responds to a short swipe.**

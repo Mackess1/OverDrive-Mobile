@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.9.2 (APK)](release/OverdriveMobile-2.9.2.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.10.0 (APK)](release/OverdriveMobile-2.10.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -45,7 +45,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 | **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app |
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
 | **More** | Tap for a pop-up of shortcuts (Charging, Trips, Battery, Sentry, Assistant, Theme, Settings), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
-| **Widgets** | Eight home-screen widgets, including Range card, Range & controls, Quick pills, Big battery and Status card. The originals: *compact* (battery & range), *control strip* and *control grid* (your car's picture plus buttons you choose), each with its own colour and opacity. [Widget guide](docs/widgets.md) |
+| **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts when a tyre is low or losing pressure. [Notifications guide](docs/notifications.md) |
 | **Home styles** | 16 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
