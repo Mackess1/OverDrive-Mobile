@@ -5,6 +5,24 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.8.0 — 14 Dec 2026
+
+**Ten more Home styles, and refinements to BYD and Hero.**
+
+<p align="center"><img src="docs/images/styles-more.png" width="760" alt="Ten more Home styles"></p>
+
+### Added
+- **10 new Home styles**: Gauge, Zen (slide to lock), Blueprint (top-down car with tyre pressures), Terminal,
+  Bento, Glance (swipe cards), Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md#more-styles-280)
+
+### Changed
+- **BYD**: the battery % now sits in a pill in the middle of the car (with ⚡ while charging, red when low); tap it
+  for Charging.
+- **Hero**: the lock button is pinned to the middle of the car itself, so it stays centred with your own car picture
+  and moves with the car's float animation.
+
+---
+
 ## 2.7.0 — 14 Dec 2026
 
 **Home styles, Find my car, five new widgets, and your own car name and picture.**

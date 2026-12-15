@@ -96,6 +96,36 @@ public final class StyleHome extends Page {
     TextView bigBtnText, alertChip;
     View acPower;
 
+    StyleX x;
+    final List<View> anchors = new ArrayList<View>();
+    final List<Float> anchorFy = new ArrayList<Float>();
+    final View.OnLayoutChangeListener relayout = new View.OnLayoutChangeListener() {
+        public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) { placeAnchors(); }
+    };
+
+    /** Keep v centred on the drawn car (fy = how far down the car, 0.5 = middle), whatever picture is used. */
+    void anchor(View v, float fy) {
+        anchors.add(v); anchorFy.add(fy);
+        v.addOnLayoutChangeListener(relayout);
+        if (carImage != null) { carImage.removeOnLayoutChangeListener(relayout); carImage.addOnLayoutChangeListener(relayout); }
+    }
+
+    void placeAnchors() {
+        if (carImage == null || anchors.isEmpty()) return;
+        android.graphics.drawable.Drawable d = carImage.getDrawable();
+        if (d == null || carImage.getWidth() == 0) return;
+        RectF r = new RectF(0, 0, Math.max(1, d.getIntrinsicWidth()), Math.max(1, d.getIntrinsicHeight()));
+        carImage.getImageMatrix().mapRect(r);
+        float cx = carImage.getLeft() + carImage.getPaddingLeft() + r.centerX();
+        float top = carImage.getTop() + carImage.getPaddingTop() + r.top + carImage.getTranslationY();
+        for (int i = 0; i < anchors.size(); i++) {
+            View v = anchors.get(i);
+            if (v.getWidth() == 0) continue;
+            v.setX(cx - v.getWidth() / 2f);
+            v.setY(top + r.height() * anchorFy.get(i) - v.getHeight() / 2f);
+        }
+    }
+
     public StyleHome(MainActivity host, int style) {
         super(host);
         act = host;
@@ -240,12 +270,18 @@ public final class StyleHome extends Page {
         LinearLayout col = vbox();
         col.setPadding(dp(18), dp(6), dp(18), dp(28));
         tickHost = col;
-        if (style == Sty.HERO) buildHero(col);
-        else if (style == Sty.CARDS) buildCards(col);
-        else if (style == Sty.TESLA) buildTesla(col);
-        else if (style == Sty.BYD) buildByd(col);
-        else buildSport(col);
-        if (style != Sty.TESLA) buildBelow(col);
+        if (style >= Sty.GAUGE) {
+            x = new StyleX(this);
+            x.build(col);
+            if (x.below()) buildBelow(col); else if (x.explore()) buildExplore(col);
+        } else {
+            if (style == Sty.HERO) buildHero(col);
+            else if (style == Sty.CARDS) buildCards(col);
+            else if (style == Sty.TESLA) buildTesla(col);
+            else if (style == Sty.BYD) buildByd(col);
+            else buildSport(col);
+            if (style != Sty.TESLA) buildBelow(col);
+        }
         CarSnapshot cached = null;
         try { cached = CarRepo.INSTANCE.cached(act); } catch (Throwable ignored) {}
         if (cached != null) apply(cached, false);
@@ -282,9 +318,8 @@ public final class StyleHome extends Page {
         badgeIcon = new ImageView(act);
         badge.addView(badgeIcon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
         badge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleLock(); } });
-        FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(dp(56), dp(56), Gravity.CENTER_HORIZONTAL | Gravity.TOP);
-        bl.topMargin = dp(78);
-        stage.addView(badge, bl);
+        stage.addView(badge, new FrameLayout.LayoutParams(dp(56), dp(56), Gravity.TOP | Gravity.LEFT));
+        anchor(badge, 0.5f);
         col.addView(stage, lp(-1, dp(244), 4, 0, 0, 0, 0));
 
         col.addView(addressRow(false), lp(-1, -2, 0, 0, 0, 0, 0));
@@ -461,6 +496,10 @@ public final class StyleHome extends Page {
         st.addView(statusBox);
         statusCard = st;
         col.addView(st, lp(-1, -2, 22, 0, 0, 0, 0));
+        buildExplore(col);
+    }
+
+    void buildExplore(LinearLayout col) {
         LinearLayout ex = card(12, 22);
         ex.addView(row("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
         ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
@@ -716,9 +755,13 @@ public final class StyleHome extends Page {
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, dp(170), Gravity.TOP);
         cl.topMargin = dp(10);
         stage.addView(carImage, cl);
-        pctOnCar = text("", 24, Th.ACCENT, true);
-        pctOnCar.setShadowLayer(dp(8), 0, 0, a(Th.BG, 0xFF));
-        stage.addView(pctOnCar, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        pctOnCar = text("", 26, Th.ACCENT, true);
+        pctOnCar.setGravity(Gravity.CENTER);
+        pctOnCar.setPadding(dp(16), dp(7), dp(16), dp(7));
+        pctOnCar.setElevation(dp(6));
+        pctOnCar.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { push(new ChargingPage(act)); } });
+        stage.addView(pctOnCar, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
+        anchor(pctOnCar, 0.5f);
         col.addView(stage, lp(-1, dp(220), 0, 0, 0, 0, 0));
         greet = text("", 14, Th.MUTED2, false);
         greet.setGravity(Gravity.CENTER);
@@ -764,8 +807,10 @@ public final class StyleHome extends Page {
         String eta = charging ? eta(s, soc) : "";
         subStatus.setText(charging ? (eta.isEmpty() ? Tr.ts("Charging") : Tr.ts("Time remaining") + " " + eta) : "");
         subStatus.setVisibility(charging ? View.VISIBLE : View.GONE);
-        pctOnCar.setText(soc >= 0 ? soc + "%" : "");
-        pctOnCar.setTextColor(charging ? Th.AMBER : Th.ACCENT);
+        pctOnCar.setText(soc >= 0 ? (charging ? "⚡ " : "") + soc + "%" : "--");
+        int pc = charging ? Th.AMBER : soc >= 0 && soc < 20 ? 0xFFFF6B6B : Th.ACCENT;
+        pctOnCar.setTextColor(pc);
+        pctOnCar.setBackground(round((Th.BG & 0x00FFFFFF) | 0xC8000000, 100, a(pc, 0x99)));
         greet.setText(Tr.ts(charging ? "Charging" : s.getAccOn() ? "Driving" : "Parked"));
         List<String> al = alertList(act, s);
         alertChip.setVisibility(al.isEmpty() ? View.GONE : View.VISIBLE);
@@ -962,8 +1007,9 @@ public final class StyleHome extends Page {
         hover.setRepeatCount(ValueAnimator.INFINITE);
         hover.setRepeatMode(ValueAnimator.REVERSE);
         hover.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+        if (x != null && !x.hovers()) { hover = null; return; }
         hover.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            public void onAnimationUpdate(ValueAnimator x) { if (carImage != null) carImage.setTranslationY(-d * (Float) x.getAnimatedValue()); }
+            public void onAnimationUpdate(ValueAnimator x) { if (carImage != null) { carImage.setTranslationY(-d * (Float) x.getAnimatedValue()); placeAnchors(); } }
         });
         hover.start();
     }
@@ -985,12 +1031,14 @@ public final class StyleHome extends Page {
         Bitmap art = null;
         try { art = VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
         if (art != null) carImage.setImageBitmap(art); else carImage.setImageResource(icon("ic_car"));
+        carImage.post(new Runnable() { public void run() { placeAnchors(); } });
         Double socD = s.getSoc();
         int soc = socD == null ? -1 : (int) Math.round(socD);
         int range = rangeIn(s);
         boolean charging = s.getCharging();
         int lk = s.getLockOverall();
-        if (style == Sty.HERO) applyHero(s, soc, range, charging, lk);
+        if (x != null) x.apply(s, soc, range, charging, lk);
+        else if (style == Sty.HERO) applyHero(s, soc, range, charging, lk);
         else if (style == Sty.CARDS) applyCards(s, soc, range, charging, lk);
         else if (style == Sty.TESLA) applyTesla(s, soc, range, charging, lk);
         else if (style == Sty.BYD) applyByd(s, soc, range, charging, lk);

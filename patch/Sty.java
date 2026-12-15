@@ -21,8 +21,10 @@ import com.overdrive.remote.ux.Page;
 public final class Sty {
     private Sty() {}
 
-    public static final int CLASSIC = 0, HERO = 1, CARDS = 2, TESLA = 3, BYD = 4, SPORT = 5;
-    public static final String[] NAMES = {"Classic", "Hero", "Cards", "Tesla", "BYD", "Sport"};
+    public static final int CLASSIC = 0, HERO = 1, CARDS = 2, TESLA = 3, BYD = 4, SPORT = 5,
+        GAUGE = 6, ZEN = 7, BLUEPRINT = 8, TERMINAL = 9, BENTO = 10, GLANCE = 11, FOB = 12, RINGS = 13, HUD = 14, STORY = 15;
+    public static final String[] NAMES = {"Classic", "Hero", "Cards", "Tesla", "BYD", "Sport",
+        "Gauge", "Zen", "Blueprint", "Terminal", "Bento", "Glance", "Key fob", "Rings", "HUD", "Story"};
     public static final String[] DESCS = {
         "Range and battery up top, the car, and a grid of actions",
         "Big status, your car on a glowing ring, battery and round controls",
@@ -30,13 +32,23 @@ public final class Sty {
         "Minimal: battery and range, the car, three buttons and a list",
         "Big range, the car on a lit disc, four buttons, A/C and states",
         "Hello, your car with a reflection, stats and a glowing climate button",
+        "A big instrument dial for the battery, the car and pill buttons",
+        "Just the essentials: a giant battery number and slide to lock",
+        "A top-down drawing: windows, tyre pressures and a lock in the middle",
+        "A command-line readout with a phosphor car and bracket buttons",
+        "A grid of tiles: range, battery, lock, climate, location and more",
+        "Swipe through cards for battery, climate, security and location",
+        "Your phone becomes the car key: big lock, unlock, trunk and horn",
+        "Battery, comfort and tyres as three activity rings",
+        "Sci-fi heads-up display with readouts in each corner",
+        "Your car's status written as a short story, with quick actions",
     };
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_style", Context.MODE_PRIVATE); }
 
     public static int get(Context c) {
         int s = sp(c).getInt("style", CLASSIC);
-        return s < 0 || s > 5 ? CLASSIC : s;
+        return s < 0 || s >= NAMES.length ? CLASSIC : s;
     }
 
     public static void set(Context c, int s) { sp(c).edit().putInt("style", s).apply(); }
@@ -45,7 +57,7 @@ public final class Sty {
     public static Page home(MainActivity m) {
         try {
             int s = get(m);
-            if (s >= HERO && s <= SPORT) return new StyleHome(m, s);
+            if (s >= HERO && s < NAMES.length) return new StyleHome(m, s);
         } catch (Throwable ignored) {}
         return new Dash1(m);
     }
@@ -85,7 +97,9 @@ public final class Sty {
             try { Bg.paintTheme(c, w, h, Th.current, d * 0.5f, 0, true, true); } catch (Throwable e) { c.drawColor(Th.BG); }
             float pad = 10 * d;
             int text = Th.TEXT, muted = Th.veil(0x66), acc = Th.ACCENT, card = Th.light() ? 0xF2FFFFFF : Th.veil(0x16);
-            if (style == HERO) {
+            if (style >= GAUGE) {
+                StyleX.prev(this, c, style, w, h, d);
+            } else if (style == HERO) {
                 rr(c, pad, pad, w * 0.62f, pad + 11 * d, 3 * d, text);
                 rr(c, pad, pad + 16 * d, w * 0.42f, pad + 23 * d, 4 * d, muted);
                 float cy = h * 0.36f;
