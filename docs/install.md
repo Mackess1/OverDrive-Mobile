@@ -4,7 +4,7 @@ Overdrive Mobile isn't on the Play Store, so you install the APK file directly. 
 
 ## 1. Download
 
-On your phone, open **[OverdriveMobile-2.8.0.apk](../release/OverdriveMobile-2.8.0.apk)** and tap **Download**
+On your phone, open **[OverdriveMobile-2.9.0.apk](../release/OverdriveMobile-2.9.0.apk)** and tap **Download**
 (the ⬇ button at the top right of GitHub's file view).
 
 ## 2. Allow the install
@@ -37,8 +37,8 @@ Download the newer APK and install it over the old one. Your login and settings 
 Each release has its SHA-256 checksum in [`release/SHA256SUMS.txt`](../release/SHA256SUMS.txt). On a computer:
 
 ```
-sha256sum OverdriveMobile-2.8.0.apk          # Linux / macOS
-certutil -hashfile OverdriveMobile-2.8.0.apk SHA256   # Windows
+sha256sum OverdriveMobile-2.9.0.apk          # Linux / macOS
+certutil -hashfile OverdriveMobile-2.9.0.apk SHA256   # Windows
 ```
 
 The result should match the line in that file.

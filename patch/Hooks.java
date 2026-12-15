@@ -58,6 +58,11 @@ public final class Hooks {
             reopen = 0;
             v.postDelayed(new Runnable() { public void run() {
                 try {
+                    if (what == REOPEN_HOME) {
+                        m.selectTab(0);
+                        Tr.makeText(m, Tr.ts("Home style") + ": " + Tr.ts(Sty.NAMES[Sty.get(m)]), android.widget.Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     m.push(new com.overdrive.remote.pages.AppSettingsPage(m));
                     if (what == REOPEN_STYLES) m.push(new StylePage(m, y));
                     else {
@@ -70,7 +75,6 @@ public final class Hooks {
         if (v.getContext() instanceof android.app.Activity) {
             final android.app.Activity act = (android.app.Activity) v.getContext();
             Tr.attach(act);
-            v.postDelayed(new Runnable() { public void run() { try { Up.autoCheck(act); } catch (Throwable ignored) {} } }, 4000);
             v.postDelayed(new Runnable() { public void run() {
                 android.content.SharedPreferences p = act.getSharedPreferences("od_notif", 0);
                 if (!p.getBoolean("asked", false) && (Notif.charging(act) || Notif.tyres(act))) {
@@ -151,6 +155,7 @@ public final class Hooks {
     /** After a theme change the screen restarts; these bring you back to where you were. */
     public static final int REOPEN_THEMES = 1, REOPEN_CUSTOM = 2, REOPEN_STYLES = 3;
     public static int reopen, reopenScroll;
+    public static final int REOPEN_HOME = 4;
 
     static android.widget.TextView statusText;
     static Dash1.Pulse statusDot;

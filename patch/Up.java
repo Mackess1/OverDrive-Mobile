@@ -176,6 +176,35 @@ public final class Up {
         } });
     }
 
+    static long lastOpenCheck;
+    static long offeredCode;
+    static boolean checking;
+
+    /**
+     * Every time the app comes to the front (at most every 10 minutes): ask GitHub for the latest
+     * version and, if it's newer, say so straight away (or install it when automatic updates are on).
+     * Offered once per version each time the app is started.
+     */
+    public static void onOpen(final Activity a) {
+        try {
+            schedule(a);
+            long now = System.currentTimeMillis();
+            if (checking || now - lastOpenCheck < 10 * 60 * 1000L) return;
+            lastOpenCheck = now;
+            checking = true;
+            fetch(a, new Done() { public void done(final Info i, String e) {
+                checking = false;
+                if (e != null || i == null || i.code <= installedCode(a) || a.isFinishing() || offeredCode == i.code) return;
+                offeredCode = i.code;
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() { public void run() {
+                    if (a.isFinishing()) return;
+                    if (autoInstall(a) && canInstall(a)) install(a, i, false);
+                    else offer(a, i);
+                } }, 1200);
+            } });
+        } catch (Throwable ignored) { checking = false; }
+    }
+
     /** When the app opens: check if a day has passed, then update or offer. */
     public static void autoCheck(final Activity a) {
         schedule(a);

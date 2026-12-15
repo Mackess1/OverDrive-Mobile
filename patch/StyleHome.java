@@ -126,11 +126,51 @@ public final class StyleHome extends Page {
         }
     }
 
+    /** True when built only as a preview on the style picker: no status changes, no refreshes. */
+    boolean preview;
+    boolean entered;
+    LinearLayout rootCol;
+
     public StyleHome(MainActivity host, int style) {
         super(host);
         act = host;
         this.style = style;
         Th.load(host);
+    }
+
+    static StyleHome forPreview(MainActivity host, int style) { StyleHome h = new StyleHome(host, style); h.preview = true; return h; }
+
+    /** Sections slide up and fade in one after another. */
+    void entrance() {
+        if (entered || rootCol == null) return;
+        entered = true;
+        for (int i = 0; i < rootCol.getChildCount(); i++) {
+            View v = rootCol.getChildAt(i);
+            v.setAlpha(0f);
+            v.setTranslationY(dp(22));
+            v.animate().alpha(1f).translationY(0).setStartDelay(40L * Math.min(i, 10)).setDuration(420)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
+        }
+        if (carImage != null) {
+            carImage.setScaleX(0.94f); carImage.setScaleY(0.94f);
+            carImage.animate().scaleX(1f).scaleY(1f).setDuration(700).setInterpolator(new DecelerateInterpolator(2f)).start();
+        }
+    }
+
+    /** Counts a number up (or down) to its new value: prefix + n + suffix. */
+    void count(final TextView t, final int to, final String prefix, final String suffix) {
+        if (t == null) return;
+        if (to < 0) { t.setText("--"); t.setTag(null); return; }
+        Object tag = t.getTag();
+        int from = tag instanceof Integer ? (Integer) tag : (preview ? to : Math.max(0, to - Math.max(8, to / 4)));
+        t.setTag(to);
+        if (from == to) { t.setText(prefix + to + suffix); return; }
+        ValueAnimator va = ValueAnimator.ofInt(from, to);
+        va.setDuration(Math.min(1100, 300 + Math.abs(to - from) * 12));
+        va.setInterpolator(new DecelerateInterpolator(1.8f));
+        va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(ValueAnimator a) { t.setText(prefix + a.getAnimatedValue() + suffix); } });
+        va.start();
     }
 
     @Override public String getTitle() {
@@ -265,9 +305,12 @@ public final class StyleHome extends Page {
     // ------------------------------------------------------------ build
 
     @Override public View build() {
-        Hooks.onStatusTap = new Runnable() { public void run() { toast("Refreshing…"); refresh(); } };
-        Hooks.status("Connecting…", Th.MUTED2);
+        if (!preview) {
+            Hooks.onStatusTap = new Runnable() { public void run() { toast("Refreshing…"); refresh(); } };
+            Hooks.status("Connecting…", Th.MUTED2);
+        }
         LinearLayout col = vbox();
+        rootCol = col;
         col.setPadding(dp(18), dp(6), dp(18), dp(28));
         tickHost = col;
         if (style >= Sty.GAUGE) {
@@ -296,7 +339,14 @@ public final class StyleHome extends Page {
         title = text("PARKED", 40, Th.TEXT, true);
         title.setLetterSpacing(Tr.rtl() ? 0f : 0.03f);
         title.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
-        col.addView(title, lp(-2, -2, 6, 0, 0, 0, 0));
+        LinearLayout trow = hbox();
+        trow.addView(title, lp(0, -2, 0, 0, 0, 0, 1f));
+        badge = new FrameLayout(act);
+        badgeIcon = new ImageView(act);
+        badge.addView(badgeIcon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+        badge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleLock(); } });
+        trow.addView(badge, new LinearLayout.LayoutParams(dp(50), dp(50)));
+        col.addView(trow, lp(-1, -2, 6, 0, 0, 0, 0));
         TextView chip = text(Tr.ts("Vehicle status") + "  ›", 13, Th.SUB, false);
         chip.setPadding(dp(14), dp(9), dp(14), dp(9));
         chip.setBackground(press(round(Th.veil(0x10), 100, Th.veil(0x1C))));
@@ -314,12 +364,6 @@ public final class StyleHome extends Page {
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, dp(180), Gravity.TOP);
         cl.topMargin = dp(16);
         stage.addView(carImage, cl);
-        badge = new FrameLayout(act);
-        badgeIcon = new ImageView(act);
-        badge.addView(badgeIcon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-        badge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleLock(); } });
-        stage.addView(badge, new FrameLayout.LayoutParams(dp(56), dp(56), Gravity.TOP | Gravity.LEFT));
-        anchor(badge, 0.5f);
         col.addView(stage, lp(-1, dp(244), 4, 0, 0, 0, 0));
 
         col.addView(addressRow(false), lp(-1, -2, 0, 0, 0, 0, 0));
@@ -664,7 +708,7 @@ public final class StyleHome extends Page {
 
     void applyTesla(CarSnapshot s, int soc, int range, boolean charging, int lk) {
         batIcon.set(soc, charging);
-        bigRange.setText(range >= 0 ? range + " " + unit(s) : (soc >= 0 ? soc + "%" : "--"));
+        if (range >= 0) count(bigRange, range, "", " " + unit(s)); else count(bigRange, soc, "", "%");
         boolean locked = lk == 1;
         subStatus.setText(Notif.join(Tr.ts(charging ? "Charging" : s.getAccOn() ? "Car on" : "Parked"), soc >= 0 ? soc + "%" : ""));
         sideRow.removeAllViews();
@@ -741,12 +785,14 @@ public final class StyleHome extends Page {
             final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             @Override protected void onDraw(Canvas c) {
                 float w = getWidth(), h = getHeight();
-                p.setShader(new RadialGradient(w / 2, h * 0.62f, w * 0.55f, new int[]{a(Th.BLUE, 0x40), a(Th.BLUE, 0x14), 0}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
+                float br = 0.7f + 0.3f * (float) Math.sin(SystemClock.uptimeMillis() / 900.0);
+                p.setShader(new RadialGradient(w / 2, h * 0.62f, w * 0.55f, new int[]{a(Th.BLUE, (int) (0x48 * br)), a(Th.BLUE, (int) (0x18 * br)), 0}, new float[]{0, 0.6f, 1}, Shader.TileMode.CLAMP));
                 c.save(); c.scale(1f, 0.42f, w / 2, h * 0.62f); c.drawCircle(w / 2, h * 0.62f, w * 0.55f, p); c.restore();
                 p.setShader(null); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(getResources().getDisplayMetrics().density * 1.2f);
                 p.setColor(a(Th.BLUE, 0x55));
                 RectF o = new RectF(w * 0.06f, h * 0.62f - w * 0.2f, w * 0.94f, h * 0.62f + w * 0.2f);
                 c.drawOval(o, p); p.setStyle(Paint.Style.FILL);
+                if (isShown()) postInvalidateDelayed(50);
             }
         };
         stage.addView(disc, new FrameLayout.LayoutParams(-1, -1));
@@ -760,9 +806,11 @@ public final class StyleHome extends Page {
         pctOnCar.setPadding(dp(16), dp(7), dp(16), dp(7));
         pctOnCar.setElevation(dp(6));
         pctOnCar.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { push(new ChargingPage(act)); } });
-        stage.addView(pctOnCar, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
-        anchor(pctOnCar, 0.5f);
-        col.addView(stage, lp(-1, dp(220), 0, 0, 0, 0, 0));
+        col.addView(stage, lp(-1, dp(205), 0, 0, 0, 0, 0));
+        LinearLayout pr = hbox();
+        pr.setGravity(Gravity.CENTER);
+        pr.addView(pctOnCar);
+        col.addView(pr, lp(-1, -2, -4, 6, 0, 0, 0));
         greet = text("", 14, Th.MUTED2, false);
         greet.setGravity(Gravity.CENTER);
         col.addView(greet, lp(-1, -2, 0, 0, 0, 0, 0));
@@ -802,7 +850,7 @@ public final class StyleHome extends Page {
     }
 
     void applyByd(CarSnapshot s, int soc, int range, boolean charging, int lk) {
-        bigRange.setText(range >= 0 ? String.valueOf(range) : "--");
+        count(bigRange, range, "", "");
         rangeUnit.setText(unit(s).toUpperCase(Locale.ROOT));
         String eta = charging ? eta(s, soc) : "";
         subStatus.setText(charging ? (eta.isEmpty() ? Tr.ts("Charging") : Tr.ts("Time remaining") + " " + eta) : "");
@@ -982,6 +1030,7 @@ public final class StyleHome extends Page {
     @Override public void onShown() {
         if (shown) return;
         shown = true;
+        entrance();
         startHover();
         tickHost.removeCallbacks(tick);
         tickHost.postDelayed(tick, 15000);
@@ -1026,7 +1075,7 @@ public final class StyleHome extends Page {
 
     void apply(CarSnapshot s, boolean animate) {
         snap = s;
-        Hooks.status(s.getCharging() ? "Charging" : s.getAccOn() ? "Car on" : "Parked",
+        if (!preview) Hooks.status(s.getCharging() ? "Charging" : s.getAccOn() ? "Car on" : "Parked",
             System.currentTimeMillis() - s.getUpdatedAt() < 120000 ? Th.ACCENT : Th.MUTED2);
         Bitmap art = null;
         try { art = VehicleProfile.INSTANCE.image(act); } catch (Throwable ignored) {}
@@ -1064,18 +1113,19 @@ public final class StyleHome extends Page {
         badgeIcon.setImageResource(icon(charging ? "ic_bolt" : locked ? "ic_lock" : "ic_unlock"));
         badgeIcon.setImageTintList(ColorStateList.valueOf(bc));
         badge.setContentDescription(Tr.ts(locked ? "Locked" : "Unlocked"));
-        socBig.setText(soc >= 0 ? soc + "%" : "--");
+        count(socBig, soc, "", "%");
         bar.set(soc, charging ? warm : Th.ACCENT, charging);
         if (charging) {
             rightLabel.setText(Tr.ts("Full in about").toUpperCase(Locale.getDefault()));
             String eta = eta(s, soc);
+            rightBig.setTag(null);
             rightBig.setText(eta.isEmpty() ? "--" : eta);
             String kw = s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) : "";
             chargeLine.setText(Notif.join(kw, added(soc), range >= 0 ? range + " " + unit(s) + " " + Tr.ts("range") : ""));
             chargeLine.setVisibility(View.VISIBLE);
         } else {
             rightLabel.setText(Tr.ts("Remaining range").toUpperCase(Locale.getDefault()));
-            rightBig.setText(range >= 0 ? range + " " + unit(s) : "--");
+            count(rightBig, range, "", " " + unit(s));
             chargeLine.setVisibility(View.GONE);
         }
         controls.removeAllViews();
@@ -1097,7 +1147,7 @@ public final class StyleHome extends Page {
     }
 
     void applyCards(CarSnapshot s, int soc, int range, boolean charging, int lk) {
-        rangeBig.setText(range >= 0 ? String.valueOf(range) : "--");
+        count(rangeBig, range, "", "");
         rangeUnit.setText(unit(s));
         miniBar.set(soc, charging ? Th.AMBER : Th.ACCENT, charging);
         String kw = charging && s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), " · ⚡ %.1f kW", s.getChargingKw()) : charging ? " · " + Tr.ts("Charging") : "";

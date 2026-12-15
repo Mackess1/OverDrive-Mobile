@@ -14,6 +14,8 @@ process.
 - [`Sty.java`](Sty.java), [`StyleHome.java`](StyleHome.java), [`StyleX.java`](StyleX.java), [`StylePage.java`](StylePage.java): Home styles
 - [`FindCarPage.java`](FindCarPage.java): Find my car
 - [`Wid.java`](Wid.java) and `W2*.java`: the second set of widgets
+- [`StylePreviewPage.java`](StylePreviewPage.java): swipe-through style preview
+- [`Swipe.java`](Swipe.java): swipe between tabs (hooked into `MainActivity.dispatchTouchEvent`)
 - [`Car.java`](Car.java): nickname and custom car picture
 - [`Dlg.java`](Dlg.java): the pop-up / confirmation design
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard

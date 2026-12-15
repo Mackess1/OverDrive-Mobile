@@ -1,28 +1,40 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8.0",
-  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.8.0.apk",
-  "sha256": "f0547b771c4a9ef1819337e1aa7f78413ad4349210482012c91fc02cd5b95c2e",
+  "versionCode": 20,
+  "versionName": "2.9.0",
+  "apk": "https://github.com/Mackess1/Coxnificent-Overdrive/raw/main/android-app/release/OverdriveMobile-2.9.0.apk",
+  "sha256": "49ce9a4e911bade259e99f2b605c9dba193fd7b6cbed04238f996f63d0528762",
   "notes": {
     "en": [
-      "10 new Home styles: Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story",
-      "BYD style: battery % now sits in the middle of the car",
-      "Hero style: the lock button stays centred on your car, even with your own picture"
+      "Preview all styles: swipe through live previews and pick one",
+      "Choosing a style takes you straight to Home",
+      "Swipe left or right to move between tabs",
+      "The app tells you about a new update as soon as you open it",
+      "Hero, BYD, HUD and Blueprint: nothing sits on top of the car any more",
+      "Every style is more alive: animated entrance, counting numbers and moving effects"
     ],
     "es": [
-      "10 estilos de Inicio nuevos: Indicador, Zen, Plano, Terminal, Bento, Vistazo, Llave, Anillos, HUD e Historia",
-      "Estilo BYD: el % de batería ahora está en el centro del coche",
-      "Estilo Protagonista: el botón de cierre queda centrado en tu coche"
+      "Ver todos los estilos: desliza entre vistas previas en vivo y elige uno",
+      "Al elegir un estilo vas directo a Inicio",
+      "Desliza a izquierda o derecha para cambiar de pestaña",
+      "La app te avisa de una actualización nueva en cuanto la abres",
+      "Protagonista, BYD, HUD y Plano: ya nada tapa el coche",
+      "Todos los estilos tienen más vida: entrada animada, números que cuentan y efectos"
     ],
     "fr": [
-      "10 nouveaux styles d’accueil : Jauge, Zen, Plan, Terminal, Bento, Aperçu, Clé, Anneaux, HUD et Récit",
-      "Style BYD : le % de batterie est au centre de la voiture",
-      "Style Héros : le bouton de verrouillage reste centré sur votre voiture"
+      "Aperçu de tous les styles : faites défiler des aperçus en direct et choisissez",
+      "Choisir un style vous ramène directement à l’accueil",
+      "Glissez à gauche ou à droite pour changer d’onglet",
+      "L’app signale une nouvelle mise à jour dès son ouverture",
+      "Héros, BYD, HUD et Plan : plus rien ne recouvre la voiture",
+      "Tous les styles sont plus vivants : entrée animée, chiffres qui défilent et effets"
     ],
     "ar": [
-      "10 أنماط جديدة للرئيسية: عداد، زن، مخطط، الطرفية، بينتو، لمحة، مفتاح التحكم، حلقات، HUD وقصة",
-      "نمط BYD: نسبة البطارية الآن في منتصف السيارة",
-      "نمط بارز: زر القفل يبقى في منتصف سيارتك"
+      "معاينة كل الأنماط: اسحب بين معاينات حية واختر واحداً",
+      "اختيار نمط ينقلك مباشرة إلى الرئيسية",
+      "اسحب يميناً أو يساراً للتنقل بين التبويبات",
+      "يخبرك التطبيق بالتحديث الجديد فور فتحه",
+      "بارز وBYD وHUD والمخطط: لا شيء فوق السيارة بعد الآن",
+      "كل الأنماط أكثر حيوية: دخول متحرك وأرقام تعدّ وتأثيرات"
     ]
   }
 }

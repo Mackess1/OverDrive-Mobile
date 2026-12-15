@@ -176,6 +176,19 @@ final class StyleX {
 
     String sentry(CarSnapshot s) { return ts(s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "Armed" : "Off"); }
 
+    /** Fades in coloured story text and similar one-shot reveals. */
+    void reveal(View v) {
+        if (h.preview) return;
+        v.setAlpha(0f);
+        v.animate().alpha(1f).setDuration(600).start();
+    }
+
+    static float ease(float from, float to, long start, long dur) {
+        float k = Math.min(1f, (android.os.SystemClock.uptimeMillis() - start) / (float) dur);
+        k = 1 - (1 - k) * (1 - k) * (1 - k);
+        return from + (to - from) * k;
+    }
+
     // ================================================================ build
 
     void build(LinearLayout col) {
@@ -272,12 +285,18 @@ final class StyleX {
     /** 270° instrument dial: battery on the arc, % and range in the middle. */
     static final class Gauge extends View {
         int pct = -1, color; String range = "--", sub = "";
+        float shown = 0, from = 0; long at;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final RectF r = new RectF();
         Gauge(Context c) { super(c); setLayerType(LAYER_TYPE_SOFTWARE, null); }
-        void set(int pct, String range, String sub, int color) { this.pct = pct; this.range = range; this.sub = sub; this.color = color; invalidate(); }
+        void set(int pct, String range, String sub, int color) {
+            if (pct != this.pct) { from = shown; at = android.os.SystemClock.uptimeMillis(); }
+            this.pct = pct; this.range = range; this.sub = sub; this.color = color; invalidate();
+        }
         @Override protected void onDraw(Canvas c) {
             float d = getResources().getDisplayMetrics().density, w = getWidth(), hh = getHeight();
+            shown = ease(from, Math.max(0, Math.min(100, pct)), at, 1200);
+            float breathe = 0.6f + 0.4f * (float) Math.sin(android.os.SystemClock.uptimeMillis() / 900.0);
             float rad = Math.min(w * 0.42f, hh * 0.46f), cx = w / 2, cy = hh * 0.52f, sw = 14 * d;
             r.set(cx - rad, cy - rad, cx + rad, cy + rad);
             p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeWidth(sw);
@@ -291,20 +310,23 @@ final class StyleX {
                 p.setColor(i % 5 == 0 ? Th.veil(0x66) : Th.veil(0x30));
                 c.drawLine(cx + (float) Math.cos(ang) * r1, cy + (float) Math.sin(ang) * r1, cx + (float) Math.cos(ang) * r2, cy + (float) Math.sin(ang) * r2, p);
             }
-            if (pct > 0) {
+            if (shown > 0.5f) {
                 p.setStrokeWidth(sw); p.setStrokeCap(Paint.Cap.ROUND);
                 p.setColor(color);
-                p.setShadowLayer(10 * d, 0, 0, a(color, 0xAA));
-                c.drawArc(r, 135, 270f * Math.min(100, pct) / 100f, false, p);
+                p.setShadowLayer((6 + 8 * breathe) * d, 0, 0, a(color, (int) (0x70 + 0x50 * breathe)));
+                c.drawArc(r, 135, 270f * shown / 100f, false, p);
                 p.clearShadowLayer();
-                double ang = Math.toRadians(135 + 270f * Math.min(100, pct) / 100f);
+                double ang = Math.toRadians(135 + 270f * shown / 100f);
                 p.setStyle(Paint.Style.FILL); p.setColor(0xFFFFFFFF);
+                p.setShadowLayer(8 * d * breathe, 0, 0, 0xFFFFFFFF);
                 c.drawCircle(cx + (float) Math.cos(ang) * rad, cy + (float) Math.sin(ang) * rad, 4.5f * d, p);
+                p.clearShadowLayer();
+                p.setStyle(Paint.Style.STROKE);
             }
             p.setStyle(Paint.Style.FILL); p.setTextAlign(Paint.Align.CENTER);
             p.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
             p.setColor(Th.TEXT); p.setTextSize(58 * d);
-            String big = pct >= 0 ? String.valueOf(pct) : "--";
+            String big = pct >= 0 ? String.valueOf(Math.round(shown)) : "--";
             float bw = p.measureText(big);
             c.drawText(big, cx - 6 * d, cy + 4 * d, p);
             p.setTextSize(20 * d); p.setColor(Th.MUTED2);
@@ -319,6 +341,7 @@ final class StyleX {
             float ly = cy + rad * 0.82f + 18 * d;
             c.drawText("0", cx - rad * 0.72f, ly, p);
             c.drawText("100", cx + rad * 0.72f, ly, p);
+            if (isShown()) postInvalidateDelayed(33);
         }
     }
 
@@ -366,7 +389,7 @@ final class StyleX {
     void applyZen(CarSnapshot s, int soc, int range, boolean charging, int lk) {
         final boolean locked = lk == 1;
         t1.setText((state(s) + "  ·  " + ts(locked ? "Locked" : "Unlocked")).toUpperCase(Locale.getDefault()));
-        t2.setText(soc >= 0 ? String.valueOf(soc) : "--");
+        h.count(t2, soc, "", "");
         t2.setTextColor(charging ? Th.AMBER : Th.TEXT);
         String eta = charging ? h.eta(s, soc) : "";
         t3.setText(charging && !eta.isEmpty() ? ts("Full in about") + " " + eta
@@ -411,7 +434,14 @@ final class StyleX {
             r.set(pad, pad, kx + k, hh - pad); c.drawRoundRect(r, k / 2, k / 2, p);
             p.setColor(a(Th.SUB, (int) (255 * Math.max(0, 1 - pos * 1.6f))));
             p.setTextAlign(Paint.Align.CENTER); p.setTextSize(dp(15)); p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            c.drawText(label + "  ›››", w / 2 + k / 3, hh / 2 + dp(5), p);
+            c.drawText(label, w / 2 + k / 3 - dp(14), hh / 2 + dp(5), p);
+            float lw = p.measureText(label) / 2 + w / 2 + k / 3 - dp(14);
+            long tt = android.os.SystemClock.uptimeMillis();
+            for (int i = 0; i < 3; i++) {
+                float ph = (float) ((tt / 260.0 - i) % 3 + 3) % 3 / 3f;
+                p.setColor(a(Th.SUB, (int) (255 * Math.max(0, 1 - pos * 1.6f) * (0.25f + 0.75f * (1 - ph)))));
+                c.drawText("›", lw + dp(8) + i * dp(8), hh / 2 + dp(5), p);
+            }
             p.setColor(color); p.setShadowLayer(dp(8), 0, 0, a(color, 0x88));
             c.drawCircle(kx + k / 2, hh / 2, k / 2, p); p.clearShadowLayer();
             if (icon != null) {
@@ -419,6 +449,7 @@ final class StyleX {
                 icon.setBounds((int) (kx + k / 2 - is / 2), (int) (hh / 2 - is / 2), (int) (kx + k / 2 + is / 2), (int) (hh / 2 + is / 2));
                 icon.draw(c);
             }
+            if (isShown() && !drag) postInvalidateDelayed(50);
         }
         @Override public boolean onTouchEvent(MotionEvent e) {
             float pad = dp(6), k = knob();
@@ -462,13 +493,6 @@ final class StyleX {
         stage.setClipToOutline(true);
         top = new Top(act);
         stage.addView(top, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout lb = new FrameLayout(act);
-        lockIcon = ic("ic_lock", Th.ACCENT);
-        lb.addView(lockIcon, new FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER));
-        lb.setOnClickListener(click(lockR()));
-        lb.setElevation(dp(6));
-        lockBtn = lb;
-        stage.addView(lb, new FrameLayout.LayoutParams(dp(64), dp(64), Gravity.CENTER));
         col.addView(stage, h.lp(-1, dp(380), 10, 0, 0, 0, 0));
         h.alertBox = h.vbox();
         col.addView(h.alertBox, h.lp(-1, -2, 0, 0, 0, 0, 0));
@@ -495,24 +519,15 @@ final class StyleX {
         String[] each = new String[4];
         tyreSummary(s, low, each);
         top.set(windowsOpen(s), each, low, locked);
-        int lc = lockColor(lk);
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor((Th.BG & 0x00FFFFFF) | 0xE6000000);
-        g.setStroke(dp(2), lc);
-        lockBtn.setBackground(g);
-        lockIcon.setImageResource(h.icon(locked ? "ic_lock" : "ic_unlock"));
-        lockIcon.setImageTintList(ColorStateList.valueOf(lc));
-        lockBtn.setContentDescription(ts(locked ? "Unlock" : "Lock"));
         t2.setText(soc >= 0 ? soc + "%" : "--");
         t3.setText(charging ? ts("Charging") : range >= 0 ? range + " " + StyleHome.unit(s) : "");
         t3.setTextColor(charging ? Th.AMBER : Th.SUB);
         bar.set(soc, charging ? Th.AMBER : Th.ACCENT, charging);
         boxA.removeAllViews();
+        boxA.addView(h.circle(locked ? "ic_lock" : "ic_unlock", locked ? "Locked" : "Unlocked", true, lockColor(lk), lockR()), new LinearLayout.LayoutParams(0, -2, 1f));
         boxA.addView(h.circle("ic_climate", "A/C", s.getAcOn(), Th.BLUE, climR()), new LinearLayout.LayoutParams(0, -2, 1f));
         boxA.addView(h.circle("ic_window", "Close windows", anyOpen(s), Th.AMBER, winR()), new LinearLayout.LayoutParams(0, -2, 1f));
         boxA.addView(h.circle("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), new LinearLayout.LayoutParams(0, -2, 1f));
-        boxA.addView(h.circle("ux_horn", "Find car", false, Th.ACCENT, hornR()), new LinearLayout.LayoutParams(0, -2, 1f));
     }
 
     /** Top-down drawing of the car on a grid: windows, tyres and pressures. */
@@ -532,6 +547,16 @@ final class StyleX {
             p.setStrokeWidth(Math.max(1, 0.7f * d)); p.setColor(a(line, 0x16));
             for (float x = 0; x < w; x += 18 * d) c.drawLine(x, 0, x, hh, p);
             for (float y = 0; y < hh; y += 18 * d) c.drawLine(0, y, w, y, p);
+            float tt = android.os.SystemClock.uptimeMillis();
+            float sx = (tt % 4000) / 4000f * (w + 80 * d) - 40 * d;
+            p.setStyle(Paint.Style.FILL);
+            p.setShader(new LinearGradient(sx - 60 * d, 0, sx, 0, 0, a(line, 0x30), Shader.TileMode.CLAMP));
+            c.drawRect(sx - 60 * d, 0, sx, hh, p);
+            p.setShader(null);
+            p.setStyle(Paint.Style.STROKE);
+            p.setColor(a(line, 0x70));
+            c.drawLine(sx, 0, sx, hh, p);
+            float pulse = 0.5f + 0.5f * (float) Math.sin(tt / 350.0);
             float bw = Math.min(w * 0.38f, hh * 0.42f), bh = hh * 0.82f, cx = w / 2, t = (hh - bh) / 2;
             float l = cx - bw / 2, rr = cx + bw / 2, b = t + bh;
             // dimension lines
@@ -584,8 +609,8 @@ final class StyleX {
             p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeWidth(4 * d);
             float[][] seg = {{l + bw * 0.07f, 0.42f, 0.57f}, {rr - bw * 0.07f, 0.42f, 0.57f}, {l + bw * 0.07f, 0.6f, 0.74f}, {rr - bw * 0.07f, 0.6f, 0.74f}};
             for (int i = 0; i < 4; i++) {
-                p.setColor(open[i] ? Th.AMBER : a(line, 0x66));
-                if (open[i]) p.setShadowLayer(6 * d, 0, 0, Th.AMBER);
+                p.setColor(open[i] ? a(Th.AMBER, (int) (0x80 + 0x7F * pulse)) : a(line, 0x66));
+                if (open[i]) p.setShadowLayer((3 + 6 * pulse) * d, 0, 0, Th.AMBER);
                 c.drawLine(seg[i][0], t + bh * seg[i][1], seg[i][0], t + bh * seg[i][2], p);
                 p.clearShadowLayer();
             }
@@ -603,6 +628,7 @@ final class StyleX {
                 c.drawText(tyre[i] != null ? tyre[i] : "--", x, wp[i][1] + 12 * d, p);
             }
             p.setTextAlign(Paint.Align.LEFT);
+            if (isShown()) postInvalidateDelayed(40);
         }
     }
 
@@ -718,7 +744,7 @@ final class StyleX {
         long age = (System.currentTimeMillis() - s.getUpdatedAt()) / 1000;
         kv(b, "synced", age < 60 ? age + "s ago" : (age / 60) + "m ago", key, key);
         b.delete(b.length() - 1, b.length());
-        t1.setText(b);
+        type(t1, b);
         boolean locked = lk == 1;
         boxA.removeAllViews();
         LinearLayout r1 = new LinearLayout(act);
@@ -730,6 +756,27 @@ final class StyleX {
         r2.addView(termBtn("Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         r2.addView(termBtn("Windows", false, Th.ACCENT, winR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         boxA.addView(r2, h.lp(-1, -2, 8, 0, 0, 0, 0));
+    }
+
+    boolean typed;
+
+    /** First time: types the readout out line by line; later updates just swap the text. */
+    void type(final TextView t, final SpannableStringBuilder full) {
+        if (typed || h.preview) { t.setText(full); typed = true; return; }
+        typed = true;
+        final String plain = full.toString();
+        ValueAnimator va = ValueAnimator.ofInt(0, plain.length());
+        va.setDuration(Math.min(1800, plain.length() * 6L));
+        va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(ValueAnimator a) {
+                int n = (Integer) a.getAnimatedValue();
+                SpannableStringBuilder part = new SpannableStringBuilder(full, 0, n);
+                part.append("▌");
+                t.setText(part);
+            } });
+        va.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator a) { t.setText(full); } });
+        va.start();
     }
 
     void line(SpannableStringBuilder b, String a1, int c1, String a2, int c2) {
@@ -786,7 +833,7 @@ final class StyleX {
     void applyBento(CarSnapshot s, int soc, int range, boolean charging, int lk) {
         boolean locked = lk == 1;
         t1.setText(state(s).toUpperCase(Locale.getDefault()));
-        t2.setText(range >= 0 ? String.valueOf(range) : "--");
+        h.count(t2, range, "", "");
         t3.setText(StyleHome.unit(s));
         // row 2: battery + lock
         boxA.removeAllViews();
@@ -1098,6 +1145,11 @@ final class StyleX {
         lg.setColor(charging ? Th.AMBER : lockColor(lk));
         led.setBackground(lg);
         led.setElevation(dp(2));
+        if (!h.preview) {
+            ObjectAnimator la = ObjectAnimator.ofFloat(led, "alpha", 1f, 0.15f);
+            la.setDuration(charging ? 500 : 1400); la.setRepeatCount(ValueAnimator.INFINITE); la.setRepeatMode(ValueAnimator.REVERSE);
+            la.start();
+        }
         boxA.addView(led, h.lp(dp(6), dp(6), 14, 0, 0, 0, 0));
         t2.setText(ts(charging ? "Charging" : "Tip: Unlock asks first if confirmations are on"));
     }
@@ -1157,29 +1209,36 @@ final class StyleX {
 
     /** Three concentric progress rings. */
     static final class Rings extends View {
-        float[] v = new float[3]; int[] c = {0, 0, 0}; String mid = "";
+        float[] v = new float[3], from = new float[3], cur = new float[3]; int[] c = {0, 0, 0}; String mid = ""; long at;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final RectF r = new RectF();
         Rings(Context ctx) { super(ctx); setLayerType(LAYER_TYPE_SOFTWARE, null); }
-        void set(float[] v, int[] c, String mid) { this.v = v; this.c = c; this.mid = mid; invalidate(); }
+        void set(float[] v, int[] c, String mid) {
+            from = cur.clone(); at = android.os.SystemClock.uptimeMillis();
+            this.v = v; this.c = c; this.mid = mid; invalidate();
+        }
         @Override protected void onDraw(Canvas cv) {
             float d = getResources().getDisplayMetrics().density, w = getWidth(), hh = getHeight();
             float sw = 15 * d, gap = 4 * d, cx = w / 2, cy = hh / 2, rad = Math.min(w, hh) / 2 - sw / 2 - 2 * d;
             p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeWidth(sw);
+            float t = android.os.SystemClock.uptimeMillis();
             for (int i = 0; i < 3; i++) {
+                cur[i] = ease(from[i], v[i], at + i * 150, 1300);
                 float rr = rad - i * (sw + gap);
                 r.set(cx - rr, cy - rr, cx + rr, cy + rr);
                 p.setColor(a(c[i], 0x26)); p.clearShadowLayer();
                 cv.drawArc(r, 0, 360, false, p);
-                if (v[i] > 0) {
-                    p.setColor(c[i]); p.setShadowLayer(6 * d, 0, 0, a(c[i], 0x99));
-                    cv.drawArc(r, -90, 360 * Math.min(1, v[i]), false, p);
+                if (cur[i] > 0.005f) {
+                    float br = 0.6f + 0.4f * (float) Math.sin(t / 800.0 + i);
+                    p.setColor(c[i]); p.setShadowLayer((4 + 5 * br) * d, 0, 0, a(c[i], 0x99));
+                    cv.drawArc(r, -90, 360 * Math.min(1, cur[i]), false, p);
                 }
             }
             p.clearShadowLayer();
             p.setStyle(Paint.Style.FILL); p.setTextAlign(Paint.Align.CENTER); p.setColor(Th.TEXT);
             p.setTextSize(18 * d); p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             cv.drawText(mid, cx, cy + 6 * d, p);
+            if (isShown()) postInvalidateDelayed(33);
         }
     }
 
@@ -1200,14 +1259,6 @@ final class StyleX {
             l.setMargins(dp(18), dp(16), dp(18), dp(16));
             stage.addView(corner[i], l);
         }
-        FrameLayout lb = new FrameLayout(act);
-        lockIcon = ic("ic_lock", Th.ACCENT);
-        lb.addView(lockIcon, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
-        lb.setOnClickListener(click(lockR()));
-        lb.setElevation(dp(6));
-        lockBtn = lb;
-        stage.addView(lb, new FrameLayout.LayoutParams(dp(62), dp(62), Gravity.TOP | Gravity.LEFT));
-        h.anchor(lb, 0.48f);
         col.addView(stage, h.lp(-1, dp(300), 6, 0, 0, 0, 0));
         t1 = mono("", 12, Th.SUB);
         t1.setMaxLines(1);
@@ -1251,17 +1302,9 @@ final class StyleX {
         String ty = tyreSummary(s, null, null);
         boolean tlow = minKpa(s) > 0 && minKpa(s) < Notif.lowKpa(act);
         hud(corner[3], "TYR", ty != null ? ty.toUpperCase(Locale.ROOT) : "--", tlow ? 0xFFFF6B6B : ok);
-        int lc = lockColor(lk);
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor((Th.BG & 0x00FFFFFF) | 0xD0000000);
-        g.setStroke(dp(2), lc);
-        lockBtn.setBackground(g);
-        lockIcon.setImageResource(h.icon(locked ? "ic_lock" : "ic_unlock"));
-        lockIcon.setImageTintList(ColorStateList.valueOf(lc));
-        lockBtn.setContentDescription(ts(locked ? "Unlock" : "Lock"));
         boxA.removeAllViews();
-        boxA.addView(hudBtn("ic_climate", s.getAcOn() ? "Climate off" : "Climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
+        boxA.addView(hudBtn(locked ? "ic_lock" : "ic_unlock", locked ? "Locked" : "Unlocked", true, lockColor(lk), lockR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
+        boxA.addView(hudBtn("ic_climate", s.getAcOn() ? "Climate off" : "Climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         boxA.addView(hudBtn("ux_trunk", "Trunk", false, ok, trunkR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         boxB.removeAllViews();
         boxB.addView(hudBtn("ux_horn", "Horn", false, ok, hornR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
@@ -1293,6 +1336,17 @@ final class StyleX {
             for (float y = 0; y < hh; y += 4 * d) c.drawRect(0, y, w, y + d, p);
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * d); p.setColor(a(ac, 0xCC));
             p.setShadowLayer(6 * d, 0, 0, a(ac, 0x88));
+            float tt = android.os.SystemClock.uptimeMillis();
+            float scan = (tt % 3200) / 3200f * hh;
+            p.setStyle(Paint.Style.FILL);
+            p.setShader(new LinearGradient(0, scan - 40 * d, 0, scan, 0, a(ac, 0x40), Shader.TileMode.CLAMP));
+            c.drawRect(0, scan - 40 * d, w, scan, p);
+            p.setShader(null);
+            p.setColor(a(ac, 0x90));
+            c.drawRect(0, scan - d, w, scan, p);
+            p.setStyle(Paint.Style.STROKE);
+            float pulse = 0.55f + 0.45f * (float) Math.sin(tt / 600.0);
+            p.setColor(a(ac, (int) (0x80 + 0x7F * pulse)));
             float L = 26 * d, m = 4 * d;
             c.drawLine(m, m, m + L, m, p); c.drawLine(m, m, m, m + L, p);
             c.drawLine(w - m, m, w - m - L, m, p); c.drawLine(w - m, m, w - m, m + L, p);
@@ -1306,9 +1360,11 @@ final class StyleX {
             p.setPathEffect(null);
             r.set(w / 2 - w * 0.34f, hh / 2 - hh * 0.36f, w / 2 + w * 0.34f, hh / 2 + hh * 0.36f);
             p.setColor(a(ac, 0x40));
-            c.drawArc(r, 200, 50, false, p); c.drawArc(r, 290, 50, false, p);
-            c.drawArc(r, 20, 50, false, p); c.drawArc(r, 110, 50, false, p);
+            float rot = (tt / 40f) % 360;
+            c.drawArc(r, 200 + rot, 50, false, p); c.drawArc(r, 290 + rot, 50, false, p);
+            c.drawArc(r, 20 + rot, 50, false, p); c.drawArc(r, 110 + rot, 50, false, p);
             p.setStyle(Paint.Style.FILL);
+            if (isShown()) postInvalidateDelayed(33);
         }
     }
 
@@ -1370,7 +1426,9 @@ final class StyleX {
         else if (cab != null) sentence(b, "Inside it's %s.", ac, Math.round(cab) + "°");
         if (anyOpen(s)) sentence(b, "A window is %s.", warn, ts("open"));
         if (s.getSentryRecording()) sentence(b, "Sentry is %s.", warn, ts("recording"));
+        boolean first = t2.getText().length() == 0;
         t2.setText(b);
+        if (first) reveal(t2);
         boxA.removeAllViews();
         boxA.addView(pill(locked ? "ic_unlock" : "ic_lock", locked ? "Unlock it" : "Lock it", !locked, Th.AMBER, lockR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
         boxA.addView(pill("ic_climate", s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 10, 0, 1f));

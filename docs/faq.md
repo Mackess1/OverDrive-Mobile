@@ -40,3 +40,17 @@ English, Spanish, French and Arabic are built in: **More → App settings → La
 **How much battery or data does it use?**
 Very little. Widgets refresh at most every 15 minutes (30 by default), and Home refreshes only while it's open. Live
 video uses the most data; choose Low quality on mobile data.
+
+
+## Why does Google Play Protect say the app is harmful?
+
+Overdrive Mobile isn't from the Play Store, so Play Protect doesn't know it. It is installed from a file, signed by
+this project rather than a known Play developer, and it can **install its own updates** (the *install unknown apps*
+permission), which is the kind of permission Play Protect is cautious about. Together that can trigger a warning
+or an "unsafe/harmful app" message, even though the app only talks to your own car.
+
+- When installing, tap **More details → Install anyway**.
+- If Play Protect offers to scan the app, letting it scan usually helps.
+- The full source of every change is in [`patch/`](../patch), and the APK's SHA-256 is in
+  [`release/SHA256SUMS.txt`](../release/SHA256SUMS.txt), so you can check you have the real file.
+- Only install the APK from this repo.

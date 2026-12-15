@@ -5,6 +5,28 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.9.0 — 14 Dec 2026
+
+**Preview all styles, swipe between tabs, update alerts on open, and livelier styles.**
+
+<p align="center"><img src="docs/images/style-preview.png" width="300" alt="Preview styles"></p>
+
+### Added
+- **Preview all styles**: swipe through live previews of all 16 styles with your car and theme, then tap
+  *Use this style*. [Guide](docs/styles.md#preview-all-styles)
+- **Swipe between tabs**: swipe left or right on Home, Controls, Climate or Clips.
+- **Update alert on open**: the app checks for a new version every time you open it and tells you straight away.
+
+### Changed
+- Choosing a style now takes you straight to **Home**.
+- **Hero**: the lock button moved off the car, next to the PARKED title. **BYD**: the battery % moved just below
+  the car. **HUD** and **Blueprint**: the lock moved into the buttons.
+- **Every style is more alive**: sections slide in, numbers count up, and each style has its own motion (gauge glow,
+  ring fill, HUD scan line, Blueprint radar sweep, Terminal typing, pulsing BYD disc and more).
+- FAQ: why Google Play Protect may warn about the app.
+
+---
+
 ## 2.8.0 — 14 Dec 2026
 
 **Ten more Home styles, and refinements to BYD and Hero.**

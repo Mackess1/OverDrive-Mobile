@@ -2,6 +2,11 @@
 
 The bottom bar has five tabs. The selected tab glows amber with a dot underneath.
 
+## Swipe between tabs
+
+Swipe left or right on Home, Controls, Climate or Clips to move to the next or previous tab. Sliders, maps and
+sideways lists keep their own swipes, and inside a page you opened (like Charging) swiping does nothing.
+
 ## Home
 
 <img src="images/home.jpg" width="240" align="right" alt="Home screen">

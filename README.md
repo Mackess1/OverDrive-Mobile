@@ -21,7 +21,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.8.0 (APK)](release/OverdriveMobile-2.8.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.9.0 (APK)](release/OverdriveMobile-2.9.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -67,7 +67,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 <p align="center"><img src="docs/images/styles-more.png" width="900" alt="Ten more Home styles"></p>
 
-16 styles in all. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
+16 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
 
 ## Find my car
 

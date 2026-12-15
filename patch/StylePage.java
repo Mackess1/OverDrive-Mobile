@@ -44,6 +44,19 @@ public final class StylePage extends Page {
         col.setPadding(dp(16), dp(6), dp(16), dp(120));
         TextView intro = text(Tr.ts("Styles change the layout of Home. Themes change the colours: every style works with every theme."), 13.5f, Th.MUTED2, false);
         col.addView(intro, new LinearLayout.LayoutParams(-1, -2));
+        TextView pv = text("▶  " + Tr.ts("Preview all styles"), 15, Th.ON_ACCENT, true);
+        pv.setGravity(Gravity.CENTER);
+        pv.setPadding(dp(16), dp(14), dp(16), dp(14));
+        GradientDrawable pg = new GradientDrawable();
+        pg.setCornerRadius(dp(100));
+        pg.setColor(Th.ACCENT);
+        pv.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), pg, null));
+        pv.setElevation(dp(3));
+        pv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            v.performHapticFeedback(1); push(new StylePreviewPage(act, Sty.get(act))); } });
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, -2);
+        pl.topMargin = dp(14);
+        col.addView(pv, pl);
         int cur = Sty.get(act);
         for (int i = 0; i < Sty.NAMES.length; i += 2) {
             LinearLayout line = new LinearLayout(act);
@@ -61,6 +74,14 @@ public final class StylePage extends Page {
         scroll.addView(col, new ViewGroup.LayoutParams(-1, -2));
         scroll.post(new Runnable() { public void run() { scroll.scrollTo(0, startScroll); } });
         return scroll;
+    }
+
+    /** Saves the style and reopens the app on Home so the change shows straight away. */
+    static void choose(MainActivity act, int idx) {
+        Sty.set(act, idx);
+        Hooks.reopen = Hooks.REOPEN_HOME;
+        Hooks.statusText = null; Hooks.statusDot = null;
+        act.recreate();
     }
 
     View card(final int idx, int cur) {
@@ -90,11 +111,7 @@ public final class StylePage extends Page {
         c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             if (idx == Sty.get(act)) return;
             v.performHapticFeedback(1);
-            Sty.set(act, idx);
-            Hooks.reopen = Hooks.REOPEN_STYLES;
-            Hooks.reopenScroll = scroll.getScrollY();
-            Hooks.statusText = null; Hooks.statusDot = null;
-            act.recreate();
+            choose(act, idx);
         } });
         return c;
     }

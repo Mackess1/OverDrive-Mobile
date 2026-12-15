@@ -2,6 +2,12 @@
 
 Overdrive Mobile updates itself from this GitHub repo.
 
+## New update? You'll know when you open the app
+
+Every time you open the app (at most every 10 minutes) it checks this repo. If there is a newer version, it tells
+you straight away with what's new and an **Update now** button (or installs it, if *Update automatically* is on).
+It also still checks once a day in the background and sends a notification.
+
 ## It checks every day
 
 The app checks for a new version **once a day**, in the background, even if you don't open it. This is always on.
