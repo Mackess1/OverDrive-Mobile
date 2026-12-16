@@ -1,12 +1,12 @@
 {
-  "versionCode": 35,
-  "versionName": "3.2.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.2.0.apk",
-  "sha256": "e19ac96ed4a2aadee50cb41f48c0f0e6e46b6ecc25c6ab76266981d7189f69c2",
+  "versionCode": 36,
+  "versionName": "3.3.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.3.0.apk",
+  "sha256": "20b59ae09cbf8b3f6beddcd0ca591063fd359cce9b99a5e7370f0e529be3437b",
   "notes": {
-    "en": "Unlocking now asks for your fingerprint, face, PIN or pattern instead of a pop-up, in the app, widgets, tiles and notifications.",
-    "es": "Desbloquear ahora pide tu huella, rostro, PIN o patrón en lugar de una ventana, en la app, widgets, mosaicos y notificaciones.",
-    "fr": "Le déverrouillage demande maintenant votre empreinte, visage, code ou schéma au lieu d'une fenêtre, dans l'appli, les widgets, les tuiles et les notifications.",
-    "ar": "يطلب فتح القفل الآن بصمتك أو وجهك أو الرمز أو النمط بدلًا من نافذة منبثقة، في التطبيق والأدوات والمربعات والإشعارات."
+    "en": "New: update OverDrive on your car from the app (Settings → Updates → Check car for updates), with live progress.",
+    "es": "Nuevo: actualiza OverDrive en tu coche desde la app (Ajustes → Actualizaciones → Buscar actualizaciones del coche), con progreso en vivo.",
+    "fr": "Nouveau : mettez à jour OverDrive sur votre voiture depuis l'appli (Réglages → Mises à jour → Rechercher des mises à jour de la voiture), avec la progression en direct.",
+    "ar": "جديد: حدّث OverDrive في سيارتك من التطبيق (الإعدادات ← التحديثات ← التحقق من تحديثات السيارة) مع عرض التقدّم مباشرة."
   }
 }

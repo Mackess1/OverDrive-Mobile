@@ -617,6 +617,43 @@ public final class Hooks {
         android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
         nl.topMargin = (int) dp(box, 8);
         box.addView(note, nl);
+        // ---- OverDrive on the car
+        android.widget.TextView ch = new android.widget.TextView(act);
+        ch.setText(Tr.ts("OverDrive on the car"));
+        ch.setTextSize(15f);
+        ch.setTextColor(Th.TEXT);
+        ch.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        android.widget.LinearLayout.LayoutParams chl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        chl.topMargin = (int) dp(box, 22);
+        box.addView(ch, chl);
+        final android.widget.TextView cst = new android.widget.TextView(act);
+        String cv = CarUpdate.carVersion(act);
+        cst.setText(cv.isEmpty() ? Tr.ts("Version not checked yet") : Tr.ts("On the car") + ": OverDrive " + cv);
+        cst.setTextSize(14f);
+        cst.setTextColor(Th.SUB);
+        box.addView(cst);
+        final android.widget.TextView cb = new android.widget.TextView(act);
+        cb.setText(Tr.ts("Check car for updates"));
+        cb.setTextSize(15.5f);
+        cb.setTextColor(Th.ACCENT);
+        cb.setGravity(android.view.Gravity.CENTER);
+        cb.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        cb.setPadding(p, p, p, p);
+        android.graphics.drawable.GradientDrawable cg = new android.graphics.drawable.GradientDrawable();
+        cg.setCornerRadius(dp(box, 100));
+        cg.setStroke((int) dp(box, 1), a(Th.ACCENT, 0x66));
+        cb.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(a(Th.ACCENT, 0x33)), cg, null));
+        cb.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { CarUpdate.checkNow(act, cst); } });
+        android.widget.LinearLayout.LayoutParams cbl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        cbl.topMargin = (int) dp(box, 10);
+        box.addView(cb, cbl);
+        android.widget.TextView cn = new android.widget.TextView(act);
+        cn.setText(Tr.ts("Installs the newest OverDrive on the car, the same way its web page does. The app also checks the car twice a day and lets you know when there's an update."));
+        cn.setTextSize(12f);
+        cn.setTextColor(Th.MUTED2);
+        android.widget.LinearLayout.LayoutParams cnl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        cnl.topMargin = (int) dp(box, 8);
+        box.addView(cn, cnl);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
     }
 

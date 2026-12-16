@@ -5,6 +5,18 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.3.0 — 16 Dec 2026
+
+### Added
+- **Update OverDrive on the car** from the app: *Check car for updates* in Settings → Updates shows the car's
+  OverDrive version, the new version and its release notes, and installs it with live progress (download, check,
+  install, then waiting for the car to come back). Warns when the tunnel link may change, when OverDrive suggests
+  updating from the car screen, and how long the car will be offline. Uses OverDrive's own update API, the same as
+  its web page. [Guide](docs/updates.md#updating-overdrive-on-the-car)
+- The app checks the car for OverDrive updates twice a day when opened, and offers each version once.
+
+---
+
 ## 3.2.0 — 16 Dec 2026
 
 ### Changed

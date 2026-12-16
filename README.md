@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.2.0 (APK)](release/OverdriveMobile-3.2.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.3.0 (APK)](release/OverdriveMobile-3.3.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.3 · Update OverDrive on the car
+
+- **Check car for updates** in Settings → Updates installs the newest OverDrive on your car, with progress, just like
+  OverDrive's web page. The app also checks the car twice a day and tells you when there's one. [Guide](docs/updates.md#updating-overdrive-on-the-car)
+
+<p align="center"><img src="docs/images/car-update.png" width="640" alt="OverDrive update offer and install progress"></p>
 
 ### New in 3.2 · Unlock with your fingerprint
 

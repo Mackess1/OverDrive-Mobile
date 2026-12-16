@@ -985,3 +985,41 @@ Add a title or some details	Añade un título o algunos detalles	Ajoutez un titr
 Unlock your car	Desbloquear tu coche	Déverrouiller votre voiture	فتح قفل سيارتك
 Confirm it's you to unlock all doors	Confirma que eres tú para desbloquear todas las puertas	Confirmez votre identité pour déverrouiller toutes les portes	أكّد هويتك لفتح جميع الأبواب
 Confirm unlocking with fingerprint or PIN	Confirmar el desbloqueo con huella o PIN	Confirmer le déverrouillage par empreinte ou code	تأكيد فتح القفل بالبصمة أو الرمز
+OverDrive on the car	OverDrive en el coche	OverDrive sur la voiture	OverDrive على السيارة
+Version not checked yet	Versión aún no comprobada	Version pas encore vérifiée	لم يتم التحقق من الإصدار بعد
+On the car	En el coche	Sur la voiture	على السيارة
+Check car for updates	Buscar actualizaciones del coche	Rechercher des mises à jour de la voiture	التحقق من تحديثات السيارة
+Installs the newest OverDrive on the car, the same way its web page does. The app also checks the car twice a day and lets you know when there's an update.	Instala el OverDrive más reciente en el coche, igual que su página web. La app también revisa el coche dos veces al día y te avisa si hay una actualización.	Installe le dernier OverDrive sur la voiture, comme sa page web. L'application vérifie aussi la voiture deux fois par jour et vous prévient d'une mise à jour.	يثبّت أحدث إصدار من OverDrive على السيارة، بنفس طريقة صفحته على الويب. يتحقق التطبيق أيضًا من السيارة مرتين يوميًا ويُعلمك عند توفر تحديث.
+Checking the car…	Comprobando el coche…	Vérification de la voiture…	جارٍ التحقق من السيارة…
+OverDrive's security lock blocked this. Approve it on the car screen, or update from the car.	El bloqueo de seguridad de OverDrive lo impidió. Apruébalo en la pantalla del coche o actualiza desde el coche.	Le verrou de sécurité d'OverDrive l'a bloqué. Approuvez sur l'écran de la voiture ou mettez à jour depuis la voiture.	منع قفل الأمان في OverDrive ذلك. وافق عليه من شاشة السيارة أو حدّث من السيارة.
+This OverDrive version can't be updated from the phone. Update it on the car.	Esta versión de OverDrive no se puede actualizar desde el teléfono. Actualízala en el coche.	Cette version d'OverDrive ne peut pas être mise à jour depuis le téléphone. Faites-le sur la voiture.	لا يمكن تحديث هذا الإصدار من OverDrive من الهاتف. حدّثه من السيارة.
+Couldn't reach the car.	No se pudo conectar con el coche.	Impossible de joindre la voiture.	تعذّر الوصول إلى السيارة.
+Alpha channel	Canal Alpha	Canal Alpha	قناة ألفا
+Your car is on OverDrive's Alpha channel, where you pick a version from a list. Choose it on the car or on OverDrive's web page.	Tu coche está en el canal Alpha de OverDrive, donde eliges una versión de una lista. Elígela en el coche o en la página web de OverDrive.	Votre voiture est sur le canal Alpha d'OverDrive, où l'on choisit une version dans une liste. Choisissez-la sur la voiture ou sur la page web d'OverDrive.	سيارتك على قناة ألفا في OverDrive، حيث تختار إصدارًا من قائمة. اختره من السيارة أو من صفحة OverDrive على الويب.
+OverDrive is up to date	OverDrive está actualizado	OverDrive est à jour	OverDrive محدّث
+The car's OverDrive will restart and be offline for about	El OverDrive del coche se reiniciará y estará desconectado unos	OverDrive sur la voiture va redémarrer et sera hors ligne environ	سيُعاد تشغيل OverDrive في السيارة وسيكون غير متصل لمدة
+Your tunnel link may change. If the app can't connect afterwards, update the car address in Settings → Connection.	Tu enlace de túnel puede cambiar. Si la app no conecta después, actualiza la dirección del coche en Ajustes → Conexión.	Votre lien de tunnel peut changer. Si l'appli ne se connecte plus ensuite, mettez à jour l'adresse de la voiture dans Réglages → Connexion.	قد يتغيّر رابط النفق. إن لم يتصل التطبيق بعد ذلك، حدّث عنوان السيارة من الإعدادات ← الاتصال.
+OverDrive recommends updating from the car screen.	OverDrive recomienda actualizar desde la pantalla del coche.	OverDrive recommande de mettre à jour depuis l'écran de la voiture.	يوصي OverDrive بالتحديث من شاشة السيارة.
+Don't turn the car off while it installs.	No apagues el coche mientras se instala.	N'éteignez pas la voiture pendant l'installation.	لا تُطفئ السيارة أثناء التثبيت.
+OverDrive update for your car	Actualización de OverDrive para tu coche	Mise à jour d'OverDrive pour votre voiture	تحديث OverDrive لسيارتك
+Install on car	Instalar en el coche	Installer sur la voiture	التثبيت على السيارة
+No answer from the car.	Sin respuesta del coche.	Pas de réponse de la voiture.	لا رد من السيارة.
+The car didn't start the update.	El coche no inició la actualización.	La voiture n'a pas lancé la mise à jour.	لم تبدأ السيارة التحديث.
+The car hasn't come back yet. Check it in a few minutes; the update may still be finishing.	El coche aún no ha vuelto. Revísalo en unos minutos; la actualización puede seguir terminando.	La voiture n'est pas encore revenue. Vérifiez dans quelques minutes ; la mise à jour se termine peut-être.	لم تعد السيارة بعد. تحقق بعد بضع دقائق؛ قد يكون التحديث لا يزال قيد الإنهاء.
+Updating OverDrive on your car	Actualizando OverDrive en tu coche	Mise à jour d'OverDrive sur votre voiture	جارٍ تحديث OverDrive في سيارتك
+Starting…	Iniciando…	Démarrage…	جارٍ البدء…
+You can leave this screen; the update carries on in the car.	Puedes salir de esta pantalla; la actualización sigue en el coche.	Vous pouvez quitter cet écran ; la mise à jour continue dans la voiture.	يمكنك مغادرة هذه الشاشة؛ يستمر التحديث في السيارة.
+Hide	Ocultar	Masquer	إخفاء
+Downloading	Descargando	Téléchargement	جارٍ التنزيل
+Checking the download	Comprobando la descarga	Vérification du téléchargement	جارٍ التحقق من التنزيل
+Stopping OverDrive	Deteniendo OverDrive	Arrêt d'OverDrive	جارٍ إيقاف OverDrive
+Installing	Instalando	Installation	جارٍ التثبيت
+Waiting to start	Esperando para empezar	En attente de démarrage	في انتظار البدء
+Waiting for the car to restart…	Esperando a que el coche se reinicie…	En attente du redémarrage de la voiture…	في انتظار إعادة تشغيل السيارة…
+OverDrive updated	OverDrive actualizado	OverDrive mis à jour	تم تحديث OverDrive
+Done	Hecho	Terminé	تم
+OverDrive updated on your car	OverDrive actualizado en tu coche	OverDrive mis à jour sur votre voiture	تم تحديث OverDrive في سيارتك
+The update didn't finish	La actualización no terminó	La mise à jour n'a pas abouti	لم يكتمل التحديث
+Close	Cerrar	Fermer	إغلاق
+Not now	Ahora no	Pas maintenant	ليس الآن
+OK	Aceptar	OK	حسنًا

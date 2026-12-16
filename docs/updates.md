@@ -50,3 +50,32 @@ Your car address, login, theme and language are kept.
   2.0.0). Uninstall it once and install the latest APK from the [release folder](../release). See
   [Install](install.md).
 - You can always update by hand: download the newest APK from the [release folder](../release) and open it.
+
+## Updating OverDrive on the car
+
+<p align="center"><img src="images/car-update.png" width="640" alt="OverDrive update offer and install progress"></p>
+
+Overdrive Mobile can also update **the OverDrive app on your car**, the same way OverDrive's own web page does.
+
+- **More → App settings → Updates → Check car for updates** asks the car if a newer OverDrive is out. The line above
+  the button shows the version on the car.
+- The app also checks the car **twice a day** when you open it, and offers each new version once.
+
+When there's an update you see the version change, the release notes and what to expect:
+
+- the car's OverDrive restarts and is **offline for a few minutes** (the car says how long);
+- if you use a **free tunnel whose link changes** (for example a Cloudflare quick tunnel), the link may be different
+  afterwards: update it in **Settings → Connection**;
+- if OverDrive suggests **updating from the car screen**, you'll see that too;
+- don't turn the car off while it installs.
+
+Tap **Install on car** to start. A progress card shows *Downloading*, *Checking the download*, *Stopping OverDrive*
+and *Installing*, then waits for the car to come back and shows **OverDrive updated**. You can hide the card; the
+update carries on in the car.
+
+Things that can stop it:
+
+- **OverDrive's security lock** (car-screen approval) is on: approve it on the car, or update from the car.
+- **Public sharing mode** is on in OverDrive: OverDrive refuses remote installs then, for safety.
+- Your car is on OverDrive's **Alpha channel**: you pick a version from a list there, so choose it on the car or on
+  OverDrive's web page.
