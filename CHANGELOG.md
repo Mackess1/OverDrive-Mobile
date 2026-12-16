@@ -5,6 +5,20 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.4.3 — 16 Dec 2026
+
+### Fixed
+- **Widgets kept the stock photo while the car was charging.** The 3D still was skipped whenever the car was charging
+  or driving; it now only waits for the doors, windows and boot to be closed (the charge cable is left out of the still
+  anyway), and keeps trying for longer.
+
+### Changed
+- **The charging notification** is titled **Car charging · 46% · 1 h 20 min to full** and shows a live countdown to
+  full, instead of how long it has been charging. Until there's enough to estimate, it says *Working out time to full…*.
+  [See it](docs/notifications.md#charging)
+
+---
+
 ## 3.4.2 — 16 Dec 2026
 
 ### Changed

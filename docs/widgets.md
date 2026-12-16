@@ -37,7 +37,8 @@ background every 15 minutes. Unlock and trunk ask first, like the other widgets.
 
 With the **3D car** on (More → Theme & style), widgets show **your 3D car as you've painted it** (any colour, or
 Coxnificent Black with its decals) instead of the stock photo. The app takes a still of the 3D car the first time it
-loads on Home after you change the model or paint, with the doors and windows closed, and refreshes it weekly. Until
+loads on Home after you change the model or paint (charging or not), as soon as the doors, windows and boot are
+closed, and refreshes it weekly. Until
 then, and if you use your own photo, widgets keep that photo.
 
 ## Customise any widget

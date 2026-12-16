@@ -241,14 +241,17 @@ public final class Notif {
         String added = soc >= 0 && start >= 0 && soc > start ? "+" + (soc - start) + "%" : "";
         long mins = (System.currentTimeMillis() - startAt) / 60000;
         String eta = "";
+        long left = -1;
         if (soc >= 0 && start >= 0 && soc > start && mins >= 5 && soc < 100) {
             double perMin = (soc - start) / (double) mins;
-            long left = Math.round((100 - soc) / perMin);
-            if (left > 0 && left < 48 * 60) eta = Tr.ts("Full in about") + " " + duration(left * 60000L);
+            left = Math.round((100 - soc) / perMin);
+            if (left <= 0 || left >= 48 * 60) left = -1;
+            else eta = duration(left * 60000L) + " " + Tr.ts("to full");
         }
-        String title = Tr.ts("Charging") + (soc >= 0 ? " · " + soc + "%" : "");
-        String text = join(kw, added, label(s));
-        String big = join(text, eta, range(s));
+        // Title: what it is and when it's done, so the compact / lock-screen pill says it all.
+        String title = Tr.ts("Car charging") + (soc >= 0 ? " · " + soc + "%" : "") + (eta.isEmpty() ? "" : " · " + eta);
+        String text = join(eta.isEmpty() ? Tr.ts("Working out time to full…") : "", kw, added, label(s));
+        String big = join(text, range(s));
         Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
         PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, 12, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         int icon = c.getResources().getIdentifier("ic_bolt", "drawable", c.getPackageName());
@@ -260,10 +263,14 @@ public final class Notif {
             .setStyle(new Notification.BigTextStyle().bigText(big.isEmpty() ? Tr.ts("Charging started") : big))
             .setOngoing(true)
             .setOnlyAlertOnce(true) // sound once when charging starts, then quiet updates
-            .setShowWhen(true)
-            .setWhen(startAt)
-            .setUsesChronometer(true)
             .setCategory(Notification.CATEGORY_PROGRESS);
+        if (left > 0) {
+            // A live countdown to full instead of time spent charging.
+            b.setShowWhen(true).setWhen(System.currentTimeMillis() + left * 60000L).setUsesChronometer(true);
+            if (Build.VERSION.SDK_INT >= 24) b.setChronometerCountDown(true);
+        } else {
+            b.setShowWhen(false);
+        }
         if (soc >= 0) b.setProgress(100, soc, false);
         if (first) b.setSubText(Tr.ts("Charging started"));
         if (pi != null) b.setContentIntent(pi);

@@ -7,9 +7,13 @@ card for your car in the notification shade.
 
 ## Charging
 
-- **While charging** a notification stays in your shade and updates: battery %, a progress bar, charging power,
-  how much has been added, how long it has been charging and an estimate of when it will be full. It makes a sound
-  once, when charging starts, then updates quietly.
+- **While charging** a notification stays in your shade and updates. Its title says **Car charging**, the battery %
+  and **the time to full**, so the lock screen and the compact pill show it at a glance. Next to it a **live
+  countdown** ticks down to full. Below: a progress bar, charging power and how much has been added. The time to full
+  appears once the battery has gone up a little (about 5 minutes, sometimes more on a slow charger); until then it
+  says *Working out time to full…*. It makes a sound once, when charging starts, then updates quietly.
+
+<p align="center"><img src="images/charging-countdown.png" width="560" alt="Car charging · 46% · 1 h 20 min to full, with a countdown"></p>
 - **When charging ends** it changes to **Charging complete** (at 100%) or **Charging stopped**, with the final
   battery %, how much was added, how long it took and your range.
 

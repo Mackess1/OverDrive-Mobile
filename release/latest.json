@@ -1,12 +1,12 @@
 {
-  "versionCode": 39,
-  "versionName": "3.4.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.2.apk",
-  "sha256": "b1d5c953a43279e258c7a697558f03dee3b0e88d3863909dfa0f9d664a485f12",
+  "versionCode": 40,
+  "versionName": "3.4.3",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.3.apk",
+  "sha256": "3b4c1b46f5133eece23c7938917232308543f9f1d965183ad07a7af618119777",
   "notes": {
-    "en": "Widgets now show your 3D car with its paint and decals (like Coxnificent Black) instead of the stock photo.",
-    "es": "Los widgets muestran ahora tu coche 3D con su pintura y vinilos (como Coxnificent Black) en lugar de la foto estándar.",
-    "fr": "Les widgets montrent maintenant votre voiture 3D avec sa peinture et ses stickers (comme Coxnificent Black) au lieu de la photo standard.",
-    "ar": "تعرض الأدوات الآن سيارتك ثلاثية الأبعاد بطلائها وملصقاتها (مثل Coxnificent Black) بدلًا من الصورة الافتراضية."
+    "en": "Widgets now switch to your 3D car even while charging. The charging notification says Car charging with the time to full and a countdown.",
+    "es": "Los widgets cambian a tu coche 3D incluso mientras carga. La notificación de carga dice Coche cargando con el tiempo para completar y una cuenta atrás.",
+    "fr": "Les widgets passent à votre voiture 3D même pendant la charge. La notification de charge indique Voiture en charge, le temps restant et un compte à rebours.",
+    "ar": "تنتقل الأدوات إلى سيارتك ثلاثية الأبعاد حتى أثناء الشحن. يعرض إشعار الشحن «السيارة تشحن» مع الوقت حتى الامتلاء وعدًّا تنازليًا."
   }
 }

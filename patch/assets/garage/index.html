@@ -803,7 +803,7 @@ function resize() {
 // A still of the car for the phone's widgets: closed, parked, no glow rings or effects.
 window.carSnapshot=()=>{try{
  if(!model||dragging)return ''
- if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01)||A.charging>0.01||A.driving>0.01)return ''
+ if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01))return ''
  const keep=[],hide=o=>{if(o&&o.visible){keep.push(o);o.visible=false}}
  hide(ground);hide(road);hide(air);hide(port);hide(cable);beams.forEach(hide);flow.forEach(hide);tyreRings.forEach(hide);pulses.forEach(p=>hide(p.m))
  // Frame the whole car: drop the Home crop and zoom out until nothing touches the edges.

@@ -144,13 +144,13 @@ final class VehicleStage extends FrameLayout {
     private int snapTries;
     private final Runnable snapshot = new Runnable() { public void run() {
         final WebView w = web;
-        if (w == null || !ready || Car.snapFresh(getContext()) || snapTries++ > 4) return;
+        if (w == null || !ready || Car.snapFresh(getContext()) || snapTries++ > 30) return;
         w.evaluateJavascript("window.carSnapshot?window.carSnapshot():''", new android.webkit.ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 try {
                     String url = new org.json.JSONArray("[" + v + "]").getString(0);
                     int comma = url.indexOf(',');
-                    if (!url.startsWith("data:image") || comma < 0) { postDelayed(snapshot, 20000); return; }
+                    if (!url.startsWith("data:image") || comma < 0) { postDelayed(snapshot, 30000); return; }
                     byte[] png = android.util.Base64.decode(url.substring(comma + 1), android.util.Base64.DEFAULT);
                     final android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length);
                     if (b == null) return;
