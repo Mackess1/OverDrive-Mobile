@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.4.1 — 16 Dec 2026
+
+### Changed
+- **Lock and Unlock are one widget button** (*Lock / unlock*). The padlock shows the car's state, closed when locked
+  and open and amber when unlocked, and a tap does the opposite. Widgets that had both are merged automatically and
+  the freed slot gets another button (Climate, Find car, Trunk or Vent, whichever isn't there yet). Applies to the
+  original widgets too. New default buttons: Lock / unlock, Climate, Find car, Trunk.
+
+---
+
 ## 3.4.0 — 16 Dec 2026
 
 ### Added

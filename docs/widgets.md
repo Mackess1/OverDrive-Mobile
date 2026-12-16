@@ -75,8 +75,7 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 
 | Option | What it does |
 |---|---|
-| Unlock doors | Unlocks the car (asks first, see below) |
-| Lock doors | Locks the car |
+| Lock / unlock | One button for the doors. The padlock shows the car's state (closed when locked, open and amber when unlocked); tap to do the opposite. Unlocking asks first, see below |
 | Climate on / off | Starts the climate at your saved temperature, or turns it off |
 | Find car / horn | Sounds the horn and flashes the lights |
 | Flash lights | Flashes the lights only |
@@ -91,7 +90,10 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 
 <p align="center"><img src="images/widget-buttons.png" width="760" alt="Every widget button and its icon"></p>
 
-The defaults are **Unlock, Lock, Climate, Find car**.
+The defaults are **Lock / unlock, Climate, Find car, Trunk**. Widgets that had separate Lock and Unlock buttons are
+merged into one Lock / unlock button automatically, and the freed space gets another button.
+
+<p align="center"><img src="images/widget-doors.png" width="640" alt="One Lock / unlock button: closed padlock when locked, open amber padlock when unlocked"></p>
 
 The settings at the bottom of the customise screen are **defaults for widgets without individual settings**. Change
 those to restyle every widget you haven't customised separately.

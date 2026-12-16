@@ -1,12 +1,12 @@
 {
-  "versionCode": 37,
-  "versionName": "3.4.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.0.apk",
-  "sha256": "96fac8ed1c6c5bb61bfee6c7f3edb5b996b7769dce8e6600a3d4e526788a4745",
+  "versionCode": 38,
+  "versionName": "3.4.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.1.apk",
+  "sha256": "24291af2a4bc70c9415fc87fe7bcfcb8a5cabd828ad036a12b486d61848a5f98",
   "notes": {
-    "en": "Start / stop the car from widgets, a tile or Home. New widget buttons: vent windows, close windows, live view, car on map, refresh. New icons for every button.",
-    "es": "Arranca / apaga el coche desde widgets, un mosaico o Inicio. Nuevos botones: ventilar y cerrar ventanillas, vista en vivo, coche en el mapa, actualizar. Iconos nuevos.",
-    "fr": "Démarrez / arrêtez la voiture depuis les widgets, une tuile ou l'accueil. Nouveaux boutons : entrouvrir et fermer les vitres, vue en direct, voiture sur la carte, actualiser. Nouvelles icônes.",
-    "ar": "شغّل السيارة أو أوقفها من الأدوات أو مربع أو الرئيسية. أزرار جديدة: تهوية النوافذ وإغلاقها، عرض مباشر، السيارة على الخريطة، تحديث. أيقونات جديدة."
+    "en": "Lock and Unlock are now one widget button that shows the car's state. Includes 3.4: start / stop car, vent windows and new icons.",
+    "es": "Bloquear y desbloquear son ahora un solo botón del widget que muestra el estado del coche. Incluye 3.4: arrancar / apagar, ventilar y nuevos iconos.",
+    "fr": "Verrouiller et déverrouiller ne font plus qu'un bouton de widget qui montre l'état de la voiture. Inclut la 3.4 : démarrer / arrêter, entrouvrir les vitres et nouvelles icônes.",
+    "ar": "أصبح القفل والفتح زرًا واحدًا في الأداة يعرض حالة السيارة. يتضمن 3.4: تشغيل / إيقاف السيارة، تهوية النوافذ، وأيقونات جديدة."
   }
 }

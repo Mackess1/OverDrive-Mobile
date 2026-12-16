@@ -188,6 +188,7 @@ public final class Up {
     public static void onOpen(final Activity a) {
         try { ShortcutActivity.consume(a); } catch (Throwable ignored) {}
         try { Precondition.schedule(a); } catch (Throwable ignored) {}
+        try { Wid.mergeOriginalDoors(a); com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(a); } catch (Throwable ignored) {}
         try { WhatsNew.maybeShow(a); } catch (Throwable ignored) {}
         try { a.getWindow().getDecorView().postDelayed(new Runnable() { public void run() { CarUpdate.autoCheck(a); } }, 4000); } catch (Throwable ignored) {}
         try {

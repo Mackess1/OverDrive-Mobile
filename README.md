@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.4.0 (APK)](release/OverdriveMobile-3.4.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.4.1 (APK)](release/OverdriveMobile-3.4.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -42,6 +42,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
   and it always asks for your fingerprint, face, PIN or pattern.
 - **New widget buttons**: Vent windows, Close windows, Live view, Car on map and Refresh. [All buttons](docs/widgets.md)
 - **New icons** for every widget button, including a clearer trunk and window icons.
+- **One Lock / unlock button** (3.4.1): the padlock shows the car's state and a tap does the opposite, so it takes one
+  space instead of two.
 
 <p align="center"><img src="docs/images/widget-buttons.png" width="640" alt="Every widget button and its icon"></p>
 

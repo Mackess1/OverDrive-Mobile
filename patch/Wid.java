@@ -45,6 +45,7 @@ public final class Wid {
 
     /** Re-draws every placed widget of this set. */
     public static void updateAll(Context c, CarSnapshot s) {
+        mergeOriginalDoors(c);
         try {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
             for (int k = 0; k < ALL.length; k++) {
@@ -128,14 +129,83 @@ public final class Wid {
         {0xFFF7F9FB, 0xFFEDF1F4, 1}, {0xFFE6FBFF, 0xFFCAE6FF, 1}, {0xFFFFF7D6, 0xFFFFE3A8, 1}, {0xFFF1E8FF, 0xFFD9C6F7, 1},
         {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0}};
     static final int[] ORIGINAL = {2, 2, 6, 7, 6};
-    static final String[] ACTIONS = {"none", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
+    static final String[] ACTIONS = {"none", "doors", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
         "power", "vent", "closewin", "live", "map", "refresh"};
-    static final String[] ACTION_NAMES = {"None", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",
+    static final String[] ACTION_NAMES = {"None", "Lock / unlock", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",
         "Start / stop car", "Vent windows", "Close windows", "Live view", "Car on map", "Refresh"};
-    static final String[] ACTION_ICONS = {"", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
+    static final String[] ACTION_ICONS = {"", "wa_lock", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
         "wa_power", "wa_vent", "wa_closewin", "wa_live", "wa_map", "wa_refresh"};
     static final int[] SLOTS = {2, 4, 3, 2, 2};
-    static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"lock", "unlock", "climate", "find"}, {"climate", "lock", "unlock"}, {"none", "none"}, {"none", "none"}};
+    static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"doors", "climate", "find", "trunk"}, {"doors", "climate", "find"}, {"none", "none"}, {"none", "none"}};
+    /** Offered in the button picker: "doors" replaces the separate Lock and Unlock (old widgets keep working). */
+    static boolean offered(String a) { return !"lock".equals(a) && !"unlock".equals(a); }
+
+    // ---- one Lock / unlock button: the icon shows the car's state, a tap does the opposite
+    static boolean doorsPending;
+    static int doorsIcon;
+    /** For the original widgets: turns "doors" into the action for the car's state, and remembers the state icon. */
+    public static String doors(String a, CarSnapshot s, Context c) {
+        if (!"doors".equals(a)) { doorsPending = false; return a; }
+        boolean locked = s != null && s.getLockOverall() == 1;
+        doorsIcon = drawable(c, locked ? "wa_lock" : "wa_unlock");
+        doorsPending = true;
+        return locked ? "unlock" : "lock";
+    }
+    public static int doorsIcon(int res) {
+        if (!doorsPending) return res;
+        doorsPending = false;
+        return doorsIcon != 0 ? doorsIcon : res;
+    }
+
+    /** Widgets saved with both Lock and Unlock: merge them into one Lock / unlock button and fill the freed slot. */
+    static void mergeDoors(Context c, int kind, int wid) {
+        try {
+            android.content.SharedPreferences p = sp(c);
+            int n = SLOTS[kind], li = -1, ui = -1;
+            java.util.Set<String> used = new java.util.HashSet<>();
+            for (int i = 0; i < n; i++) {
+                String a = button(c, kind, wid, i); used.add(a);
+                if ("lock".equals(a)) li = i; else if ("unlock".equals(a)) ui = i;
+            }
+            if (li < 0 || ui < 0) return;
+            int first = Math.min(li, ui), second = Math.max(li, ui);
+            String fill = "none";
+            for (String f : new String[]{"climate", "find", "trunk", "vent", "power", "flash"}) if (!used.contains(f)) { fill = f; break; }
+            p.edit().putString(wid + ":b" + first, "doors").putString(wid + ":b" + second, fill).apply();
+        } catch (Throwable ignored) {}
+    }
+
+    /** Same for the original widgets' saved buttons (prefs "widgetStyles", keys "<id>:action<n>"). */
+    public static void mergeOriginalDoors(Context c) {
+        try {
+            android.content.SharedPreferences p = c.getSharedPreferences("widgetStyles", 0);
+            java.util.Map<String, java.util.Map<Integer, String>> byId = new java.util.HashMap<>();
+            for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) {
+                String k = e.getKey();
+                int at = k.indexOf(":action");
+                if (at < 0 || !(e.getValue() instanceof String)) continue;
+                try {
+                    int slot = Integer.parseInt(k.substring(at + 7));
+                    String id = k.substring(0, at);
+                    if (!byId.containsKey(id)) byId.put(id, new java.util.HashMap<Integer, String>());
+                    byId.get(id).put(slot, (String) e.getValue());
+                } catch (NumberFormatException ignored) {}
+            }
+            android.content.SharedPreferences.Editor ed = p.edit();
+            for (java.util.Map.Entry<String, java.util.Map<Integer, String>> w : byId.entrySet()) {
+                int li = -1, ui = -1;
+                for (java.util.Map.Entry<Integer, String> s : w.getValue().entrySet()) {
+                    if ("lock".equals(s.getValue())) li = s.getKey(); else if ("unlock".equals(s.getValue())) ui = s.getKey();
+                }
+                if (li < 0 || ui < 0) continue;
+                java.util.Collection<String> used = w.getValue().values();
+                String fill = "trunk";
+                for (String f : new String[]{"climate", "find", "trunk", "flash", "sentry"}) if (!used.contains(f)) { fill = f; break; }
+                ed.putString(w.getKey() + ":action" + Math.min(li, ui), "doors").putString(w.getKey() + ":action" + Math.max(li, ui), fill);
+            }
+            ed.apply();
+        } catch (Throwable ignored) {}
+    }
 
     static android.content.SharedPreferences sp(Context c) { return c.getSharedPreferences("od_w2", 0); }
     static int color(Context c, int wid) { return Math.max(0, Math.min(COLORS.length - 1, sp(c).getInt(wid + ":color", 0))); }
@@ -285,6 +355,7 @@ public final class Wid {
     static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base) {
         boolean any = false;
         int lock = s != null ? s.getLockOverall() : 0;
+        mergeDoors(c, kind, wid);
         for (int i = 0; i < SLOTS[kind]; i++) {
             int bid = id(c, "w2_b" + (i + 1));
             String a = button(c, kind, wid, i);
@@ -292,13 +363,20 @@ public final class Wid {
             if (ai == 0) { v.setViewVisibility(bid, android.view.View.GONE); continue; }
             any = true;
             v.setViewVisibility(bid, android.view.View.VISIBLE);
-            v.setImageViewResource(bid, drawable(c, ACTION_ICONS[ai]));
+            String icon = ACTION_ICONS[ai];
+            if ("doors".equals(a)) {
+                // icon = the car's state; tap = the opposite
+                icon = lock == 1 ? "wa_lock" : "wa_unlock";
+                a = lock == 1 ? "unlock" : "lock";
+                ai = actionIndex(a);
+            }
+            v.setImageViewResource(bid, drawable(c, icon));
             v.setContentDescription(bid, Tr.ts(ACTION_NAMES[ai]));
             v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
-            boolean on = s != null && (("lock".equals(a) && lock == 1) || ("unlock".equals(a) && lock == 2)
+            boolean on = s != null && (("lock".equals(a) && lock == 2) || ("unlock".equals(a) && lock == 2)
                 || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled())
                 || ("power".equals(a) && s.getAccOn()));
-            int onCol = "unlock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
+            int onCol = "unlock".equals(a) || "lock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
             v.setInt(bid, "setColorFilter", on ? onCol : lk.icon);
             if (kind != 1) v.setInt(bid, "setBackgroundResource", drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));
         }

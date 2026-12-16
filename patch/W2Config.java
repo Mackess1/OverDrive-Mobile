@@ -241,11 +241,20 @@ public final class W2Config extends Activity {
     }
 
     void pick(final int slot) {
-        String[] names = new String[Wid.ACTION_NAMES.length];
-        for (int i = 0; i < names.length; i++) names[i] = Tr.ts(Wid.ACTION_NAMES[i]);
+        final java.util.List<String> ids = new java.util.ArrayList<>();
+        java.util.List<String> nl = new java.util.ArrayList<>();
+        int sel = -1;
+        for (int i = 0; i < Wid.ACTIONS.length; i++) {
+            String a = Wid.ACTIONS[i];
+            if (!Wid.offered(a) && !a.equals(buttons[slot])) continue;
+            if (a.equals(buttons[slot])) sel = ids.size();
+            ids.add(a);
+            nl.add(Tr.ts(Wid.ACTION_NAMES[i]));
+        }
+        String[] names = nl.toArray(new String[0]);
         Tr.show(new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(Tr.ts("Button") + " " + (slot + 1))
-            .setSingleChoiceItems(names, Wid.actionIndex(buttons[slot]), new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int which) { buttons[slot] = Wid.ACTIONS[which]; d.dismiss(); refresh(); } }));
+            .setSingleChoiceItems(names, sel, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int which) { buttons[slot] = ids.get(which); d.dismiss(); refresh(); } }));
     }
 }
