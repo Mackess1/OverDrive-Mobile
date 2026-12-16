@@ -939,3 +939,28 @@ Your car is parked with a window open. Open the app to close it.	Tu coche está 
 Security reminders	Recordatorios de seguridad	Rappels de sécurité	تذكيرات الأمان
 Left unlocked or window open	Abierto o ventanilla abierta	Déverrouillée ou vitre ouverte	غير مقفلة أو نافذة مفتوحة
 When the car is parked and stays unlocked, or a window is open, for more than 5 minutes. The unlocked reminder has a Lock button.	Cuando el coche está aparcado y sigue abierto, o con una ventanilla abierta, más de 5 minutos. El aviso de abierto tiene un botón Cerrar.	Quand la voiture est garée et reste déverrouillée, ou avec une vitre ouverte, plus de 5 minutes. Le rappel a un bouton Verrouiller.	عندما تكون السيارة مركونة وتبقى غير مقفلة أو بنافذة مفتوحة لأكثر من 5 دقائق. يحتوي التذكير على زر قفل.
+Units	Unidades	Unités	الوحدات
+Temperature	Temperatura	Température	درجة الحرارة
+Distance	Distancia	Distance	المسافة
+Automatic	Automático	Automatique	تلقائي
+Automatic follows your car. Used on Home, widgets, tiles and notifications. The car's own Controls and Climate pages keep the car's units.	Automático sigue a tu coche. Se usa en Inicio, widgets, mosaicos y notificaciones. Las páginas Controles y Clima del coche mantienen las unidades del coche.	Automatique suit votre voiture. Utilisé sur l'accueil, les widgets, les tuiles et les notifications. Les pages Commandes et Climatisation de la voiture gardent ses unités.	التلقائي يتبع سيارتك. يُستخدم في الرئيسية والأدوات والمربعات والإشعارات. تحتفظ صفحتا التحكم والمناخ في السيارة بوحدات السيارة.
+Scheduled climate	Clima programado	Climatisation programmée	التكييف المجدول
+Start climate on a schedule	Encender el clima según un horario	Démarrer la climatisation selon un horaire	تشغيل التكييف حسب جدول
+On the days you pick, the car turns its climate on at this time using your A/C temperature. It's skipped if the climate is already on.	Los días que elijas, el coche enciende el clima a esta hora con tu temperatura de A/C. Se omite si el clima ya está encendido.	Les jours choisis, la voiture allume la climatisation à cette heure avec votre température de clim. Ignoré si elle est déjà allumée.	في الأيام التي تختارها، تشغّل السيارة التكييف في هذا الوقت بدرجة حرارة المكيف لديك. يتم تخطيه إذا كان التكييف يعمل بالفعل.
+Time	Hora	Heure	الوقت
+Next	Próximo	Prochain	التالي
+Climate is starting so the car is comfortable when you leave.	El clima se está encendiendo para que el coche esté cómodo al salir.	La climatisation démarre pour que la voiture soit confortable à votre départ.	يبدأ التكييف لتكون السيارة مريحة عند مغادرتك.
+Car in notifications	Coche en notificaciones	Voiture dans les notifications	السيارة في الإشعارات
+A quiet card that stays in the notification shade with battery, range and lock state, plus Lock and Climate buttons	Una tarjeta silenciosa que se queda en las notificaciones con batería, autonomía y bloqueo, y botones de Bloquear y Clima	Une carte discrète qui reste dans les notifications avec batterie, autonomie et verrouillage, plus les boutons Verrouiller et Climatisation	بطاقة هادئة تبقى في لوحة الإشعارات مع البطارية والمدى وحالة القفل، وزرّي القفل والتكييف
+Car status	Estado del coche	État de la voiture	حالة السيارة
+Climate on	Clima encendido	Climatisation allumée	التكييف يعمل
+What's new	Novedades	Nouveautés	ما الجديد
+Got it	Entendido	Compris	حسنًا
+Choose bar, psi or kPa, °C or °F, and km or miles in Settings → Units.	Elige bar, psi o kPa, °C o °F, y km o millas en Ajustes → Unidades.	Choisissez bar, psi ou kPa, °C ou °F, et km ou miles dans Réglages → Unités.	اختر bar أو psi أو kPa، و°C أو °F، وكم أو ميل من الإعدادات ← الوحدات.
+Pick days and a time, and the car warms or cools itself before you leave.	Elige días y hora, y el coche se calienta o enfría antes de salir.	Choisissez des jours et une heure, et la voiture se chauffe ou se refroidit avant votre départ.	اختر الأيام والوقت، وستدفئ السيارة نفسها أو تبردها قبل مغادرتك.
+An optional live card with battery, range and lock state, with Lock and Climate buttons.	Una tarjeta en vivo opcional con batería, autonomía y bloqueo, con botones de Bloquear y Clima.	Une carte en direct facultative avec batterie, autonomie et verrouillage, avec les boutons Verrouiller et Climatisation.	بطاقة مباشرة اختيارية مع البطارية والمدى وحالة القفل، مع زرّي القفل والتكييف.
+Quick Settings tiles and shortcuts	Mosaicos de Ajustes rápidos y accesos directos	Tuiles Réglages rapides et raccourcis	مربعات الإعدادات السريعة والاختصارات
+Lock, Climate and Find from the pull-down panel or by long-pressing the app icon.	Bloquear, Clima y Buscar desde el panel desplegable o manteniendo pulsado el icono.	Verrouiller, Climatisation et Localiser depuis le panneau déroulant ou par appui long sur l'icône.	القفل والتكييف والعثور من اللوحة المنسدلة أو بالضغط المطوّل على أيقونة التطبيق.
+A reminder with a Lock button when the parked car stays open.	Un recordatorio con botón Bloquear cuando el coche aparcado queda abierto.	Un rappel avec un bouton Verrouiller quand la voiture garée reste ouverte.	تذكير مع زر قفل عندما تبقى السيارة المتوقفة مفتوحة.
+Locked	Bloqueado	Verrouillé	مقفلة
+Unlocked	Desbloqueado	Déverrouillé	غير مقفلة

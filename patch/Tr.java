@@ -49,6 +49,7 @@ public final class Tr {
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_lang", Context.MODE_PRIVATE); }
 
     public static void init(Context c) {
+        Units.init(c);
         if (c == null) return;
         app = c.getApplicationContext();
         try { lang = sp(app).getString("lang", ""); } catch (Throwable t) { lang = ""; }

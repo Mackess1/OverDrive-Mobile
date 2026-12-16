@@ -96,6 +96,9 @@ Open from **More → App settings**.
 - **Updates**: installed version, *Check for updates* and *Update automatically* (see [Updates](updates.md))
 - **Connection**: car address and backup address
 - **Live view quality**: Low, Medium or High
+- **Units**: tyre pressure (bar, psi, kPa), temperature (°C, °F) and distance (km, mi); see [Units](units.md)
+- **Scheduled climate**: days and a time for the climate to start; see [Scheduled climate](scheduled-climate.md)
+- **Car notifications**: charging, tyre pressure, the car status card and reminders; see [Notifications](notifications.md)
 - **Widgets**: refresh interval, *Refresh widgets now*, *Ask before unlocking from a widget*. Each widget's look and
   buttons are set on the widget itself (long-press → Settings); see [Widgets](widgets.md).
 - **Car data**: *Refresh car data now*

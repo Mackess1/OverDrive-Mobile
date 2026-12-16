@@ -140,10 +140,10 @@ final class StyleX {
                 if (k == null || k < 20) continue;
                 min = Math.min(min, k);
                 if (low != null) low[i] = k < lowK;
-                if (each != null) each[i] = mi ? Math.round(k / 6.89476) + " psi" : String.format(Locale.getDefault(), "%.1f bar", k / 100.0);
+                if (each != null) each[i] = Units.p(k);
             }
             if (min > 9000) return null;
-            return mi ? Math.round(min / 6.89476) + " psi" : String.format(Locale.getDefault(), "%.1f bar", min / 100.0);
+            return Units.p(min);
         } catch (Throwable t) { return null; }
     }
 
@@ -172,7 +172,7 @@ final class StyleX {
 
     String state(CarSnapshot s) { return ts(s.getCharging() ? "Charging" : s.getAccOn() ? "Car on" : "Parked"); }
 
-    String cabin(CarSnapshot s) { Double c = s.getInsideTempC(); return c != null ? Math.round(c) + "°" : "--"; }
+    String cabin(CarSnapshot s) { Double c = s.getInsideTempC(); return Units.temp(c); }
 
     String sentry(CarSnapshot s) { return ts(s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "Armed" : "Off"); }
 
@@ -274,7 +274,7 @@ final class StyleX {
         boxB.removeAllViews();
         boxB.addView(pill("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
         boxB.addView(pill("ux_horn", "Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
-        t1.setText(cabin(s) + (s.getAcOn() ? "  →  " + new Prefs(act).getClimateTemp() + "°" : ""));
+        t1.setText(cabin(s) + (s.getAcOn() ? "  →  " + Units.temp(new Prefs(act).getClimateTemp()) : ""));
         if (charging) {
             String eta = h.eta(s, soc);
             t2.setText(s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) + (eta.isEmpty() ? "" : " · " + eta) : eta.isEmpty() ? "--" : eta);
@@ -862,7 +862,7 @@ final class StyleX {
         ch.addView(dot, new LinearLayout.LayoutParams(dp(10), dp(10)));
         cl.addView(ch);
         LinearLayout tr = h.hbox();
-        h.acTemp = h.text(new Prefs(act).getClimateTemp() + "°", 30, Th.TEXT, true);
+        h.acTemp = h.text(Units.temp(new Prefs(act).getClimateTemp()), 30, Th.TEXT, true);
         tr.addView(h.acTemp, h.lp(0, -2, 0, 0, 0, 0, 1f));
         tr.addView(h.stepper("−", -1));
         tr.addView(h.stepper("+", 1), h.lp(-2, -2, 0, 0, 6, 0, 0));
@@ -1015,7 +1015,7 @@ final class StyleX {
         // climate
         LinearLayout p2 = page("Climate", "ic_climate", Th.BLUE);
         LinearLayout tr = h.hbox();
-        h.acTemp = h.text(new Prefs(act).getClimateTemp() + "°", 56, Th.TEXT, true);
+        h.acTemp = h.text(Units.temp(new Prefs(act).getClimateTemp()), 56, Th.TEXT, true);
         tr.addView(h.acTemp, h.lp(0, -2, 0, 0, 0, 0, 1f));
         tr.addView(h.stepper("−", -1));
         tr.addView(h.stepper("+", 1), h.lp(-2, -2, 0, 0, 8, 0, 0));
@@ -1199,7 +1199,7 @@ final class StyleX {
         rings.set(new float[]{soc < 0 ? 0 : soc / 100f, comfort, tyre}, new int[]{c0, Th.BLUE, c2}, "");
         legend[0].setText((soc >= 0 ? soc + "%" : "--") + (range >= 0 ? "  ·  " + range + " " + StyleHome.unit(s) : ""));
         legend[0].setTextColor(c0);
-        legend[1].setText(cab != null ? Math.round(cab) + "° → " + target + "°" : "--");
+        legend[1].setText(cab != null ? Units.temp(cab) + " → " + Units.temp(target) : "--");
         legend[1].setTextColor(Th.BLUE);
         String ty = tyreSummary(s, null, null);
         legend[2].setText(ty != null ? ty : "--");
@@ -1424,8 +1424,8 @@ final class StyleX {
         }
         if (charging) { String e = h.eta(s, soc); if (!e.isEmpty()) sentence(b, "It should be full in about %s.", warn, e); }
         Double cab = s.getInsideTempC();
-        if (s.getAcOn()) sentence(b, "The climate is running and the cabin is %s.", Th.BLUE, cab != null ? Math.round(cab) + "°" : "--");
-        else if (cab != null) sentence(b, "Inside it's %s.", ac, Math.round(cab) + "°");
+        if (s.getAcOn()) sentence(b, "The climate is running and the cabin is %s.", Th.BLUE, cab != null ? Units.temp(cab) : "--");
+        else if (cab != null) sentence(b, "Inside it's %s.", ac, Units.temp(cab));
         if (anyOpen(s)) sentence(b, "A window is %s.", warn, ts("open"));
         if (s.getSentryRecording()) sentence(b, "Sentry is %s.", warn, ts("recording"));
         boolean first = t2.getText().length() == 0;

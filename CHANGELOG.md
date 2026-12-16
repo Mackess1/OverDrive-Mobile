@@ -5,6 +5,28 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.0.0 — 16 Dec 2026
+
+**Your units, your schedule.**
+
+<p align="center"><img src="docs/images/whats-new-3.png" width="760" alt="Units, scheduled climate, car status card and What's new"></p>
+
+### Added
+- **Units** in App settings: tyre pressure (Automatic, bar, psi, kPa), temperature (°C, °F) and distance
+  (Automatic, km, mi). Applies to every Home style, the 3D tyre labels, widgets, Quick Settings tiles,
+  notifications, Find my car and the low-pressure limit. [Guide](docs/units.md)
+- **Scheduled climate**: choose days and a time; the app turns the climate on at your A/C temperature if it's off.
+  Survives restarts and updates. [Guide](docs/scheduled-climate.md)
+- **Car in notifications**: an optional, silent card with lock state, battery, range, parked/charging and cabin
+  temperature, with Lock/Unlock and Climate buttons. [Guide](docs/notifications.md#car-status-card)
+- **What's new** screen, shown once after updating.
+- Spanish, French and Arabic for all of the above.
+
+### Changed
+- Tyre pressures in Settings show in your chosen unit only (before: bar and psi together).
+
+---
+
 ## 2.12.0 — 15 Dec 2026
 
 **Quick access and reminders.**

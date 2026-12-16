@@ -26,7 +26,8 @@ import java.util.Locale;
 public final class Notif {
     private Notif() {}
 
-    static final String CH_CHARGE = "charging", CH_TYRES = "tyres", CH_SECURITY = "security";
+    static final String CH_CHARGE = "charging", CH_TYRES = "tyres", CH_SECURITY = "security", CH_STATUS = "status";
+    static final int ID_STATUS = 30;
     static final int JOB_ID = 0x0D0A7F;
     static final long QUARTER = 15L * 60 * 1000;
 
@@ -35,6 +36,51 @@ public final class Notif {
     public static boolean charging(Context c) { return sp(c).getBoolean("charging", true); }
     public static boolean tyres(Context c) { return sp(c).getBoolean("tyres", true); }
     /** "Left unlocked" and "Window open" reminders while parked. */
+    /** Optional always-there card with battery, range, lock state and Lock / Climate buttons. */
+    public static boolean status(Context c) { return sp(c).getBoolean("status", false); }
+    public static void setStatus(Context c, boolean on) {
+        sp(c).edit().putBoolean("status", on).apply();
+        schedule(c);
+        if (!on) cancel(c, ID_STATUS);
+        else try { CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(c); if (s != null) postStatus(c, s); } catch (Throwable ignored) {}
+    }
+
+    @SuppressWarnings("deprecation")
+    static void postStatus(Context c, CarSnapshot s) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        channel(c, nm, CH_STATUS);
+        Double socD = s.getSoc();
+        int soc = socD == null ? -1 : (int) Math.round(socD);
+        boolean unlocked = s.getLockOverall() == 2;
+        String title = join(Tr.ts(unlocked ? "Unlocked" : "Locked"), soc >= 0 ? soc + "%" : "", range(s));
+        Double cab = s.getInsideTempC();
+        String text = join(label(s), s.getAcOn() ? Tr.ts("Climate on") : "", cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : "");
+        Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+        PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, 13, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        int icon = c.getResources().getIdentifier("ic_car", "drawable", c.getPackageName());
+        Notification.Builder b = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH_STATUS) : new Notification.Builder(c))
+            .setSmallIcon(icon != 0 ? icon : android.R.drawable.stat_notify_more)
+            .setColor(Th.ACCENT)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setCategory(Notification.CATEGORY_STATUS);
+        if (soc >= 0) b.setProgress(100, soc, false);
+        if (pi != null) b.setContentIntent(pi);
+        try {
+            int il = c.getResources().getIdentifier(unlocked ? "ic_lock" : "ic_unlock", "drawable", c.getPackageName());
+            int ic = c.getResources().getIdentifier("ic_climate", "drawable", c.getPackageName());
+            b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, il), Tr.ts(unlocked ? "Lock" : "Unlock"),
+                Wid.cmd(c, unlocked ? "lock" : "unlock", 7500, -4, 0)).build());
+            b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, ic), Tr.ts(s.getAcOn() ? "Climate off" : "Climate on"),
+                Wid.cmd(c, "climate", 7500, -4, 1)).build());
+        } catch (Throwable ignored) {}
+        try { nm.notify(ID_STATUS, b.build()); } catch (Throwable ignored) {}
+    }
+
     public static boolean security(Context c) { return sp(c).getBoolean("security", true); }
     public static void setSecurity(Context c, boolean on) {
         sp(c).edit().putBoolean("security", on).apply();
@@ -60,7 +106,7 @@ public final class Notif {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
-            if (!charging(c) && !tyres(c) && !security(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
+            if (!charging(c) && !tyres(c) && !security(c) && !status(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
             if (js.getPendingJob(JOB_ID) != null) return;
             js.schedule(new JobInfo.Builder(JOB_ID, new ComponentName(c, NotifJob.class))
                 .setPeriodic(QUARTER)
@@ -80,6 +126,7 @@ public final class Notif {
             if (charging(c)) checkCharging(c, s);
             if (tyres(c)) checkTyres(c, s);
             if (security(c)) checkSecurity(c, s);
+            if (status(c)) postStatus(c, s);
             QsTile.refreshAll(c);
         } catch (Throwable ignored) {}
     }
@@ -243,9 +290,9 @@ public final class Notif {
 
     static void channel(Context c, NotificationManager nm, String channel) {
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(channel) == null) {
-            boolean tyre = CH_TYRES.equals(channel), sec = CH_SECURITY.equals(channel);
-            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(sec ? "Security reminders" : tyre ? "Tyre pressure" : "Charging"),
-                tyre || sec ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT));
+            boolean tyre = CH_TYRES.equals(channel), sec = CH_SECURITY.equals(channel), st = CH_STATUS.equals(channel);
+            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(st ? "Car status" : sec ? "Security reminders" : tyre ? "Tyre pressure" : "Charging"),
+                st ? NotificationManager.IMPORTANCE_LOW : tyre || sec ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT));
         }
     }
 
@@ -257,10 +304,9 @@ public final class Notif {
     }
 
     static String range(CarSnapshot s) {
-        Integer r = s.getRangeKm();
-        if (r == null || r <= 0) return "";
-        boolean mi = "mi".equalsIgnoreCase(s.getDistanceUnit());
-        return (mi ? Math.round(r * 0.621371) + " mi" : r + " km") + " " + Tr.ts("range");
+        int r = Units.range(s);
+        if (r <= 0) return "";
+        return r + " " + Units.distUnit(s) + " " + Tr.ts("range");
     }
 
     static String duration(long ms) {
@@ -317,12 +363,11 @@ public final class Notif {
     }
 
     static String fmt(double kpa, boolean psi) {
-        return psi ? Math.round(kpa / 6.89476) + " psi"
-                   : String.format(Locale.getDefault(), "%.1f bar", kpa / 100.0);
+        return Units.p(kpa);
     }
 
     static String fmtDelta(double kpa, boolean psi) {
-        return psi ? Math.round(kpa / 6.89476) + " psi" : String.format(Locale.getDefault(), "%.1f bar", kpa / 100.0);
+        return Units.p(kpa);
     }
 
     // ------------------------------------------------------------ posting

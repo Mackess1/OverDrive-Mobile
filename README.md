@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.11.6 (APK)](release/OverdriveMobile-2.12.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.0.0 (APK)](release/OverdriveMobile-3.0.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,15 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.0 · Your units, your schedule
+
+- **Units**: bar, psi or kPa; °C or °F; km or miles. Used on Home, widgets, tiles, notifications and the 3D tyre labels. [Guide](docs/units.md)
+- **Scheduled climate**: pick days and a time, and the car warms or cools itself before you leave. [Guide](docs/scheduled-climate.md)
+- **Car in your notifications**: an optional quiet card with lock state, battery and range, plus Lock and Climate buttons. [Guide](docs/notifications.md#car-status-card)
+- **What's new** screen after each major update.
+
+<p align="center"><img src="docs/images/whats-new-3.png" width="820" alt="Units, scheduled climate, car status card and the What's new screen"></p>
 
 ### New in 2.12.0 · Quick access and reminders
 
@@ -124,10 +133,12 @@ Open *More → Theme* to browse all 57 by category, or build your own. **[Themes
 8. [Your car: 3D, paint, nickname and picture](docs/your-car.md)
 9. [Quick access: tiles and shortcuts](docs/quick-access.md)
 10. [Car notifications](docs/notifications.md)
-11. [Languages](docs/languages.md)
-12. [Updates](docs/updates.md)
-13. [Troubleshooting](docs/troubleshooting.md)
-14. [FAQ](docs/faq.md)
+11. [Units](docs/units.md) (bar, psi, kPa · °C, °F · km, mi)
+12. [Scheduled climate](docs/scheduled-climate.md)
+13. [Languages](docs/languages.md)
+14. [Updates](docs/updates.md)
+15. [Troubleshooting](docs/troubleshooting.md)
+16. [FAQ](docs/faq.md)
 
 For developers: [how the app is built](docs/building.md).
 

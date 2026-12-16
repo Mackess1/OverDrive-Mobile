@@ -265,6 +265,8 @@ public final class Hooks {
         lp.topMargin = (int) dp(b, 8);
         box.addView(note, lp);
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
+        unitsSection(page);
+        climateSection(page);
         alertsSection(page);
         languagePicker(page);
         updatesSection(page);
@@ -297,6 +299,154 @@ public final class Hooks {
         return row;
     }
 
+    /** Settings section: scheduled climate — days, time and on/off. */
+    static void climateSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        final float d = act.getResources().getDisplayMetrics().density;
+        final android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        final int[] st = { Precondition.hour(act), Precondition.minute(act), Precondition.days(act) };
+        final boolean[] on = { Precondition.on(act) };
+        final android.widget.TextView time = new android.widget.TextView(act);
+        final android.widget.TextView next = new android.widget.TextView(act);
+        final android.widget.TextView[] dayPills = new android.widget.TextView[7];
+        final Runnable paint = new Runnable() { public void run() {
+            time.setText(String.format(java.util.Locale.getDefault(), "%02d:%02d", st[0], st[1]));
+            for (int i = 0; i < 7; i++) {
+                boolean sel = (st[2] & (1 << i)) != 0;
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                g.setColor(sel ? Th.ACCENT : Th.veil(0x0C));
+                g.setStroke((int) d, sel ? Th.ACCENT : Th.veil(0x22));
+                dayPills[i].setBackground(g);
+                dayPills[i].setTextColor(sel ? Th.ON_ACCENT : Th.TEXT);
+            }
+            long at = Precondition.next(act);
+            next.setText(at == 0 ? Tr.ts("Off") : Tr.ts("Next") + ": " + android.text.format.DateFormat.format("EEE HH:mm", at));
+        } };
+        final Runnable save = new Runnable() { public void run() { Precondition.set(act, on[0], st[0], st[1], st[2]); paint.run(); } };
+        box.addView(switchRow(act, box, "Start climate on a schedule", "On the days you pick, the car turns its climate on at this time using your A/C temperature. It's skipped if the climate is already on.", on[0], new Toggle() {
+            public void set(boolean v) { on[0] = v; save.run(); if (v) askNotifications(act); } }));
+        android.widget.LinearLayout tr = new android.widget.LinearLayout(act);
+        tr.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        tr.setPadding(0, (int) (10 * d), 0, (int) (6 * d));
+        android.widget.TextView tl = new android.widget.TextView(act);
+        tl.setText(Tr.ts("Time"));
+        tl.setTextSize(15f);
+        tl.setTextColor(Th.TEXT);
+        tr.addView(tl, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+        time.setTextSize(22f);
+        time.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        time.setTextColor(Th.ACCENT);
+        time.setOnClickListener(new android.view.View.OnClickListener() { public void onClick(android.view.View v) {
+            new android.app.TimePickerDialog(act, new android.app.TimePickerDialog.OnTimeSetListener() {
+                public void onTimeSet(android.widget.TimePicker p, int h, int m) { st[0] = h; st[1] = m; save.run(); }
+            }, st[0], st[1], android.text.format.DateFormat.is24HourFormat(act)).show();
+        } });
+        tr.addView(time);
+        box.addView(tr);
+        android.widget.LinearLayout dr = new android.widget.LinearLayout(act);
+        String[] names = { "M", "T", "W", "T", "F", "S", "S" };
+        java.text.DateFormatSymbols sym = new java.text.DateFormatSymbols(java.util.Locale.getDefault());
+        String[] narrow = sym.getShortWeekdays(); // index 1 = Sunday
+        for (int i = 0; i < 7; i++) {
+            final int bit = i;
+            android.widget.TextView p = new android.widget.TextView(act);
+            String n = narrow[(i + 1) % 7 + 1];
+            p.setText(n != null && n.length() > 0 ? n.substring(0, 1).toUpperCase(java.util.Locale.getDefault()) : names[i]);
+            p.setGravity(android.view.Gravity.CENTER);
+            p.setTextSize(14f);
+            p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            p.setOnClickListener(new android.view.View.OnClickListener() { public void onClick(android.view.View v) {
+                v.performHapticFeedback(1); st[2] ^= (1 << bit); save.run(); } });
+            dayPills[i] = p;
+            android.widget.LinearLayout.LayoutParams pl = new android.widget.LinearLayout.LayoutParams(0, (int) (38 * d), 1f);
+            pl.leftMargin = pl.rightMargin = (int) (3 * d);
+            dr.addView(p, pl);
+        }
+        box.addView(dr);
+        next.setTextSize(12f);
+        next.setTextColor(Th.MUTED2);
+        next.setPadding(0, (int) (10 * d), 0, 0);
+        box.addView(next);
+        paint.run();
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Scheduled climate", box, 0, 4, null);
+    }
+
+    /** Settings section: tyre pressure, temperature and distance units. */
+    static void unitsSection(final com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity act = page.getHost();
+        Units.init(act);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.addView(choiceRow(act, box, "Tyre pressure", "pressure", new String[]{"auto", "bar", "psi", "kpa"}, new String[]{"Automatic", "bar", "psi", "kPa"}));
+        box.addView(choiceRow(act, box, "Temperature", "temp", new String[]{"auto", "f"}, new String[]{"°C", "°F"}));
+        box.addView(choiceRow(act, box, "Distance", "distance", new String[]{"auto", "km", "mi"}, new String[]{"Automatic", "km", "mi"}));
+        android.widget.TextView note = new android.widget.TextView(act);
+        note.setText(Tr.ts("Automatic follows your car. Used on Home, widgets, tiles and notifications. The car's own Controls and Climate pages keep the car's units."));
+        note.setTextSize(12f);
+        note.setTextColor(Th.MUTED2);
+        android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        nl.topMargin = (int) dp(box, 8);
+        box.addView(note, nl);
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Units", box, 0, 4, null);
+    }
+
+    /** A label with a row of pill choices; saves to the Units setting and redraws widgets and tiles. */
+    static android.view.View choiceRow(final android.app.Activity act, android.view.View ref, String label, final String key, final String[] values, String[] names) {
+        final float d = act.getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout col = new android.widget.LinearLayout(act);
+        col.setOrientation(android.widget.LinearLayout.VERTICAL);
+        col.setPadding(0, (int) (8 * d), 0, (int) (8 * d));
+        android.widget.TextView t = new android.widget.TextView(act);
+        t.setText(Tr.ts(label));
+        t.setTextSize(15f);
+        t.setTextColor(Th.TEXT);
+        col.addView(t);
+        final android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = (int) (8 * d);
+        col.addView(row, rl);
+        final android.widget.TextView[] pills = new android.widget.TextView[values.length];
+        final Runnable paint = new Runnable() { public void run() {
+            String cur = Units.get(key);
+            for (int i = 0; i < pills.length; i++) {
+                boolean on = values[i].equals(cur);
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setCornerRadius(100 * d);
+                g.setColor(on ? Th.ACCENT : Th.veil(0x0C));
+                g.setStroke((int) d, on ? Th.ACCENT : Th.veil(0x22));
+                pills[i].setBackground(g);
+                pills[i].setTextColor(on ? Th.ON_ACCENT : Th.TEXT);
+            }
+        } };
+        for (int i = 0; i < values.length; i++) {
+            final int k = i;
+            android.widget.TextView p = new android.widget.TextView(act);
+            p.setText(Tr.ts(names[i]));
+            p.setTextSize(14f);
+            p.setGravity(android.view.Gravity.CENTER);
+            p.setPadding((int) (6 * d), (int) (10 * d), (int) (6 * d), (int) (10 * d));
+            p.setOnClickListener(new android.view.View.OnClickListener() { public void onClick(android.view.View v) {
+                v.performHapticFeedback(1);
+                Units.set(key, values[k]);
+                paint.run();
+                try {
+                    com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(act);
+                    if (s != null) Wid.updateAll(act, s);
+                    com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act);
+                    QsTile.refreshAll(act);
+                } catch (Throwable ignored) {}
+            } });
+            pills[i] = p;
+            android.widget.LinearLayout.LayoutParams pl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+            if (i > 0) pl.leftMargin = (int) (8 * d);
+            row.addView(p, pl);
+        }
+        paint.run();
+        return col;
+    }
+
     /** Settings section: charging and tyre-pressure notifications, and the low-pressure limit. */
     static void alertsSection(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
@@ -306,6 +456,8 @@ public final class Hooks {
             public void set(boolean on) { Notif.setCharging(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Tyre pressure", "When a tyre is low or losing pressure", Notif.tyres(act), new Toggle() {
             public void set(boolean on) { Notif.setTyres(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Car in notifications", "A quiet card that stays in the notification shade with battery, range and lock state, plus Lock and Climate buttons", Notif.status(act), new Toggle() {
+            public void set(boolean on) { Notif.setStatus(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Left unlocked or window open", "When the car is parked and stays unlocked, or a window is open, for more than 5 minutes. The unlocked reminder has a Lock button.", Notif.security(act), new Toggle() {
             public void set(boolean on) { Notif.setSecurity(act, on); if (on) askNotifications(act); } }));
         // low-pressure limit
@@ -349,7 +501,7 @@ public final class Hooks {
     }
 
     static String limitText(int kpa) {
-        return String.format(java.util.Locale.getDefault(), "%.1f bar · %d psi", kpa / 100.0, Math.round(kpa / 6.89476));
+        return Units.p(kpa);
     }
 
     interface Toggle { void set(boolean on); }

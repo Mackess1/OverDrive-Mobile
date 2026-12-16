@@ -1,32 +1,12 @@
 {
-  "versionCode": 31,
-  "versionName": "2.12.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.12.0.apk",
-  "sha256": "09fc56a2a50c685dc990c7e42d0530f3f2fd7fa7ad2d8db539248e8f97bc3b64",
+  "versionCode": 32,
+  "versionName": "3.0.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.0.0.apk",
+  "sha256": "8d11e051f164b422d18caf867a752343f34a5e566f4fbf0031bddf46ebab20c9",
   "notes": {
-    "en": [
-      "Tyre pressure beside each wheel on the 3D car",
-      "Quick Settings tiles: Car lock, Climate and Find car in your phone's pull-down panel",
-      "Long-press the app icon: Lock car, Climate, Live view, Find my car",
-      "Reminders when the car is parked unlocked (with a Lock button) or with a window open"
-    ],
-    "es": [
-      "Presión de cada neumático junto a su rueda en el coche 3D",
-      "Accesos rápidos: Cierre, Clima y Buscar coche en el panel desplegable",
-      "Mantén pulsado el icono: Cerrar coche, Clima, Vista en directo, Buscar mi coche",
-      "Avisos si el coche está aparcado abierto (con botón Cerrar) o con una ventanilla abierta"
-    ],
-    "fr": [
-      "Pression de chaque pneu à côté de sa roue sur la voiture 3D",
-      "Réglages rapides : Verrou, Clim et Trouver la voiture dans le panneau déroulant",
-      "Appui long sur l’icône : Verrouiller, Clim, Vue en direct, Localiser ma voiture",
-      "Rappels si la voiture est garée déverrouillée (avec un bouton Verrouiller) ou avec une vitre ouverte"
-    ],
-    "ar": [
-      "ضغط كل إطار بجانب عجلته على السيارة ثلاثية الأبعاد",
-      "مربعات الإعدادات السريعة: القفل والتكييف والعثور على السيارة",
-      "اضغط مطولاً على أيقونة التطبيق: قفل، تكييف، عرض مباشر، أين سيارتي",
-      "تذكيرات عندما تكون السيارة مركونة وغير مقفلة (مع زر قفل) أو بنافذة مفتوحة"
-    ]
+    "en": "3.0: choose your units (bar/psi/kPa, °C/°F, km/mi), scheduled climate, an optional car status card in notifications, and a What's new screen.",
+    "es": "3.0: elige tus unidades (bar/psi/kPa, °C/°F, km/mi), clima programado, una tarjeta opcional del coche en las notificaciones y una pantalla de novedades.",
+    "fr": "3.0 : choisissez vos unités (bar/psi/kPa, °C/°F, km/mi), climatisation programmée, une carte facultative de la voiture dans les notifications et un écran Nouveautés.",
+    "ar": "3.0: اختر وحداتك (bar/psi/kPa، °C/°F، كم/ميل)، التكييف المجدول، بطاقة اختيارية للسيارة في الإشعارات، وشاشة ما الجديد."
   }
 }

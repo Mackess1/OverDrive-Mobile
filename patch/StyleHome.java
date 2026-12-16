@@ -278,16 +278,16 @@ public final class StyleHome extends Page {
     void toggleClimate() {
         final boolean on = snap != null && snap.getAcOn();
         final int t = new Prefs(act).getClimateTemp();
-        send(on ? "Climate off" : "Climate " + t + "°", new Cmd() { public JSONObject run(Api a) { return on ? a.climateOff() : a.climateOn(t); } });
+        send(on ? "Climate off" : "Climate " + Units.temp(t), new Cmd() { public JSONObject run(Api a) { return on ? a.climateOff() : a.climateOn(t); } });
     }
 
     void setTemp(int delta) {
         Prefs p = new Prefs(act);
         final int t = Math.max(16, Math.min(32, p.getClimateTemp() + delta));
         p.setClimateTemp(t);
-        if (acTemp != null) acTemp.setText(t + "°");
+        if (acTemp != null) acTemp.setText(Units.temp(t));
         if (snap != null && snap.getAcOn())
-            send("Climate " + t + "°", new Cmd() { public JSONObject run(Api a) { return a.climateTemp(t); } });
+            send("Climate " + Units.temp(t), new Cmd() { public JSONObject run(Api a) { return a.climateTemp(t); } });
     }
 
     void trunk() {
@@ -468,7 +468,7 @@ public final class StyleHome extends Page {
         ah.addView(acSwitch);
         ac.addView(ah);
         LinearLayout tr = hbox();
-        acTemp = text(new Prefs(act).getClimateTemp() + "°", 32, Th.TEXT, true);
+        acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 32, Th.TEXT, true);
         tr.addView(acTemp, lp(0, -2, 0, 0, 0, 0, 1f));
         tr.addView(stepper("−", -1));
         tr.addView(stepper("+", 1), lp(-2, -2, 0, 0, 6, 0, 0));
@@ -723,7 +723,7 @@ public final class StyleHome extends Page {
         sideRow.addView(outline(locked ? "ic_lock" : "ic_unlock", locked ? "Unlock" : "Lock", !locked, Th.AMBER, new Runnable() { public void run() { toggleLock(); } }), lp(dp(52), dp(52), 0, 0, 22, 0, 0));
         rowsBox.removeAllViews();
         Double cab = s.getInsideTempC();
-        rowsBox.addView(listRow("ic_climate", "Climate", Notif.join(s.getAcOn() ? Tr.ts("On") : Tr.ts("Off"), cab != null ? Tr.ts("Cabin") + " " + Math.round(cab) + "°C" : ""), new Runnable() { public void run() { act.selectTab(2); } }));
+        rowsBox.addView(listRow("ic_climate", "Climate", Notif.join(s.getAcOn() ? Tr.ts("On") : Tr.ts("Off"), cab != null ? Tr.ts("Cabin") + " " + Units.tempU(cab) : ""), new Runnable() { public void run() { act.selectTab(2); } }));
         rowsBox.addView(divider());
         boolean wOpen = false;
         Map wm = s.getWindowsPercent();
@@ -831,7 +831,7 @@ public final class StyleHome extends Page {
         LinearLayout ac = card(16, 18);
         LinearLayout ah = hbox();
         LinearLayout at = vbox();
-        acTempBig = text(new Prefs(act).getClimateTemp() + "°C", 26, Th.TEXT, false);
+        acTempBig = text(Units.tempU(new Prefs(act).getClimateTemp()), 26, Th.TEXT, false);
         at.addView(acTempBig);
         acSub = text(Tr.ts("A/C temperature"), 12.5f, Th.MUTED, false);
         at.addView(acSub, lp(-2, -2, 4, 0, 0, 0, 0));
@@ -883,14 +883,14 @@ public final class StyleHome extends Page {
         sideRow.addView(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ic_light", "Flash lights", false, Th.ACCENT, new Runnable() { public void run() {
             send("Flash lights", new Cmd() { public JSONObject run(Api a) { return a.flash(); } }); } }), new LinearLayout.LayoutParams(0, -2, 1f));
-        acTempBig.setText(new Prefs(act).getClimateTemp() + "°C");
+        acTempBig.setText(Units.tempU(new Prefs(act).getClimateTemp()));
         GradientDrawable pg = new GradientDrawable();
         pg.setCornerRadius(dp(12));
         pg.setColor(s.getAcOn() ? Th.ACCENT : Th.veil(0x14));
         acPower.setBackground(pg);
         ((ImageView) ((FrameLayout) acPower).getChildAt(0)).setImageTintList(ColorStateList.valueOf(s.getAcOn() ? Th.ON_ACCENT : Th.TEXT));
         Double cab = s.getInsideTempC();
-        acSub.setText(Notif.join(Tr.ts("A/C temperature"), cab != null ? Tr.ts("Cabin") + " " + Math.round(cab) + "°" : ""));
+        acSub.setText(Notif.join(Tr.ts("A/C temperature"), cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : ""));
         rowsBox.removeAllViews();
         boolean anyOpen = false;
         Map w = s.getWindowsPercent();
@@ -985,7 +985,7 @@ public final class StyleHome extends Page {
         if (art != null) reflection.setImageBitmap(art); else reflection.setImageResource(icon("ic_car"));
         statsRow.removeAllViews();
         Double cab = s.getInsideTempC();
-        statsRow.addView(stat(cab != null ? Math.round(cab) + "°" : "--", "Cabin", "ic_temp"), new LinearLayout.LayoutParams(0, -2, 1f));
+        statsRow.addView(stat(cab != null ? Units.temp(cab) : "--", "Cabin", "ic_temp"), new LinearLayout.LayoutParams(0, -2, 1f));
         statsRow.addView(stat(range >= 0 ? range + "" : "--", unit(s).equals("mi") ? "Miles" : "Range km", "ux_route"), new LinearLayout.LayoutParams(0, -2, 1f));
         statsRow.addView(stat(soc >= 0 ? soc + "%" : "--", charging ? "Charging" : "Battery", "ic_bolt"), new LinearLayout.LayoutParams(0, -2, 1f));
         boolean locked = lk == 1;
@@ -1076,12 +1076,10 @@ public final class StyleHome extends Page {
 
     // ------------------------------------------------------------ data
 
-    static String unit(CarSnapshot s) { return "mi".equalsIgnoreCase(s.getDistanceUnit()) ? "mi" : "km"; }
+    static String unit(CarSnapshot s) { return Units.distUnit(s); }
 
     static int rangeIn(CarSnapshot s) {
-        Integer r = s.getRangeKm();
-        if (r == null) return -1;
-        return "mi".equalsIgnoreCase(s.getDistanceUnit()) ? (int) Math.round(r * 0.621371) : r;
+        return Units.range(s);
     }
 
     void apply(CarSnapshot s, boolean animate) {
@@ -1174,7 +1172,7 @@ public final class StyleHome extends Page {
         acSwitch.setChecked(s.getAcOn());
         Double cab = s.getInsideTempC();
         Integer fan = s.getFanLevel();
-        acSub.setText(Notif.join(cab != null ? Tr.ts("Cabin") + " " + Math.round(cab) + "°" : "", s.getAcOn() && fan != null ? Tr.ts("Fan") + " " + fan : ""));
+        acSub.setText(Notif.join(cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : "", s.getAcOn() && fan != null ? Tr.ts("Fan") + " " + fan : ""));
         List<Integer> heat = null, cool = null;
         try { heat = s.getSeatHeat(); cool = s.getSeatCool(); } catch (Throwable ignored) {}
         String on = "";
@@ -1305,7 +1303,7 @@ public final class StyleHome extends Page {
     void status(CarSnapshot s) {
         statusBox.removeAllViews();
         Double cab = s.getInsideTempC();
-        statusBox.addView(statusRow("ic_temp", "Cabin", cab != null ? Math.round(cab) + "°C" : "--", Th.TEXT));
+        statusBox.addView(statusRow("ic_temp", "Cabin", cab != null ? Units.tempU(cab) : "--", Th.TEXT));
         Integer fan = s.getFanLevel();
         statusBox.addView(statusRow("ic_climate", "Climate", s.getAcOn() ? Tr.ts("On") + (fan != null ? " · " + Tr.ts("Fan") + " " + fan : "") : Tr.ts("Off"), s.getAcOn() ? Th.BLUE : Th.TEXT));
         boolean anyOpen = false;
@@ -1323,9 +1321,9 @@ public final class StyleHome extends Page {
                 if (k == null && t.getPsi() != null) k = t.getPsi() * 6.89476;
                 if (k == null || k < 20) continue;
                 if (tyres.length() > 0) tyres.append("  ");
-                tyres.append(mi ? String.valueOf(Math.round(k / 6.89476)) : String.format(Locale.getDefault(), "%.1f", k / 100.0));
+                tyres.append(Units.pValue(k));
             }
-            if (tyres.length() > 0) tyres.append(mi ? " psi" : " bar");
+            if (tyres.length() > 0) tyres.append(" " + Units.pUnit(s));
         } catch (Throwable ignored) {}
         statusBox.addView(statusRow("ic_tyre", "Tyres", tyres.length() > 0 ? tyres.toString() : "--", Th.TEXT));
     }

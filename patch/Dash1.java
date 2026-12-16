@@ -342,7 +342,7 @@ public final class Dash1 extends Page {
             public void onClick(View v) {
                 final boolean on = snap != null && snap.getAcOn();
                 final int t = new Prefs(act).getClimateTemp();
-                send(tClimate, on ? "Climate off" : "Climate " + t + "°", new Cmd() {
+                send(tClimate, on ? "Climate off" : "Climate " + Units.temp(t), new Cmd() {
                     public JSONObject run(Api a) { return on ? a.climateOff() : a.climateOn(t); } });
             }
         });
@@ -559,8 +559,9 @@ public final class Dash1 extends Page {
         VehicleStage.bind(carImage, s, null);
 
         Double soc = s.getSoc();
-        Integer range = s.getRangeKm();
-        String unit = s.getDistanceUnit() != null ? s.getDistanceUnit() : "km";
+        int rk = Units.range(s);
+        Integer range = rk < 0 ? null : rk;
+        String unit = Units.distUnit(s);
         if (soc != null) { if (animate) countTo(socText, (int) Math.round(soc), ""); else socText.setText(String.valueOf(Math.round(soc))); }
         else socText.setText("--");
         if (range != null) { if (animate) countTo(rangeText, range, " " + unit); else rangeText.setText(range + " " + unit); }
@@ -595,7 +596,7 @@ public final class Dash1 extends Page {
 
         statusBox.removeAllViews();
         Double cab = s.getInsideTempC();
-        statusBox.addView(statusRow("ic_temp", "Cabin", cab != null ? Math.round(cab) + "°C" : "--", TEXT));
+        statusBox.addView(statusRow("ic_temp", "Cabin", cab != null ? Units.tempU(cab) : "--", TEXT));
         Integer fan = s.getFanLevel();
         statusBox.addView(statusRow("ic_climate", "Climate", s.getAcOn() ? "On" + (fan != null ? " · fan " + fan : "") : "Off",
             s.getAcOn() ? CYAN : TEXT));

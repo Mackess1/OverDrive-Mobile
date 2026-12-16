@@ -57,7 +57,7 @@ public abstract class QsTile extends TileService {
             boolean on = s != null && s.getAcOn();
             label = Tr.ts("Climate");
             Double cab = s == null ? null : s.getInsideTempC();
-            sub = s == null ? Tr.ts("Not synced") : Tr.ts(on ? "On" : "Off") + (cab != null ? " · " + Math.round(cab) + "°" : "");
+            sub = s == null ? Tr.ts("Not synced") : Tr.ts(on ? "On" : "Off") + (cab != null ? " · " + Units.temp(cab) : "");
             state = s == null ? Tile.STATE_UNAVAILABLE : on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE;
             icon = res("ic_climate");
         } else {

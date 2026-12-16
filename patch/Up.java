@@ -187,6 +187,8 @@ public final class Up {
      */
     public static void onOpen(final Activity a) {
         try { ShortcutActivity.consume(a); } catch (Throwable ignored) {}
+        try { Precondition.schedule(a); } catch (Throwable ignored) {}
+        try { WhatsNew.maybeShow(a); } catch (Throwable ignored) {}
         try {
             schedule(a);
             long now = System.currentTimeMillis();

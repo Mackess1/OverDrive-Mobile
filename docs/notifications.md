@@ -1,6 +1,7 @@
 # Car notifications
 
-Overdrive Mobile can tell you about charging and tyre pressure, even when the app is closed.
+Overdrive Mobile can tell you about charging and tyre pressure, even when the app is closed, and can keep a live
+card for your car in the notification shade.
 
 <p align="center"><img src="images/notifications.png" width="640" alt="Charging and tyre pressure notifications"></p>
 
@@ -29,6 +30,19 @@ When the car is **parked** and stays **unlocked** for more than 5 minutes, you g
 tap it to lock the car from the notification. A second reminder tells you if a **window is open** while parked.
 Each reminder comes once per parking and clears itself when you lock the car or close the window.
 
+## Car status card
+
+<p align="center"><img src="images/status-card.png" width="340" alt="Car status card with Unlock and Climate buttons"></p>
+
+Turn on **Car in notifications** (More → App settings → Car notifications) for a quiet card that stays in the
+notification shade. It shows locked or unlocked, battery, range, whether the car is parked or charging, and the
+cabin temperature, with two buttons:
+
+- **Lock** or **Unlock** (unlocking asks first if *Ask before unlocking* is on)
+- **Climate on** or **Climate off**
+
+It updates every time the app checks the car. It makes no sound and is off until you turn it on.
+
 ## Settings
 
 Turn *Left unlocked or window open* on or off in **More → App settings → Alerts**.
@@ -37,6 +51,7 @@ Turn *Left unlocked or window open* on or off in **More → App settings → Ale
 
 - **Charging** on / off
 - **Tyre pressure** on / off
+- **Car in notifications** on / off
 - **Low-pressure limit**: 1.6 to 3.0 bar (23 to 44 psi). The default is 2.2 bar (32 psi). Your car's recommended
   pressure is on the sticker inside the driver's door; a sensible limit is about 0.3 bar (4 psi) below it.
 

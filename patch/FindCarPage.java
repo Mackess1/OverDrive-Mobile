@@ -249,13 +249,12 @@ public final class FindCarPage extends Page {
                 addr.post(new Runnable() { public void run() { addr.setText(a); } }); }
         } }).start();
         Location me = phone();
-        boolean mi = "mi".equalsIgnoreCase(snap.getDistanceUnit());
+        boolean mi = Units.miles(snap);
         if (me != null) {
             float[] res = new float[1];
             Location.distanceBetween(me.getLatitude(), me.getLongitude(), lat, lng, res);
             float m = res[0];
-            dist.setText(mi ? (m < 300 ? Math.round(m * 3.28084) + " ft" : String.format(Locale.getDefault(), "%.1f mi", m / 1609.34))
-                : (m < 1000 ? Math.round(m) + " m" : String.format(Locale.getDefault(), "%.1f km", m / 1000)));
+            dist.setText(Units.walk(m, snap));
             long minutes = Math.max(1, Math.round(m / 80.0));
             walk.setText(minutes < 120 ? minutes + " min" : "—");
             map.set(lat, lng, me.getLatitude(), me.getLongitude());
