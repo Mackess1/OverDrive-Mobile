@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.11.6 (APK)](release/OverdriveMobile-2.11.6.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.11.6 (APK)](release/OverdriveMobile-2.12.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,15 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 2.12.0 · Quick access and reminders
+
+- **Tyre pressure by each wheel** on the 3D car, amber or red when low. [See it](docs/your-car.md#tyre-pressure-by-each-wheel)
+- **Quick Settings tiles**: Car lock, Climate and Find car in your phone's pull-down panel. [Guide](docs/quick-access.md)
+- **App icon shortcuts**: long-press the icon for Lock car, Climate, Live view and Find my car. [Guide](docs/quick-access.md#app-icon-shortcuts)
+- **Reminders** when the car is parked and left unlocked (with a **Lock** button in the notification) or with a window open. [Guide](docs/notifications.md#left-unlocked-or-window-open)
+
+<p align="center"><img src="docs/images/quick-access.png" width="820" alt="Quick Settings tiles, app shortcuts and reminders"></p>
 
 ### New in 2.11.6 · Your car in 3D
 
@@ -59,7 +68,8 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
 | **More** | Tap for a short pop-up (Theme & style, App settings, Donate), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
-| **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts when a tyre is low or losing pressure. [Notifications guide](docs/notifications.md) |
+| **Quick access** | Quick Settings tiles (Car lock, Climate, Find car) and app icon shortcuts (Lock car, Climate, Live view, Find my car). [Guide](docs/quick-access.md) |
+| **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts; reminders when parked unlocked (with a Lock button) or with a window open. [Notifications guide](docs/notifications.md) |
 | **Home styles** | 16 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
@@ -111,12 +121,13 @@ Open *More → Theme* to browse all 57 by category, or build your own. **[Themes
 5. [Colour themes](docs/themes.md)
 6. [Home styles](docs/styles.md)
 7. [Find my car](docs/find-my-car.md)
-8. [Your car: nickname and picture](docs/your-car.md)
-9. [Car notifications](docs/notifications.md)
-10. [Languages](docs/languages.md)
-11. [Updates](docs/updates.md)
-12. [Troubleshooting](docs/troubleshooting.md)
-13. [FAQ](docs/faq.md)
+8. [Your car: 3D, paint, nickname and picture](docs/your-car.md)
+9. [Quick access: tiles and shortcuts](docs/quick-access.md)
+10. [Car notifications](docs/notifications.md)
+11. [Languages](docs/languages.md)
+12. [Updates](docs/updates.md)
+13. [Troubleshooting](docs/troubleshooting.md)
+14. [FAQ](docs/faq.md)
 
 For developers: [how the app is built](docs/building.md).
 

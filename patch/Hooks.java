@@ -306,6 +306,8 @@ public final class Hooks {
             public void set(boolean on) { Notif.setCharging(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Tyre pressure", "When a tyre is low or losing pressure", Notif.tyres(act), new Toggle() {
             public void set(boolean on) { Notif.setTyres(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Left unlocked or window open", "When the car is parked and stays unlocked, or a window is open, for more than 5 minutes. The unlocked reminder has a Lock button.", Notif.security(act), new Toggle() {
+            public void set(boolean on) { Notif.setSecurity(act, on); if (on) askNotifications(act); } }));
         // low-pressure limit
         android.widget.LinearLayout lim = new android.widget.LinearLayout(act);
         lim.setOrientation(android.widget.LinearLayout.VERTICAL);

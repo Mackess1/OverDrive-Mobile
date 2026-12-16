@@ -5,6 +5,21 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.12.0 — 15 Dec 2026
+
+**Quick access and reminders.**
+
+<p align="center"><img src="docs/images/quick-access.png" width="760" alt="Quick Settings tiles, app shortcuts and reminders"></p>
+
+### Added
+- **Tyre pressure by each wheel** on the 3D car: under the near-side wheels, above the roof for the far side; amber
+  when low, red when very low. [See it](docs/your-car.md#tyre-pressure-by-each-wheel)
+- **Quick Settings tiles**: *Car lock* (shows locked/unlocked; unlocking asks first), *Climate* (on/off and cabin
+  temperature) and *Find car*. [Guide](docs/quick-access.md)
+- **App icon shortcuts**: long-press the icon for *Lock car*, *Climate on / off*, *Live view* and *Find my car*.
+- **Reminders**: when the car is parked and stays unlocked for 5+ minutes (with a **Lock** button in the
+  notification), or has a window open. Toggle in *App settings → Alerts*. [Guide](docs/notifications.md#left-unlocked-or-window-open)
+
 ## 2.11.6 — 15 Dec 2026
 
 - **Shorter More menu.** It now only holds what isn't on Home already: **Theme & style**, **App settings**,

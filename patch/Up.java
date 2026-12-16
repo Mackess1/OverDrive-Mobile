@@ -186,6 +186,7 @@ public final class Up {
      * Offered once per version each time the app is started.
      */
     public static void onOpen(final Activity a) {
+        try { ShortcutActivity.consume(a); } catch (Throwable ignored) {}
         try {
             schedule(a);
             long now = System.currentTimeMillis();

@@ -1,24 +1,32 @@
 {
-  "versionCode": 30,
-  "versionName": "2.11.6",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.6.apk",
-  "sha256": "63e8b679ab9a1caa0966ac96682e60d617dc236a534bff07e438cdf3ae1ac5ba",
+  "versionCode": 31,
+  "versionName": "2.12.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.12.0.apk",
+  "sha256": "09fc56a2a50c685dc990c7e42d0530f3f2fd7fa7ad2d8db539248e8f97bc3b64",
   "notes": {
     "en": [
-      "Shorter More menu: Theme & style, App settings, Donate and All features. Everything else is on Home or in All features",
-      "BYD style: the address line opens Find my car"
+      "Tyre pressure beside each wheel on the 3D car",
+      "Quick Settings tiles: Car lock, Climate and Find car in your phone's pull-down panel",
+      "Long-press the app icon: Lock car, Climate, Live view, Find my car",
+      "Reminders when the car is parked unlocked (with a Lock button) or with a window open"
     ],
     "es": [
-      "Menú Más más corto: Tema y estilo, Ajustes, Donar y Todas las funciones. El resto está en Inicio o en Todas las funciones",
-      "Estilo BYD: la dirección abre Buscar mi coche"
+      "Presión de cada neumático junto a su rueda en el coche 3D",
+      "Accesos rápidos: Cierre, Clima y Buscar coche en el panel desplegable",
+      "Mantén pulsado el icono: Cerrar coche, Clima, Vista en directo, Buscar mi coche",
+      "Avisos si el coche está aparcado abierto (con botón Cerrar) o con una ventanilla abierta"
     ],
     "fr": [
-      "Menu Plus plus court : Thème et style, Réglages, Faire un don et Toutes les fonctions. Le reste est sur l’accueil ou dans Toutes les fonctions",
-      "Style BYD : l’adresse ouvre Localiser ma voiture"
+      "Pression de chaque pneu à côté de sa roue sur la voiture 3D",
+      "Réglages rapides : Verrou, Clim et Trouver la voiture dans le panneau déroulant",
+      "Appui long sur l’icône : Verrouiller, Clim, Vue en direct, Localiser ma voiture",
+      "Rappels si la voiture est garée déverrouillée (avec un bouton Verrouiller) ou avec une vitre ouverte"
     ],
     "ar": [
-      "قائمة المزيد أقصر: السمة والنمط، الإعدادات، تبرّع، وكل الميزات. الباقي في الرئيسية أو في كل الميزات",
-      "نمط BYD: العنوان يفتح أين سيارتي"
+      "ضغط كل إطار بجانب عجلته على السيارة ثلاثية الأبعاد",
+      "مربعات الإعدادات السريعة: القفل والتكييف والعثور على السيارة",
+      "اضغط مطولاً على أيقونة التطبيق: قفل، تكييف، عرض مباشر، أين سيارتي",
+      "تذكيرات عندما تكون السيارة مركونة وغير مقفلة (مع زر قفل) أو بنافذة مفتوحة"
     ]
   }
 }

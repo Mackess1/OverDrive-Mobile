@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#stage,canvas{margin:0;width:100%;height:100%;overflow:hidden;touch-action:pan-y}</style><div id="stage"><canvas id="cv"></canvas></div><span hidden id="load"></span>
+<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#stage,canvas{margin:0;width:100%;height:100%;overflow:hidden;touch-action:pan-y}</style><style>#stage{position:relative}</style><div id="stage"><canvas id="cv"></canvas></div><span hidden id="load"></span>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -667,12 +667,53 @@ window.updateVehicle=data=>{
    yaw=side===4?.72:(side===2?-1:1)*(Math.PI-startAngle)
  }
  lastAlertSide=side
+ tyreData={v:Array.isArray(data.pressures)?data.pressures:[null,null,null,null],u:data.pressureUnit||'bar',lvl:data.tyres||[0,0,0,0]}
  tyreRings.forEach((ring,i)=>{
    const level=data.tyres[i]
    ring.visible=level>0
    if(level)ring.material.color.set(tyreColors[level])
  })
  resize()
+}
+// ---------- tyre pressure beside each wheel: on the ground under near-side wheels,
+// above the roof (smaller, dimmer) for far-side wheels. Low = amber, critical = red.
+const tyreCss=document.createElement('style')
+tyreCss.textContent=`.tp{position:absolute;left:0;top:0;transform:translate(-50%,0);pointer-events:none;font:600 13px/1 Roboto,system-ui,sans-serif;color:#fff;
+ padding:6px 10px;border-radius:99px;background:rgba(14,18,22,.74);border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap;display:none}
+.tp b{font:600 9.5px/1 Roboto,system-ui,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.55);margin-right:6px}
+.tp i{font-style:normal;font-weight:500;font-size:10.5px;color:rgba(255,255,255,.65);margin-left:2px}
+.tp.far{transform:translate(-50%,-100%) scale(.84);opacity:.55}
+.tp.low{border-color:#ffb454;color:#ffcf8a}.tp.low b{color:#ffb454}
+.tp.crit{border-color:#ff4d5a;color:#ff9aa2;background:rgba(40,8,12,.8)}.tp.crit b{color:#ff4d5a}
+.tp.far.low,.tp.far.crit{opacity:.9}`
+document.head.appendChild(tyreCss)
+const tyreNames=['FL','FR','RL','RR']
+const tyreTags=tyreNames.map(()=>{const d=document.createElement('div');d.className='tp';stage.appendChild(d);return d})
+const wheelAt=[0,1,2,3].map(i=>new THREE.Vector3(i%2?.914:-.914,-.4657,i<2?-1.3326:1.3877))
+let tyreData={v:[null,null,null,null],u:'bar',lvl:[0,0,0,0]}
+const _tp=new THREE.Vector3(),_tn=new THREE.Vector3(),_tc=new THREE.Vector3(),_tq=new THREE.Vector3()
+function placeTyres(){
+ if(!model||!tyreData.v.some(v=>v!==null&&v!==undefined)){tyreTags.forEach(el=>el.style.display='none');return}
+ const w=stage.clientWidth,h=stage.clientHeight
+ tyreTags.forEach((el,i)=>{
+   const v=tyreData.v[i]
+   if(v===null||v===undefined){el.style.display='none';return}
+   _tp.copy(wheelAt[i]).applyMatrix4(car.matrixWorld)
+   _tn.set(i%2?1:-1,0,0).transformDirection(car.matrixWorld)
+   _tc.copy(cam.position).sub(_tp).normalize()
+   const near=_tn.dot(_tc)>0.02
+   _tq.copy(wheelAt[i]); _tq.y=near?-.86:.78
+   _tq.applyMatrix4(car.matrixWorld).project(cam)
+   const x=(_tq.x+1)/2*w, y=(1-_tq.y)/2*h+(near?8:-6)
+   el.style.display='block'
+   el.style.left=Math.max(34,Math.min(w-34,x))+'px'
+   el.style.top=(near?Math.min(h-30,y):Math.max(28,y))+'px'
+   const lvl=tyreData.lvl[i]||0
+   el.className='tp'+(near?'':' far')+(lvl===2?' crit':lvl===1?' low':'')
+   el.innerHTML='<b>'+tyreNames[i]+'</b>'+v+'<i>'+tyreData.u+'</i>'
+   el.style.zIndex=near?2:1
+ })
 }
 let lastAlertSide=0
 const startAngle=isEvo?1.02:1.12
@@ -833,6 +874,7 @@ function loop() {
   if(!model)return
   if(heroSize)fitHero()
   R.render(scene,cam)
+  placeTyres()
   if(!ready){ready=true;document.title='vehicle-ready'}
   if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}
 }

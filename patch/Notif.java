@@ -26,7 +26,7 @@ import java.util.Locale;
 public final class Notif {
     private Notif() {}
 
-    static final String CH_CHARGE = "charging", CH_TYRES = "tyres";
+    static final String CH_CHARGE = "charging", CH_TYRES = "tyres", CH_SECURITY = "security";
     static final int JOB_ID = 0x0D0A7F;
     static final long QUARTER = 15L * 60 * 1000;
 
@@ -34,6 +34,16 @@ public final class Notif {
 
     public static boolean charging(Context c) { return sp(c).getBoolean("charging", true); }
     public static boolean tyres(Context c) { return sp(c).getBoolean("tyres", true); }
+    /** "Left unlocked" and "Window open" reminders while parked. */
+    public static boolean security(Context c) { return sp(c).getBoolean("security", true); }
+    public static void setSecurity(Context c, boolean on) {
+        sp(c).edit().putBoolean("security", on).apply();
+        if (!on) { cancel(c, ID_UNLOCKED); cancel(c, ID_WINDOW); }
+        schedule(c);
+    }
+    static final int ID_UNLOCKED = 21, ID_WINDOW = 22;
+    /** How long the car must stay parked and unlocked (or with a window open) before reminding. */
+    static final long REMIND_AFTER = 5 * 60 * 1000L;
     /** Low-pressure limit in kPa (default 220 kPa = 2.2 bar = 32 psi). */
     public static int lowKpa(Context c) { return sp(c).getInt("lowKpa", 220); }
 
@@ -50,7 +60,7 @@ public final class Notif {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
-            if (!charging(c) && !tyres(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
+            if (!charging(c) && !tyres(c) && !security(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
             if (js.getPendingJob(JOB_ID) != null) return;
             js.schedule(new JobInfo.Builder(JOB_ID, new ComponentName(c, NotifJob.class))
                 .setPeriodic(QUARTER)
@@ -69,6 +79,8 @@ public final class Notif {
             Wid.updateAll(c, s);
             if (charging(c)) checkCharging(c, s);
             if (tyres(c)) checkTyres(c, s);
+            if (security(c)) checkSecurity(c, s);
+            QsTile.refreshAll(c);
         } catch (Throwable ignored) {}
     }
 
@@ -80,6 +92,60 @@ public final class Notif {
         if (!on && (wasOn || p.getLong("parkedAt", 0) == 0) && p.contains("accOn")) p.edit().putLong("parkedAt", System.currentTimeMillis()).apply();
         if (on) p.edit().putLong("parkedAt", 0).apply();
         p.edit().putBoolean("accOn", on).apply();
+    }
+
+    // ------------------------------------------------------------ left unlocked / window open
+
+    static void checkSecurity(Context c, CarSnapshot s) {
+        SharedPreferences p = sp(c);
+        long now = System.currentTimeMillis();
+        boolean parked = !s.getAccOn();
+        boolean unlocked = parked && s.getLockOverall() == 2;
+        if (!unlocked) {
+            if (p.getLong("unlockedSince", 0) != 0 || p.getBoolean("unlockAlerted", false)) {
+                p.edit().putLong("unlockedSince", 0).putBoolean("unlockAlerted", false).apply();
+                cancel(c, ID_UNLOCKED);
+            }
+        } else {
+            long since = p.getLong("unlockedSince", 0);
+            if (since == 0) { p.edit().putLong("unlockedSince", now).apply(); soon(c); }
+            else if (now - since >= REMIND_AFTER && !p.getBoolean("unlockAlerted", false)) {
+                p.edit().putBoolean("unlockAlerted", true).apply();
+                Notification.Action lock = null;
+                try {
+                    int ic = c.getResources().getIdentifier("ic_lock", "drawable", c.getPackageName());
+                    lock = new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, ic), Tr.ts("Lock"),
+                        Wid.cmd(c, "lock", 7400, -3, 0)).build();
+                } catch (Throwable ignored) {}
+                long at = parkedAt(c);
+                postWith(c, CH_SECURITY, ID_UNLOCKED, Tr.ts("Your car is unlocked"),
+                    Tr.ts("It's parked and has been unlocked for a while.") + (at > 0 ? " " + Tr.ts("Parked") + " " + duration(now - at) + "." : ""), lock);
+            }
+        }
+        java.util.Map w = s.getWindowsPercent();
+        boolean open = false;
+        if (w != null) for (Object v : w.values()) if (v instanceof Number && ((Number) v).intValue() > 0) open = true;
+        open = open && parked;
+        if (!open) {
+            if (p.getLong("windowSince", 0) != 0 || p.getBoolean("windowAlerted", false)) {
+                p.edit().putLong("windowSince", 0).putBoolean("windowAlerted", false).apply();
+                cancel(c, ID_WINDOW);
+            }
+        } else {
+            long since = p.getLong("windowSince", 0);
+            if (since == 0) { p.edit().putLong("windowSince", now).apply(); soon(c); }
+            else if (now - since >= REMIND_AFTER && !p.getBoolean("windowAlerted", false)) {
+                p.edit().putBoolean("windowAlerted", true).apply();
+                postWith(c, CH_SECURITY, ID_WINDOW, Tr.ts("A window is open"), Tr.ts("Your car is parked with a window open. Open the app to close it."), null);
+            }
+        }
+    }
+
+    static long parkedAt(Context c) { return sp(c).getLong("parkedAt", 0); }
+
+    static void cancel(Context c, int id) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.cancel(0x0E00 + id);
     }
 
     // ------------------------------------------------------------ charging
@@ -177,9 +243,9 @@ public final class Notif {
 
     static void channel(Context c, NotificationManager nm, String channel) {
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(channel) == null) {
-            boolean tyre = CH_TYRES.equals(channel);
-            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(tyre ? "Tyre pressure" : "Charging"),
-                tyre ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT));
+            boolean tyre = CH_TYRES.equals(channel), sec = CH_SECURITY.equals(channel);
+            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(sec ? "Security reminders" : tyre ? "Tyre pressure" : "Charging"),
+                tyre || sec ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT));
         }
     }
 
@@ -261,18 +327,20 @@ public final class Notif {
 
     // ------------------------------------------------------------ posting
 
+    static void post(Context c, String channel, int id, String title, String text) { postWith(c, channel, id, title, text, null); }
+
     @SuppressWarnings("deprecation")
-    static void post(Context c, String channel, int id, String title, String text) {
+    static void postWith(Context c, String channel, int id, String title, String text, Notification.Action action) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         channel(c, nm, channel);
         Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
         PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        int icon = c.getResources().getIdentifier(CH_TYRES.equals(channel) ? "ux_warn" : "ic_bolt", "drawable", c.getPackageName());
+        int icon = c.getResources().getIdentifier(CH_SECURITY.equals(channel) ? "ic_unlock" : CH_TYRES.equals(channel) ? "ux_warn" : "ic_bolt", "drawable", c.getPackageName());
         if (icon == 0) icon = c.getResources().getIdentifier("ic_stat_od", "drawable", c.getPackageName());
         Notification.Builder b = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, channel) : new Notification.Builder(c))
             .setSmallIcon(icon)
-            .setColor(CH_TYRES.equals(channel) ? 0xFFFF8A3D : Th.ACCENT)
+            .setColor(CH_TYRES.equals(channel) || CH_SECURITY.equals(channel) ? 0xFFFF8A3D : Th.ACCENT)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(new Notification.BigTextStyle().bigText(text))
@@ -280,6 +348,7 @@ public final class Notif {
             .setWhen(System.currentTimeMillis())
             .setShowWhen(true);
         if (pi != null) b.setContentIntent(pi);
+        if (action != null) b.addAction(action);
         try { nm.notify(0x0E00 + id, b.build()); } catch (Throwable ignored) {}
     }
 }

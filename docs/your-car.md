@@ -44,6 +44,14 @@ On supported head units, Home follows the physical door and trunk sensors separa
 
 [Model sources and credits](../patch/assets/garage/MODELS.md) · Atto 3 Evo artwork by [Ddiaz Design](https://sketchfab.com/ddiaz-design), adapted under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
+### Tyre pressure by each wheel
+
+<p align="center"><img src="images/tyre-labels.png" width="760" alt="Tyre pressure labels beside each wheel"></p>
+
+With the 3D car on, each tyre's pressure sits beside its wheel: under the wheels on the side facing you, and above the
+roof (smaller) for the far side. They follow the wheels as you turn the car. A low tyre turns **amber**, a very low one
+**red**, and the car turns to show it. Pressures are in bar, or psi if your car uses miles.
+
 ## Nickname
 
 Type a name for your car (for example *Coxy*). It's used on Home, in the top bar, in the Sport style's greeting and

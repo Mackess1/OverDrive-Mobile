@@ -21,7 +21,17 @@ Overdrive Mobile can tell you about charging and tyre pressure, even when the ap
 
 Pressures are shown in bar, or in psi if your car is set to miles.
 
+## Left unlocked or window open
+
+<p align="center"><img src="images/reminders.png" width="320" alt="Reminder notifications"></p>
+
+When the car is **parked** and stays **unlocked** for more than 5 minutes, you get a reminder with a **Lock** button:
+tap it to lock the car from the notification. A second reminder tells you if a **window is open** while parked.
+Each reminder comes once per parking and clears itself when you lock the car or close the window.
+
 ## Settings
+
+Turn *Left unlocked or window open* on or off in **More → App settings → Alerts**.
 
 **More → App settings → Car notifications**:
 

@@ -82,11 +82,24 @@ final class VehicleStage extends FrameLayout {
            .put("charging", s.getCharging()).put("sentry", s.getSentryEnabled());
         PanelState.encode(s, out);
         int[] levels = new int[4];
+        // Pressure beside each wheel: bar, or psi when the car uses miles.
+        boolean psi = "mi".equalsIgnoreCase(s.getDistanceUnit());
+        JSONArray values = new JSONArray();
+        String[] shown = new String[4];
         if (s.getTyres() != null) for (CarSnapshot.Tyre tyre : s.getTyres()) {
             if (tyre == null || tyre.getName() == null) continue;
             int i = wheelIndex(tyre.getName());
-            if (i >= 0 && lowPressure(tyre.getKPa(), tyre.getPsi(), Notif.lowKpa(c))) levels[i] = 1;
+            if (i < 0) continue;
+            if (lowPressure(tyre.getKPa(), tyre.getPsi(), Notif.lowKpa(c))) levels[i] = 1;
+            Double kpa = tyre.getKPa();
+            if (kpa == null && tyre.getPsi() != null) kpa = tyre.getPsi() * 6.89476;
+            if (kpa != null && kpa > 20) {
+                shown[i] = psi ? String.valueOf(Math.round(kpa / 6.89476)) : String.format(Locale.US, "%.1f", kpa / 100.0);
+                if (kpa < Notif.lowKpa(c) * 0.75) levels[i] = 2;
+            }
         }
+        for (String v : shown) values.put(v == null ? JSONObject.NULL : v);
+        out.put("pressures", values).put("pressureUnit", psi ? "psi" : "bar");
         return out.put("tyres", new JSONArray(levels)).toString();
     }
 
