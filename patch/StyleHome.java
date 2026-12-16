@@ -551,11 +551,28 @@ public final class StyleHome extends Page {
     void buildExplore(LinearLayout col) {
         LinearLayout ex = card(12, 22);
         ex.addView(row("ic_camera", "Live view", Th.AMBER, new Runnable() { public void run() { act.openLive(0); } }));
+        ex.addView(powerRow());
         ex.addView(row("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
         ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
         ex.addView(row("ux_route", "Trips", Th.BLUE, new Runnable() { public void run() { push(new TripsPage(act)); } }));
         ex.addView(row("ux_shield", "Sentry & surveillance", 0xFFFF8A80, new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
         col.addView(ex, lp(-1, -2, 12, 0, 0, 0, 0));
+    }
+
+    /** Start or turn off the car (parked only). Always asks for fingerprint, face, PIN or pattern. */
+    View powerRow() {
+        boolean on = false;
+        try { com.overdrive.remote.api.CarSnapshot s = CarRepo.INSTANCE.cached(act); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
+        final boolean wasOn = on;
+        return row("wa_power", on ? "Turn car off" : "Start car", Th.ACCENT, new Runnable() { public void run() {
+            Auth.confirm(act, wasOn ? "Turn your car off" : "Start your car",
+                wasOn ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on",
+                new Runnable() { public void run() {
+                    send(wasOn ? "Turning off" : "Starting", new Cmd() { public JSONObject run(Api a) {
+                        return a.post(wasOn ? "/api/vehicle/power-off" : "/api/vehicle/power-on", new JSONObject(), 60000);
+                    } });
+                } });
+        } });
     }
 
     View row(String ic, String t, int color, final Runnable click) {

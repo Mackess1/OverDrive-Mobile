@@ -1,12 +1,12 @@
 {
-  "versionCode": 36,
-  "versionName": "3.3.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.3.0.apk",
-  "sha256": "20b59ae09cbf8b3f6beddcd0ca591063fd359cce9b99a5e7370f0e529be3437b",
+  "versionCode": 37,
+  "versionName": "3.4.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.0.apk",
+  "sha256": "96fac8ed1c6c5bb61bfee6c7f3edb5b996b7769dce8e6600a3d4e526788a4745",
   "notes": {
-    "en": "New: update OverDrive on your car from the app (Settings → Updates → Check car for updates), with live progress.",
-    "es": "Nuevo: actualiza OverDrive en tu coche desde la app (Ajustes → Actualizaciones → Buscar actualizaciones del coche), con progreso en vivo.",
-    "fr": "Nouveau : mettez à jour OverDrive sur votre voiture depuis l'appli (Réglages → Mises à jour → Rechercher des mises à jour de la voiture), avec la progression en direct.",
-    "ar": "جديد: حدّث OverDrive في سيارتك من التطبيق (الإعدادات ← التحديثات ← التحقق من تحديثات السيارة) مع عرض التقدّم مباشرة."
+    "en": "Start / stop the car from widgets, a tile or Home. New widget buttons: vent windows, close windows, live view, car on map, refresh. New icons for every button.",
+    "es": "Arranca / apaga el coche desde widgets, un mosaico o Inicio. Nuevos botones: ventilar y cerrar ventanillas, vista en vivo, coche en el mapa, actualizar. Iconos nuevos.",
+    "fr": "Démarrez / arrêtez la voiture depuis les widgets, une tuile ou l'accueil. Nouveaux boutons : entrouvrir et fermer les vitres, vue en direct, voiture sur la carte, actualiser. Nouvelles icônes.",
+    "ar": "شغّل السيارة أو أوقفها من الأدوات أو مربع أو الرئيسية. أزرار جديدة: تهوية النوافذ وإغلاقها، عرض مباشر، السيارة على الخريطة، تحديث. أيقونات جديدة."
   }
 }

@@ -19,9 +19,9 @@ import com.overdrive.remote.widget.Widgets;
  * They show the last known state and send the same commands as the widgets.
  */
 public abstract class QsTile extends TileService {
-    abstract int kind(); // 0 lock, 1 climate, 2 find
+    abstract int kind(); // 0 lock, 1 climate, 2 find, 3 power
 
-    static final Class<?>[] ALL = {QsLock.class, QsClimate.class, QsFind.class};
+    static final Class<?>[] ALL = {QsLock.class, QsClimate.class, QsFind.class, QsPower.class};
 
     /** Ask Android to redraw every tile (after a fresh snapshot or a command). */
     public static void refreshAll(Context c) {
@@ -60,6 +60,12 @@ public abstract class QsTile extends TileService {
             sub = s == null ? Tr.ts("Not synced") : Tr.ts(on ? "On" : "Off") + (cab != null ? " · " + Units.temp(cab) : "");
             state = s == null ? Tile.STATE_UNAVAILABLE : on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE;
             icon = res("ic_climate");
+        } else if (k == 3) {
+            boolean on = s != null && s.getAccOn();
+            label = Tr.ts("Car power");
+            sub = s == null ? Tr.ts("Not synced") : Tr.ts(on ? "On" : "Off");
+            state = s == null ? Tile.STATE_UNAVAILABLE : on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE;
+            icon = res("wa_power");
         } else {
             label = Tr.ts("Find car");
             sub = Tr.ts("Flash & horn");
@@ -89,12 +95,26 @@ public abstract class QsTile extends TileService {
                     if (ask) { confirm("unlock"); return; }
                     Widgets.INSTANCE.run(app, "unlock");
                 } else Widgets.INSTANCE.run(app, "lock");
-            } else if (k == 1) Widgets.INSTANCE.run(app, "climate");
+            } else if (k == 3) { auth("power"); return; }
+            else if (k == 1) Widgets.INSTANCE.run(app, "climate");
             else Widgets.INSTANCE.run(app, "find");
         } catch (Throwable ignored) {}
         // show the change straight away; the next refresh confirms it
         Tile t = getQsTile();
         if (t != null && k < 2 && s != null) { t.setState(t.getState() == Tile.STATE_ACTIVE ? Tile.STATE_INACTIVE : Tile.STATE_ACTIVE); t.updateTile(); }
+    }
+
+    /** Start / stop asks for fingerprint or PIN, after closing the panel. */
+    @SuppressWarnings("deprecation")
+    void auth(String cmd) {
+        Intent i = new Intent(this, AuthActivity.class).putExtra("cmd", cmd)
+            .setData(android.net.Uri.parse("overdrive-tile://" + cmd))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        if (Build.VERSION.SDK_INT >= 34) {
+            startActivityAndCollapse(PendingIntent.getActivity(this, 7301, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        } else {
+            startActivityAndCollapse(i);
+        }
     }
 
     /** Unlock asks first, in the app's confirmation card, after closing the panel. */

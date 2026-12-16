@@ -24,8 +24,17 @@ public final class AuthActivity extends Activity {
         cmd = i == null ? null : i.getStringExtra("cmd");
         token = i == null ? 0 : i.getLongExtra("token", 0);
         if (b != null) return; // recreated: the prompt is still showing
-        String title = Tr.ts("Unlock your car");
-        String sub = Tr.ts("Confirm it's you to unlock all doors");
+        String title = i == null ? null : i.getStringExtra("title");
+        String sub = i == null ? null : i.getStringExtra("sub");
+        if ("power".equals(cmd)) {
+            boolean on = false;
+            try { com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(getApplicationContext()); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
+            title = on ? "Turn your car off" : "Start your car";
+            sub = on ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on";
+        }
+        title = Tr.ts(title != null ? title : "Unlock your car");
+        sub = Tr.ts(sub != null ? sub : "Confirm it's you to unlock all doors");
+        if (!Auth.secure(this)) { plain(title, sub); return; }
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 BiometricPrompt.Builder pb = new BiometricPrompt.Builder(this).setTitle(title).setSubtitle(sub);
@@ -60,7 +69,9 @@ public final class AuthActivity extends Activity {
         if (done) return;
         done = true;
         try {
-            if (cmd != null) {
+            if (cmd != null && CmdReceiver.handles(cmd)) {
+                sendBroadcast(CmdReceiver.intent(getApplicationContext(), cmd));
+            } else if (cmd != null) {
                 com.overdrive.remote.widget.Widgets.INSTANCE.run(getApplicationContext(), cmd);
             } else {
                 Runnable r = Auth.take(token);
@@ -69,6 +80,20 @@ public final class AuthActivity extends Activity {
         } catch (Throwable ignored) {}
         finish();
         overridePendingTransition(0, 0);
+    }
+
+    /** No screen lock on the phone: a plain Yes / Cancel question instead. */
+    @SuppressWarnings("deprecation")
+    void plain(String title, String sub) {
+        try {
+            android.app.AlertDialog d = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(title).setMessage(sub)
+                .setPositiveButton(Tr.ts("Yes"), new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface x, int w) { ok(); } })
+                .setNegativeButton(Tr.ts("Cancel"), new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface x, int w) { quit(); } })
+                .setOnCancelListener(new android.content.DialogInterface.OnCancelListener() { public void onCancel(android.content.DialogInterface x) { quit(); } })
+                .create();
+            d.show();
+        } catch (Throwable t) { quit(); }
     }
 
     void quit() {

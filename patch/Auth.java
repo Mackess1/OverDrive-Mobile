@@ -37,6 +37,17 @@ public final class Auth {
         }
     }
 
+    /** In-app: verify with a custom title (Start / stop car), then run {@code go}; no screen lock → a plain question. */
+    public static void confirm(Activity a, String title, String sub, Runnable go) {
+        if (a == null) return;
+        pending = go;
+        pendingAt = System.currentTimeMillis();
+        try {
+            a.startActivity(new Intent(a, AuthActivity.class).putExtra("token", pendingAt).putExtra("title", title).putExtra("sub", sub));
+            a.overridePendingTransition(0, 0);
+        } catch (Throwable t) { pending = null; }
+    }
+
     /** Called from the original pages' confirm(): handles "Unlock the car?"; returns true when it took over. */
     public static boolean page(Activity a, String title, final Object fn) {
         if (!UNLOCK_TITLE.equals(title) || a == null || !secure(a)) return false;

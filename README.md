@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.3.0 (APK)](release/OverdriveMobile-3.3.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.4.0 (APK)](release/OverdriveMobile-3.4.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,15 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.4 · Start the car, vent the windows, new icons
+
+- **Start / stop car** from a widget button, a Quick Settings tile (*Car power*) or Home → Explore. Only while parked,
+  and it always asks for your fingerprint, face, PIN or pattern.
+- **New widget buttons**: Vent windows, Close windows, Live view, Car on map and Refresh. [All buttons](docs/widgets.md)
+- **New icons** for every widget button, including a clearer trunk and window icons.
+
+<p align="center"><img src="docs/images/widget-buttons.png" width="640" alt="Every widget button and its icon"></p>
 
 ### New in 3.3 · Update OverDrive on the car
 

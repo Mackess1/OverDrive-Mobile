@@ -25,7 +25,8 @@ Your car at a glance.
 - **Quick actions**: Climate, Sentry, Live view, Trunk, Close windows, Vent, Charging, Trips and Location.
   Trunk, Vent and Unlock ask before they act.
 - **Status**: cabin temperature, climate, windows, sentry and whether the car is on.
-- **Explore**: Battery health, Sentry & surveillance, Charging and Trips.
+- **Explore**: Live view, **Start car / Turn car off** (parked only; asks for your fingerprint or PIN), Battery health,
+  Charging, Trips, and Sentry & surveillance.
 - **Location**: the car's last GPS position and an **Open in Maps** button.
 
 Home refreshes itself every 30 seconds while it's open.

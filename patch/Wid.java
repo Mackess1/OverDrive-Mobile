@@ -74,6 +74,19 @@ public final class Wid {
     /** A button's command. The data address makes every widget button its own PendingIntent. */
     static PendingIntent cmd(Context c, String cmd, int req, int wid, int slot) {
         android.net.Uri id = android.net.Uri.parse("overdrive-widget://" + wid + "/" + slot + "/" + cmd);
+        if ("live".equals(cmd) || "map".equals(cmd)) {
+            Intent i = new Intent(c, ShortcutActivity.class).setData(android.net.Uri.parse("overdrive-shortcut://open/" + cmd + "?w=" + wid + "_" + slot))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
+        if ("power".equals(cmd)) {
+            Intent i = new Intent(c, AuthActivity.class).putExtra("cmd", cmd).setData(id)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
+        if (CmdReceiver.handles(cmd)) {
+            return PendingIntent.getBroadcast(c, req, CmdReceiver.intent(c, cmd).setData(id), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
         if ("unlock".equals(cmd) || "trunk".equals(cmd)) {
             boolean ask = true;
             try { ask = "trunk".equals(cmd) || new Prefs(c).getConfirmUnlock(); } catch (Throwable ignored) {}
@@ -115,9 +128,12 @@ public final class Wid {
         {0xFFF7F9FB, 0xFFEDF1F4, 1}, {0xFFE6FBFF, 0xFFCAE6FF, 1}, {0xFFFFF7D6, 0xFFFFE3A8, 1}, {0xFFF1E8FF, 0xFFD9C6F7, 1},
         {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0}};
     static final int[] ORIGINAL = {2, 2, 6, 7, 6};
-    static final String[] ACTIONS = {"none", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry"};
-    static final String[] ACTION_NAMES = {"None", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off"};
-    static final String[] ACTION_ICONS = {"", "ic_lock", "ic_unlock", "ic_climate", "ux_horn", "ic_light", "ux_trunk", "ic_shield"};
+    static final String[] ACTIONS = {"none", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
+        "power", "vent", "closewin", "live", "map", "refresh"};
+    static final String[] ACTION_NAMES = {"None", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",
+        "Start / stop car", "Vent windows", "Close windows", "Live view", "Car on map", "Refresh"};
+    static final String[] ACTION_ICONS = {"", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
+        "wa_power", "wa_vent", "wa_closewin", "wa_live", "wa_map", "wa_refresh"};
     static final int[] SLOTS = {2, 4, 3, 2, 2};
     static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"lock", "unlock", "climate", "find"}, {"climate", "lock", "unlock"}, {"none", "none"}, {"none", "none"}};
 
@@ -280,7 +296,8 @@ public final class Wid {
             v.setContentDescription(bid, Tr.ts(ACTION_NAMES[ai]));
             v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
             boolean on = s != null && (("lock".equals(a) && lock == 1) || ("unlock".equals(a) && lock == 2)
-                || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled()));
+                || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled())
+                || ("power".equals(a) && s.getAccOn()));
             int onCol = "unlock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
             v.setInt(bid, "setColorFilter", on ? onCol : lk.icon);
             if (kind != 1) v.setInt(bid, "setBackgroundResource", drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));

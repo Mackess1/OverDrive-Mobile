@@ -71,7 +71,7 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 
 **Background opacity**: from fully see-through to solid, so the widget can blend into your wallpaper.
 
-**Vehicle controls**: choose what each button does:
+**Vehicle controls**: choose what each button does. Every button has its own icon:
 
 | Option | What it does |
 |---|---|
@@ -82,6 +82,14 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 | Flash lights | Flashes the lights only |
 | Open trunk | Opens the tailgate |
 | Sentry on / off | Arms or disarms sentry mode |
+| Start / stop car | Switches the car on, or off if it's on. Only while parked; always asks for your fingerprint, face, PIN or pattern |
+| Vent windows | Opens all four windows a crack to let heat out |
+| Close windows | Closes all windows |
+| Live view | Opens the app on the live cameras |
+| Car on map | Opens the app on Find my car |
+| Refresh | Fetches the car's latest state now |
+
+<p align="center"><img src="images/widget-buttons.png" width="760" alt="Every widget button and its icon"></p>
 
 The defaults are **Unlock, Lock, Climate, Find car**.
 

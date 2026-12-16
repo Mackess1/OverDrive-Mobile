@@ -138,5 +138,10 @@
         <service android:exported="true" android:icon="@drawable/ux_horn" android:label="@string/qs_find" android:name="com.overdrive.remote.alive.QsFind" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
         </service>
+        <service android:exported="true" android:icon="@drawable/wa_power" android:label="@string/qs_power" android:name="com.overdrive.remote.alive.QsPower" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+        </service>
+        <receiver android:exported="false" android:name="com.overdrive.remote.alive.CmdReceiver"/>
     </application>
 </manifest>

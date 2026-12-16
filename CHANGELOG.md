@@ -5,6 +5,22 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.4.0 — 16 Dec 2026
+
+### Added
+- **Start / stop car**: a widget button, a *Car power* Quick Settings tile and a *Start car / Turn car off* row in
+  Home → Explore. Uses OverDrive's power-on / power-off (parked only) and always asks for your fingerprint, face, PIN
+  or pattern (a Yes / Cancel question on phones with no screen lock).
+- **Widget buttons**: *Vent windows* (opens all windows a crack), *Close windows*, *Live view*, *Car on map* and
+  *Refresh*. [All buttons](docs/widgets.md)
+
+### Changed
+- **New icons for every widget button**, in one consistent style, including the original widgets: a clearer trunk
+  (car with the tailgate raised) and side-window icons for venting and closing. The trunk icon changed in the app
+  too.
+
+---
+
 ## 3.3.0 — 16 Dec 2026
 
 ### Added

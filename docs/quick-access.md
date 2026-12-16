@@ -6,15 +6,16 @@ Control the car without opening the app.
 
 ## Quick Settings tiles
 
-Three tiles for your phone's pull-down panel:
+Four tiles for your phone's pull-down panel:
 
 | Tile | Shows | Tap |
 |---|---|---|
 | **Car lock** | Locked or Unlocked (lit when locked) | Locks the car. When it's locked, tapping unlocks, and asks for your fingerprint or PIN if *Confirm unlocking* is on |
 | **Climate** | On or Off, and the cabin temperature | Starts or stops climate |
 | **Find car** | Flash & horn | Flashes the lights and sounds the horn |
+| **Car power** | On or Off (lit when on) | Starts the car, or turns it off. Only while parked; always asks for your fingerprint or PIN |
 
-**To add them:** pull the panel down twice, tap the pencil (✎), and drag *Car lock*, *Climate* and *Find car* into
+**To add them:** pull the panel down twice, tap the pencil (✎), and drag *Car lock*, *Climate*, *Find car* and *Car power* into
 your tiles. They show the car's last known state and update whenever the app or a widget refreshes.
 
 ## App icon shortcuts
