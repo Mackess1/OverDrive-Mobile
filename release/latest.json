@@ -1,12 +1,12 @@
 {
-  "versionCode": 32,
-  "versionName": "3.0.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.0.0.apk",
-  "sha256": "8d11e051f164b422d18caf867a752343f34a5e566f4fbf0031bddf46ebab20c9",
+  "versionCode": 33,
+  "versionName": "3.0.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.0.1.apk",
+  "sha256": "649600a567931e8c03908a017cd61499ed947d98ac7dd73c25018e43d54bfe70",
   "notes": {
-    "en": "3.0: choose your units (bar/psi/kPa, °C/°F, km/mi), scheduled climate, an optional car status card in notifications, and a What's new screen.",
-    "es": "3.0: elige tus unidades (bar/psi/kPa, °C/°F, km/mi), clima programado, una tarjeta opcional del coche en las notificaciones y una pantalla de novedades.",
-    "fr": "3.0 : choisissez vos unités (bar/psi/kPa, °C/°F, km/mi), climatisation programmée, une carte facultative de la voiture dans les notifications et un écran Nouveautés.",
-    "ar": "3.0: اختر وحداتك (bar/psi/kPa، °C/°F، كم/ميل)، التكييف المجدول، بطاقة اختيارية للسيارة في الإشعارات، وشاشة ما الجديد."
+    "en": "Donate now explains what donations are for before opening PayPal. Includes everything in 3.0: units, scheduled climate and the car status card.",
+    "es": "Donar ahora explica para qué son las donaciones antes de abrir PayPal. Incluye todo lo de 3.0: unidades, clima programado y la tarjeta del coche.",
+    "fr": "Faire un don explique maintenant à quoi servent les dons avant d'ouvrir PayPal. Inclut tout de la 3.0 : unités, climatisation programmée et carte de la voiture.",
+    "ar": "يشرح زر التبرع الآن الغرض من التبرعات قبل فتح PayPal. يتضمن كل ما في 3.0: الوحدات، والتكييف المجدول، وبطاقة السيارة."
   }
 }

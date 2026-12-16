@@ -190,7 +190,7 @@ public final class Pop {
         if ("Live view".equals(chosen.label)) { try { m.openLive(0); } catch (Throwable ignored) {} return; }
         if ("Donate".equals(chosen.label)) {
             try {
-                m.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(DONATE_URL)));
+                Donate.show(m);
             } catch (Throwable ignored) {}
             return;
         }

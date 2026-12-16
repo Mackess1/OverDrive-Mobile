@@ -106,4 +106,8 @@ Open from **More → App settings**.
 
 ## Donate
 
-If you like the app, **More → Donate** opens [PayPal](https://www.paypal.com/paypalme/Coxnificent) to support it.
+<p align="center"><img src="images/donate.png" width="320" alt="Support Overdrive Mobile page with Donate with PayPal and Maybe later"></p>
+
+**More → Donate** first explains what donations are for: the app is free with no ads, and donations only go toward
+maintaining it and building upgrades. Donating is never required, and every feature stays free either way.
+Tap **Donate with PayPal** to open [PayPal](https://www.paypal.com/paypalme/Coxnificent), or **Maybe later** to close it.

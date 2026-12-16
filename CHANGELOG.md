@@ -5,6 +5,15 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.0.1 — 16 Dec 2026
+
+### Changed
+- **Donate** now opens a short page first, explaining that donations only go toward maintaining and upgrading the
+  app, that a small amount goes a long way, and that it's never required. PayPal opens only if you tap
+  *Donate with PayPal*. [See it](docs/using-the-app.md#donate)
+
+---
+
 ## 3.0.0 — 16 Dec 2026
 
 **Your units, your schedule.**
