@@ -800,6 +800,34 @@ function resize() {
   cam.lookAt(0,groundY,0)
   cam.updateProjectionMatrix();wake();
 }
+// A still of the car for the phone's widgets: closed, parked, no glow rings or effects.
+window.carSnapshot=()=>{try{
+ if(!model||dragging)return ''
+ if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01)||A.charging>0.01||A.driving>0.01)return ''
+ const keep=[],hide=o=>{if(o&&o.visible){keep.push(o);o.visible=false}}
+ hide(ground);hide(road);hide(air);hide(port);hide(cable);beams.forEach(hide);flow.forEach(hide);tyreRings.forEach(hide);pulses.forEach(p=>hide(p.m))
+ // Frame the whole car: drop the Home crop and zoom out until nothing touches the edges.
+ const z0=cam.zoom,v0=cam.view&&cam.view.enabled?Object.assign({},cam.view):null
+ if(cam.clearViewOffset)cam.clearViewOffset()
+ const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height
+ const x2=c2.getContext('2d',{willReadFrequently:true})
+ let url=''
+ for(const k of [.92,.8,.7,.6,.5]){
+  cam.zoom=z0*k;cam.updateProjectionMatrix();R.render(scene,cam)
+  x2.clearRect(0,0,c2.width,c2.height);x2.drawImage(cv,0,0)
+  url=cv.toDataURL('image/png')
+  const W=c2.width,H=c2.height,d=x2.getImageData(0,0,W,H).data
+  let edge=false
+  for(let x=0;x<W&&!edge;x+=2)if(d[(x)*4+3]>10||d[((H-1)*W+x)*4+3]>10)edge=true
+  for(let y=0;y<H&&!edge;y+=2)if(d[(y*W)*4+3]>10||d[(y*W+W-1)*4+3]>10)edge=true
+  if(!edge)break
+ }
+ cam.zoom=z0
+ if(v0)cam.setViewOffset(v0.fullWidth,v0.fullHeight,v0.offsetX,v0.offsetY,v0.width,v0.height)
+ cam.updateProjectionMatrix()
+ keep.forEach(o=>o.visible=true);wake()
+ return url
+}catch(e){return ''}}
 var frames=0,queued=false,ready=false
 function wake(){frames=90;if(!queued){queued=true;requestAnimationFrame(loop)}}
 new ResizeObserver(resize).observe(stage)

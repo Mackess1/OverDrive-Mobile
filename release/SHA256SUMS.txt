@@ -1,1 +1,1 @@
-24291af2a4bc70c9415fc87fe7bcfcb8a5cabd828ad036a12b486d61848a5f98  OverdriveMobile-3.4.1.apk
+b1d5c953a43279e258c7a697558f03dee3b0e88d3863909dfa0f9d664a485f12  OverdriveMobile-3.4.2.apk

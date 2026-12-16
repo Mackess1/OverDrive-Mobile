@@ -1,12 +1,12 @@
 {
-  "versionCode": 38,
-  "versionName": "3.4.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.1.apk",
-  "sha256": "24291af2a4bc70c9415fc87fe7bcfcb8a5cabd828ad036a12b486d61848a5f98",
+  "versionCode": 39,
+  "versionName": "3.4.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.2.apk",
+  "sha256": "b1d5c953a43279e258c7a697558f03dee3b0e88d3863909dfa0f9d664a485f12",
   "notes": {
-    "en": "Lock and Unlock are now one widget button that shows the car's state. Includes 3.4: start / stop car, vent windows and new icons.",
-    "es": "Bloquear y desbloquear son ahora un solo botón del widget que muestra el estado del coche. Incluye 3.4: arrancar / apagar, ventilar y nuevos iconos.",
-    "fr": "Verrouiller et déverrouiller ne font plus qu'un bouton de widget qui montre l'état de la voiture. Inclut la 3.4 : démarrer / arrêter, entrouvrir les vitres et nouvelles icônes.",
-    "ar": "أصبح القفل والفتح زرًا واحدًا في الأداة يعرض حالة السيارة. يتضمن 3.4: تشغيل / إيقاف السيارة، تهوية النوافذ، وأيقونات جديدة."
+    "en": "Widgets now show your 3D car with its paint and decals (like Coxnificent Black) instead of the stock photo.",
+    "es": "Los widgets muestran ahora tu coche 3D con su pintura y vinilos (como Coxnificent Black) en lugar de la foto estándar.",
+    "fr": "Les widgets montrent maintenant votre voiture 3D avec sa peinture et ses stickers (comme Coxnificent Black) au lieu de la photo standard.",
+    "ar": "تعرض الأدوات الآن سيارتك ثلاثية الأبعاد بطلائها وملصقاتها (مثل Coxnificent Black) بدلًا من الصورة الافتراضية."
   }
 }

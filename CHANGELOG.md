@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.4.2 — 16 Dec 2026
+
+### Changed
+- **Widgets show your 3D car** with its paint (including Coxnificent Black and its decals) instead of the stock photo.
+  The app saves a still of the 3D car when it loads on Home, whole car in frame, closed and without the glow effects,
+  once per model and paint and then weekly. A photo you picked yourself still wins.
+  [See it](docs/widgets.md#your-cars-picture)
+
+---
+
 ## 3.4.1 — 16 Dec 2026
 
 ### Changed

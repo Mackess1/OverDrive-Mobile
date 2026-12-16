@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.4.1 (APK)](release/OverdriveMobile-3.4.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.4.2 (APK)](release/OverdriveMobile-3.4.2.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -44,6 +44,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **New icons** for every widget button, including a clearer trunk and window icons.
 - **One Lock / unlock button** (3.4.1): the padlock shows the car's state and a tap does the opposite, so it takes one
   space instead of two.
+- **Widgets show your 3D car** (3.4.2), paint and decals included, instead of the stock photo. [See it](docs/widgets.md#your-cars-picture)
 
 <p align="center"><img src="docs/images/widget-buttons.png" width="640" alt="Every widget button and its icon"></p>
 

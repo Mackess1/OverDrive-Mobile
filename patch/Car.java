@@ -35,12 +35,51 @@ public final class Car {
     public static Bitmap image(Context c) {
         try {
             File f = imageFile(c);
-            if (!f.exists()) { cached = null; return null; }
+            if (!f.exists()) { cached = null; return snapshot(c); }
             if (cached != null && cachedAt == f.lastModified()) return cached;
             cached = BitmapFactory.decodeFile(f.getAbsolutePath());
             cachedAt = f.lastModified();
             return cached;
         } catch (Throwable t) { return null; }
+    }
+
+    // ---- a still of the 3D car (paint and decals included), used wherever a car picture is shown when 3D is on
+    static Bitmap snap; static long snapAt;
+    static File snapFile(Context c) { return new File(c.getFilesDir(), "car3d.png"); }
+    static String snapKey(Context c) { return VehicleStage.modelKey(c) + ":" + GarageSettings.selection(c); }
+    static boolean snapFresh(Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("od_car", 0);
+        return snapFile(c).exists() && snapKey(c).equals(p.getString("snapKey", ""))
+            && System.currentTimeMillis() - p.getLong("snapTime", 0) < 7L * 24 * 3600 * 1000;
+    }
+    static Bitmap snapshot(Context c) {
+        try {
+            if (!GarageSettings.enabled(c)) return null;
+            File f = snapFile(c);
+            if (!f.exists() || !snapKey(c).equals(c.getSharedPreferences("od_car", 0).getString("snapKey", ""))) return null;
+            if (snap != null && snapAt == f.lastModified()) return snap;
+            snap = BitmapFactory.decodeFile(f.getAbsolutePath());
+            snapAt = f.lastModified();
+            return snap;
+        } catch (Throwable t) { return null; }
+    }
+    static void saveSnapshot(Context c, Bitmap b) {
+        try {
+            b = trim(b);
+            if (b.getWidth() < 40 || b.getHeight() < 20) return;
+            if (b.getWidth() > 900) b = Bitmap.createScaledBitmap(b, 900, Math.max(1, 900 * b.getHeight() / b.getWidth()), true);
+            File tmp = new File(c.getFilesDir(), "car3d.tmp");
+            java.io.FileOutputStream o = new java.io.FileOutputStream(tmp);
+            b.compress(Bitmap.CompressFormat.PNG, 100, o);
+            o.close();
+            if (!tmp.renameTo(snapFile(c))) return;
+            c.getSharedPreferences("od_car", 0).edit().putString("snapKey", snapKey(c)).putLong("snapTime", System.currentTimeMillis()).apply();
+            snap = null;
+            com.overdrive.remote.api.CarSnapshot s = null;
+            try { s = com.overdrive.remote.CarRepo.INSTANCE.cached(c); } catch (Throwable ignored) {}
+            Wid.updateAll(c, s);
+            try { com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(c); } catch (Throwable ignored) {}
+        } catch (Throwable ignored) {}
     }
 
     public static void clearImage(Context c) {

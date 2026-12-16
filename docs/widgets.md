@@ -30,6 +30,16 @@ All three can be resized: long-press the widget and drag its edges.
 They use your car's nickname and picture ([Your car](your-car.md)), update whenever the app has fresh data and in the
 background every 15 minutes. Unlock and trunk ask first, like the other widgets.
 
+
+## Your car's picture
+
+<p align="center"><img src="images/widget-3d-car.png" width="560" alt="A widget showing the 3D car with its Coxnificent Black paint and decals"></p>
+
+With the **3D car** on (More → Theme & style), widgets show **your 3D car as you've painted it** (any colour, or
+Coxnificent Black with its decals) instead of the stock photo. The app takes a still of the 3D car the first time it
+loads on Home after you change the model or paint, with the doors and windows closed, and refreshes it weekly. Until
+then, and if you use your own photo, widgets keep that photo.
+
 ## Customise any widget
 
 <p align="center"><img src="images/widgets-custom.png" width="760" alt="The new widgets in different colours with their own buttons">
