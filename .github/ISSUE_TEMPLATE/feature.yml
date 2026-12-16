@@ -1,0 +1,25 @@
+name: Feature idea
+description: Suggest something new for Overdrive Mobile
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "You can send this straight from the app: **More → Send feedback**."
+  - type: textarea
+    id: details
+    attributes:
+      label: Your idea
+      description: What would you like the app to do, and how would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures or sketches (optional)
+      description: Tap or drag here to attach images.
+  - type: textarea
+    id: device
+    attributes:
+      label: App, phone and car
+      render: text

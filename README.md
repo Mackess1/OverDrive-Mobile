@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.0.1 (APK)](release/OverdriveMobile-3.0.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.1.0 (APK)](release/OverdriveMobile-3.1.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.1 · Send feedback
+
+- **Send feedback** (More menu): report a bug, suggest a feature or send another idea, with pictures. It opens a
+  ready-filled issue here on GitHub. [Guide](docs/feedback.md) · [See all ideas and reports](https://github.com/Mackess1/OverDrive-Mobile/issues)
+
+<p align="center"><img src="docs/images/feedback.png" width="300" alt="Send feedback form"></p>
 
 ### New in 3.0 · Your units, your schedule
 
@@ -138,7 +145,8 @@ Open *More → Theme* to browse all 57 by category, or build your own. **[Themes
 13. [Languages](docs/languages.md)
 14. [Updates](docs/updates.md)
 15. [Troubleshooting](docs/troubleshooting.md)
-16. [FAQ](docs/faq.md)
+16. [Send feedback: bugs and ideas](docs/feedback.md)
+17. [FAQ](docs/faq.md)
 
 For developers: [how the app is built](docs/building.md).
 

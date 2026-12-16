@@ -1,12 +1,12 @@
 {
-  "versionCode": 33,
-  "versionName": "3.0.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.0.1.apk",
-  "sha256": "649600a567931e8c03908a017cd61499ed947d98ac7dd73c25018e43d54bfe70",
+  "versionCode": 34,
+  "versionName": "3.1.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.1.0.apk",
+  "sha256": "e06425944f39fec415ec87f4dc85af33f340a17adf760ab9b45d029aa7a0b7be",
   "notes": {
-    "en": "Donate now explains what donations are for before opening PayPal. Includes everything in 3.0: units, scheduled climate and the car status card.",
-    "es": "Donar ahora explica para qué son las donaciones antes de abrir PayPal. Incluye todo lo de 3.0: unidades, clima programado y la tarjeta del coche.",
-    "fr": "Faire un don explique maintenant à quoi servent les dons avant d'ouvrir PayPal. Inclut tout de la 3.0 : unités, climatisation programmée et carte de la voiture.",
-    "ar": "يشرح زر التبرع الآن الغرض من التبرعات قبل فتح PayPal. يتضمن كل ما في 3.0: الوحدات، والتكييف المجدول، وبطاقة السيارة."
+    "en": "New: Send feedback in the More menu. Report bugs or suggest features, with pictures. Includes 3.0: units, scheduled climate and the car status card.",
+    "es": "Nuevo: Enviar comentarios en el menú Más. Informa de errores o sugiere funciones, con imágenes. Incluye 3.0: unidades, clima programado y la tarjeta del coche.",
+    "fr": "Nouveau : Envoyer un avis dans le menu Plus. Signalez des bugs ou proposez des fonctions, avec images. Inclut la 3.0 : unités, climatisation programmée et carte de la voiture.",
+    "ar": "جديد: إرسال ملاحظات في قائمة المزيد. أبلغ عن الأخطاء أو اقترح ميزات مع صور. يتضمن 3.0: الوحدات والتكييف المجدول وبطاقة السيارة."
   }
 }

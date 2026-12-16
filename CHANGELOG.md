@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.1.0 — 16 Dec 2026
+
+### Added
+- **Send feedback** in the More menu: pick *Bug*, *Feature idea* or *Other*, write a title and details, and it opens a
+  ready-filled issue on GitHub where you can attach pictures. App version, Android version, phone and car model are
+  added automatically; the car's address and access code never are. [Guide](docs/feedback.md)
+- Issue forms on GitHub for bug reports, feature ideas and other feedback.
+
+---
+
 ## 3.0.1 — 16 Dec 2026
 
 ### Changed

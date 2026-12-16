@@ -1,0 +1,21 @@
+name: Other feedback
+description: A question, an idea or anything else
+title: ""
+labels: ["question"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Your message
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures (optional)
+      description: Tap or drag here to attach images.
+  - type: textarea
+    id: device
+    attributes:
+      label: App, phone and car
+      render: text

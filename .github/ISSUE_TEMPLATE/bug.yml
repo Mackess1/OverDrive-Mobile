@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in Overdrive Mobile doesn't work as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! You can send this straight from the app: **More → Send feedback**.
+        **Never post your car's address, tunnel link or access code.**
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What went wrong, what you expected, and the steps to make it happen again.
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures or screenshots (optional)
+      description: Tap or drag here to attach images. Please hide anything private.
+  - type: textarea
+    id: device
+    attributes:
+      label: App, phone and car
+      description: "Filled in by the app. Otherwise: the app version (More → App settings → Updates), your phone and Android version, and your car."
+      render: text

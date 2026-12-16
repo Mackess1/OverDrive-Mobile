@@ -65,6 +65,7 @@ public final class Pop {
             // (and most are linked under Home); Home style is at the top of Theme.
             new Item("Theme & style", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
+            new Item("Send feedback", "ux_send", null),
             new Item("Donate", "ux_heart", null),
             new Item("All features", "ux_apps", null),
         };
@@ -138,7 +139,7 @@ public final class Pop {
             ImageView ic = new ImageView(m);
             int id = m.getResources().getIdentifier(it.icon, "drawable", m.getPackageName());
             if (id != 0) ic.setImageResource(id);
-            ic.setImageTintList(ColorStateList.valueOf("Donate".equals(it.label) ? 0xFFFF5C7A : it.make == null && !"Live view".equals(it.label) ? Th.GOLD : Th.ACCENT));
+            ic.setImageTintList(ColorStateList.valueOf("Donate".equals(it.label) ? 0xFFFF5C7A : it.make == null && !"Live view".equals(it.label) && !"Send feedback".equals(it.label) ? Th.GOLD : Th.ACCENT));
             circle.addView(ic, new FrameLayout.LayoutParams(dp(ov, 24), dp(ov, 24), Gravity.CENTER));
             LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-2, -2);
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(btn, btn);
@@ -188,6 +189,7 @@ public final class Pop {
         }).start();
         if (chosen == null) return;
         if ("Live view".equals(chosen.label)) { try { m.openLive(0); } catch (Throwable ignored) {} return; }
+        if ("Send feedback".equals(chosen.label)) { try { Feedback.show(m); } catch (Throwable ignored) {} return; }
         if ("Donate".equals(chosen.label)) {
             try {
                 Donate.show(m);

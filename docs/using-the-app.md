@@ -104,6 +104,11 @@ Open from **More → App settings**.
 - **Car data**: *Refresh car data now*
 - **Signed-in devices** and **Sign out**
 
+## Send feedback
+
+**More → Send feedback** reports a bug or suggests a feature on the app's GitHub page, with pictures if you like.
+See [Send feedback](feedback.md).
+
 ## Donate
 
 <p align="center"><img src="images/donate.png" width="320" alt="Support Overdrive Mobile page with Donate with PayPal and Maybe later"></p>
