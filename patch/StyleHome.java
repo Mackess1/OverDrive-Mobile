@@ -820,6 +820,7 @@ public final class StyleHome extends Page {
         pr.setGravity(Gravity.CENTER);
         pr.addView(pctOnCar);
         col.addView(pr, lp(-1, -2, -4, 6, 0, 0, 0));
+        col.addView(addressRow(true), lp(-1, -2, 4, 0, 0, 0, 0));
         greet = text("", 14, Th.MUTED2, false);
         greet.setGravity(Gravity.CENTER);
         greet.setVisibility(View.GONE);

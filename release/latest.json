@@ -1,32 +1,24 @@
 {
-  "versionCode": 29,
-  "versionName": "2.11.5",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.5.apk",
-  "sha256": "4b5129de780ea29040fdf170001affcda744fcd547e4c29ba55361a6d708917a",
+  "versionCode": 30,
+  "versionName": "2.11.6",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-2.11.6.apk",
+  "sha256": "63e8b679ab9a1caa0966ac96682e60d617dc236a534bff07e438cdf3ae1ac5ba",
   "notes": {
     "en": [
-      "Widget buttons: fixed buttons on one widget running another widget's command",
-      "3D car: no more white lines around the decals and door edges",
-      "3D car: no more flash of the photo before the 3D car appears",
-      "Donate in the More menu"
+      "Shorter More menu: Theme & style, App settings, Donate and All features. Everything else is on Home or in All features",
+      "BYD style: the address line opens Find my car"
     ],
     "es": [
-      "Botones de widgets: corregido que un widget ejecutara la orden de otro",
-      "Coche 3D: sin líneas blancas alrededor de los vinilos y las puertas",
-      "Coche 3D: ya no aparece la foto antes del coche 3D",
-      "Donar en el menú Más"
+      "Menú Más más corto: Tema y estilo, Ajustes, Donar y Todas las funciones. El resto está en Inicio o en Todas las funciones",
+      "Estilo BYD: la dirección abre Buscar mi coche"
     ],
     "fr": [
-      "Boutons des widgets : un widget ne lance plus la commande d’un autre",
-      "Voiture 3D : plus de lignes blanches autour des stickers et des portes",
-      "Voiture 3D : plus de photo qui s’affiche avant la voiture 3D",
-      "Faire un don dans le menu Plus"
+      "Menu Plus plus court : Thème et style, Réglages, Faire un don et Toutes les fonctions. Le reste est sur l’accueil ou dans Toutes les fonctions",
+      "Style BYD : l’adresse ouvre Localiser ma voiture"
     ],
     "ar": [
-      "أزرار الأدوات: إصلاح تنفيذ زر في أداة لأمر أداة أخرى",
-      "السيارة ثلاثية الأبعاد: لا خطوط بيضاء حول الملصقات وحواف الأبواب",
-      "السيارة ثلاثية الأبعاد: لم تعد الصورة تظهر قبل السيارة",
-      "تبرّع في قائمة المزيد"
+      "قائمة المزيد أقصر: السمة والنمط، الإعدادات، تبرّع، وكل الميزات. الباقي في الرئيسية أو في كل الميزات",
+      "نمط BYD: العنوان يفتح أين سيارتي"
     ]
   }
 }

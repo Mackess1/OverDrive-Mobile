@@ -60,14 +60,10 @@ public final class Pop {
 
     static Item[] items() {
         return new Item[]{
-            new Item("Live view", "ic_camera", null),
-            new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
-            new Item("Trips", "ux_route", new Make() { public Page make(MainActivity m) { return new TripsPage(m); } }),
-            new Item("Find my car", "ic_pin", new Make() { public Page make(MainActivity m) { return new FindCarPage(m); } }),
-            new Item("Sentry", "ux_shield", new Make() { public Page make(MainActivity m) { return MorePageKt.SentryPage(m); } }),
-            new Item("Assistant", "ux_spark", new Make() { public Page make(MainActivity m) { return new AssistantPage(m); } }),
-            new Item("Theme", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
-            new Item("Home style", "ux_widgets", new Make() { public Page make(MainActivity m) { return new StylePage(m); } }),
+            // Only what isn't on Home already. Live view and Find my car are on Home in every style;
+            // Charging, Trips, Sentry, Battery health and the Assistant are in "All features"
+            // (and most are linked under Home); Home style is at the top of Theme.
+            new Item("Theme & style", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
             new Item("Donate", "ux_heart", null),
             new Item("All features", "ux_apps", null),

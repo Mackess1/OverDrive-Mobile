@@ -65,8 +65,11 @@ ask first in a pop-up card. The icon shows what's about to happen, and risky act
 ## More
 
 Tapping **More** in the bottom bar opens a pop-up of round shortcuts above the button, like the Home Assistant
-Mobile Monitor dashboard: **Charging**, **Trips**, **Battery health**, **Sentry**, **Assistant**, **Theme**,
-**App settings** and **All features**. Tap outside it (or Back) to close.
+Mobile Monitor dashboard. It's kept short and only holds what isn't on Home already: **Theme & style**,
+**App settings**, **Donate** and **All features**. Tap outside it (or Back) to close.
+
+Live view and Find my car are on Home in every style. Charging, Trips, Sentry, Battery health and the Assistant are
+linked under Home and are in **All features**. Home style is at the top of the Theme page.
 
 **All features** opens the full More page with everything else OverDrive can do, grouped by topic:
 

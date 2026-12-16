@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 2.11.5 (APK)](release/OverdriveMobile-2.11.5.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 2.11.6 (APK)](release/OverdriveMobile-2.11.6.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -36,7 +36,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
-### New in 2.11.5 · Your car in 3D
+### New in 2.11.6 · Your car in 3D
 
 The larger car sits on the Hero ring. A yellow ring marks each tyre below your configured warning threshold. [See an example](docs/your-car.md#dashboard-indicators).
 
@@ -57,7 +57,7 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Live cameras** | The car's cameras streamed live: all four, or front, right, rear or left on their own |
 | **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app |
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
-| **More** | Tap for a pop-up of shortcuts (Charging, Trips, Battery, Sentry, Assistant, Theme, Settings), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
+| **More** | Tap for a short pop-up (Theme & style, App settings, Donate), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts when a tyre is low or losing pressure. [Notifications guide](docs/notifications.md) |
 | **Home styles** | 16 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md) |

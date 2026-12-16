@@ -5,6 +5,14 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.6 — 15 Dec 2026
+
+- **Shorter More menu.** It now only holds what isn't on Home already: **Theme & style**, **App settings**,
+  **Donate** and **All features** (it had 11 items and ran off the screen). Live view and Find my car are on Home in
+  every style; Charging, Trips, Sentry, Battery health and the Assistant are under Home and in All features; Home
+  style is at the top of the Theme page.
+- **BYD style**: added the address line under the car; tap it for Find my car (it was the one style without it).
+
 ## 2.11.5 — 15 Dec 2026
 
 - **Widget buttons**: fixed a bug where a button on one of the five newer widgets could run the command of a button on
