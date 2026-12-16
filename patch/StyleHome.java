@@ -272,7 +272,7 @@ public final class StyleHome extends Page {
         boolean locked = snap != null && snap.getLockOverall() == 1;
         if (!locked) { send("Lock", new Cmd() { public JSONObject run(Api a) { return a.lock(); } }); return; }
         Runnable go = new Runnable() { public void run() { send("Unlock", new Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
-        if (new Prefs(act).getConfirmUnlock()) confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run();
+        if (new Prefs(act).getConfirmUnlock()) Auth.unlock(act, go, new Runnable() { public void run() { confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); } }); else go.run();
     }
 
     void toggleClimate() {
@@ -879,7 +879,7 @@ public final class StyleHome extends Page {
         sideRow.addView(circle("ic_lock", "Lock", locked, Th.ACCENT, new Runnable() { public void run() { send("Lock", new Cmd() { public JSONObject run(Api a) { return a.lock(); } }); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ic_unlock", "Unlock", !locked && lk == 2, Th.AMBER, new Runnable() { public void run() {
             Runnable go = new Runnable() { public void run() { send("Unlock", new Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
-            if (new Prefs(act).getConfirmUnlock()) confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
+            if (new Prefs(act).getConfirmUnlock()) Auth.unlock(act, go, new Runnable() { public void run() { confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); } }); else go.run(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ic_light", "Flash lights", false, Th.ACCENT, new Runnable() { public void run() {
             send("Flash lights", new Cmd() { public JSONObject run(Api a) { return a.flash(); } }); } }), new LinearLayout.LayoutParams(0, -2, 1f));

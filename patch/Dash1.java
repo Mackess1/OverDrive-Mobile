@@ -320,7 +320,7 @@ public final class Dash1 extends Page {
             public void onClick(View v) {
                 final Runnable go = new Runnable() { public void run() {
                     send(tUnlock, "Unlock", new Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
-                if (new Prefs(act).getConfirmUnlock()) confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run();
+                if (new Prefs(act).getConfirmUnlock()) Auth.unlock(act, go, new Runnable() { public void run() { confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); } }); else go.run();
             }
         });
         final Tile[] find = new Tile[1];

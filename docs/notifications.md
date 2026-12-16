@@ -38,7 +38,7 @@ Turn on **Car in notifications** (More → App settings → Car notifications) f
 notification shade. It shows locked or unlocked, battery, range, whether the car is parked or charging, and the
 cabin temperature, with two buttons:
 
-- **Lock** or **Unlock** (unlocking asks first if *Ask before unlocking* is on)
+- **Lock** or **Unlock** (unlocking asks for your fingerprint or PIN if *Confirm unlocking* is on)
 - **Climate on** or **Climate off**
 
 It updates every time the app checks the car. It makes no sound and is off until you turn it on.

@@ -396,7 +396,7 @@ final class StyleX {
         slide.set(locked ? ts("Slide to unlock") : ts("Slide to lock"), locked ? "ic_unlock" : "ic_lock", locked ? Th.AMBER : Th.ACCENT, new Runnable() { public void run() {
             if (locked) {
                 Runnable go = new Runnable() { public void run() { h.send("Unlock", new StyleHome.Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
-                if (new Prefs(act).getConfirmUnlock()) h.confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run();
+                if (new Prefs(act).getConfirmUnlock()) Auth.unlock(act, go, new Runnable() { public void run() { h.confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); } }); else go.run();
             } else h.send("Lock", new StyleHome.Cmd() { public JSONObject run(Api a) { return a.lock(); } });
         } });
         boxA.removeAllViews();
@@ -1132,7 +1132,7 @@ final class StyleX {
         boxA.addView(fobLabel("Lock"), h.lp(-2, -2, 6, 0, 0, 0, 0));
         boxA.addView(fobBtn("ic_unlock", 62, !locked && lk == 2, Th.AMBER, "Unlock", new Runnable() { public void run() {
             Runnable go = new Runnable() { public void run() { h.send("Unlock", new StyleHome.Cmd() { public JSONObject run(Api a) { return a.unlock(); } }); } };
-            if (new Prefs(act).getConfirmUnlock()) h.confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); else go.run(); } }), h.lp(dp(62), dp(62), 16, 0, 0, 0, 0));
+            if (new Prefs(act).getConfirmUnlock()) Auth.unlock(act, go, new Runnable() { public void run() { h.confirm("Unlock the car?", "All doors will unlock.", "Unlock", go); } }); else go.run(); } }), h.lp(dp(62), dp(62), 16, 0, 0, 0, 0));
         boxA.addView(fobLabel("Unlock"), h.lp(-2, -2, 6, 0, 0, 0, 0));
         LinearLayout r = h.hbox();
         r.setGravity(Gravity.CENTER);

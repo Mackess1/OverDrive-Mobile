@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.1.0 (APK)](release/OverdriveMobile-3.1.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.2.0 (APK)](release/OverdriveMobile-3.2.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.2 · Unlock with your fingerprint
+
+- **Unlocking asks for your fingerprint, face, PIN or pattern** instead of a Yes/No pop-up: in the app, from widgets,
+  Quick Settings tiles and notifications. [See it](docs/using-the-app.md#confirmations)
+
+<p align="center"><img src="docs/images/unlock-auth.png" width="280" alt="Unlock your car: fingerprint or PIN check"></p>
 
 ### New in 3.1 · Send feedback
 
@@ -155,7 +162,8 @@ For developers: [how the app is built](docs/building.md).
 - The app only talks to **your** car, at the address you enter. It has no accounts, analytics or ads, and no
   server of its own.
 - Your access code is exchanged for a session on the car; the app doesn't store the code itself.
-- Unlocking asks for confirmation by default, including from widgets. You can change this in Settings.
+- Unlocking asks for your fingerprint, face, PIN or pattern by default, including from widgets, tiles and
+  notifications. You can change this in Settings.
 - Signing out in Settings removes the session from your phone. Settings > Signed-in devices lets you revoke
   sessions on the car.
 

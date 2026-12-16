@@ -57,8 +57,13 @@ bikes, animals). Tap a clip to play it.
 
 ## Confirmations
 
-Actions that need a second look (unlocking, opening the trunk, turning the car on or off, signing out, deleting)
-ask first in a pop-up card. The icon shows what's about to happen, and risky actions have a red button.
+**Unlocking asks for your fingerprint, face, PIN, pattern or password**: the same check that unlocks your
+phone. Cancel it and nothing happens. Phones without a screen lock get a Yes/No pop-up instead.
+
+<p align="center"><img src="images/unlock-auth.png" width="320" alt="Unlock your car: fingerprint or PIN check"></p>
+
+Other actions that need a second look (opening the trunk, turning the car on or off, signing out, deleting) ask in a
+pop-up card. The icon shows what's about to happen, and risky actions have a red button.
 
 <p align="center"><img src="images/dialogs.png" width="640" alt="Confirmation pop-ups"></p>
 
@@ -99,7 +104,7 @@ Open from **More → App settings**.
 - **Units**: tyre pressure (bar, psi, kPa), temperature (°C, °F) and distance (km, mi); see [Units](units.md)
 - **Scheduled climate**: days and a time for the climate to start; see [Scheduled climate](scheduled-climate.md)
 - **Car notifications**: charging, tyre pressure, the car status card and reminders; see [Notifications](notifications.md)
-- **Widgets**: refresh interval, *Refresh widgets now*, *Ask before unlocking from a widget*. Each widget's look and
+- **Widgets**: refresh interval, *Refresh widgets now*, *Confirm unlocking with fingerprint or PIN*. Each widget's look and
   buttons are set on the widget itself (long-press → Settings); see [Widgets](widgets.md).
 - **Car data**: *Refresh car data now*
 - **Signed-in devices** and **Sign out**

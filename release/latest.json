@@ -1,12 +1,12 @@
 {
-  "versionCode": 34,
-  "versionName": "3.1.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.1.0.apk",
-  "sha256": "e06425944f39fec415ec87f4dc85af33f340a17adf760ab9b45d029aa7a0b7be",
+  "versionCode": 35,
+  "versionName": "3.2.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.2.0.apk",
+  "sha256": "e19ac96ed4a2aadee50cb41f48c0f0e6e46b6ecc25c6ab76266981d7189f69c2",
   "notes": {
-    "en": "New: Send feedback in the More menu. Report bugs or suggest features, with pictures. Includes 3.0: units, scheduled climate and the car status card.",
-    "es": "Nuevo: Enviar comentarios en el menú Más. Informa de errores o sugiere funciones, con imágenes. Incluye 3.0: unidades, clima programado y la tarjeta del coche.",
-    "fr": "Nouveau : Envoyer un avis dans le menu Plus. Signalez des bugs ou proposez des fonctions, avec images. Inclut la 3.0 : unités, climatisation programmée et carte de la voiture.",
-    "ar": "جديد: إرسال ملاحظات في قائمة المزيد. أبلغ عن الأخطاء أو اقترح ميزات مع صور. يتضمن 3.0: الوحدات والتكييف المجدول وبطاقة السيارة."
+    "en": "Unlocking now asks for your fingerprint, face, PIN or pattern instead of a pop-up, in the app, widgets, tiles and notifications.",
+    "es": "Desbloquear ahora pide tu huella, rostro, PIN o patrón en lugar de una ventana, en la app, widgets, mosaicos y notificaciones.",
+    "fr": "Le déverrouillage demande maintenant votre empreinte, visage, code ou schéma au lieu d'une fenêtre, dans l'appli, les widgets, les tuiles et les notifications.",
+    "ar": "يطلب فتح القفل الآن بصمتك أو وجهك أو الرمز أو النمط بدلًا من نافذة منبثقة، في التطبيق والأدوات والمربعات والإشعارات."
   }
 }

@@ -101,8 +101,9 @@ Some commands, including lock, unlock and find car, go through BYD's cloud and c
 
 ## Unlock safety
 
-Unlocking from a widget **asks you to confirm** first, so a stray tap in your pocket can't open the car.
-To turn this off: **Settings → Ask before unlocking from a widget**.
+Unlocking from a widget **asks for your fingerprint, face, PIN or pattern** first, so a stray tap in your pocket,
+or someone else holding your phone, can't open the car. Phones without a screen lock get a Yes/No pop-up instead.
+To turn this off: **Settings → Confirm unlocking with fingerprint or PIN**.
 
 ## How often widgets update
 

@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.2.0 — 16 Dec 2026
+
+### Changed
+- **Unlocking now asks for your fingerprint, face, PIN, pattern or password** (the phone's own check) instead of a
+  Yes/No pop-up. This applies to the Unlock buttons in the app, widgets, Quick Settings tiles and the car status
+  notification. Phones with no screen lock keep the pop-up. [See it](docs/using-the-app.md#confirmations)
+- The setting is now called *Confirm unlocking with fingerprint or PIN*.
+
+---
+
 ## 3.1.0 — 16 Dec 2026
 
 ### Added
