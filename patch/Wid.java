@@ -69,18 +69,22 @@ public final class Wid {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    static PendingIntent cmd(Context c, String cmd, int req) {
+    static PendingIntent cmd(Context c, String cmd, int req) { return cmd(c, cmd, req, -1, -1); }
+
+    /** A button's command. The data address makes every widget button its own PendingIntent. */
+    static PendingIntent cmd(Context c, String cmd, int req, int wid, int slot) {
+        android.net.Uri id = android.net.Uri.parse("overdrive-widget://" + wid + "/" + slot + "/" + cmd);
         if ("unlock".equals(cmd) || "trunk".equals(cmd)) {
             boolean ask = true;
             try { ask = "trunk".equals(cmd) || new Prefs(c).getConfirmUnlock(); } catch (Throwable ignored) {}
             if (ask) {
-                Intent i = new Intent().setClassName(c, "com.overdrive.remote.ui.ConfirmActivity").putExtra("cmd", cmd)
+                Intent i = new Intent().setClassName(c, "com.overdrive.remote.ui.ConfirmActivity").putExtra("cmd", cmd).setData(id)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
                 return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             }
         }
         Intent i = new Intent().setClassName(c, "com.overdrive.remote.widget.WidgetActionReceiver")
-            .setAction("com.overdrive.remote.WIDGET_ACTION").putExtra("cmd", cmd);
+            .setAction("com.overdrive.remote.WIDGET_ACTION").putExtra("cmd", cmd).setData(id);
         return PendingIntent.getBroadcast(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -188,7 +192,9 @@ public final class Wid {
             ac = s.getAcOn();
         }
         String rng = range >= 0 ? String.valueOf(range) : "--";
-        int base = 7100 + kind * 40 + (wid % 1000) * 8;
+        // One block of numbers per widget id (ids are unique across all widgets), like the first
+        // three widgets use (20000 + id * 10). Shared numbers made one widget's button run another's command.
+        int base = 40000 + wid * 10;
         switch (kind) {
             case 0:
             case 1: {
@@ -272,7 +278,7 @@ public final class Wid {
             v.setViewVisibility(bid, android.view.View.VISIBLE);
             v.setImageViewResource(bid, drawable(c, ACTION_ICONS[ai]));
             v.setContentDescription(bid, Tr.ts(ACTION_NAMES[ai]));
-            v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i));
+            v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
             boolean on = s != null && (("lock".equals(a) && lock == 1) || ("unlock".equals(a) && lock == 2)
                 || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled()));
             int onCol = "unlock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;

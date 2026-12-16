@@ -97,3 +97,7 @@ Open from **More → App settings**.
   buttons are set on the widget itself (long-press → Settings); see [Widgets](widgets.md).
 - **Car data**: *Refresh car data now*
 - **Signed-in devices** and **Sign out**
+
+## Donate
+
+If you like the app, **More → Donate** opens [PayPal](https://www.paypal.com/paypalme/Coxnificent) to support it.

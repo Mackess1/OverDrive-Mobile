@@ -30,6 +30,9 @@ import com.overdrive.remote.ux.Page;
  * Tap outside (or Back) to close. "All features" opens the full More page.
  */
 public final class Pop {
+    /** Supports the developer through PayPal. */
+    static final String DONATE_URL = "https://www.paypal.com/paypalme/Coxnificent";
+
     private Pop() {}
 
     static final int MORE_TAB = 4;
@@ -66,6 +69,7 @@ public final class Pop {
             new Item("Theme", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("Home style", "ux_widgets", new Make() { public Page make(MainActivity m) { return new StylePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
+            new Item("Donate", "ux_heart", null),
             new Item("All features", "ux_apps", null),
         };
     }
@@ -138,7 +142,7 @@ public final class Pop {
             ImageView ic = new ImageView(m);
             int id = m.getResources().getIdentifier(it.icon, "drawable", m.getPackageName());
             if (id != 0) ic.setImageResource(id);
-            ic.setImageTintList(ColorStateList.valueOf(it.make == null && !"Live view".equals(it.label) ? Th.GOLD : Th.ACCENT));
+            ic.setImageTintList(ColorStateList.valueOf("Donate".equals(it.label) ? 0xFFFF5C7A : it.make == null && !"Live view".equals(it.label) ? Th.GOLD : Th.ACCENT));
             circle.addView(ic, new FrameLayout.LayoutParams(dp(ov, 24), dp(ov, 24), Gravity.CENTER));
             LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-2, -2);
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(btn, btn);
@@ -188,6 +192,12 @@ public final class Pop {
         }).start();
         if (chosen == null) return;
         if ("Live view".equals(chosen.label)) { try { m.openLive(0); } catch (Throwable ignored) {} return; }
+        if ("Donate".equals(chosen.label)) {
+            try {
+                m.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(DONATE_URL)));
+            } catch (Throwable ignored) {}
+            return;
+        }
         try {
             m.selectTab(MORE_TAB);
             MainActivity.access$popToRoot(m);

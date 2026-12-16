@@ -533,6 +533,11 @@ function vinylShader(sh,tailgate){
    vec2 uv=vec2(-1.);
    vec2 origin=vec2(0.);
    vec3 ink=vec3(0.);
+   // Texture-space steps between neighbouring pixels, taken from the smooth surface
+   // position so they don't jump at a decal's edge (that jump made the GPU pick the
+   // blurred, whole-atlas mip level and drew bright dashed lines around decals and seams).
+   vec3 qx=dFdx(q), qy=dFdy(q);
+   vec2 gx=vec2(qx.z/1.30,-qx.y/.79)*.5, gy=vec2(qy.z/1.30,-qy.y/.79)*.5;
    if(ax>.72 && q.z>.35){
      uv=vec2((q.z-.43)/1.30,(.385-q.y)/.79);
    }
@@ -540,15 +545,17 @@ function vinylShader(sh,tailgate){
    else if(q.z>2.02){
      uv=vec2(.475+q.x/.90,(.175-q.y)/.211);
      origin=vec2(0.,.547);
+     gx=vec2(qx.x/.90,-qx.y/.211*.24); gy=vec2(qy.x/.90,-qy.y/.211*.24);
    }
    #endif
    else if(q.y>.10 && q.z< -1.){
      uv=vec2(.5-q.x/1.06,(-q.z-1.13)/1.08);
      origin=vec2(.5,0.);
+     gx=vec2(-qx.x/1.06,-qx.z/1.08)*.5; gy=vec2(-qy.x/1.06,-qy.z/1.08)*.5;
    }
    if(all(greaterThan(uv,vec2(0.))) && all(lessThan(uv,vec2(1.)))){
      vec2 tc=origin+uv*(q.z>2.02?vec2(1.,.24):vec2(.5));
-     ink=texture2D(vinylMap,vec2(tc.x,1.-tc.y)).rgb;
+     ink=textureGrad(vinylMap,vec2(tc.x,1.-tc.y),vec2(gx.x,-gx.y),vec2(gy.x,-gy.y)).rgb;
    }
    if(q.z< -1.75 && ax>.52 && q.y>-.15 && q.y<.24){
      float h=(q.y+.15)/.39;

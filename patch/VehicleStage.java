@@ -22,7 +22,7 @@ final class VehicleStage extends FrameLayout {
     private final ImageView photo;
     private WebView web;
     private String model = "", state = "";
-    private boolean ready;
+    private boolean ready, failed;
     private View reflection;
     private CarSnapshot last;
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener listener =
@@ -54,6 +54,12 @@ final class VehicleStage extends FrameLayout {
             if (!selected.equals(stage.model)) {
                 stage.release();
                 stage.model = selected;
+                stage.failed = false;
+            }
+            // 3D on: never show the photo first, even before the view is attached.
+            if (!selected.isEmpty() && !stage.failed) {
+                image.setVisibility(INVISIBLE);
+                if (mirror != null) mirror.setVisibility(INVISIBLE);
             }
             stage.showModel();
             stage.update();
@@ -102,7 +108,8 @@ final class VehicleStage extends FrameLayout {
     }
 
     private void update() {
-        if (reflection != null) reflection.setVisibility(ready ? INVISIBLE : VISIBLE);
+        // While the 3D car is on (loading or shown), the photo and its reflection stay hidden.
+        if (reflection != null) reflection.setVisibility(web != null ? INVISIBLE : VISIBLE);
         if (ready && web != null) web.evaluateJavascript("window.updateVehicle(" + state + ")", null);
     }
 
@@ -121,7 +128,7 @@ final class VehicleStage extends FrameLayout {
     }
 
     private void showModel() {
-        if (!isAttachedToWindow() || model.isEmpty() || web != null) return;
+        if (!isAttachedToWindow() || model.isEmpty() || web != null || failed) return;
         try {
             web = new WebView(getContext());
             web.setBackgroundColor(Color.TRANSPARENT);
@@ -135,18 +142,12 @@ final class VehicleStage extends FrameLayout {
             web.setWebChromeClient(new WebChromeClient() {
                 @Override public void onReceivedTitle(WebView v, String title) {
                     if (v != web) return;
-                    if ("vehicle-failed".equals(title)) { release(); return; }
+                    if ("vehicle-failed".equals(title)) { failed = true; release(); return; }
                     if (!"vehicle-ready".equals(title)) return;
                     ready = true;
+                    removeCallbacks(giveUp);
                     update();
-                    v.setAlpha(1f);
-                    photo.setVisibility(INVISIBLE);
-                    // Hero uses a 180dp slot at y=16 in a 244dp stage. Its ring is centred at y=203.
-                    int style = Sty.get(getContext());
-                    boolean large = style == Sty.HERO && "atto3-evo".equals(model);
-                    expandHero(large);
-                    float offset = large ? 4f : style == Sty.HERO ? 49f : style == Sty.SPORT ? 28f : 0f;
-                    setTranslationY(offset * getResources().getDisplayMetrics().density);
+                    v.animate().alpha(1f).setDuration(380).start();
                 }
             });
             web.setOnTouchListener(new OnTouchListener() {
@@ -158,12 +159,27 @@ final class VehicleStage extends FrameLayout {
                     return false;
                 }
             });
+            // Hide the photo now and size the stage for 3D before it loads, so nothing
+            // jumps or flashes when the car appears.
+            photo.setVisibility(INVISIBLE);
+            if (reflection != null) reflection.setVisibility(INVISIBLE);
+            // Hero uses a 180dp slot at y=16 in a 244dp stage. Its ring is centred at y=203.
+            int style = Sty.get(getContext());
+            boolean large = style == Sty.HERO && "atto3-evo".equals(model);
+            expandHero(large);
+            float offset = large ? 4f : style == Sty.HERO ? 49f : style == Sty.SPORT ? 28f : 0f;
+            setTranslationY(offset * getResources().getDisplayMetrics().density);
+            postDelayed(giveUp, 12000);
             addView(web, new LayoutParams(-1,-1));
             web.loadUrl(ORIGIN + "index.html?style=" + Sty.get(getContext()) + "#" + model);
         } catch (RuntimeException ignored) { release(); }
     }
 
+    /** If the 3D car hasn't appeared after 12 s, show the photo instead. */
+    private final Runnable giveUp = new Runnable() { public void run() { if (!ready) { failed = true; release(); } } };
+
     private void release() {
+        removeCallbacks(giveUp);
         expandHero(false);
         ready = false;
         setTranslationY(0f);

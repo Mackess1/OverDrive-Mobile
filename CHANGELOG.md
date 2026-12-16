@@ -5,6 +5,17 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 2.11.5 — 15 Dec 2026
+
+- **Widget buttons**: fixed a bug where a button on one of the five newer widgets could run the command of a button on
+  another widget (their buttons could share an internal number). Every widget button is now unique, like the first
+  three widgets'.
+- **3D car**: removed the white dashed lines around the decals and along the door edges (the graphics card was picking
+  a blurred version of the decal image at its edges).
+- **3D car**: with 3D on, the app no longer shows the photo first and then swaps to the 3D car. The space stays empty
+  for a moment and the car fades in; the photo only appears if 3D is off or can't load.
+- **Donate** in the More menu, to support the app through PayPal.
+
 ## 2.11.4 — 15 Dec 2026
 
 - **Live view** can be opened from every Home style. It was only on the Classic and Tesla styles; now it's the first
