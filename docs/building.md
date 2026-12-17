@@ -17,10 +17,10 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
    - **Languages**: toasts, dialogs and widget text go through [`Tr`](../patch/Tr.java). A start-up provider
      ([`TrInit`](../patch/TrInit.java)) translates every screen as it's drawn, using `assets/i18n.json` (built from
      [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic.
-   - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json`, downloads the APK, checks its SHA-256 and
-     installs it with `PackageInstaller` ([`UpReceiver`](../patch/UpReceiver.java) gets the result). A daily job
-     ([`UpJob`](../patch/UpJob.java)) does the check in the background. The manifest gains `REQUEST_INSTALL_PACKAGES`
-     and `POST_NOTIFICATIONS`.
+   - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json` and offers a newer version with a *Download*
+     button that opens the APK in the browser; Android's installer installs it. A daily job
+     ([`UpJob`](../patch/UpJob.java)) does the check in the background. The manifest gains `POST_NOTIFICATIONS`
+     (since 3.4.4 there is no `REQUEST_INSTALL_PACKAGES`).
    - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
    - App name and icon.
 3. Rebuild with `apktool b`.
