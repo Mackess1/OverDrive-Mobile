@@ -597,7 +597,7 @@ public final class Hooks {
         bl.topMargin = (int) dp(box, 10);
         box.addView(b, bl);
         android.widget.TextView note = new android.widget.TextView(act);
-        note.setText(Tr.ts("The app checks GitHub for a new version once a day and lets you know. Download opens it in your browser; open the file to install it."));
+        note.setText(Tr.ts("The app checks GitHub for a new version once a day and lets you know. Tap Update now to download and install it."));
         note.setTextSize(12f);
         note.setTextColor(Th.MUTED2);
         android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);

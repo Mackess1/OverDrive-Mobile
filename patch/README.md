@@ -22,7 +22,7 @@ process.
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
-- [`Up.java`](Up.java), [`UpJob.java`](UpJob.java): daily update check and the Download button
+- [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check and Update now (download and install)
 
 ## 3D Home artwork
 

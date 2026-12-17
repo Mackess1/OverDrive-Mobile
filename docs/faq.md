@@ -45,8 +45,8 @@ video uses the most data; choose Low quality on mobile data.
 ## Why does Google Play Protect say the app is harmful?
 
 Overdrive Mobile isn't from the Play Store, so Play Protect doesn't know it. It is installed from a file, signed by
-this project rather than a known Play developer. Older versions (up to 3.4.3) could also **install their own updates**
-(the *install unknown apps* permission), which Play Protect is cautious about; 3.4.4 and later no longer have it. Together that can trigger a warning
+this project rather than a known Play developer. The app can also **install its own updates** when you tap Update now
+(the *install unknown apps* permission), which Play Protect is cautious about. Together that can trigger a warning
 or an "unsafe/harmful app" message, even though the app only talks to your own car.
 
 - When installing, tap **More details → Install anyway**.

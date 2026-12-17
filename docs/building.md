@@ -17,10 +17,11 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
    - **Languages**: toasts, dialogs and widget text go through [`Tr`](../patch/Tr.java). A start-up provider
      ([`TrInit`](../patch/TrInit.java)) translates every screen as it's drawn, using `assets/i18n.json` (built from
      [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic.
-   - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json` and offers a newer version with a *Download*
-     button that opens the APK in the browser; Android's installer installs it. A daily job
+   - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json` and offers a newer version with an *Update now*
+     button: it downloads the APK, checks its SHA-256 and hands it to `PackageInstaller`
+     ([`UpReceiver`](../patch/UpReceiver.java) gets the result). Nothing installs without that tap. A daily job
      ([`UpJob`](../patch/UpJob.java)) does the check in the background. The manifest gains `POST_NOTIFICATIONS`
-     (since 3.4.4 there is no `REQUEST_INSTALL_PACKAGES`).
+     and `REQUEST_INSTALL_PACKAGES` (removed in 3.4.4 and 3.5.0, back in 3.5.1).
    - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
    - **Clip player**: `PlayerActivity.onCreate` hands over to [`ClipPlayer`](../patch/ClipPlayer.java)`.open(activity, api,
      path)` once it has the path and `Api`, then returns. `ClipsPage.clipRow` starts by passing its `JSONObject` to

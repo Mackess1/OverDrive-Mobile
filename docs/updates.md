@@ -1,33 +1,35 @@
 # Updates
 
 Overdrive Mobile checks this GitHub repo for new versions and tells you when there's one. You choose when to
-download it.
+install it.
 
 ## New update? You'll know when you open the app
 
 Every time you open the app (at most every 10 minutes) it checks this repo. If there's a newer version, it shows
-what's new with a **Download** button. It also checks once a day in the background and sends a notification.
+what's new with an **Update now** button. It also checks once a day in the background and sends a notification.
 
 You can also check straight away: **More → App settings → Updates → Check for updates**.
 
 ## Installing it
 
-1. Tap **Download**. The new APK opens in your browser and downloads.
-2. Open the downloaded file (from the browser's download message or your Downloads folder).
-3. Tap **Update**. The first time, Android may ask you to allow your browser or file manager to install apps.
+1. Tap **Update now**. The app downloads the new version and shows the progress.
+2. The first time, Android asks you to **allow Overdrive Mobile to install apps**. The app opens that setting for you;
+   switch it on, go back and tap **Update now** again.
+3. Android shows its **Update** screen: tap **Update**. On Android 12 and newer, once the app has updated itself one
+   time, Android may skip this screen.
+
+Nothing installs until you tap **Update now**. There is no automatic install.
 
 Your car address, login, theme, widgets and language are kept.
 
-## Why it doesn't install by itself any more
-
-Up to 3.4.3, the app could download and install updates on its own. That needed Android's *install unknown apps*
-permission, which made Google Play Protect wary and isn't allowed for apps on Google Play. From 3.4.4 the app no
-longer has that permission; Android's own installer does the installing.
+On 3.4.4 and 3.5.0, **Download** opened the new version in your browser instead. 3.5.1 brings back the in-app install,
+so the update *to* 3.5.1 still goes through the browser once.
 
 ## Is it safe?
 
 - The app reads [`release/latest.json`](../release/latest.json) from this repo to see the newest version.
-- The APK comes from the [release folder](../release) of this repo. Its SHA-256 is in
+- The APK comes from the [release folder](../release) of this repo. The app checks its SHA-256 against
+  `latest.json` and won't install it if they don't match. Its SHA-256 is in
   [`SHA256SUMS.txt`](../release/SHA256SUMS.txt) if you want to check it.
 - Android only installs an update signed with the same key as the app you have, so nobody else can push an update
   over it.

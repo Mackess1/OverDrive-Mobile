@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.5.0 (APK)](release/OverdriveMobile-3.5.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.5.1 (APK)](release/OverdriveMobile-3.5.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -41,6 +41,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Choose a camera while a clip plays**: All, Front, Right, Rear or Left, or double-tap a camera in the picture to zoom
   in. The clip keeps playing, and the next one opens on the same camera. [See it](docs/using-the-app.md#clips)
 - **New player controls**: seek bar, 10-second skips and a close button; controls fade when the phone is sideways.
+- **Update now installs inside the app again** (3.5.1), no browser. Nothing installs until you tap it. [Updates](docs/updates.md)
 
 <p align="center"><img src="docs/images/clip-cameras.png" width="640" alt="Illustration of the clip player showing all four cameras, then only the rear camera"></p>
 

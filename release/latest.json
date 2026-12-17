@@ -1,12 +1,12 @@
 {
-  "versionCode": 42,
-  "versionName": "3.5.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.5.0.apk",
-  "sha256": "35a775374629810d127acab8e07feeb323a51ff0125401bbb06f4dbd5c412d0e",
+  "versionCode": 43,
+  "versionName": "3.5.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.5.1.apk",
+  "sha256": "31b86313ca6495723a663e76ebafe88b4cd32c4959921b6b48b85815e7106710",
   "notes": {
-    "en": "Clips: choose All, Front, Right, Rear or Left while a clip plays, or double-tap a camera to zoom in. New player controls with 10-second skips.",
-    "es": "Clips: elige Todas, Delantera, Derecha, Trasera o Izquierda mientras se reproduce un clip, o toca dos veces una cámara para ampliarla. Nuevos controles con saltos de 10 segundos.",
-    "fr": "Clips : choisissez Toutes, Avant, Droite, Arrière ou Gauche pendant la lecture, ou touchez deux fois une caméra pour zoomer. Nouvelles commandes avec sauts de 10 secondes.",
-    "ar": "المقاطع: اختر الكل أو الأمامية أو اليمنى أو الخلفية أو اليسرى أثناء تشغيل المقطع، أو انقر مرتين على كاميرا لتكبيرها. عناصر تحكم جديدة مع تخطٍّ لمدة 10 ثوانٍ."
+    "en": "Update now installs from inside the app again, no browser. Nothing installs until you tap it. Also in 3.5: pick a camera (All, Front, Right, Rear, Left) when playing a clip.",
+    "es": "Actualizar ahora vuelve a instalar desde la app, sin navegador. Nada se instala hasta que lo tocas. También en 3.5: elige una cámara (Todas, Delantera, Derecha, Trasera, Izquierda) al reproducir un clip.",
+    "fr": "Mettre à jour installe de nouveau depuis l'appli, sans navigateur. Rien ne s'installe tant que vous ne touchez pas le bouton. Aussi dans 3.5 : choisissez une caméra (Toutes, Avant, Droite, Arrière, Gauche) pendant la lecture d'un clip.",
+    "ar": "يثبّت زر «التحديث الآن» التحديث من داخل التطبيق مجددًا، دون متصفح. لا يُثبَّت شيء حتى تضغط عليه. وأيضًا في 3.5: اختر كاميرا (الكل، الأمامية، اليمنى، الخلفية، اليسرى) عند تشغيل مقطع."
   }
 }

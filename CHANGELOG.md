@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.5.1 — 17 Dec 2026
+
+### Changed
+- **Update now installs from inside the app again**: tap it, the app downloads the new version, checks it and opens
+  Android's installer, as it did up to 3.4.3. 3.4.4 and 3.5.0 opened the download in your browser instead.
+  The *Update automatically* option stays removed: nothing installs until you tap Update now.
+  [How updates work](docs/updates.md)
+
+### Permissions
+- *Install unknown apps* is back, needed for the in-app install. Android asks for it the first time you update.
+
+---
+
 ## 3.5.0 — 17 Dec 2026
 
 ### Added
