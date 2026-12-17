@@ -1056,3 +1056,8 @@ Lock / unlock	Bloquear / desbloquear	Verrouiller / déverrouiller	قفل / فت�
 Car charging	Coche cargando	Voiture en charge	السيارة تشحن
 to full	para completar	avant la charge complète	حتى الامتلاء
 Working out time to full…	Calculando el tiempo para completar…	Calcul du temps restant…	جارٍ حساب الوقت حتى الامتلاء…
+Download	Descargar	Télécharger	تنزيل
+When it has downloaded, open it to install the update.	Cuando se descargue, ábrelo para instalar la actualización.	Une fois téléchargé, ouvrez-le pour installer la mise à jour.	عند اكتمال التنزيل، افتحه لتثبيت التحديث.
+Couldn't open the download.	No se pudo abrir la descarga.	Impossible d'ouvrir le téléchargement.	تعذّر فتح التنزيل.
+Tap to download the new version.	Toca para descargar la nueva versión.	Touchez pour télécharger la nouvelle version.	اضغط لتنزيل الإصدار الجديد.
+The app checks GitHub for a new version once a day and lets you know. Download opens it in your browser; open the file to install it.	La app revisa GitHub una vez al día y te avisa si hay una versión nueva. Descargar la abre en tu navegador; abre el archivo para instalarla.	L'appli vérifie GitHub une fois par jour et vous prévient d'une nouvelle version. Télécharger l'ouvre dans votre navigateur ; ouvrez le fichier pour l'installer.	يتحقق التطبيق من GitHub مرة يوميًا ويُعلمك بوجود إصدار جديد. يفتح زر التنزيل الملف في المتصفح؛ افتح الملف لتثبيته.

@@ -30,8 +30,8 @@ Yes. Each phone signs in with the access code, and you can see and revoke them i
 So an accidental tap, especially on a widget, can't open the car. You can turn it off in Settings.
 
 **How do I get updates?**
-The app checks once a day by itself and tells you when there's a new version. To have it install updates for you,
-turn on **More → App settings → Updates → Update automatically**. Your settings stay. See [Updates](updates.md).
+The app checks once a day by itself and tells you when there's a new version. Tap **Download**, then open the file
+to install it over the old one. Your settings stay. See [Updates](updates.md).
 On older versions, download the newest APK from the [release folder](../release) and install it over the old one.
 
 **Can I use the app in my language?**
@@ -45,8 +45,8 @@ video uses the most data; choose Low quality on mobile data.
 ## Why does Google Play Protect say the app is harmful?
 
 Overdrive Mobile isn't from the Play Store, so Play Protect doesn't know it. It is installed from a file, signed by
-this project rather than a known Play developer, and it can **install its own updates** (the *install unknown apps*
-permission), which is the kind of permission Play Protect is cautious about. Together that can trigger a warning
+this project rather than a known Play developer. Older versions (up to 3.4.3) could also **install their own updates**
+(the *install unknown apps* permission), which Play Protect is cautious about; 3.4.4 and later no longer have it. Together that can trigger a warning
 or an "unsafe/harmful app" message, even though the app only talks to your own car.
 
 - When installing, tap **More details → Install anyway**.

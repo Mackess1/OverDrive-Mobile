@@ -99,7 +99,7 @@ Open from **More → App settings**.
 
 - **Theme**: shows your current theme; tap it to open the Theme page (see [Themes](themes.md))
 - **Language**: System default, English, Español, Français or العربية (see [Languages](languages.md))
-- **Updates**: installed version, *Check for updates* and *Update automatically* (see [Updates](updates.md))
+- **Updates**: installed version and *Check for updates*, with a *Download* button when there's a new version (see [Updates](updates.md))
 - **Connection**: car address and backup address
 - **Live view quality**: Low, Medium or High
 - **Units**: tyre pressure (bar, psi, kPa), temperature (°C, °F) and distance (km, mi); see [Units](units.md)

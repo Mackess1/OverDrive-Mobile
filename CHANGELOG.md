@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.4.4 — 16 Dec 2026
+
+### Changed
+- **The app no longer installs updates by itself.** *Check for updates* and the daily check stay; a new version is
+  offered with a **Download** button that opens the APK in your browser, and Android's own installer installs it.
+  *Update automatically* and the *install unknown apps* permission are gone, which Play Protect flagged and Google
+  Play doesn't allow. [Updates](docs/updates.md)
+
+---
+
 ## 3.4.3 — 16 Dec 2026
 
 ### Fixed

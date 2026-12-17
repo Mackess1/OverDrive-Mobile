@@ -1,12 +1,12 @@
 {
-  "versionCode": 40,
-  "versionName": "3.4.3",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.3.apk",
-  "sha256": "3b4c1b46f5133eece23c7938917232308543f9f1d965183ad07a7af618119777",
+  "versionCode": 41,
+  "versionName": "3.4.4",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.4.4.apk",
+  "sha256": "4fd7db898bf6e81799428718abcb39ea8555c8bad23df068214ce9cf0d2d9fcf",
   "notes": {
-    "en": "Widgets now switch to your 3D car even while charging. The charging notification says Car charging with the time to full and a countdown.",
-    "es": "Los widgets cambian a tu coche 3D incluso mientras carga. La notificación de carga dice Coche cargando con el tiempo para completar y una cuenta atrás.",
-    "fr": "Les widgets passent à votre voiture 3D même pendant la charge. La notification de charge indique Voiture en charge, le temps restant et un compte à rebours.",
-    "ar": "تنتقل الأدوات إلى سيارتك ثلاثية الأبعاد حتى أثناء الشحن. يعرض إشعار الشحن «السيارة تشحن» مع الوقت حتى الامتلاء وعدًّا تنازليًا."
+    "en": "Updates are now downloaded with a Download button and installed by Android, instead of the app installing them itself. Removes the install-apps permission.",
+    "es": "Las actualizaciones ahora se descargan con un botón Descargar y las instala Android, en lugar de la propia app. Se elimina el permiso de instalar apps.",
+    "fr": "Les mises à jour se téléchargent maintenant avec un bouton Télécharger et Android les installe, au lieu de l'appli. Supprime l'autorisation d'installer des applis.",
+    "ar": "تُنزَّل التحديثات الآن بزر «تنزيل» ويثبّتها أندرويد بدلًا من التطبيق نفسه. أُزيل إذن تثبيت التطبيقات."
   }
 }

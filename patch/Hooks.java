@@ -596,22 +596,8 @@ public final class Hooks {
         android.widget.LinearLayout.LayoutParams bl = new android.widget.LinearLayout.LayoutParams(-1, -2);
         bl.topMargin = (int) dp(box, 10);
         box.addView(b, bl);
-        final android.widget.LinearLayout auto = choiceRow(act, box, "Update automatically", false);
-        final android.widget.Switch sw = new android.widget.Switch(act);
-        sw.setChecked(Up.autoInstall(act));
-        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-            public void onCheckedChanged(android.widget.CompoundButton x, boolean on) {
-                Up.setAutoInstall(act, on);
-                if (on) Up.ensureInstallPermission(act);
-            }
-        });
-        auto.addView(sw);
-        auto.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sw.toggle(); } });
-        android.widget.LinearLayout.LayoutParams al = new android.widget.LinearLayout.LayoutParams(-1, -2);
-        al.topMargin = (int) dp(box, 6);
-        box.addView(auto, al);
         android.widget.TextView note = new android.widget.TextView(act);
-        note.setText("The app checks for updates once a day. With Update automatically on, new versions download and install by themselves.");
+        note.setText(Tr.ts("The app checks GitHub for a new version once a day and lets you know. Download opens it in your browser; open the file to install it."));
         note.setTextSize(12f);
         note.setTextColor(Th.MUTED2);
         android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);

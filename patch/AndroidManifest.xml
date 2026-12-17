@@ -13,7 +13,6 @@
     <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
     <uses-feature android:name="android.hardware.screen.landscape" android:required="false"/>
     <uses-feature android:name="android.hardware.wifi" android:required="false"/>
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -119,7 +118,6 @@
         <activity android:clearTaskOnLaunch="true" android:name="com.journeyapps.barcodescanner.CaptureActivity" android:screenOrientation="sensorLandscape" android:stateNotNeeded="true" android:theme="@style/zxing_CaptureTheme" android:windowSoftInputMode="stateAlwaysHidden"/>
         <provider android:authorities="com.overdrive.remote.trinit" android:exported="false" android:initOrder="100" android:name="com.overdrive.remote.alive.TrInit"/>
         <service android:exported="false" android:name="com.overdrive.remote.alive.UpJob" android:permission="android.permission.BIND_JOB_SERVICE"/>
-        <receiver android:exported="false" android:name="com.overdrive.remote.alive.UpReceiver"/>
         <service android:exported="false" android:name="com.overdrive.remote.alive.NotifJob" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <activity android:excludeFromRecents="true" android:exported="true" android:name="com.overdrive.remote.alive.W2Config" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
             <intent-filter>

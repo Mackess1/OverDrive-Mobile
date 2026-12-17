@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.4.3 (APK)](release/OverdriveMobile-3.4.3.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.4.4 (APK)](release/OverdriveMobile-3.4.4.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -117,7 +117,7 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
 | **Themes** | 57 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
 | **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
-| **Updates** | Checks this repo once a day. Turn on *Update automatically* and new versions download, are checksum-verified and install by themselves. [Updates guide](docs/updates.md) |
+| **Updates** | Checks this repo once a day and tells you about new versions, with a *Download* button. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
 
 ## Home-screen widgets

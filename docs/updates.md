@@ -1,46 +1,36 @@
 # Updates
 
-Overdrive Mobile updates itself from this GitHub repo.
+Overdrive Mobile checks this GitHub repo for new versions and tells you when there's one. You choose when to
+download it.
 
 ## New update? You'll know when you open the app
 
-Every time you open the app (at most every 10 minutes) it checks this repo. If there is a newer version, it tells
-you straight away with what's new and an **Update now** button (or installs it, if *Update automatically* is on).
-It also still checks once a day in the background and sends a notification.
-
-## It checks every day
-
-The app checks for a new version **once a day**, in the background, even if you don't open it. This is always on.
-When there's a new version you get a notification, and the next time you open the app it shows **what's new** with
-an **Update now** button.
+Every time you open the app (at most every 10 minutes) it checks this repo. If there's a newer version, it shows
+what's new with a **Download** button. It also checks once a day in the background and sends a notification.
 
 You can also check straight away: **More → App settings → Updates → Check for updates**.
 
-## Update automatically (optional)
+## Installing it
 
-Turn on **More → App settings → Updates → Update automatically** and new versions download and install by
-themselves. The first time you switch it on, Android asks you to:
+1. Tap **Download**. The new APK opens in your browser and downloads.
+2. Open the downloaded file (from the browser's download message or your Downloads folder).
+3. Tap **Update**. The first time, Android may ask you to allow your browser or file manager to install apps.
 
-1. **Allow Overdrive Mobile to install apps** (*Install unknown apps*): the app opens that setting for you.
-2. **Allow notifications** (Android 13 and later), so it can tell you about updates.
+Your car address, login, theme, widgets and language are kept.
 
-How quiet it is depends on Android:
+## Why it doesn't install by itself any more
 
-- On **Android 12 or newer**, once the app has updated itself one time, later updates install silently with no
-  questions asked. The very first in-app update still shows Android's *Update* screen, because the app was first
-  installed by your browser or file manager.
-- On **older Android**, Android always shows its *Update* screen. If the app is in the background you get a
-  notification instead: tap it to finish.
-
-Your car address, login, theme and language are kept.
+Up to 3.4.3, the app could download and install updates on its own. That needed Android's *install unknown apps*
+permission, which made Google Play Protect wary and isn't allowed for apps on Google Play. From 3.4.4 the app no
+longer has that permission; Android's own installer does the installing.
 
 ## Is it safe?
 
 - The app reads [`release/latest.json`](../release/latest.json) from this repo to see the newest version.
-- It downloads the APK from the same repo and checks its **SHA-256** against that file. If they don't match, nothing
-  is installed.
-- Android only installs an update signed with the **same key** as the app you have, so nobody else can push an
-  update to you.
+- The APK comes from the [release folder](../release) of this repo. Its SHA-256 is in
+  [`SHA256SUMS.txt`](../release/SHA256SUMS.txt) if you want to check it.
+- Android only installs an update signed with the same key as the app you have, so nobody else can push an update
+  over it.
 
 ## If it doesn't work
 
