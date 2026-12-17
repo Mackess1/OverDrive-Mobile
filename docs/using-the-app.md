@@ -56,6 +56,16 @@ running lights.
 Sentry, proximity and dashcam recordings from the car, with thumbnails and what was detected (people, vehicles,
 bikes, animals). Tap a clip to play it.
 
+**Watch one camera.** OverDrive records all four cameras into one video. Under the video, pick **All**, **Front**,
+**Right**, **Rear** or **Left** to fill the screen with that camera. You can also double-tap a camera in the picture,
+and double-tap again to go back to all four. Switching doesn't restart the clip, and the next clip opens on the same
+camera.
+
+<p align="center"><img src="images/clip-cameras.png" width="640" alt="Illustration of the clip player showing all four cameras, then only the rear camera"></p>
+
+Drag the bar to move through the clip, or skip 10 seconds back or forward. Turn the phone sideways for a bigger
+picture. Clips from the car's own DVR have a single camera, so they don't show the camera buttons.
+
 ## Confirmations
 
 **Unlocking asks for your fingerprint, face, PIN, pattern or password**: the same check that unlocks your

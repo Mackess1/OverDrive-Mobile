@@ -106,7 +106,7 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Controls** | Locks, windows, trunk, lights and signals, power and battery, driver presets, parking |
 | **Climate** | Temperature, start and stop, fan, seat heating and cooling, battery preheat |
 | **Live cameras** | The car's cameras streamed live: all four, or front, right, rear or left on their own |
-| **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app |
+| **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app: all four cameras, or front, right, rear or left on their own. [See it](docs/using-the-app.md#clips) |
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
 | **More** | Tap for a short pop-up (Theme & style, App settings, Donate), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
 | **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |

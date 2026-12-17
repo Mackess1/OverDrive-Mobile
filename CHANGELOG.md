@@ -5,6 +5,20 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.5.0 — 17 Dec 2026
+
+### Added
+- **Choose a camera when playing a clip**: All, Front, Right, Rear or Left, with the same buttons as Live view.
+  Double-tap a camera in the picture to zoom into it. The clip keeps playing while you switch, and the next clip opens
+  on the camera you last chose. Works with both of OverDrive's recording layouts.
+  [See it](docs/using-the-app.md#clips)
+
+### Changed
+- **New clip player controls**: skip 10 seconds back or forward, a close button, and controls that fade when the phone
+  is sideways.
+
+---
+
 ## 3.4.4 — 16 Dec 2026
 
 ### Changed

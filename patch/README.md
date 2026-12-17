@@ -16,6 +16,7 @@ process.
 - [`Wid.java`](Wid.java) and `W2*.java`: the second set of widgets
 - [`StylePreviewPage.java`](StylePreviewPage.java): swipe-through style preview
 - [`Swipe.java`](Swipe.java): swipe between tabs (hooked into `MainActivity.dispatchTouchEvent`)
+- [`ClipPlayer.java`](ClipPlayer.java), [`ClipRegion.java`](ClipRegion.java): the clip player and its camera picker
 - [`Car.java`](Car.java): nickname and custom car picture
 - [`Dlg.java`](Dlg.java): the pop-up / confirmation design
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard
