@@ -854,6 +854,25 @@ window.carTopSnapshot=()=>{try{
  keep.forEach(o=>o.visible=true);resize();wake()
  return url
 }catch(e){return ''}}
+// Live view 3D (experimental): the app draws the camera bowl and puts this page over it, see-through; it calls
+// setOrbit({eye,target,fov,aspect,L}) with its camera in the car's frame (metres, x forward, y left, z up,
+// origin at the car's centre on the ground) so the car lines up with the bowl. setOrbit(null) goes back.
+let orbit=null,obox=null;const ocam=new THREE.PerspectiveCamera(50,1,.05,400)
+window.setOrbit=o=>{try{
+ if(!o){orbit=null;ground.visible=true;resize();wake();return 'off'}
+ orbit=o;wake();return 'ok'
+}catch(e){return ''}}
+window.orbitShot=()=>{try{if(!orbit||!model)return '';applyOrbit();R.render(scene,ocam);return cv.toDataURL('image/png')}catch(e){return ''}}
+function applyOrbit(){
+ car.rotation.y=0;car.updateMatrixWorld(true);if(model)U.uInv.value.copy(car.matrixWorld).invert()
+ if(!obox)obox=new THREE.Box3().setFromObject(car,true)
+ const b=obox,c=b.getCenter(new THREE.Vector3()),s=(b.max.z-b.min.z)/orbit.L
+ const m=p=>new THREE.Vector3(c.x-p[1]*s,b.min.y+p[2]*s,c.z-p[0]*s)
+ ocam.fov=orbit.fov;ocam.aspect=orbit.aspect;ocam.near=.05*s;ocam.far=400*s
+ ocam.position.copy(m(orbit.eye));ocam.up.set(0,1,0);ocam.lookAt(m(orbit.target));ocam.updateProjectionMatrix()
+ for(const o of [ground,road,air,port,cable])o.visible=false
+ beams.forEach(b=>b.visible=false);tyreRings.forEach(r=>{if(r)r.visible=false});tyreTags.forEach(el=>el.style.display='none')
+}
 var frames=0,queued=false,ready=false
 function wake(){frames=90;if(!queued){queued=true;requestAnimationFrame(loop)}}
 new ResizeObserver(resize).observe(stage)
@@ -926,9 +945,12 @@ function loop() {
   road.visible = A.driving > 0.01;
   queued=false
   if(!model)return
+  if(orbit){applyOrbit();R.render(scene,ocam)}
+  else{
   if(heroSize)fitHero()
   R.render(scene,cam)
   placeTyres()
+  }
   if(!ready){ready=true;document.title='vehicle-ready'}
   if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}
 }

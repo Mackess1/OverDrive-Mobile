@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.6.2 — 18 Dec 2026 · Stable and Alpha
+
+### Added
+- **3D (beta) in Live view**: the four cameras on a bowl around your 3D car. Drag to go around the car, pinch to
+  zoom. Experimental. [See it](docs/aerial-view.md#3d-beta)
+- **Update channel**: **Settings → Updates** lets you pick **Stable** or **Alpha**. New versions go to Alpha
+  first. [Updates](docs/updates.md#stable-or-alpha)
+
+---
+
 ## 3.6.1 — 18 Dec 2026
 
 ### Changed

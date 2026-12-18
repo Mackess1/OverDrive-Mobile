@@ -16,14 +16,14 @@ process.
 - [`Wid.java`](Wid.java) and `W2*.java`: the second set of widgets
 - [`StylePreviewPage.java`](StylePreviewPage.java): swipe-through style preview
 - [`Swipe.java`](Swipe.java): swipe between tabs (hooked into `MainActivity.dispatchTouchEvent`)
-- [`Aerial.java`](Aerial.java): the bird's-eye view in Live view (stitching shader, renderer and Adjust panel)
+- [`Aerial.java`](Aerial.java): the bird's-eye and 3D (beta) views in Live view (stitching shader, renderer, orbit and Adjust panel)
 - [`ClipPlayer.java`](ClipPlayer.java), [`ClipRegion.java`](ClipRegion.java): the clip player and its camera picker
 - [`Car.java`](Car.java): nickname and custom car picture
 - [`Dlg.java`](Dlg.java): the pop-up / confirmation design
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
 - [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
-- [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check and Update now (download and install)
+- [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check, Stable / Alpha channel and Update now (download and install)
 
 ## 3D Home artwork
 

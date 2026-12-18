@@ -48,6 +48,12 @@ public final class Up {
     private Up() {}
 
     static final String LATEST = "https://raw.githubusercontent.com/Mackess1/Overdrive-Mobile/main/release/latest.json";
+    /** Alpha channel: new versions land here first; Stable gets them once they're promoted. */
+    static final String LATEST_ALPHA = "https://raw.githubusercontent.com/Mackess1/Overdrive-Mobile/main/release/alpha/latest.json";
+
+    /** "stable" (default) or "alpha". */
+    static String channel(Context c) { return "alpha".equals(sp(c).getString("channel", "stable")) ? "alpha" : "stable"; }
+    static void setChannel(Context c, String ch) { sp(c).edit().putString("channel", "alpha".equals(ch) ? "alpha" : "stable").remove("notified").apply(); }
     static final String ACTION_STATUS = "com.overdrive.remote.UPDATE_STATUS";
     static final String CHANNEL = "updates";
     static final int JOB_ID = 0x0D0A7E;
@@ -116,8 +122,18 @@ public final class Up {
 
     // ------------------------------------------------------------ check
 
+    /** The newest version for the chosen channel. Alpha takes whichever of Alpha and Stable is newer. */
     static Info fetchSync(Context ctx) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(LATEST + "?t=" + System.currentTimeMillis()).openConnection();
+        Info stable = fetchUrl(ctx, LATEST);
+        if (!"alpha".equals(channel(ctx))) return stable;
+        try {
+            Info alpha = fetchUrl(ctx, LATEST_ALPHA);
+            return alpha.code > stable.code ? alpha : stable;
+        } catch (Throwable t) { return stable; }
+    }
+
+    static Info fetchUrl(Context ctx, String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url + "?t=" + System.currentTimeMillis()).openConnection();
         c.setConnectTimeout(10000); c.setReadTimeout(15000);
         c.setRequestProperty("Cache-Control", "no-cache");
         if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());

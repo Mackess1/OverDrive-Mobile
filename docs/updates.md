@@ -25,6 +25,20 @@ Your car address, login, theme, widgets and language are kept.
 On 3.4.4 and 3.5.0, **Download** opened the new version in your browser instead. 3.5.1 brings back the in-app install,
 so the update *to* 3.5.1 still goes through the browser once.
 
+## Stable or Alpha
+
+**More → App settings → Updates → Update channel** picks which versions you get:
+
+- **Stable** (the default): versions that have already been tried on Alpha.
+- **Alpha**: every new version as soon as it's out, before it's checked. It may have bugs. If Stable ever has a
+  newer version than Alpha, you get that one.
+
+Changing the channel checks for updates straight away. Going back from Alpha to Stable doesn't take you back to
+an older version; you stay on the one you have until Stable catches up.
+
+The app reads [`release/latest.json`](../release/latest.json) for Stable and
+[`release/alpha/latest.json`](../release/alpha/latest.json) for Alpha.
+
 ## Is it safe?
 
 - The app reads [`release/latest.json`](../release/latest.json) from this repo to see the newest version.

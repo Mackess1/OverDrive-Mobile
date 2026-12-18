@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.6.1 (APK)](release/OverdriveMobile-3.6.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.6.2 (APK)](release/OverdriveMobile-3.6.2.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,14 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.6.2 · 3D view and update channels
+
+- **3D (beta)** in Live view: look around the car from any side, with the cameras on a bowl around your 3D car. [How](docs/aerial-view.md#3d-beta)
+- **Stable or Alpha**: pick your update channel in **Settings → Updates**. Alpha gets new versions first. [How](docs/updates.md#stable-or-alpha)
+
+<p align="center"><img src="docs/images/3d-view.jpg" width="640" alt="Illustration of the 3D view from behind and from the front left"></p>
+<p align="center"><sub>Illustration with a test pattern instead of real camera pictures.</sub></p>
 
 ### New in 3.6 · Aerial view
 

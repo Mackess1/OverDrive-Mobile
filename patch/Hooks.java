@@ -447,6 +447,68 @@ public final class Hooks {
         return col;
     }
 
+    /** Update channel: Stable, or Alpha for new versions first. */
+    static android.view.View channelRow(final android.app.Activity act, final android.widget.TextView status) {
+        final float d = act.getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout col = new android.widget.LinearLayout(act);
+        col.setOrientation(android.widget.LinearLayout.VERTICAL);
+        col.setPadding(0, (int) (12 * d), 0, 0);
+        android.widget.TextView t = new android.widget.TextView(act);
+        t.setText(Tr.ts("Update channel"));
+        t.setTextSize(15f);
+        t.setTextColor(Th.TEXT);
+        col.addView(t);
+        final android.widget.LinearLayout row = new android.widget.LinearLayout(act);
+        android.widget.LinearLayout.LayoutParams rl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = (int) (8 * d);
+        col.addView(row, rl);
+        final android.widget.TextView hint = new android.widget.TextView(act);
+        hint.setTextSize(12f);
+        hint.setTextColor(Th.MUTED2);
+        android.widget.LinearLayout.LayoutParams hl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        hl.topMargin = (int) (6 * d);
+        final String[] values = { "stable", "alpha" };
+        final String[] names = { "Stable", "Alpha" };
+        final android.widget.TextView[] pills = new android.widget.TextView[2];
+        final Runnable paint = new Runnable() { public void run() {
+            String cur = Up.channel(act);
+            for (int i = 0; i < 2; i++) {
+                boolean on = values[i].equals(cur);
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setCornerRadius(100 * d);
+                g.setColor(on ? Th.ACCENT : Th.veil(0x0C));
+                g.setStroke((int) d, on ? Th.ACCENT : Th.veil(0x22));
+                pills[i].setBackground(g);
+                pills[i].setTextColor(on ? Th.ON_ACCENT : Th.TEXT);
+            }
+            hint.setText(Tr.ts("alpha".equals(cur)
+                ? "Alpha gets new versions first, before they're checked. They may have bugs."
+                : "Stable gets versions once they've been tried on Alpha."));
+        } };
+        for (int i = 0; i < 2; i++) {
+            final int k = i;
+            android.widget.TextView p = new android.widget.TextView(act);
+            p.setText(Tr.ts(names[i]));
+            p.setTextSize(14f);
+            p.setGravity(android.view.Gravity.CENTER);
+            p.setPadding((int) (6 * d), (int) (10 * d), (int) (6 * d), (int) (10 * d));
+            p.setOnClickListener(new android.view.View.OnClickListener() { public void onClick(android.view.View v) {
+                v.performHapticFeedback(1);
+                if (values[k].equals(Up.channel(act))) return;
+                Up.setChannel(act, values[k]);
+                paint.run();
+                Up.checkNow(act, status);
+            } });
+            pills[i] = p;
+            android.widget.LinearLayout.LayoutParams pl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
+            if (i > 0) pl.leftMargin = (int) (8 * d);
+            row.addView(p, pl);
+        }
+        col.addView(hint, hl);
+        paint.run();
+        return col;
+    }
+
     /** Settings section: charging and tyre-pressure notifications, and the low-pressure limit. */
     static void alertsSection(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
@@ -596,6 +658,7 @@ public final class Hooks {
         android.widget.LinearLayout.LayoutParams bl = new android.widget.LinearLayout.LayoutParams(-1, -2);
         bl.topMargin = (int) dp(box, 10);
         box.addView(b, bl);
+        box.addView(channelRow(act, st));
         android.widget.TextView note = new android.widget.TextView(act);
         note.setText(Tr.ts("The app checks GitHub for a new version once a day and lets you know. Tap Update now to download and install it."));
         note.setTextSize(12f);

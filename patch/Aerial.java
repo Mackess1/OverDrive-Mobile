@@ -65,7 +65,7 @@ import java.util.Locale;
 public final class Aerial {
     private Aerial() {}
 
-    public static final int MODE = 5;
+    public static final int MODE = 5, MODE3D = 6;
 
     static volatile boolean active;
     static volatile Surface input;
@@ -88,23 +88,25 @@ public final class Aerial {
             int mode = fm.getInt(a);
             view = new AerialView(a);
             parent.addView(view, new FrameLayout.LayoutParams(-1, -1));
-            active = mode == MODE;
+            active = mode == MODE || mode == MODE3D;
             view.setVisibility(active ? View.VISIBLE : View.GONE);
+            view.set3d(mode == MODE3D);
         } catch (Throwable t) { view = null; active = false; }
     }
 
     /** Called when a chip is tapped: shows or hides the aerial view, returns the view number to ask the car for. */
     public static int select(Activity a, int mode) {
-        active = mode == MODE && view != null;
+        active = (mode == MODE || mode == MODE3D) && view != null;
         if (view != null) {
             view.setVisibility(active ? View.VISIBLE : View.GONE);
             if (!active) view.closePanel();
+            view.set3d(mode == MODE3D);
         }
         if (noSwap) restartStream();
         return view(mode);
     }
 
-    public static int view(int mode) { return mode == MODE ? 0 : mode; }
+    public static int view(int mode) { return mode == MODE || mode == MODE3D ? 0 : mode; }
 
     /** H264Decoder.start(): the Surface to configure the codec with. */
     public static Surface out(Object dec, Surface s) {
@@ -291,6 +293,12 @@ public final class Aerial {
         int focus = -1;
         LinearLayout panel;
         final ScaleGestureDetector pinch;
+        // 3D (experimental): orbit camera around the car (degrees, metres) and the 3D car drawn over the bowl
+        volatile boolean d3;
+        volatile float yaw = 210, pitch = 30, dist = 8.5f;
+        android.webkit.WebView car3d;
+        boolean car3dReady;
+        float lastX, lastY; boolean dragging;
 
         AerialView(Context c) {
             super(c);
@@ -322,6 +330,7 @@ public final class Aerial {
             gl = new Gl(this);
             pinch = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
                 @Override public boolean onScale(ScaleGestureDetector g) {
+                    if (d3) { dist = Math.max(4f, Math.min(10.5f, dist / g.getScaleFactor())); orbitChanged(); return true; }
                     span = Math.max(6f, Math.min(20f, span / g.getScaleFactor()));
                     placeCar(); gl.redraw(); return true;
                 }
@@ -350,9 +359,102 @@ public final class Aerial {
             return t;
         }
 
-        @Override public boolean onTouchEvent(MotionEvent e) { pinch.onTouchEvent(e); return true; }
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            pinch.onTouchEvent(e);
+            if (d3) {
+                int a = e.getActionMasked();
+                if (a == MotionEvent.ACTION_DOWN) { lastX = e.getX(); lastY = e.getY(); dragging = true; getParent().requestDisallowInterceptTouchEvent(true); }
+                else if (a == MotionEvent.ACTION_POINTER_DOWN) dragging = false;
+                else if (a == MotionEvent.ACTION_MOVE && dragging && e.getPointerCount() == 1 && !pinch.isInProgress()) {
+                    float dx = e.getX() - lastX, dy = e.getY() - lastY; lastX = e.getX(); lastY = e.getY();
+                    float k = 180f / Math.max(1, getWidth());
+                    yaw = (yaw - dx * k + 360) % 360;
+                    pitch = Math.max(8f, Math.min(85f, pitch + dy * k));
+                    orbitChanged();
+                } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) dragging = false;
+            }
+            return true;
+        }
 
-        @Override protected void onLayout(boolean ch, int l, int t, int r, int b) { super.onLayout(ch, l, t, r, b); placeCar(); }
+        /** In 3D the 3D car sits on top but the drags are for the orbit, except over the Adjust panel. */
+        @Override public boolean onInterceptTouchEvent(MotionEvent e) {
+            if (!d3) return false;
+            if (panel != null && e.getY() >= panel.getTop()) return false;
+            if (e.getX() >= adjust.getLeft() && e.getX() <= adjust.getRight() && e.getY() >= adjust.getTop() && e.getY() <= adjust.getBottom()) return false;
+            return true;
+        }
+
+        /** The orbit camera, in the car's frame: eye and target (metres), vertical field of view (degrees). */
+        float[] eye() {
+            double y = Math.toRadians(yaw), p = Math.toRadians(pitch);
+            return new float[]{ (float) (dist * Math.cos(p) * Math.cos(y)), (float) (dist * Math.cos(p) * Math.sin(y)), (float) (0.6 + dist * Math.sin(p)) };
+        }
+        static final float[] TARGET = { 0, 0, 0.6f };
+        static final float FOV = 50f;
+
+        void orbitChanged() {
+            gl.redraw();
+            if (car3d != null && car3dReady) {
+                float[] e = eye();
+                float asp = getWidth() / (float) Math.max(1, getHeight());
+                car3d.evaluateJavascript(String.format(Locale.US,
+                    "window.setOrbit&&window.setOrbit({eye:[%f,%f,%f],target:[%f,%f,%f],fov:%f,aspect:%f,L:%f})",
+                    e[0], e[1], e[2], TARGET[0], TARGET[1], TARGET[2], FOV, asp, L), null);
+            }
+        }
+
+        void set3d(boolean on) {
+            if (d3 == on) return;
+            d3 = on;
+            car.setVisibility(on ? GONE : VISIBLE);
+            if (on) {
+                showCar3d();
+                try {
+                    if (!sp(getContext()).getBoolean("hint3d", false)) {
+                        android.widget.Toast.makeText(getContext(), Tr.ts("Experimental: drag to look around, pinch to zoom."), android.widget.Toast.LENGTH_LONG).show();
+                        sp(getContext()).edit().putBoolean("hint3d", true).apply();
+                    }
+                } catch (Throwable ignored) {}
+            } else if (car3d != null) car3d.setVisibility(GONE);
+            gl.redraw();
+        }
+
+        /** Your 3D car (paint and decals) on a see-through page over the camera bowl, moved with the same camera. */
+        void showCar3d() {
+            if (car3d != null) { car3d.setVisibility(VISIBLE); orbitChanged(); return; }
+            String model = "";
+            try {
+                String key = VehicleStage.modelKey(getContext());
+                for (String item : "atto2 atto3 atto3-evo destroyer dolphin han m6 seagull seal seal-u seal-u-dmi seal6-gt sealion7 tang".split(" "))
+                    if (item.replace("-", "").equals(key)) model = item;
+            } catch (Throwable ignored) {}
+            if (model.isEmpty()) return;
+            try {
+                final android.webkit.WebView w = new android.webkit.WebView(getContext());
+                car3d = w;
+                w.setBackgroundColor(Color.TRANSPARENT);
+                w.getSettings().setJavaScriptEnabled(true);
+                w.getSettings().setAllowFileAccess(false);
+                w.getSettings().setAllowContentAccess(false);
+                w.setWebViewClient(new VehicleStage.LocalAssets(getContext()));
+                w.setWebChromeClient(new android.webkit.WebChromeClient() {
+                    @Override public void onReceivedTitle(android.webkit.WebView v, String title) {
+                        if (v != car3d || !"vehicle-ready".equals(title) || car3dReady) return;
+                        car3dReady = true;
+                        try {
+                            com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(getContext());
+                            if (s != null) v.evaluateJavascript("window.updateVehicle(" + VehicleStage.encode(getContext(), s) + ")", null);
+                        } catch (Throwable ignored) {}
+                        orbitChanged();
+                    }
+                });
+                w.setFocusable(false);
+                addView(w, indexOfChild(adjust), new LayoutParams(-1, -1));
+                w.loadUrl(VehicleStage.ORIGIN + "index.html?style=" + Sty.get(getContext()) + "#" + model);
+            } catch (Throwable t) { car3d = null; }
+        }
+
+        @Override protected void onLayout(boolean ch, int l, int t, int r, int b) { super.onLayout(ch, l, t, r, b); placeCar(); if (d3 && ch) orbitChanged(); }
 
         /** Puts the car picture where the car is on the ground picture. */
         void placeCar() {
@@ -381,6 +483,7 @@ public final class Aerial {
 
         @Override protected void onDetachedFromWindow() {
             super.onDetachedFromWindow();
+            if (car3d != null) { try { car3d.destroy(); } catch (Throwable ignored) {} car3d = null; }
             if (view == this) { view = null; active = false; }
             gl.quit();
         }
@@ -551,7 +654,7 @@ public final class Aerial {
 
     // ---------------------------------------------------------------- the renderer
 
-    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground.\n// Per camera i: R (columns: image right, image down, optical axis, in car axes), C (position),\n// K = (f, a, maxTheta, mode). mode 0: r = f * tan(a*theta) / a (adjustable lens). mode 1: BYD's factory lens,\n// equidistant fisheye theta_d = theta * (1 + k1 t^2 + k2 t^4 + k3 t^6 + k4 t^8) with L = (k1..k4).\n// F = (fx, fy) in picture widths. I = (cos rot, sin rot, mirror, picture aspect w/h).\n// O = principal point offset plus the user's shift, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\nuniform float uBlend;\nvarying vec2 vG;\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 L, vec2 F, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z) return vec4(0.0);\n    float td;\n    if (K.w > 0.5) {\n        float t2 = th * th;\n        td = th * (1.0 + t2 * (L.x + t2 * (L.y + t2 * (L.z + t2 * L.w))));\n    } else {\n        if (K.y * th > 1.5) return vec4(0.0);\n        td = tan(K.y * th) / K.y;\n    }\n    vec2 p = rho > 1e-6 ? v.xy / rho * td * F : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvoid main() {\n    vec3 P = vec3(vG, 0.0);\n    float u = vG.x / uHalf.x, w = vG.y / uHalf.y;\n    vec4 wt = vec4(u - abs(w), -w - abs(u), -u - abs(w), w - abs(u)); // front, right, rear, left\n    wt = smoothstep(-uBlend, uBlend, wt);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 s0 = cam(P, uR0, uC0, uK0, uL0, uF0, uI0, uO0, uT0); s0.rgb *= uD0; s0 *= wt.x;\n    vec4 s1 = cam(P, uR1, uC1, uK1, uL1, uF1, uI1, uO1, uT1); s1.rgb *= uD1; s1 *= wt.y;\n    vec4 s2 = cam(P, uR2, uC2, uK2, uL2, uF2, uI2, uO2, uT2); s2.rgb *= uD2; s2 *= wt.z;\n    vec4 s3 = cam(P, uR3, uC3, uK3, uL3, uF3, uI3, uO3, uT3); s3.rgb *= uD3; s3 *= wt.w;\n    vec4 a = s0 + s1 + s2 + s3;\n    gl_FragColor = a.a > 0.001 ? vec4(a.rgb / a.a, 1.0) : vec4(0.11, 0.12, 0.13, 1.0);\n}\n";
+    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground. POSITION is the\n// point being drawn: on the ground (z = 0) for the aerial view, on the bowl around the car for 3D.\n// Per camera i: R (columns: image right, image down, optical axis, in car axes), C (position),\n// K = (f, a, maxTheta, mode). mode 0: r = f * tan(a*theta) / a (adjustable lens). mode 1: BYD's factory lens,\n// equidistant fisheye theta_d = theta * (1 + k1 t^2 + k2 t^4 + k3 t^6 + k4 t^8) with L = (k1..k4).\n// F = (fx, fy) in picture widths. I = (cos rot, sin rot, mirror, picture aspect w/h).\n// O = principal point offset plus the user's shift, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\nuniform float uBlend;\nVARYINGS\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 L, vec2 F, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z) return vec4(0.0);\n    float td;\n    if (K.w > 0.5) {\n        float t2 = th * th;\n        td = th * (1.0 + t2 * (L.x + t2 * (L.y + t2 * (L.z + t2 * L.w))));\n    } else {\n        if (K.y * th > 1.5) return vec4(0.0);\n        td = tan(K.y * th) / K.y;\n    }\n    vec2 p = rho > 1e-6 ? v.xy / rho * td * F : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvoid main() {\n    vec3 P = POSITION;\n    float u = P.x / uHalf.x, w = P.y / uHalf.y;\n    vec4 wt = vec4(u - abs(w), -w - abs(u), -u - abs(w), w - abs(u)); // front, right, rear, left\n    wt = smoothstep(-uBlend, uBlend, wt);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 s0 = cam(P, uR0, uC0, uK0, uL0, uF0, uI0, uO0, uT0); s0.rgb *= uD0; s0 *= wt.x;\n    vec4 s1 = cam(P, uR1, uC1, uK1, uL1, uF1, uI1, uO1, uT1); s1.rgb *= uD1; s1 *= wt.y;\n    vec4 s2 = cam(P, uR2, uC2, uK2, uL2, uF2, uI2, uO2, uT2); s2.rgb *= uD2; s2 *= wt.z;\n    vec4 s3 = cam(P, uR3, uC3, uK3, uL3, uF3, uI3, uO3, uT3); s3.rgb *= uD3; s3 *= wt.w;\n    vec4 a = s0 + s1 + s2 + s3;\n    gl_FragColor = a.a > 0.001 ? vec4(a.rgb / a.a, 1.0) : vec4(0.11, 0.12, 0.13, 1.0);\n}\n";
 
     static final class Gl implements SurfaceTexture.OnFrameAvailableListener {
         final AerialView v;
@@ -563,12 +666,17 @@ public final class Aerial {
         EGLSurface pbuf = EGL14.EGL_NO_SURFACE, win = EGL14.EGL_NO_SURFACE;
         SurfaceTexture st, winTex;
         Surface inSurf;
-        int prog, oes, w = 1, hgt = 1;
+        int prog, prog3, oes, w = 1, hgt = 1;
         boolean frame, dead;
         final float[] stm = new float[16];
         FloatBuffer quad;
         int aP, uView, uST, uHalf, uBlend, uTex;
-        final int[][] uc = new int[4][9];
+        int[][] uc = new int[4][9];
+        // 3D: the bowl program's locations, and the bowl mesh
+        int aP3, uMVP3, uST3, uHalf3, uBlend3, uTex3;
+        final int[][] uc2 = new int[4][9], uc3 = new int[4][9];
+        FloatBuffer bowlV; java.nio.ShortBuffer bowlI; int bowlN;
+        final float[] mvp = new float[16];
 
         Gl(AerialView view) {
             v = view;
@@ -584,7 +692,7 @@ public final class Aerial {
                 int[] ver = new int[2];
                 EGL14.eglInitialize(dpy, ver, 0, ver, 1);
                 int[] at = { EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8,
-                    EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
+                    EGL14.EGL_DEPTH_SIZE, 16, EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
                     EGL14.EGL_SURFACE_TYPE, EGL14.EGL_WINDOW_BIT | EGL14.EGL_PBUFFER_BIT, EGL14.EGL_NONE };
                 EGLConfig[] cs = new EGLConfig[1]; int[] n = new int[1];
                 EGL14.eglChooseConfig(dpy, at, 0, cs, 0, 1, n, 0);
@@ -623,18 +731,28 @@ public final class Aerial {
             return s;
         }
 
-        void build() {
+        static String cams() {
             StringBuilder cams = new StringBuilder();
             for (int i = 0; i < 4; i++) cams.append("uniform mat3 uR").append(i).append(";uniform vec3 uC").append(i).append(";uniform vec4 uK").append(i)
                 .append(";uniform vec4 uI").append(i).append(";uniform vec2 uO").append(i).append(";uniform vec4 uT").append(i).append(";uniform float uD").append(i)
                 .append(";uniform vec4 uL").append(i).append(";uniform vec2 uF").append(i).append(";\n");
-            String fs = "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n#define TEX texture2D\n"
-                + GLSL.replace("#CAMS", cams.toString());
+            return cams.toString();
+        }
+
+        static int link(String vs, String fs) {
+            int p = GLES20.glCreateProgram();
+            GLES20.glAttachShader(p, shader(GLES20.GL_VERTEX_SHADER, vs));
+            GLES20.glAttachShader(p, shader(GLES20.GL_FRAGMENT_SHADER, fs));
+            GLES20.glLinkProgram(p);
+            return p;
+        }
+
+        void build() {
+            String head = "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n#define TEX texture2D\n";
+            // Flat aerial view: the screen is the ground.
+            String fs = head + "#define POSITION vec3(vG, 0.0)\n" + GLSL.replace("#CAMS", cams()).replace("VARYINGS", "varying vec2 vG;");
             String vs = "attribute vec2 aP;uniform vec4 uView;varying vec2 vG;void main(){gl_Position=vec4(aP,0.,1.);vG=vec2(uView.x+aP.y*uView.z,uView.y-aP.x*uView.w);}";
-            prog = GLES20.glCreateProgram();
-            GLES20.glAttachShader(prog, shader(GLES20.GL_VERTEX_SHADER, vs));
-            GLES20.glAttachShader(prog, shader(GLES20.GL_FRAGMENT_SHADER, fs));
-            GLES20.glLinkProgram(prog);
+            prog = link(vs, fs);
             aP = GLES20.glGetAttribLocation(prog, "aP");
             uView = GLES20.glGetUniformLocation(prog, "uView");
             uST = GLES20.glGetUniformLocation(prog, "uST");
@@ -642,7 +760,45 @@ public final class Aerial {
             uBlend = GLES20.glGetUniformLocation(prog, "uBlend");
             uTex = GLES20.glGetUniformLocation(prog, "uTex");
             String[] nm = { "uR", "uC", "uK", "uI", "uO", "uT", "uD", "uL", "uF" };
-            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
+            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc2[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
+            // 3D: the same cameras painted on a bowl around the car.
+            String fs3 = head + "#define POSITION vP\n" + GLSL.replace("#CAMS", cams()).replace("VARYINGS", "varying vec3 vP;");
+            String vs3 = "attribute vec3 aP3;uniform mat4 uMVP;varying vec3 vP;void main(){vP=aP3;gl_Position=uMVP*vec4(aP3,1.0);}";
+            prog3 = link(vs3, fs3);
+            aP3 = GLES20.glGetAttribLocation(prog3, "aP3");
+            uMVP3 = GLES20.glGetUniformLocation(prog3, "uMVP");
+            uST3 = GLES20.glGetUniformLocation(prog3, "uST");
+            uHalf3 = GLES20.glGetUniformLocation(prog3, "uHalf");
+            uBlend3 = GLES20.glGetUniformLocation(prog3, "uBlend");
+            uTex3 = GLES20.glGetUniformLocation(prog3, "uTex");
+            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc3[i][k] = GLES20.glGetUniformLocation(prog3, nm[k] + i);
+            uc = uc2;
+            bowl(5f, 12f, 4f, 48, 96);
+        }
+
+        /** Flat ground out to r0 metres from the car's centre, then a wall rising to h metres at rMax. */
+        void bowl(float r0, float rMax, float h, int nr, int na) {
+            float[] v = new float[(nr + 1) * (na + 1) * 3];
+            int k = 0;
+            for (int i = 0; i <= nr; i++) {
+                float r = rMax * i / nr, z = r < r0 ? 0 : (float) (h * Math.pow((r - r0) / (rMax - r0), 2));
+                for (int j = 0; j <= na; j++) {
+                    double a = 2 * Math.PI * j / na;
+                    v[k++] = (float) (r * Math.cos(a)); v[k++] = (float) (r * Math.sin(a)); v[k++] = z;
+                }
+            }
+            short[] ix = new short[nr * na * 6];
+            k = 0;
+            for (int i = 0; i < nr; i++) for (int j = 0; j < na; j++) {
+                int a = i * (na + 1) + j, b = a + na + 1;
+                ix[k++] = (short) a; ix[k++] = (short) b; ix[k++] = (short) (a + 1);
+                ix[k++] = (short) (a + 1); ix[k++] = (short) b; ix[k++] = (short) (b + 1);
+            }
+            bowlV = ByteBuffer.allocateDirect(v.length * 4).order(ByteOrder.nativeOrder()).asFloatBuffer();
+            bowlV.put(v).position(0);
+            bowlI = ByteBuffer.allocateDirect(ix.length * 2).order(ByteOrder.nativeOrder()).asShortBuffer();
+            bowlI.put(ix).position(0);
+            bowlN = ix.length;
         }
 
         void window(final SurfaceTexture s, final int ww, final int hh) {
@@ -697,6 +853,9 @@ public final class Aerial {
                     EGL14.eglSwapBuffers(dpy, win);
                     return;
                 }
+                if (v.d3) { draw3d(); return; }
+                GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+                uc = uc2;
                 GLES20.glUseProgram(prog);
                 float hm = v.span / 2f, wm = hm * w / (float) hgt;
                 GLES20.glUniform4f(uView, 0, 0, hm, wm);
@@ -717,6 +876,33 @@ public final class Aerial {
                 GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
                 EGL14.eglSwapBuffers(dpy, win);
             } catch (Throwable ignored) {}
+        }
+
+        /** 3D: the camera bowl seen from the orbit camera; the 3D car page on top lines up with it. */
+        void draw3d() {
+            uc = uc3;
+            GLES20.glUseProgram(prog3);
+            GLES20.glEnable(GLES20.GL_DEPTH_TEST);
+            GLES20.glClearColor(0.11f, 0.12f, 0.13f, 1f);
+            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
+            float[] e = v.eye(), proj = new float[16], view = new float[16];
+            android.opengl.Matrix.perspectiveM(proj, 0, AerialView.FOV, w / (float) Math.max(1, hgt), 0.1f, 100f);
+            android.opengl.Matrix.setLookAtM(view, 0, e[0], e[1], e[2], AerialView.TARGET[0], AerialView.TARGET[1], AerialView.TARGET[2], 0, 0, 1);
+            android.opengl.Matrix.multiplyMM(mvp, 0, proj, 0, view, 0);
+            GLES20.glUniformMatrix4fv(uMVP3, 1, false, mvp, 0);
+            GLES20.glUniformMatrix4fv(uST3, 1, false, stm, 0);
+            GLES20.glUniform2f(uHalf3, v.L / 2f, v.W / 2f);
+            GLES20.glUniform1f(uBlend3, 0.15f);
+            GLES20.glUniform1i(uTex3, 0);
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
+            GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oes);
+            float aspect = videoAspect();
+            float[][] tiles = { {0,0}, {.5f,0}, {0,.5f}, {.5f,.5f} };
+            for (int i = 0; i < 4; i++) uniforms(i, v.snapshotCam(i), aspect, tiles[i], v.focus < 0 || v.focus == i ? 1f : 0.45f);
+            GLES20.glEnableVertexAttribArray(aP3);
+            GLES20.glVertexAttribPointer(aP3, 3, GLES20.GL_FLOAT, false, 0, bowlV);
+            GLES20.glDrawElements(GLES20.GL_TRIANGLES, bowlN, GLES20.GL_UNSIGNED_SHORT, bowlI);
+            EGL14.eglSwapBuffers(dpy, win);
         }
 
         void uniforms(int i, Cam q, float aspect, float[] tile, float dim) {

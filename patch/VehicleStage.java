@@ -18,7 +18,7 @@ import org.json.JSONObject;
 
 /** Read-only Home artwork. No JS bridge, external resources or vehicle commands. */
 final class VehicleStage extends FrameLayout {
-    private static final String ORIGIN = "https://appassets.androidplatform.net/";
+    static final String ORIGIN = "https://appassets.androidplatform.net/";
     private final ImageView photo;
     private WebView web;
     private String model = "", state = "";
@@ -73,7 +73,7 @@ final class VehicleStage extends FrameLayout {
         return id == null ? "" : id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "").replaceFirst("^byd", "");
     }
 
-    private static String encode(Context c, CarSnapshot s) throws Exception {
+    static String encode(Context c, CarSnapshot s) throws Exception {
         JSONObject out = new JSONObject();
         int paint = GarageSettings.selection(c);
         out.put("paint", GarageSettings.COLORS[paint]);
@@ -239,7 +239,7 @@ final class VehicleStage extends FrameLayout {
     @Override protected void onDetachedFromWindow() { GarageSettings.prefs(getContext()).unregisterOnSharedPreferenceChangeListener(listener);
         release(); super.onDetachedFromWindow(); }
 
-    private static final class LocalAssets extends WebViewClient {
+    static final class LocalAssets extends WebViewClient {
         private final Context context;
         LocalAssets(Context c) { context = c.getApplicationContext(); }
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r) { return true; }

@@ -53,4 +53,19 @@ The app starts from typical positions for your model. The first time, line it up
 - Where two cameras meet, a line may not join perfectly at first: adjust the cameras on each side.
 - If your phone's graphics can't draw it, you'll see *Aerial view doesn't work on this phone*.
 
+## 3D (beta)
+
+<p align="center"><img src="images/3d-view.jpg" width="640" alt="Illustration of the 3D view: the car seen from behind and from the front left, with the camera pictures around it"></p>
+<p align="center"><sub>Illustration from the app's own drawing code, using a test pattern instead of real camera pictures.</sub></p>
+
+**Live view → 3D beta** puts the same four cameras on a bowl around your 3D car, so you can look at it from any
+side, like the 3D view in BYD and Tesla cars.
+
+- **Drag** to go around the car or look from higher or lower. **Pinch** to come closer or move away.
+- The ground is flat for 5 m around the car, then the picture curves up like a bowl, so things further away
+  stand up instead of being stretched across the ground.
+- It uses the same camera settings as **Aerial**, so **Adjust** works here too.
+- It's experimental. Under the car there's no picture (no camera sees it), and things near the car that stand up
+  can look bent. Tell us how it looks on your phone in [Feedback](feedback.md).
+
 [Back to the user guide](using-the-app.md#live-cameras)

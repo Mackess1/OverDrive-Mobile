@@ -1,12 +1,12 @@
 {
-  "versionCode": 45,
-  "versionName": "3.6.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.1.apk",
-  "sha256": "6d85cb300dff520fdfd169a9fc2538d9eb68ea438543479d43ad3c4d273d32e3",
+  "versionCode": 46,
+  "versionName": "3.6.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.2.apk",
+  "sha256": "2f7dc7c34427723504bcad4648b57874b3d666ef61e1eef43f113a34caaf7feb",
   "notes": {
-    "en": "Aerial view on the Atto 3 now uses BYD's own factory camera calibration, so it lines up without adjusting. Adjust makes small corrections.",
-    "es": "La vista aérea en el Atto 3 usa ahora la calibración de fábrica de BYD, así que se alinea sin ajustes. Ajustar hace pequeñas correcciones.",
-    "fr": "La vue aérienne de l'Atto 3 utilise maintenant le calibrage d'usine de BYD : elle s'aligne sans réglage. Ajuster fait de petites corrections.",
-    "ar": "يستخدم العرض العلوي في Atto 3 الآن معايرة المصنع من BYD، فيتطابق دون ضبط. «ضبط» يجري تصحيحات صغيرة."
+    "en": "New: 3D (beta) in Live view: look around the car from any side. And Settings → Updates now lets you pick Stable or Alpha.",
+    "es": "Nuevo: 3D (beta) en Vista en directo: mira alrededor del coche desde cualquier lado. Y Ajustes → Actualizaciones permite elegir Estable o Alfa.",
+    "fr": "Nouveau : 3D (bêta) dans la vue en direct : regardez autour de la voiture sous tous les angles. Et Réglages → Mises à jour permet de choisir Stable ou Alpha.",
+    "ar": "جديد: عرض ثلاثي الأبعاد (تجريبي) في العرض المباشر للنظر حول السيارة من أي جهة. ويمكنك الآن اختيار المستقر أو ألفا من الإعدادات ← التحديثات."
   }
 }
