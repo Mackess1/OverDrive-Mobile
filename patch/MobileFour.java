@@ -19,7 +19,7 @@ import org.json.*;
 /** Mobile 4 pages. Local art only. The page never receives credentials or a command bridge. */
 public final class MobileFour extends Page {
     static final String[] KEYS = {"Main","Recordings","Battery","Charging","Trip","Score","Savings","Surround","Wheel","Automations","Watch","CommandCentre","OneHand","Daylight","Map"};
-    static final String[] LABEL = {"Sentry","Recording","Battery","Charging","Trip log","Scores","Savings","Surround","Quick shift","Rules","Sentinel","Pit wall","Thumb","Daylight","Route"};
+    static final String[] LABEL = {"Sentry","Recording","Battery","Charging","Trip log","Scores","Savings","ADAS · Surround view","Command wheel","Rules","Watch","Command Centre","One Hand","Daylight","Map"};
     static final String ORIGIN = "https://appassets.androidplatform.net/";
     static final int BG = 0xff081418, MINT=0xff5eead4, SOFT=0xff8fb3b5;
     final MainActivity act;
@@ -27,8 +27,7 @@ public final class MobileFour extends Page {
     int index, generation;
     boolean demo, visible, ready;
     WebView web;
-    LinearLayout tabs;
-    TextView mode, state, pin;
+    TextView state;
     JSONObject data=new JSONObject();
     final Runnable poll=new Runnable(){public void run(){ refresh(); }};
     MobileFour(MainActivity a,int i,boolean home){super(a);act=a;index=i;root=home;}
@@ -53,33 +52,68 @@ public final class MobileFour extends Page {
             icon.setBounds(0,0,d,d);icon.setTint(Th.ACCENT);t.setCompoundDrawables(null,icon,null,null);
         }
         t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){a.push(new MobileFour(a,0,false));}});
-        row.addView(t,new LinearLayout.LayoutParams(0,-1,1f));
+        row.addView(t,row.getChildCount()-1,new LinearLayout.LayoutParams(0,-1,1f));
     }
     public boolean isRoot(){return root;}
-    public String getTitle(){return "Overdrive 4.0";}
+    public String getTitle(){return Tr.ts(LABEL[index]);}
     int dp(int n){return Math.round(n*act.getResources().getDisplayMetrics().density);}
-    TextView chip(LinearLayout row,String title,final Runnable run){
-        TextView t=new TextView(act);t.setText(title);t.setTextColor(MINT);t.setTextSize(12);
-        t.setTypeface(Typeface.DEFAULT_BOLD);t.setGravity(Gravity.CENTER);t.setSingleLine();
-        t.setPadding(dp(10),0,dp(10),0);t.setMinHeight(dp(44));
-        if(run!=null)t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){run.run();}});
-        row.addView(t,new LinearLayout.LayoutParams(-2,dp(44)));return t;
+    public static String styleName(Context a,String fallback){
+        int n=prefs(a).getInt("mobile4",-1);
+        return n>=10&&n<LABEL.length?LABEL[n]:fallback;
+    }
+    public static int styleIndex(Context a,int fallback){
+        return prefs(a).getInt("mobile4",-1)>=10?-1:fallback;
+    }
+    static void choices(LinearLayout body,int[] ids,boolean style){
+        if(!(body.getContext() instanceof MainActivity))return;
+        final MainActivity a=(MainActivity)body.getContext();
+        int unit=Math.round(12*a.getResources().getDisplayMetrics().density);
+        LinearLayout group=new LinearLayout(a);group.setOrientation(1);
+        for(final int n:ids){
+            TextView t=new TextView(a);
+            boolean active=style&&prefs(a).getInt("mobile4",-1)==n;
+            t.setText((active?"✓  ":"")+Tr.ts(LABEL[n])+"    ›");
+            t.setTextColor(active?MINT:0xffe5f4f4);t.setTextSize(15);t.setTypeface(Typeface.DEFAULT_BOLD);
+            android.graphics.drawable.GradientDrawable card=new android.graphics.drawable.GradientDrawable();
+            card.setCornerRadius(unit);card.setColor(n>=13?0xffedf4fa:0xff10252b);
+            if(active)card.setStroke(Math.max(2,unit/10),MINT);
+            if(n>=13)t.setTextColor(0xff123349);
+            t.setBackground(card);t.setPadding(unit,unit,unit,unit);
+            t.setMinHeight(unit*4);t.setGravity(Gravity.CENTER_VERTICAL);
+            t.setOnClickListener(new View.OnClickListener(){public void onClick(View v){a.push(new MobileFour(a,n,false));}});
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=unit/3;
+            group.addView(t,lp);
+        }
+        if(style)body.addView(group);else body.addView(group,0);
+    }
+    public static void styles(LinearLayout body){choices(body,new int[]{10,11,12,13,14},true);}
+    public static void features(Object page,View view){
+        if(!(view instanceof LinearLayout))return;
+        int[] ids;
+        switch(page.getClass().getSimpleName()){
+            case "MorePage":ids=new int[]{2,3,4,5,6,7,8,9};break;
+            case "ControlsPage":ids=new int[]{8};break;
+            case "ClipsPage":ids=new int[]{1};break;
+            case "ChargingPage":ids=new int[]{3,2};break;
+            case "TripsPage":ids=new int[]{4,5,6};break;
+            case "AutomationsPage":ids=new int[]{9};break;
+            default:return;
+        }
+        choices((LinearLayout)view,ids,false);
     }
     public View build(){
         LinearLayout col=new LinearLayout(act);col.setOrientation(LinearLayout.VERTICAL);col.setBackgroundColor(BG);
-        final HorizontalScrollView strip=new HorizontalScrollView(act);strip.setHorizontalScrollBarEnabled(false);
-        tabs=new LinearLayout(act); strip.addView(tabs);col.addView(strip,new LinearLayout.LayoutParams(-1,dp(44)));
-        for(int i=0;i<KEYS.length;i++){final int n=i;chip(tabs,LABEL[i],new Runnable(){public void run(){open(n);}});}
-        LinearLayout bar=new LinearLayout(act);bar.setBackgroundColor(0xff10252b);col.addView(bar);
-        mode=chip(bar,"",new Runnable(){public void run(){demo=!demo;reload();}});
-        state=chip(bar,"",new Runnable(){public void run(){if(!demo)refresh();}});
-        state.setLayoutParams(new LinearLayout.LayoutParams(0,dp(44),1));state.setTextColor(SOFT);
-        pin=chip(bar,"",new Runnable(){public void run(){
-            if(index<10||demo)return;
-            if(prefs(act).getInt("mobile4",-1)==index)clearHome(act);
-            else prefs(act).edit().putInt("mobile4",index).apply();
-            act.recreate();
-        }});
+        state=new TextView(act);
+        if(!root&&index>=10){
+            state.setText(prefs(act).getInt("mobile4",-1)==index?"Restore previous home":"Use "+LABEL[index]+" as home");
+            state.setTextSize(15);state.setTextColor(BG);state.setBackgroundColor(MINT);state.setGravity(Gravity.CENTER);
+            state.setOnClickListener(new View.OnClickListener(){public void onClick(View v){
+                if(prefs(act).getInt("mobile4",-1)==index)clearHome(act);
+                else prefs(act).edit().putInt("mobile4",index).apply();
+                act.recreate();
+            }});
+            col.addView(state,new LinearLayout.LayoutParams(-1,dp(48)));
+        }
         web=new WebView(act);web.setBackgroundColor(BG);
         WebSettings cfg=web.getSettings();cfg.setJavaScriptEnabled(true);cfg.setAllowFileAccess(false);
         cfg.setAllowContentAccess(false);cfg.setBlockNetworkLoads(true);cfg.setUseWideViewPort(true);
@@ -87,6 +121,17 @@ public final class MobileFour extends Page {
         web.setWebViewClient(new WebViewClient(){
             public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest req){
                 Uri u=req.getUrl();String file=u.getLastPathSegment();
+                if(thumbnail!=null&&(ORIGIN+thumbKey+".jpg").equals(u.toString()))
+                    return new WebResourceResponse("image/jpeg",null,new ByteArrayInputStream(thumbnail));
+                if((ORIGIN+"vehicle.png").equals(u.toString())){
+                    Bitmap car=index==10?Car.top(act):Car.snapshot(act);
+                    if(car==null&&index!=10)car=Car.image(act);
+                    if(car!=null&&!car.isRecycled()){
+                        ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+                        car.compress(Bitmap.CompressFormat.PNG,100,bytes);
+                        return new WebResourceResponse("image/png",null,new ByteArrayInputStream(bytes.toByteArray()));
+                    }
+                }
                 if("https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&file!=null&&file.matches("[a-zA-Z0-9.-]+[.](html|js|css|woff2)")){
                     String mime=file.endsWith(".js")?"application/javascript":file.endsWith(".css")?"text/css":file.endsWith(".woff2")?"font/woff2":"text/html";
                     try{return new WebResourceResponse(mime,"UTF-8",act.getAssets().open("v4/"+file));}catch(IOException ignored){}
@@ -106,22 +151,20 @@ public final class MobileFour extends Page {
     String clipId="";
     long tripId;
     void open(int n){
-        if(n!=1)clipId="";
-        if(n!=4&&n!=5)tripId=0;
-        index=n;reload();}
+        MobileFour next=new MobileFour(act,n,false);
+        if(n==1)next.clipId=clipId;
+        if(n==4||n==5)next.tripId=tripId;
+        act.push(next);
+    }
     void reload(){
-        generation++;ready=false;data=new JSONObject();web.removeCallbacks(poll);
-        mode.setText(demo?"DEMO  •  Exit":"Preview");mode.setTextColor(demo?0xffffc857:MINT);
-        state.setText(demo?"Sample data":"Connecting…");
-        pin.setVisibility(index>=10&&!demo?View.VISIBLE:View.GONE);
-        pin.setText(prefs(act).getInt("mobile4",-1)==index?"Reset home":"Set home");
-        for(int i=0;i<tabs.getChildCount();i++)((TextView)tabs.getChildAt(i)).setTextColor(i==index?MINT:SOFT);
-        tabs.post(new Runnable(){public void run(){View t=tabs.getChildAt(index);t.requestRectangleOnScreen(new Rect(0,0,t.getWidth(),t.getHeight()));}});
+        generation++;ready=false;data=new JSONObject();web.removeCallbacks(adas);web.removeCallbacks(poll);
+        web.setBackgroundColor(index>=13?0xfff2f6fa:BG);
         web.loadUrl(ORIGIN+KEYS[index]+".html");
         if(visible)refresh();
     }
     void route(String id){
         if(id==null)return;
+        if(id.equals("refresh")){refresh();return;}
         for(int i=0;i<KEYS.length;i++)if(KEYS[i].equalsIgnoreCase(id)){open(i);return;}
         if(id.equals("demo")||id.equals("live")){demo=id.equals("demo");reload();return;}
         if(demo){Toast.makeText(act,"Preview only · exit demo to use car features",Toast.LENGTH_SHORT).show();return;}
@@ -174,7 +217,7 @@ public final class MobileFour extends Page {
             }}).show();
     }
     public void onShown(){visible=true;if(web!=null){web.onResume();refresh();}}
-    public void onHidden(){visible=false;generation++;if(web!=null){web.removeCallbacks(poll);web.onPause();}}
+    public void onHidden(){visible=false;generation++;if(web!=null){web.removeCallbacks(adas);web.removeCallbacks(poll);web.onPause();}}
     public void destroy(){onHidden();if(web!=null){if(web.getParent() instanceof ViewGroup)((ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}super.destroy();}
     public void onRefresh(){refresh();}
     public void onSnapshot(CarSnapshot s){if(visible&&!demo&&s!=null)update(s);}
@@ -191,8 +234,8 @@ public final class MobileFour extends Page {
                 Double k=tyre.getKPa();if(k==null&&tyre.getPsi()!=null)k=tyre.getPsi()*6.89476;
                 if(k!=null&&k>20)t.put(tyre.getName(),k/100);
             }
-            c.put("tyres",t);data.put("car",c);state.setText("Updated · ↻");render();
-        }catch(Exception ignored){state.setText("Data unavailable");}
+            c.put("tyres",t);data.put("car",c);render();
+        }catch(Exception ignored){}
     }
     JSONObject findClip(String key){
         JSONObject list=data.optJSONObject("clips");
@@ -207,13 +250,30 @@ public final class MobileFour extends Page {
         }
         return latest;
     }
-    void timeline(int g)throws JSONException{
+    volatile byte[] thumbnail;
+    volatile String thumbKey="";
+    void timeline(final int g)throws JSONException{
         JSONObject r=findClip(clipId);
         String path=r==null?"":r.optString("videoUrl");
         data.remove("events");
         data.put("selected",clipId);
         if(!path.matches("/video/id/[0-9a-f]{32}"))return;
-        String key=path.substring(10);
+        final String key=path.substring(10);
+        if(!key.equals(thumbKey)&&("/thumb/id/"+key).equals(r.optString("thumbnailUrl"))){
+            bg(new kotlin.jvm.functions.Function1<com.overdrive.remote.api.Api,byte[]>(){
+                public byte[] invoke(com.overdrive.remote.api.Api api){
+                    Bitmap image=api.getBitmap("/thumb/id/"+key,360);
+                    if(image==null)return null;
+                    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+                    image.compress(Bitmap.CompressFormat.JPEG,90,bytes);return bytes.toByteArray();
+                }
+            },new Function2<byte[],Exception,Unit>(){
+                public Unit invoke(byte[] bytes,Exception e){
+                    if(g==generation&&visible&&bytes!=null){thumbnail=bytes;thumbKey=key;render();}
+                    return Unit.INSTANCE;
+                }
+            });
+        }
         data.put("selected",key);
         if(("/api/events/id/"+key).equals(r.optString("eventUrl")))read("events","/api/events/id/"+key,g);
     }
@@ -287,20 +347,41 @@ public final class MobileFour extends Page {
             return Unit.INSTANCE;
         }});
     }
+    final Runnable adas=new Runnable(){public void run(){
+        if(!visible||demo||index!=7||web==null)return;
+        final int g=generation;
+        get("/api/widgets/live?dyn=1",new Function2<JSONObject,String,Unit>(){
+            public Unit invoke(JSONObject o,String error){
+                if(g!=generation||!visible||demo||web==null)return Unit.INSTANCE;
+                data.remove("assist");
+                try{
+                    if(o!=null&&Math.abs(System.currentTimeMillis()-o.optLong("ts"))<3000)
+                        data.put("assist",new JSONObject(o,new String[]{"ts","speedKmh","packKw","blindSpot","accelPct","brakePct"}));
+                }catch(JSONException ignored){}
+                render();web.postDelayed(adas,o==null?5000:1000);
+                return Unit.INSTANCE;
+            }
+        });
+    }};
     void refresh(){
         if(!visible||web==null||demo)return;
-        final int g=++generation;web.removeCallbacks(poll);web.postDelayed(poll,30000);
+        final int g=++generation;web.removeCallbacks(adas);web.removeCallbacks(poll);web.postDelayed(poll,30000);
+        if(index==7){
+            web.removeCallbacks(poll);web.postDelayed(poll,10000);
+            read("pack","/api/mqtt/telemetry",g);
+            adas.run();return;
+        }
         CarRepo.INSTANCE.refresh(act,new Function2<CarSnapshot,Exception,Unit>(){
             public Unit invoke(CarSnapshot s,Exception e){
                 if(visible&&g==generation&&!demo){
                     if(e==null&&s!=null)update(s);
-                    else{state.setText("Offline · retry");data=new JSONObject();render();}
+                    else{data=new JSONObject();render();}
                 }return Unit.INSTANCE;
             }});
         switch(index){
             case 0:case 1:case 10:read("clips","/api/recordings?page=1&pageSize=100",g);break;
             case 3:read("cap","/api/vehicle/charge-cap",g);
-            case 2:case 7:case 11:read("pack","/api/mqtt/telemetry",g);break;
+            case 2:case 11:read("pack","/api/mqtt/telemetry",g);break;
             case 4:case 5:case 6:case 13:case 14:read("drive","/api/trips?days=30&limit=100&offset=0",g);break;
             case 9:read("rules","/api/automations/list",g);break;
         }
@@ -320,8 +401,8 @@ public final class MobileFour extends Page {
     void render(){
         if(!ready||web==null)return;
         try{
-            JSONObject view=new JSONObject();view.put("demo",demo);
-            if(!demo){JSONObject display=new JSONObject(data,new String[]{"car","trace","chosenTrip","selected","timing","cap"});
+            JSONObject view=new JSONObject();view.put("demo",demo);view.put("style",prefs(act).getInt("mobile4",-1));
+            if(!demo){JSONObject display=new JSONObject(data,new String[]{"car","trace","chosenTrip","selected","timing","cap","assist"});
                 JSONObject rules=data.optJSONObject("rules");
                 if(rules!=null){
                     JSONObject safe=new JSONObject();
@@ -333,6 +414,7 @@ public final class MobileFour extends Page {
                     }
                     display.put("rules",safe);
                 }
+                if(!thumbKey.isEmpty()&&thumbKey.equals(data.optString("selected")))display.put("thumb",thumbKey+".jpg");
                 project(display,"clips","recordings","timestamp type filename sizeFormatted peakProximity videoUrl personCount animalCount vehicleCount bikeCount cameraName side");
                 project(display,"events","events","start end type cameras maxCount");
                 project(display,"drive","trips","id startTime endTime distanceKm energyPerKm energyUsedKwh tripCost currency avgSpeedKmh maxSpeedKmh socStart socEnd smoothnessScore anticipationScore efficiencyScore speedDisciplineScore");

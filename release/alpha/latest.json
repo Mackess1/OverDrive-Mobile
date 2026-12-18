@@ -1,9 +1,9 @@
 {
-  "versionCode": 48,
-  "versionName": "4.0.0-alpha.2",
-  "apk": "https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.2.apk",
-  "sha256": "cf1e5231a08718eb80e6d09dd1bfd99526022457b96cfef51e8c271692980064",
+  "versionCode": 49,
+  "versionName": "4.0.0-alpha.3",
+  "apk": "https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.3.apk",
+  "sha256": "c365316dc59bd257b15b678335ece0ba71e543e4c6d922c64d4994f6ac2a447c",
   "notes": {
-    "en": "Tap Sentry to open the 15 Mobile 4 screens. Select a recording for events and playback, or a trip for charts and scores. Charging shows the reported limit. Surround can show recent vehicle readings. Lane and traffic graphics are demo only. Availability depends on the car."
+    "en": "Choose a new home in More → Theme & style → Home style. Sentry now sits before More. Open More → All features for charging, trips, command wheel and ADAS. ADAS shows available vehicle readings and delayed blind-spot events. Lane and traffic tracks are demo only."
   }
 }

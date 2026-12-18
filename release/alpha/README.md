@@ -1,18 +1,18 @@
-# Overdrive Mobile 4.0.0-alpha.2
+# Overdrive Mobile 4.0.0-alpha.3
 
-[Download the Android alpha](https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.2.apk)
+[Download the Android alpha](https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.3.apk)
 
-Package `com.overdrive.remote`, version code 48. APK SHA-256 `cf1e5231a08718eb80e6d09dd1bfd99526022457b96cfef51e8c271692980064`.
+Package `com.overdrive.remote`, version code 49. APK SHA-256 `c365316dc59bd257b15b678335ece0ba71e543e4c6d922c64d4994f6ac2a447c`.
 
-## Changes in alpha.2
+## Home styles
 
-Tap a recent Sentry clip to inspect its event timeline and play it in the existing player. Event times and camera names require the car’s recording metadata. Charging shows the reported limit or target. Select a recent trip to explore its charts and scores. Speed interval estimates require consecutive samples at most two seconds apart. Surround shows recent speed, gear and steering when available. The traffic illustration stays in Preview.
+In More → Theme & style → Home style, tap Watch, Command Centre, One Hand, Daylight or Map. Preview the layout with your car data, then choose Use as home. Reopen the active layout to restore the previous home. Existing themes remain available. Map draws the latest recorded GPS trace on a grid. Find my car opens the native map.
 
-## Try the new screens
+## Features
 
-Tap Sentry on the bottom bar. Scroll the top strip horizontally to reach all 15 layouts. On Sentinel, Pit wall, Thumb, Daylight or Route choose Set home. Reset home returns to your prior dashboard. Preview shows example readings separately. Exit preview to return to car data.
+Sentry sits immediately before More. Select a recording for its thumbnail, event timeline and playback. More → All features includes battery, charging, trips, scores, savings, ADAS, command wheel and automations. Related screens also have shortcuts. Command wheel opens existing controls. The packaged local WebView renders the layouts inside Android pages.
 
-The Android Page hosts packaged HTML, CSS and SVG in a local WebView. It uses the app's existing car connection. The APK does not modify the vehicle software. Commands open existing pages for confirmation. Surround View has no live lane feed. Quick shift is a shortcut, not a direct command. Event sides are inferred only from named recordings. Missing signals remain unavailable. The route is a local trace, not a street map. Savings uses up to 100 loaded trips in the past 30 days and the cost currency of the vehicle. Enter fuel rates in the same currency.
+ADAS polls the car's widget service while visible. Speed, power, pedals and blind-spot events depend on vehicle support, the car's monitoring configuration and matching clocks. Alerts expire after three seconds. No alert may also mean the vehicle is not reporting. The display is for reviewing data only. Lane and traffic tracks exist only in Demo. This APK does not change the car's software.
 
 ## Build notes
 
