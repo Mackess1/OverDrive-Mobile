@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>OneHand</title><style>
+body{margin:0}
+.k{font-family:'Chakra Petch',Inter,sans-serif}
+.c{background:#10252B;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cap{font-family:'Chakra Petch',Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3B5;font-weight:600}
+.m{font-size:12px;color:#8FB3B5}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;transform:skewX(-20deg);background:#1E3A40}
+.gear{display:flex;margin:0 -18px;border-top:1px solid #1E3A40;padding:10px 18px 16px;gap:6px}
+.gear span{flex:1;text-align:center;font-family:'Chakra Petch',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8FB3B5;padding:9px 0}
+.gear .on{background:#5EEAD4;color:#06231F;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+</style><link rel="stylesheet" href="screen.css"></head><body>
+<template id="art"><div style="width:390px;min-height:844px;box-sizing:border-box;background:#081418;color:#E9FFFB;font-family:Inter,system-ui,sans-serif;padding:20px 18px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div class="cap">Thumb</div>
+<div class="k" style="font-size:26px;font-weight:600;line-height:1.2">All shut, locked,<br><span style="color:#5EEAD4">214 km</span> to go.</div>
+<div class="seg" style="width:70%"><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i></i><i></i><i></i><i></i></div>
+<div class="m" style="font-size:11px;margin-top:-4px">64%</div>
+<div style="margin-top:auto;margin-bottom:20px;display:flex;flex-direction:column;gap:8px">
+<button style="height:76px;background:#10252B;border:0;color:#E9FFFB;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:inherit;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)"><span style="text-align:left"><span class="k" style="display:block;font-size:18px;font-weight:700;letter-spacing:.06em">UNLOCK</span><span class="m">Locked now · hold to unlock</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg></button>
+<button style="height:76px;background:#5EEAD4;border:0;color:#06231F;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:inherit;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)"><span style="text-align:left"><span class="k" style="display:block;font-size:18px;font-weight:700;letter-spacing:.06em">CLIMATE 22°</span><span style="font-size:12px">Inside is 31 °C</span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19L19 5"></path></svg></button>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<button class="k" style="height:76px;background:#10252B;border:0;color:#E9FFFB;font-size:14px;font-weight:700;letter-spacing:.06em">VENT<span class="m" style="display:block;font-family:Inter;font-weight:400;letter-spacing:0;font-size:11px">hold</span></button>
+<button class="k" style="height:76px;background:#10252B;border:0;color:#E9FFFB;font-size:14px;font-weight:700;letter-spacing:.06em">BOOT<span class="m" style="display:block;font-family:Inter;font-weight:400;letter-spacing:0;font-size:11px">hold</span></button>
+<button class="k" style="height:76px;background:#10252B;border:0;color:#E9FFFB;font-size:14px;font-weight:700;letter-spacing:.06em">FLASH<span class="m" style="display:block;font-family:Inter;font-weight:400;letter-spacing:0;font-size:11px">find it</span></button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:#0E2227">
+<span class="cap" style="flex:1">Windows</span>
+<span class="k" style="padding:8px 12px;background:#183339;font-size:12px;font-weight:700">CLOSE</span>
+</div>
+</div>
+</div></template><main></main><script src="screen.js"></script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Automations</title><style>
+body{margin:0}
+.k{font-family:'Chakra Petch',Inter,sans-serif}
+.c{background:#10252B;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cap{font-family:'Chakra Petch',Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3B5;font-weight:600}
+.m{font-size:12px;color:#8FB3B5}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;transform:skewX(-20deg);background:#1E3A40}
+.gear{display:flex;margin:0 -18px;border-top:1px solid #1E3A40;padding:10px 18px 16px;gap:6px}
+.gear span{flex:1;text-align:center;font-family:'Chakra Petch',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8FB3B5;padding:9px 0}
+.gear .on{background:#5EEAD4;color:#06231F;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+</style><link rel="stylesheet" href="screen.css"></head><body>
+<template id="art"><div style="position:relative;width:390px;min-height:844px;box-sizing:border-box;background:#081418;color:#E9FFFB;font-family:Inter,system-ui,sans-serif;padding:20px 18px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div class="cap">Run on the car</div><h1 class="k" style="margin:2px 0 0;font-size:28px;font-weight:700">Rules</h1></div>
+
+</div>
+<div style="display:flex;gap:16px;font-size:13px">
+<span><b style="color:#5EEAD4">●</b> 4 automatic</span><span><b style="color:#FFC857">◐</b> 1 by hand</span><span style="color:#8FB3B5">○ 1 off</span>
+</div>
+<div class="c" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">Hard-brake clip</span><span style="width:10px;height:10px;border-radius:5px;background:#5EEAD4;box-shadow:0 0 8px #5EEAD4"></span></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px"><span class="k" style="color:#8FB3B5;font-weight:700">IF</span><span style="padding:5px 9px;background:#0B1C22">Brake ≥ 90%</span><span class="k" style="color:#8FB3B5;font-weight:700">THEN</span><span style="padding:5px 9px;background:#0B1C22">Keep the clip</span></div>
+<div class="m" style="font-size:11px">Last ran Tue 08:12</div>
+</div>
+<div class="c" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">Charging stopped early</span><span style="width:10px;height:10px;border-radius:5px;background:#5EEAD4;box-shadow:0 0 8px #5EEAD4"></span></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px"><span class="k" style="color:#8FB3B5;font-weight:700">IF</span><span style="padding:5px 9px;background:#0B1C22">Charging ends</span><span class="k" style="color:#8FB3B5;font-weight:700">AND</span><span style="padding:5px 9px;background:#0B1C22">below limit</span><span class="k" style="color:#8FB3B5;font-weight:700">THEN</span><span style="padding:5px 9px;background:#0B1C22">Notify me</span></div>
+<div class="m" style="font-size:11px">Hasn't run yet</div>
+</div>
+<div class="c" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#1d2414">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">Cool the cabin</span><span class="k" style="font-size:10px;font-weight:700;letter-spacing:.1em;color:#081418;background:#FFC857;padding:3px 7px">BY HAND</span></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px"><span class="k" style="color:#8FB3B5;font-weight:700">IF</span><span style="padding:5px 9px;background:#0B1C22">You run it</span><span class="k" style="color:#8FB3B5;font-weight:700">AND</span><span style="padding:5px 9px;background:#0B1C22">Inside &gt; 28</span><span class="k" style="color:#8FB3B5;font-weight:700">THEN</span><span style="padding:5px 9px;background:#0B1C22">Climate 22°</span></div>
+<div style="font-size:11px;color:#FFE3A1">Runs only when you run it</div>
+</div>
+<div class="c" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;opacity:.6">
+<span style="font-size:15px;font-weight:600">Lights on at the gate</span><span style="width:10px;height:10px;border-radius:5px;border:1.5px solid #8FB3B5"></span>
+</div>
+<button class="k" style="position:absolute;left:18px;right:18px;bottom:28px;height:56px;padding:0 22px;background:#5EEAD4;border:0;color:#06231F;font-weight:700;font-size:14px;letter-spacing:.1em;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)">+ NEW RULE, EDIT OR TEST</button>
+</div></template><main></main><script src="screen.js"></script></body></html>

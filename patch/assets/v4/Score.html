@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Score</title><style>
+body{margin:0}
+.k{font-family:'Chakra Petch',Inter,sans-serif}
+.c{background:#10252B;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cap{font-family:'Chakra Petch',Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3B5;font-weight:600}
+.m{font-size:12px;color:#8FB3B5}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;transform:skewX(-20deg);background:#1E3A40}
+.gear{display:flex;margin:0 -18px;border-top:1px solid #1E3A40;padding:10px 18px 16px;gap:6px}
+.gear span{flex:1;text-align:center;font-family:'Chakra Petch',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8FB3B5;padding:9px 0}
+.gear .on{background:#5EEAD4;color:#06231F;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+</style><link rel="stylesheet" href="screen.css"></head><body>
+<template id="art"><div style="width:390px;min-height:844px;box-sizing:border-box;background:#081418;color:#E9FFFB;font-family:Inter,system-ui,sans-serif;padding:20px 18px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div class="cap">Trip log · further down</div>
+<div class="c" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+<div class="cap">Best sprint, 0 → 100 km/h</div>
+<div style="display:flex;align-items:baseline;gap:6px"><span class="k" style="font-size:56px;font-weight:700;line-height:1">6.1</span><span class="k" style="font-size:20px;color:#8FB3B5">s</span></div>
+<div class="m" style="font-size:12px">40 → 80: 2.9 s · from the recorded samples, so approximate</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="cap">Smoothness</span><span class="k" style="font-size:24px;font-weight:700;color:#5EEAD4">92/100</span></div>
+<div class="seg" style="margin-top:-6px"><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i style="background:#5EEAD4"></i><i></i></div>
+<div style="font-size:13px">Hard starts: 2&nbsp;&nbsp;&nbsp;&nbsp;Hard stops: 1</div>
+<div style="display:flex;flex-direction:column;font-size:13px">
+<div style="display:flex;justify-content:space-between;min-height:32px;align-items:center"><span class="m" style="font-size:13px">Looking ahead</span><b class="k">84</b></div>
+<div style="display:flex;justify-content:space-between;min-height:32px;align-items:center"><span class="m" style="font-size:13px">Efficiency</span><b class="k">88</b></div>
+<div style="display:flex;justify-content:space-between;min-height:32px;align-items:center"><span class="m" style="font-size:13px">Speed discipline</span><b class="k">95</b></div>
+</div>
+<a data-page="Savings" class="k" style="height:50px;background:#5EEAD4;color:#06231F;font-weight:700;font-size:13px;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)">EV VS PETROL ›</a>
+<button class="k" style="height:50px;margin-top:-6px;background:#10252B;border:0;color:#E9FFFB;font-weight:700;font-size:13px;letter-spacing:.1em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)">TRIP DETAILS AND OPTIONS ›</button>
+</div></template><main></main><script src="screen.js"></script></body></html>

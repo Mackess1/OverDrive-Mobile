@@ -1,0 +1,18 @@
+@font-face{font-family:'Chakra Petch';font-weight:500;src:url(chakra-petch-latin-500-normal.woff2)}
+@font-face{font-family:'Chakra Petch';font-weight:600;src:url(chakra-petch-latin-600-normal.woff2)}
+@font-face{font-family:'Chakra Petch';font-weight:700;src:url(chakra-petch-latin-700-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:400;src:url(inter-latin-400-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:500;src:url(inter-latin-500-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:600;src:url(inter-latin-600-normal.woff2)}
+
+html,body{margin:0;background:#081418;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{padding-bottom:110px}
+main{width:390px;margin:auto}
+[data-page],[data-go]{cursor:pointer;touch-action:manipulation}
+[data-page]:active,[data-go]:active{opacity:.62}
+.note,.action,.valueRow{font:500 13px/1.5 Inter,sans-serif;color:#8FB3B5;padding:12px 14px;background:#10252B}
+.action{font:700 14px 'Chakra Petch';color:#06231F;background:#5EEAD4;text-align:center;letter-spacing:.07em;padding:16px 8px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.valueRow{display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
+.valueRow b{color:#E9FFFB;text-align:right}
+input{width:86px;border:1px solid #467779;background:#081418;color:white;font:600 17px Inter;padding:7px}
+.demoOnly{position:fixed;right:6px;bottom:8px;padding:4px 8px;background:#FFC857;color:#06231F;font:bold 11px Inter;z-index:8}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Watch</title><style>
+body{margin:0}
+.k{font-family:'Chakra Petch',Inter,sans-serif}
+.c{background:#10252B;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cap{font-family:'Chakra Petch',Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3B5;font-weight:600}
+.m{font-size:12px;color:#8FB3B5}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;transform:skewX(-20deg);background:#1E3A40}
+.gear{display:flex;margin:0 -18px;border-top:1px solid #1E3A40;padding:10px 18px 16px;gap:6px}
+.gear span{flex:1;text-align:center;font-family:'Chakra Petch',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8FB3B5;padding:9px 0}
+.gear .on{background:#5EEAD4;color:#06231F;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+</style><link rel="stylesheet" href="screen.css"></head><body>
+<template id="art"><div style="width:390px;min-height:844px;box-sizing:border-box;background:#050C0F;color:#E9FFFB;font-family:Inter,system-ui,sans-serif;padding:20px 18px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="cap" style="color:#5EEAD4">● Live</span><span class="cap">Locked · 64% · 214 km</span></div>
+<div><div class="cap">Parked for</div><div class="k" style="font-size:72px;font-weight:700;line-height:1;letter-spacing:.02em">01:38</div><div class="m">since 20:04 · end of the last drive</div></div>
+<div style="position:relative;height:300px">
+<svg width="354" height="300" viewBox="0 0 354 300" role="img" aria-label="Parking-sensor style zones around the car; the left side shows recent activity">
+<g fill="none" stroke-width="10">
+<path d="M117 70 Q177 34 237 70" stroke="#1E3A40"></path><path d="M97 50 Q177 6 257 50" stroke="#15313a"></path>
+<path d="M117 230 Q177 266 237 230" stroke="#1E3A40"></path><path d="M97 250 Q177 294 257 250" stroke="#15313a"></path>
+<path d="M120 96 Q96 150 120 204" stroke="#FFC857"></path><path d="M96 80 Q64 150 96 220" stroke="#4a3a14"></path>
+<path d="M234 96 Q258 150 234 204" stroke="#1E3A40"></path><path d="M258 80 Q290 150 258 220" stroke="#15313a"></path>
+</g>
+<rect x="150" y="84" width="54" height="132" rx="20" fill="#5EEAD4"></rect><rect x="157" y="108" width="40" height="28" rx="8" fill="#050C0F"></rect><rect x="159" y="176" width="36" height="22" rx="7" fill="#050C0F"></rect>
+</svg>
+<span class="k" style="position:absolute;left:0;top:136px;font-size:12px;font-weight:700;color:#FFC857;letter-spacing:.06em">PERSON<br>21:18</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<div class="c" style="padding:10px"><div class="cap" style="font-size:9px">FL</div><div class="k" style="font-size:18px;font-weight:600">2.5</div></div>
+<div class="c" style="padding:10px"><div class="cap" style="font-size:9px">FR</div><div class="k" style="font-size:18px;font-weight:600">2.5</div></div>
+<div class="c" style="padding:10px"><div class="cap" style="font-size:9px">RL</div><div class="k" style="font-size:18px;font-weight:600">2.9</div></div>
+<div class="c" style="padding:10px"><div class="cap" style="font-size:9px">RR</div><div class="k" style="font-size:18px;font-weight:600">2.9</div></div>
+</div>
+<div class="m" style="font-size:11px;margin-top:-6px">Tyres in bar</div>
+<div style="display:flex;gap:10px;margin-top:6px"><button class="k" style="flex:1;height:50px;background:#10252B;border:0;color:#E9FFFB;font-weight:700;font-size:13px;letter-spacing:.1em">UNLOCK</button><button class="k" style="flex:1;height:50px;background:#5EEAD4;border:0;color:#06231F;font-weight:700;font-size:13px;letter-spacing:.1em">SENTRY</button></div>
+</div></template><main></main><script src="screen.js"></script></body></html>

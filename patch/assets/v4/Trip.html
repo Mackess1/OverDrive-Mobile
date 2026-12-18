@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Trip</title><style>
+body{margin:0}
+.k{font-family:'Chakra Petch',Inter,sans-serif}
+.c{background:#10252B;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cap{font-family:'Chakra Petch',Inter,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3B5;font-weight:600}
+.m{font-size:12px;color:#8FB3B5}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;transform:skewX(-20deg);background:#1E3A40}
+.gear{display:flex;margin:0 -18px;border-top:1px solid #1E3A40;padding:10px 18px 16px;gap:6px}
+.gear span{flex:1;text-align:center;font-family:'Chakra Petch',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8FB3B5;padding:9px 0}
+.gear .on{background:#5EEAD4;color:#06231F;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+</style><link rel="stylesheet" href="screen.css"></head><body>
+<template id="art"><div style="width:390px;min-height:844px;box-sizing:border-box;background:#081418;color:#E9FFFB;font-family:Inter,system-ui,sans-serif;padding:20px 18px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div class="cap">Trip log · Today</div><h1 class="k" style="margin:2px 0 0;font-size:28px;font-weight:700">18:04 → 18:51</h1></div>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<div class="c" style="padding:10px 12px"><div class="cap" style="font-size:9px">Distance</div><div class="k" style="font-size:20px;font-weight:600">38.6<span class="m"> km</span></div></div>
+<div class="c" style="padding:10px 12px"><div class="cap" style="font-size:9px">kWh/100 km</div><div class="k" style="font-size:20px;font-weight:600">16.2</div></div>
+<div class="c" style="padding:10px 12px"><div class="cap" style="font-size:9px">Cost</div><div class="k" style="font-size:20px;font-weight:600">$2.40</div></div>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:4px"><span class="k" style="font-size:30px;font-weight:700;letter-spacing:.02em">18:37:12</span><span class="m">drag the graphs</span></div>
+<div style="display:grid;grid-template-columns:62px 1fr;gap:8px 10px;align-items:center">
+<div><div class="cap" style="font-size:9px">Speed</div><div class="k" style="font-size:16px;font-weight:600">96</div></div>
+<svg width="282" height="40" viewBox="0 0 282 40" aria-hidden="true"><path d="M0 36 L18 22 L52 16 L70 26 L104 10 L140 12 L158 30 L176 14 L210 8 L236 12 L262 24 L282 18" fill="none" stroke="#5EEAD4" stroke-width="2"></path><line x1="196" y1="0" x2="196" y2="40" stroke="#FFC857" stroke-width="1.5"></line></svg>
+<div><div class="cap" style="font-size:9px">Battery</div><div class="k" style="font-size:16px;font-weight:600">61%</div></div>
+<svg width="282" height="40" viewBox="0 0 282 40" aria-hidden="true"><path d="M0 8 L282 30" fill="none" stroke="#68DEFF" stroke-width="2"></path><line x1="196" y1="0" x2="196" y2="40" stroke="#FFC857" stroke-width="1.5"></line></svg>
+<div><div class="cap" style="font-size:9px">Pedal</div><div class="k" style="font-size:16px;font-weight:600">31%</div></div>
+<svg width="282" height="40" viewBox="0 0 282 40" aria-hidden="true"><path d="M0 30 L14 12 L30 28 L60 20 L80 6 L96 30 L130 18 L160 22 L190 14 L214 32 L250 20 L282 26" fill="none" stroke="#E9FFFB" stroke-width="1.5" opacity=".7"></path><line x1="196" y1="0" x2="196" y2="40" stroke="#FFC857" stroke-width="1.5"></line></svg>
+<div><div class="cap" style="font-size:9px">Brake</div><div class="k" style="font-size:16px;font-weight:600">off</div></div>
+<svg width="282" height="16" viewBox="0 0 282 16" aria-hidden="true"><g fill="#FF8A7E"><rect x="14" y="2" width="3" height="12"></rect><rect x="66" y="2" width="6" height="12"></rect><rect x="122" y="2" width="3" height="12"></rect><rect x="156" y="2" width="8" height="12"></rect><rect x="230" y="2" width="5" height="12"></rect></g><line x1="196" y1="0" x2="196" y2="16" stroke="#FFC857" stroke-width="1.5"></line></svg>
+</div>
+<div style="position:relative;height:200px;background:#0E2227;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)">
+<svg width="354" height="200" viewBox="0 0 354 200" role="img" aria-label="Route, coloured by speed">
+<defs><linearGradient id="sp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#68DEFF"></stop><stop offset=".6" stop-color="#5EEAD4"></stop><stop offset="1" stop-color="#FFC857"></stop></linearGradient></defs>
+<g stroke="#15313a" fill="none"><path d="M0 150 C80 130 160 170 354 140" stroke-width="9"></path><path d="M110 0 L150 200" stroke-width="6"></path><path d="M260 0 L280 200" stroke-width="5"></path></g>
+<path d="M40 170 C70 160 100 150 130 128 S190 80 230 70 S290 46 316 34" stroke="url(#sp)" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<rect x="34" y="164" width="12" height="12" fill="#E9FFFB"></rect><path d="M316 26 l8 8 -8 8 -8 -8z" fill="#FFC857"></path>
+<circle cx="230" cy="70" r="8" fill="#081418" stroke="#FFC857" stroke-width="3"></circle>
+</svg>
+<span class="cap" style="position:absolute;left:12px;top:10px;color:#E9FFFB">Map · colour = speed</span>
+</div>
+</div></template><main></main><script src="screen.js"></script></body></html>
