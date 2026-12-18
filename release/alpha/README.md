@@ -1,8 +1,12 @@
-# Overdrive Mobile 4.0.0-alpha.1
+# Overdrive Mobile 4.0.0-alpha.2
 
-[Download the Android alpha](https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.1.apk)
+[Download the Android alpha](https://github.com/Mackess1/OverDrive-Mobile/raw/alpha/release/alpha/OverdriveMobile-4.0.0-alpha.2.apk)
 
-Package `com.overdrive.remote`, version code 47. APK SHA-256 `4021877e560b4773a494805192cd0550fdf16e9fd7266b7f71e451dc74a7e37c`.
+Package `com.overdrive.remote`, version code 48. APK SHA-256 `cf1e5231a08718eb80e6d09dd1bfd99526022457b96cfef51e8c271692980064`.
+
+## Changes in alpha.2
+
+Tap a recent Sentry clip to inspect its event timeline and play it in the existing player. Event times and camera names require the car’s recording metadata. Charging shows the reported limit or target. Select a recent trip to explore its charts and scores. Speed interval estimates require consecutive samples at most two seconds apart. Surround shows recent speed, gear and steering when available. The traffic illustration stays in Preview.
 
 ## Try the new screens
 
@@ -24,7 +28,7 @@ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath $android -d v4bin $src 
 $classes = Get-ChildItem v4bin/com/overdrive/remote/alive/MobileFour*.class | ForEach-Object FullName
 d8.bat --min-api 26 --lib $android --classpath v4bin --output v4dex $classes
 Copy-Item v4dex/classes.dex v4dex/classes6.dex
-apktool b alphaapp -o base4.apk
+apktool b -f alphaapp -o base4.apk
 jar --update --file base4.apk --no-manifest -0 -C v4dex classes6.dex
 zipalign -f -p 4 base4.apk aligned4.apk
 ```

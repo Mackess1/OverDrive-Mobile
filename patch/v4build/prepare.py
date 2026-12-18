@@ -20,6 +20,7 @@ android('VehicleProfile','public class VehicleProfile{public static VehicleProfi
 android('CarRepo','public class CarRepo{public static CarRepo INSTANCE;public native void refresh(Context c,Function2<CarSnapshot,Exception,kotlin.Unit> f);}')
 android('api.CarSnapshot','''public class CarSnapshot{
 public native long getUpdatedAt(); public native Integer getRangeKm();public native Double getSoc();public native int getLockOverall(); public native boolean getAcOn();public native boolean getAccOn();public native boolean getAnyWindowOpen();public native java.util.Map getWindowsPercent();public native Double getInsideTempC();public native boolean getCharging();public native double getChargingKw();public native boolean getSentryRecording();public native boolean getSentryActive();public native boolean getSentryEnabled();public native java.util.List<Tyre> getTyres(); public static class Tyre {public native String getName();public native Double getKPa();public native Double getPsi();}}''')
+android('alive.ClipPlayer','public class ClipPlayer {public static native void note(org.json.JSONObject clip);}')
 android('alive.Th','public class Th {public static int ACCENT;}')
 android('alive.Tr','public class Tr {public static native String ts(String s);}')
 for n in ['pages.ConfigPage','pages.AutomationsPage','pages.TripsPage','pages.ChargingPage','alive.FindCarPage']:
@@ -36,6 +37,6 @@ for name,sig,ins in [('Pop','static install(Landroid/view/View;)V','    invoke-s
  path=q/(name+'.smali')
  mark=re.search(re.escape('.method '+sig)+r'\s+\.locals \d+',path.read_text()).group()
  patch(path,mark,mark+'\n'+ins)
-patch(app/'apktool.yml','versionCode: 46','versionCode: 47')
-patch(app/'apktool.yml','versionName: 3.6.2','versionName: 4.0.0-alpha.1')
+patch(app/'apktool.yml','versionCode: 46','versionCode: 48')
+patch(app/'apktool.yml','versionName: 3.6.2','versionName: 4.0.0-alpha.2')
 shutil.copytree(p/'assets/v4',app/'assets/v4',dirs_exist_ok=True)

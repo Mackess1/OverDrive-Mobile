@@ -41,12 +41,14 @@ function showFour(view){
  const inside=fmt(c.temp)+" °C", car=c.name||"My car", win=c.windows==null?blank:c.windows?"Open":"Shut";
  const pair=side=>fmt(tyres[side+" L"],1)+" / "+fmt(tyres[side+" R"],1);
  const trips=((d.drive||{}).trips||[]).filter(t=>t&&t.startTime>0).sort((x,y)=>y.startTime-x.startTime);
- const latest=trips[0]||{}, today=trips.filter(t=>new Date(t.startTime).toDateString()===new Date().toDateString());
+ const latest=(d.chosenTrip?trips.find(t=>t.id===d.chosenTrip):trips[0])||{}, today=trips.filter(t=>new Date(t.startTime).toDateString()===new Date().toDateString());
  const total=(ts,key)=>ts.length&&ts.every(t=>valid(t[key])&&t[key]>=0)?ts.reduce((s,t)=>s+t[key],0):null;
  const energy=ts=>valid(total(ts,"energyUsedKwh"))?total(ts,"energyUsedKwh"):ts.length&&ts.every(t=>valid(t.energyPerKm)&&valid(t.distanceKm))?ts.reduce((s,t)=>s+t.energyPerKm*t.distanceKm,0):null;
  const age=valid(c.time)?Math.max(0,Math.floor((Date.now()-c.time)/1000)):null;
  const ageLabel=age===null?"No snapshot":age<60?age+" s ago":Math.floor(age/60)+" min ago";
  const clips=((d.clips||{}).recordings||[]).filter(r=>r&&r.timestamp>0&&/sentry|surveillance|proximity/i.test(r.type||"")).sort((x,y)=>y.timestamp-x.timestamp);
+ const key=r=>/^\/video\/id\/[a-f0-9]{32}$/.test(r.videoUrl)?r.videoUrl.slice(10):"";
+ const detail=r=>key(r)?"clip"+key(r):"clips";
  const recent=clips.filter(r=>r.timestamp>=Date.now()-7200000&&r.timestamp<=Date.now());
  const seen=r=>["person","animal","vehicle","bike"].filter(k=>r[k+"Count"]>0).join(", ")||r.type||"Recording";
  const button=(label,id)=>add(root,"action",label,id);
@@ -57,7 +59,15 @@ function showFour(view){
    a[1].children[0].style.cssText+=";background:#10252B;color:#8FB3B5";
    a[1].children[1].style.cssText+=";background:var(--accent);color:#06231F";
    a[2].textContent="";a[2].style.cssText+=";display:grid;place-items:center";
-   add(a[2],"cap","Waiting for lane and traffic data");
+   const stamp=pack.vd_timestamp||pack.utc;
+   const ageMs=Date.now()-stamp*1000;
+   const fresh=valid(stamp)&&ageMs>=0&&ageMs<60000;
+   const panel=add(a[2],"","");panel.style.width="85%";
+   add(panel,"cap",fresh?"Last vehicle sample · "+clock(stamp*1000):"No recent vehicle sample");
+   row(panel,"Speed",fmt(fresh?pack.speed:null)+" km/h");
+   row(panel,"Gear",fresh&&pack.gear!=null?String(pack.gear):blank);
+   row(panel,"Steering",fmt(fresh?pack.steering_deg:null,1)+"°");
+   add(panel,"note","Lane and traffic data unavailable");
    a[3].textContent="This phone connection does not provide lane or vehicle tracks. Select Demo to see the example.";
   }
  }else if(page==="Wheel"){
@@ -94,48 +104,65 @@ function showFour(view){
     });
     a[2].textContent=d.clips?recent.length+" recent Sentry clips in the latest page · sides shown only when reported.":"Sentry recordings unavailable.";
     const bar=a[3].children[1];bar.textContent="";
-    recent.forEach(r=>{const mark=add(bar,"","","Recordings");mark.style.cssText="position:absolute;top:3px;height:16px;width:4px;left:"+Math.min(99,100-(Date.now()-r.timestamp)/72000)+"%;background:"+(r.personCount?"#FFC857":r.animalCount?"#68DFFF":"#5EEAD4")});
+    recent.forEach(r=>{const mark=add(bar,"","",detail(r));mark.style.cssText="position:absolute;top:3px;height:16px;width:4px;left:"+Math.min(99,100-(Date.now()-r.timestamp)/72000)+"%;background:"+(r.personCount?"#FFC857":r.animalCount?"#68DFFF":"#5EEAD4")});
     a[4].textContent="";
-    recent.slice(0,2).forEach((r,i)=>row(a[4],clock(r.timestamp),seen(r)+" ›",i?"clips":"Recordings"));
+    recent.slice(0,2).forEach((r,i)=>row(a[4],clock(r.timestamp),seen(r)+" ›",detail(r)));
     if(!recent.length)row(a[4],"Latest recording","View ›","Recordings");
     button("SENTRY SETTINGS","sentrysettings");break;
    }
    case "Recordings":{
-    const r=clips[0]||{};
-    replace(root,{"18 Dec · 21:18":r.timestamp?new Date(r.timestamp).toLocaleString():"No Sentry clip loaded","Person, left side":r.timestamp?seen(r):blank,"Sentry":r.type||blank,"16 MB":r.sizeFormatted||blank,"Near":r.peakProximity||blank,"▶ PLAY":"OPEN RECORDINGS ›","What was seen, and when":"Latest recordings"});
-    a[5].textContent="";clips.slice(0,6).forEach(x=>row(a[5],clock(x.timestamp),seen(x),"clips"));
-    a[6].textContent="Select the clip in the recording library to play it.";link(a[3],"clips");break;
+    const r=(d.selected?clips.find(x=>key(x)===d.selected):clips[0])||{};
+    const play=key(r)?"play"+key(r):"clips";
+    replace(root,{"18 Dec · 21:18":r.timestamp?new Date(r.timestamp).toLocaleString():"No Sentry clip loaded","Person, left side":r.timestamp?seen(r):blank,"Sentry":r.type||blank,"16 MB":r.sizeFormatted||blank,"Near":r.peakProximity||blank,"▶ PLAY":key(r)?"PLAY RECORDING ›":"OPEN RECORDINGS ›","What was seen, and when":"Event timeline"});
+    a[5].textContent="";link(a[3],play);
+    const events=((d.events||{}).events||[]).filter(e=>valid(e.start)&&e.start>=0).sort((x,y)=>x.start-y.start);
+    for(const e of events){
+     const sec=Math.floor(e.start/1000), time=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+     const sides=Array.isArray(e.cameras)?e.cameras.join(", "):"";
+     row(a[5],time+" · "+(e.type||"Motion"),sides||blank);
+    }
+    a[6].textContent=events.length?"Times are relative to the recording.":"No event timeline available.";
+    add(root,"cap","Recent recordings");
+    clips.slice(0,10).forEach(x=>row(root,new Date(x.timestamp).toLocaleDateString()+" · "+clock(x.timestamp),seen(x)+" ›",detail(x)));
+    button("ALL RECORDINGS","clips");break;
    }
    case "Battery":{
     const low=pack.cell_v_min,high=pack.cell_v_max;
-    replace(root,{"SHARE":"DETAILS ›","97":fmt(pack.soh,1),"≈58.7 of 60.5 kWh":valid(pack.capacity)?fmt(pack.capacity,1)+" kWh":"Capacity unavailable","still usable":"reported capacity","14 mV spread":fmt((high-low)*1000)+" mV spread","lowest 3.312 V":"lowest "+fmt(low,3)+" V","highest 3.326 V":"highest "+fmt(high,3)+" V","Pack 402 V":"Pack "+fmt(pack.hv_pack_v)+" V","0.4%/day":blank,"12.7 V":fmt(pack.volt_12v,1)+" V","22–25 °C":fmt(pack.cell_t_min)+"–"+fmt(pack.cell_t_max)+" °C","64%":soc});
+    replace(root,{"SHARE":"DETAILS ›","97":fmt(pack.soh,1),"≈58.7 of 60.5 kWh":valid(pack.capacity)?fmt(pack.capacity,1)+" kWh":"Capacity unavailable","still usable":"reported capacity","14 mV spread":fmt(valid(high)&&valid(low)?(high-low)*1000:null)+" mV spread","lowest 3.312 V":"lowest "+fmt(low,3)+" V","highest 3.326 V":"highest "+fmt(high,3)+" V","Pack 402 V":"Pack "+fmt(pack.hv_pack_v)+" V","0.4%/day":blank,"12.7 V":fmt(pack.volt_12v,1)+" V","22–25 °C":fmt(pack.cell_t_min)+"–"+fmt(pack.cell_t_max)+" °C","64%":soc});
     segments(root,pack.soh);a[2].children[1].style.display="none";link(a[0],"health");link(a[4],"history");link(a[5],"health");break;
    }
    case "Charging":{
     const kw=c.charging?c.kw:null;
-    if(valid(kw)&&(!samples.length||Date.now()-samples[samples.length-1].t>10000)){samples.push({t:Date.now(),v:kw});if(samples.length>40)samples.shift()}
+    if(valid(kw)&&valid(c.time)&&Date.now()-c.time<90000&&(!samples.length||c.time>samples[samples.length-1].t)){samples.push({t:c.time,v:kw});if(samples.length>40)samples.shift()}
     if(c.charging===false)samples.length=0;
     const eta=valid(pack.charging_eta_minutes)&&c.charging?(pack.charging_eta_hours||0)*60+pack.charging_eta_minutes:null;
     replace(root,{"● Charging · DC fast":c.charging?"● Charging":"Battery","Filling up":c.charging?"Filling up":c.charging===false?"Not charging":"Charging","52":fmt(c.soc),"71":fmt(kw,1),"peak 86 kW":"peak "+fmt(Math.max(...samples.map(x=>x.v)),1)+" kW","14 min":fmt(eta)+" min","ready about 21:58 · estimate":"vehicle estimate","To your limit":"Remaining","+18.4 kWh":fmt(pack.charging_capacity_kwh,1)+" kWh"});
     const tank=a[1].children[0];tank.children[0].style.height=(valid(c.soc)?3.14*Math.max(0,Math.min(100,c.soc)):0)+"px";
-    Array.from(tank.children).slice(1).forEach(e=>e.remove());
+    const cap=d.cap||{}, enabled=cap.supported!==false&&cap.enabled===true;
+    const reported=enabled?cap.percent:cap.enabled===false?null:pack.target_soc;
+    const limit=valid(reported)&&reported>=50&&reported<=100?reported:null;
+    if(limit!==null){
+     const y=8+3.14*(100-limit);
+     tank.children[1].style.top=y+"px";tank.children[2].style.top=Math.max(1,y-18)+"px";tank.children[2].textContent=limit+"%";
+    }else Array.from(tank.children).slice(1).forEach(e=>e.remove());
     a[2].querySelectorAll("svg").forEach(s=>s.remove());
     const graph=add(a[2],"","");graph.style.cssText="display:flex;align-items:end;height:52px;gap:3px";
     samples.forEach(s=>{const bar=add(graph,"","");bar.style.cssText="flex:1;background:var(--accent);height:"+Math.max(1,s.v/Math.max(1,...samples.map(x=>x.v))*100)+"%"});
-    a[3].textContent="";row(a[3],"Charging controls","Open ›","controls");link(a[4],"history");break;
+    a[3].textContent="";row(a[3],enabled||cap.enabled===false?"Charge limit":"Reported target",cap.enabled===false?"Off":limit===null?blank:limit+"%");button("CHARGING CONTROLS ›","controls");link(a[4],"history");break;
    }
    case "Trip":{
-    replace(root,{"Trip log · Today":"Latest trip","18:04 → 18:51":clock(latest.startTime)+" → "+clock(latest.endTime),"38.6":fmt(latest.distanceKm,1),"16.2":fmt(latest.energyPerKm*100,1),"$2.40":fmt(latest.tripCost,2)+" "+(latest.currency||"")});
+    replace(root,{"Trip log · Today":d.chosenTrip&&latest.startTime?new Date(latest.startTime).toLocaleDateString():"Latest trip","18:04 → 18:51":clock(latest.startTime)+" → "+clock(latest.endTime),"38.6":fmt(latest.distanceKm,1),"16.2":fmt(valid(latest.energyPerKm)?latest.energyPerKm*100:null,1),"$2.40":fmt(latest.tripCost,2)+" "+(latest.currency||"")});
     if(d.trace&&d.trace.length>1){
      tripPlot(a[2],a[3],a[4].querySelector("svg"),d.trace);
     }else a.slice(2).forEach(el=>el.remove());
     row(root,"Average speed",fmt(latest.avgSpeedKmh)+" km/h");row(root,"Peak speed",fmt(latest.maxSpeedKmh)+" km/h");
     row(root,"Battery",fmt(latest.socStart)+"% → "+fmt(latest.socEnd)+"%");
     button("DRIVING SCORES ›","Score");button("ALL TRIPS ›","trips");
-    add(root,"cap","Recent trips");trips.slice(0,6).forEach(t=>row(root,new Date(t.startTime).toLocaleDateString()+" · "+clock(t.startTime),fmt(t.distanceKm,1)+" km","trips"));break;
+    add(root,"cap","Recent trips");trips.slice(0,6).forEach(t=>row(root,new Date(t.startTime).toLocaleDateString()+" · "+clock(t.startTime),fmt(t.distanceKm,1)+" km ›",Number.isSafeInteger(t.id)&&t.id>0?"trip"+t.id:"trips"));break;
    }
    case "Score":{
-    replace(root,{"Trip log · further down":"Latest trip · driving scores","Best sprint, 0 → 100 km/h":"Peak speed","6.1":fmt(latest.maxSpeedKmh),"s":"km/h","40 → 80: 2.9 s · from the recorded samples, so approximate":"Recorded during the latest trip","92/100":fmt(latest.smoothnessScore)+"/100","84":fmt(latest.anticipationScore),"88":fmt(latest.efficiencyScore),"95":fmt(latest.speedDisciplineScore)});
+    const timing=d.timing||{}, timed=valid(timing.full);
+    replace(root,{"Trip log · further down":"Trip · driving scores","Best sprint, 0 → 100 km/h":timed?"0 → 100 km/h · estimated":"Peak speed","6.1":timed?fmt(timing.full,1):fmt(latest.maxSpeedKmh),"s":timed?"s":"km/h","40 → 80: 2.9 s · from the recorded samples, so approximate":valid(timing.mid)?"40 → 80 km/h · about "+fmt(timing.mid,1)+" s":"Recorded during this trip","92/100":fmt(latest.smoothnessScore)+"/100","84":fmt(latest.anticipationScore),"88":fmt(latest.efficiencyScore),"95":fmt(latest.speedDisciplineScore)});
     a[4].remove();segments(root,latest.smoothnessScore);link(a[7],"trips");break;
    }
    case "Savings":{
@@ -183,7 +210,7 @@ function showFour(view){
  const go={"WATCH LIVE":"camera","ALL RECORDINGS":"clips","CHARGE HISTORY ›":"history","BATTERY SETTINGS ›":"health","FIND MY CAR":"find","ALL TRIPS":"trips","SENTRY":"Main","UNLOCK":"controls","LOCK":"controls","LOCKS":"controls","BOOT":"controls","VENT":"controls","CLOSE":"controls","FLASH":"controls","CLIMATE":"climate","A/C ON":"climate","COOL":"climate","▶ PLAY":"clips","TRIP DETAILS AND OPTIONS ›":"trips","+ NEW RULE, EDIT OR TEST":"rules","SET PETROL PRICE AND USE":"rates"};
  root.querySelectorAll("button,span,a").forEach(el=>{
   const id=go[el.textContent.trim()]||go[((el.firstChild||{}).nodeValue||"").trim()];
-  if(id)link(el.closest("button")||el,id);
+  if(id&&!el.closest("[data-go]"))link(el.closest("button")||el,id);
  });
  if(page==="Trip"&&demo)button("DRIVING SCORES ›","Score");
  main.textContent="";main.appendChild(root);

@@ -98,16 +98,21 @@ public final class MobileFour extends Page {
                 return true;
             }
             public void onPageFinished(WebView v,String url){
-                if(url.equals(ORIGIN+KEYS[index]+".html")){ready=true;render();}
+                if(web==v&&url.equals(ORIGIN+KEYS[index]+".html")){ready=true;render();}
             }
         });
         col.addView(web,new LinearLayout.LayoutParams(-1,0,1));reload();return col;
     }
-    void open(int n){index=n;reload();}
+    String clipId="";
+    long tripId;
+    void open(int n){
+        if(n!=1)clipId="";
+        if(n!=4&&n!=5)tripId=0;
+        index=n;reload();}
     void reload(){
         generation++;ready=false;data=new JSONObject();web.removeCallbacks(poll);
-        mode.setText(demo?"DEMO  â€¢  Exit":"Preview");mode.setTextColor(demo?0xffffc857:MINT);
-        state.setText(demo?"Sample data":index==7?"Feed unavailable":"Connectingâ€¦");
+        mode.setText(demo?"DEMO  •  Exit":"Preview");mode.setTextColor(demo?0xffffc857:MINT);
+        state.setText(demo?"Sample data":"Connecting…");
         pin.setVisibility(index>=10&&!demo?View.VISIBLE:View.GONE);
         pin.setText(prefs(act).getInt("mobile4",-1)==index?"Reset home":"Set home");
         for(int i=0;i<tabs.getChildCount();i++)((TextView)tabs.getChildAt(i)).setTextColor(i==index?MINT:SOFT);
@@ -119,7 +124,23 @@ public final class MobileFour extends Page {
         if(id==null)return;
         for(int i=0;i<KEYS.length;i++)if(KEYS[i].equalsIgnoreCase(id)){open(i);return;}
         if(id.equals("demo")||id.equals("live")){demo=id.equals("demo");reload();return;}
-        if(demo){Toast.makeText(act,"Preview only Â· exit demo to use car features",Toast.LENGTH_SHORT).show();return;}
+        if(demo){Toast.makeText(act,"Preview only · exit demo to use car features",Toast.LENGTH_SHORT).show();return;}
+        if(id.matches("trip[0-9]{1,18}")){
+            tripId=Long.parseLong(id.substring(4));open(4);return;
+        }
+        if(id.matches("(clip|play)[0-9a-f]{32}")){
+            String key=id.substring(4);
+            JSONObject r=findClip(key);
+            if(r==null){Toast.makeText(act,"Recording unavailable",Toast.LENGTH_SHORT).show();return;}
+            clipId=key;
+            if(id.startsWith("clip"))open(1);
+            else if(index==1){
+                ClipPlayer.note(r);
+                act.startActivity(new Intent().setClassName(act,"com.overdrive.remote.live.PlayerActivity")
+                    .putExtra("path","/video/id/"+key).putExtra("title",r.optString("filename","Sentry")));
+            }
+            return;
+        }
         switch(id){
             case "clips":act.selectTab(3);break;
             case "camera":act.openLive(0);break;
@@ -156,7 +177,7 @@ public final class MobileFour extends Page {
     public void onHidden(){visible=false;generation++;if(web!=null){web.removeCallbacks(poll);web.onPause();}}
     public void destroy(){onHidden();if(web!=null){if(web.getParent() instanceof ViewGroup)((ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}super.destroy();}
     public void onRefresh(){refresh();}
-    public void onSnapshot(CarSnapshot s){if(visible&&!demo&&index!=7&&s!=null)update(s);}
+    public void onSnapshot(CarSnapshot s){if(visible&&!demo&&s!=null)update(s);}
     void update(CarSnapshot s){
         try{
             JSONObject c=new JSONObject();c.put("name",VehicleProfile.INSTANCE.name(act));
@@ -170,26 +191,76 @@ public final class MobileFour extends Page {
                 Double k=tyre.getKPa();if(k==null&&tyre.getPsi()!=null)k=tyre.getPsi()*6.89476;
                 if(k!=null&&k>20)t.put(tyre.getName(),k/100);
             }
-            c.put("tyres",t);data.put("car",c);state.setText("Updated Â· â†»");render();
+            c.put("tyres",t);data.put("car",c);state.setText("Updated · ↻");render();
         }catch(Exception ignored){state.setText("Data unavailable");}
+    }
+    JSONObject findClip(String key){
+        JSONObject list=data.optJSONObject("clips");
+        JSONArray a=list==null?null:list.optJSONArray("recordings");
+        JSONObject latest=null;
+        for(int i=0;a!=null&&i<a.length();i++){
+            JSONObject r=a.optJSONObject(i);
+            if(r==null||!r.optString("type").matches("(?i).*(sentry|surveillance|proximity).*"))continue;
+            if(!key.isEmpty()){
+                if(("/video/id/"+key).equals(r.optString("videoUrl")))return r;
+            }else if(latest==null||r.optLong("timestamp")>latest.optLong("timestamp"))latest=r;
+        }
+        return latest;
+    }
+    void timeline(int g)throws JSONException{
+        JSONObject r=findClip(clipId);
+        String path=r==null?"":r.optString("videoUrl");
+        data.remove("events");
+        data.put("selected",clipId);
+        if(!path.matches("/video/id/[0-9a-f]{32}"))return;
+        String key=path.substring(10);
+        data.put("selected",key);
+        if(("/api/events/id/"+key).equals(r.optString("eventUrl")))read("events","/api/events/id/"+key,g);
+    }
+    // Use consecutive, increasing-speed samples only. Never bridge a telemetry gap.
+    static Double elapsed(JSONArray raw,int from,int to){
+        long last=0;
+        double prev=-1,start=-1,best=Double.POSITIVE_INFINITY;
+        for(int i=0;i<raw.length();i++){
+            JSONObject pt=raw.optJSONObject(i);
+            long t=pt==null?0:pt.optLong("t");
+            double speed=pt==null?-1:pt.optDouble("s",-1);
+            if(t<=last||t-last>2000||prev<0||speed<0||speed<prev||speed-prev>40*(t-last)/1000.0){
+                start=-1;
+            }else if(speed>prev){
+                if(prev<=from&&speed>from)start=last+(t-last)*(from-prev)/(speed-prev);
+                if(start>0&&prev<to&&speed>=to){
+                    double end=last+(t-last)*(to-prev)/(speed-prev);
+                    best=Math.min(best,(end-start)/1000.0);
+                    start=-1;
+                }
+            }
+            last=t;prev=speed;
+        }
+        return Double.isInfinite(best)?null:Double.valueOf(best);
     }
     void loadTrip(JSONObject list, final int g) throws JSONException {
         JSONArray arr=list.optJSONArray("trips");
         JSONObject latest=null;
         for(int i=0;arr!=null&&i<arr.length();i++){
             JSONObject t=arr.optJSONObject(i);
-            if(t!=null&&(latest==null||t.optLong("startTime")>latest.optLong("startTime")))latest=t;
+            if(t!=null&&(tripId==0||tripId==t.optLong("id"))&&(latest==null||t.optLong("startTime")>latest.optLong("startTime")))latest=t;
         }
         long id=latest==null?-1:latest.optLong("id",-1);
-        if(id<=0){data.remove("trace");return;}
+        data.put("chosenTrip",tripId);
+        if(id<=0){data.remove("trace");data.remove("timing");return;}
         if(data.optLong("traceId",-1)==id&&data.has("trace"))return;
-        data.put("traceId",id);data.remove("trace");
+        data.put("traceId",id);data.remove("trace");data.remove("timing");
         get("/api/trips/"+id+"/telemetry",new Function2<JSONObject,String,Unit>(){
             public Unit invoke(JSONObject o,String error){
                 if(g!=generation||!visible||demo||o==null)return Unit.INSTANCE;
                 try{
                     JSONArray raw=o.optJSONArray("telemetry");
                     if(raw==null)return Unit.INSTANCE;
+                    if(index==5){
+                        data.put("timing",new JSONObject().put("full",elapsed(raw,0,100)).put("mid",elapsed(raw,40,80)));
+                        data.put("trace",new JSONArray());render();return Unit.INSTANCE;
+                    }
                     JSONArray trace=new JSONArray();
                     int step=Math.max(1,(raw.length()+599)/600);
                     for(int i=0;i<raw.length();i+=step){
@@ -207,8 +278,9 @@ public final class MobileFour extends Page {
             if(visible&&g==generation&&!demo)try{
                 if(o!=null&&o.optBoolean("success",true))data.put(key,o);
                 else data.remove(key);
-                if(key.equals("drive")&&(index==4||index==14)){
-                    if(data.has(key))loadTrip(o,g);else data.remove("trace");
+                if(key.equals("clips")&&index==1)timeline(g);
+                if(key.equals("drive")&&(index==4||index==5||index==14)){
+                    if(data.has(key))loadTrip(o,g);else {data.remove("trace");data.remove("timing");}
                 }
                 render();
             }catch(JSONException ignored){}
@@ -216,27 +288,59 @@ public final class MobileFour extends Page {
         }});
     }
     void refresh(){
-        if(!visible||web==null||demo||index==7)return;
+        if(!visible||web==null||demo)return;
         final int g=++generation;web.removeCallbacks(poll);web.postDelayed(poll,30000);
         CarRepo.INSTANCE.refresh(act,new Function2<CarSnapshot,Exception,Unit>(){
             public Unit invoke(CarSnapshot s,Exception e){
                 if(visible&&g==generation&&!demo){
                     if(e==null&&s!=null)update(s);
-                    else{state.setText("Offline Â· retry");data=new JSONObject();render();}
+                    else{state.setText("Offline · retry");data=new JSONObject();render();}
                 }return Unit.INSTANCE;
             }});
         switch(index){
             case 0:case 1:case 10:read("clips","/api/recordings?page=1&pageSize=100",g);break;
-            case 2:case 3:case 11:read("pack","/api/mqtt/telemetry",g);break;
+            case 3:read("cap","/api/vehicle/charge-cap",g);
+            case 2:case 7:case 11:read("pack","/api/mqtt/telemetry",g);break;
             case 4:case 5:case 6:case 13:case 14:read("drive","/api/trips?days=30&limit=100&offset=0",g);break;
             case 9:read("rules","/api/automations/list",g);break;
         }
+    }
+    void project(JSONObject display,String key,String field,String names)throws JSONException{
+        JSONObject src=data.optJSONObject(key);
+        JSONArray a=src==null?null:src.optJSONArray(field);
+        if(a==null)return;
+        JSONArray out=new JSONArray();
+        String[] fields=names.split(" ");
+        for(int i=0;i<Math.min(a.length(),100);i++){
+            JSONObject item=a.optJSONObject(i);
+            if(item!=null)out.put(new JSONObject(item,fields));
+        }
+        display.put(key,new JSONObject().put(field,out));
     }
     void render(){
         if(!ready||web==null)return;
         try{
             JSONObject view=new JSONObject();view.put("demo",demo);
-            if(!demo){view.put("data",data);view.put("price",prefs(act).getString("v4rate0",""));view.put("use",prefs(act).getString("v4rate1",""));}
+            if(!demo){JSONObject display=new JSONObject(data,new String[]{"car","trace","chosenTrip","selected","timing","cap"});
+                JSONObject rules=data.optJSONObject("rules");
+                if(rules!=null){
+                    JSONObject safe=new JSONObject();
+                    Iterator<String> keys=rules.keys();
+                    while(keys.hasNext()){
+                        String k=keys.next();
+                        JSONObject obj=rules.optJSONObject(k);
+                        if(obj!=null)safe.put(k,new JSONObject(obj,new String[]{"name","disabled","manualOnly","lastTriggered"}));
+                    }
+                    display.put("rules",safe);
+                }
+                project(display,"clips","recordings","timestamp type filename sizeFormatted peakProximity videoUrl personCount animalCount vehicleCount bikeCount cameraName side");
+                project(display,"events","events","start end type cameras maxCount");
+                project(display,"drive","trips","id startTime endTime distanceKm energyPerKm energyUsedKwh tripCost currency avgSpeedKmh maxSpeedKmh socStart socEnd smoothnessScore anticipationScore efficiencyScore speedDisciplineScore");
+                JSONObject pack=data.optJSONObject("pack");
+                JSONObject tele=pack==null?null:pack.optJSONObject("telemetry");
+                if(tele!=null)display.put("pack",new JSONObject().put("telemetry",new JSONObject(tele,
+                    "utc vd_timestamp speed steering_deg gear target_soc charging_eta_hours charging_eta_minutes charging_capacity_kwh cell_v_min cell_v_max cell_t_min cell_t_max hv_pack_v volt_12v soh capacity".split(" "))));
+                view.put("data",display);view.put("price",prefs(act).getString("v4rate0",""));view.put("use",prefs(act).getString("v4rate1",""));}
             view.put("accent",String.format(Locale.US,"#%06x",Th.ACCENT&0xffffff));
             web.evaluateJavascript("window.showFour && window.showFour(JSON.parse("+JSONObject.quote(view.toString())+"))",null);
         }catch(JSONException ignored){}
