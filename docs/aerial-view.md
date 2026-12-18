@@ -15,10 +15,20 @@ cameras into one picture of the ground around the car and puts your car (the 3D 
 - **Pinch** to see more or less around the car.
 - If the 3D car is off (**More → App settings → Your car**), a plain car shape is shown instead.
 
-## Line it up once
+## Atto 3: factory calibration built in
 
-BYD sets up the cameras on each car at the factory, and the app can't read those settings, so it starts from
-typical positions for your model. The first time, line it up:
+On the **Atto 3 (and Atto 3 EVO)** the aerial view starts from **BYD's own factory calibration** for the four
+cameras: the exact lens (an equidistant fisheye), angle and position of each one, taken from the car's own 360
+view app. It should line up without any adjusting. If a line is slightly off where two cameras join, tap
+**Adjust**, pick that camera and nudge it: **Tilt**, **Turn** and **Lean** move it by up to 15°, **Height**,
+**Forward / back** and **Sideways** by up to 30 cm. **Reset** goes back to the factory values.
+
+Each car is measured on its own at the factory, and those exact values aren't readable without root, so the
+model's standard values are used. They're very close.
+
+## Other models: line it up once
+
+The app starts from typical positions for your model. The first time, line it up:
 
 1. Park beside straight lines, for example in a parking bay, or next to floor tiles.
 2. Open **Live view → Aerial** and tap **Adjust**.

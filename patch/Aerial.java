@@ -53,8 +53,9 @@ import java.util.Locale;
  * each camera (a fisheye lens model, tan(a*theta)/a), blends the four where they meet, and draws the result on a
  * TextureView laid over the normal picture. A top-down still of the 3D car covers the middle.
  *
- * Nobody has the car's factory calibration, so every camera's position, angle and lens can be adjusted on the
- * screen and is saved on the phone.
+ * On the Atto 3 it starts from BYD's own factory calibration (lens, angle and position of each camera, from the
+ * car's 360 view app), and Adjust makes small corrections on top. On other models it starts from typical values,
+ * and every camera's position, angle and lens can be adjusted. Settings are saved on the phone.
  *
  * Hooks: LiveActivity.<init> adds the "Aerial" chip (index 5), onCreate calls attach(), switchMode() and the
  * stream start ask view()/select() for the car view number (0, the four cameras, when Aerial is chosen).
@@ -173,13 +174,20 @@ public final class Aerial {
 
     static final class Cam {
         float x, y, z, yaw, pitch, roll, hfov, fish, ox, oy; int rot; boolean mirror;
+        // BYD factory calibration (kb = true): rotation (columns: right, down, axis), position, lens; the user's
+        // corrections are small turns (degrees) and moves (metres) on top.
+        boolean kb; float[] R0, C0, F, K, O0; float dTilt, dTurn, dLean, dx, dy, dz;
         Cam copy() { Cam c = new Cam(); c.set(this); return c; }
-        void set(Cam o) { x=o.x; y=o.y; z=o.z; yaw=o.yaw; pitch=o.pitch; roll=o.roll; hfov=o.hfov; fish=o.fish; ox=o.ox; oy=o.oy; rot=o.rot; mirror=o.mirror; }
+        void set(Cam o) { x=o.x; y=o.y; z=o.z; yaw=o.yaw; pitch=o.pitch; roll=o.roll; hfov=o.hfov; fish=o.fish; ox=o.ox; oy=o.oy; rot=o.rot; mirror=o.mirror;
+            kb=o.kb; R0=o.R0; C0=o.C0; F=o.F; K=o.K; O0=o.O0; dTilt=o.dTilt; dTurn=o.dTurn; dLean=o.dLean; dx=o.dx; dy=o.dy; dz=o.dz; }
         JSONObject json() throws Exception {
             return new JSONObject().put("x",x).put("y",y).put("z",z).put("yaw",yaw).put("pitch",pitch).put("roll",roll)
-                .put("hfov",hfov).put("fish",fish).put("ox",ox).put("oy",oy).put("rot",rot).put("mirror",mirror);
+                .put("hfov",hfov).put("fish",fish).put("ox",ox).put("oy",oy).put("rot",rot).put("mirror",mirror)
+                .put("kb",kb).put("dTilt",dTilt).put("dTurn",dTurn).put("dLean",dLean).put("dx",dx).put("dy",dy).put("dz",dz);
         }
         void read(JSONObject o) {
+            dTilt=(float)o.optDouble("dTilt",0); dTurn=(float)o.optDouble("dTurn",0); dLean=(float)o.optDouble("dLean",0);
+            dx=(float)o.optDouble("dx",0); dy=(float)o.optDouble("dy",0); dz=(float)o.optDouble("dz",0);
             x=(float)o.optDouble("x",x); y=(float)o.optDouble("y",y); z=(float)o.optDouble("z",z); yaw=(float)o.optDouble("yaw",yaw);
             pitch=(float)o.optDouble("pitch",pitch); roll=(float)o.optDouble("roll",roll); hfov=(float)o.optDouble("hfov",hfov);
             fish=(float)o.optDouble("fish",fish); ox=(float)o.optDouble("ox",ox); oy=(float)o.optDouble("oy",oy);
@@ -201,6 +209,39 @@ public final class Aerial {
         return new float[]{ 4.455f, 1.875f };
     }
 
+    /**
+     * BYD's own factory calibration for the Atto 3 (project SC2E2), from the car's 360 view app (AutoVideo,
+     * resource_byd/sc2e2 avm_config.yaml). Per camera, in app order front, right, rear, left: the rotation from
+     * camera to car (column-major: image right, image down, optical axis), the position in metres from the car's
+     * centre (x forward, y left, z up), the focal lengths in picture widths, the equidistant fisheye terms
+     * k1..k4 and the lens centre offset. Cameras are 1920 x 1300.
+     */
+    static final float[][] ATTO3 = {
+            { 0.018785f, -0.999222f, 0.034684f, -0.292224f, -0.038662f, -0.955568f, 0.956165f, 0.007814f, -0.292723f,  2.209867f, -0.000978f, 0.676967f,  0.231610f, 0.231571f,  0.157910f, -0.078342f, 0.024175f, -0.002953f,  -0.000154f, 0.000072f },
+            { -0.999779f, -0.020497f, -0.004739f, -0.009050f, 0.622377f, -0.782666f, 0.018992f, -0.782449f, -0.622424f,  0.591224f, -0.996176f, 1.086442f,  0.230597f, 0.230873f,  0.157820f, -0.078894f, 0.024721f, -0.003081f,  0.000342f, 0.000006f },
+            { 0.020572f, 0.999671f, -0.015330f, 0.520900f, -0.023804f, -0.853286f, -0.853370f, 0.009569f, -0.521218f,  -2.190039f, 0.062440f, 0.685572f,  0.231975f, 0.232009f,  0.155954f, -0.074792f, 0.022724f, -0.002773f,  -0.000168f, 0.001685f },
+            { 0.999797f, -0.020047f, 0.002018f, -0.011573f, -0.653401f, -0.756923f, 0.016493f, 0.756746f, -0.653500f,  0.612196f, 1.020676f, 1.072928f,  0.230959f, 0.231090f,  0.156490f, -0.076696f, 0.023431f, -0.002852f,  0.000099f, -0.001450f }
+    };
+    static final float ATTO3_L = 4.4313f, ATTO3_W = 1.862f, ATTO3_ASPECT = 1920f / 1300f;
+
+    static boolean atto3(Context c) {
+        String k = "";
+        try { k = VehicleStage.modelKey(c); } catch (Throwable ignored) {}
+        return k.startsWith("atto3") || k.startsWith("yuanplus");
+    }
+
+    static Cam factory(int i) {
+        float[] a = ATTO3[i];
+        Cam c = new Cam();
+        c.kb = true;
+        c.R0 = java.util.Arrays.copyOfRange(a, 0, 9); c.C0 = java.util.Arrays.copyOfRange(a, 9, 12);
+        c.F = java.util.Arrays.copyOfRange(a, 12, 14); c.K = java.util.Arrays.copyOfRange(a, 14, 18); c.O0 = java.util.Arrays.copyOfRange(a, 18, 20);
+        c.yaw = YAW[i];
+        return c;
+    }
+
+    static Cam def(int i, float L, float W, boolean kb) { return kb ? factory(i) : def(i, L, W); }
+
     static Cam def(int i, float L, float W) {
         Cam c = new Cam();
         c.hfov = 190; c.fish = 1; c.yaw = YAW[i];
@@ -214,12 +255,16 @@ public final class Aerial {
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_aerial", 0); }
 
-    static Cam[] load(Context c, float L, float W) {
+    static Cam[] load(Context c, float L, float W, boolean kb) {
         Cam[] cams = new Cam[4];
-        for (int i = 0; i < 4; i++) cams[i] = def(i, L, W);
+        for (int i = 0; i < 4; i++) cams[i] = def(i, L, W, kb);
         try {
             JSONArray a = new JSONArray(sp(c).getString("cams", "[]"));
-            for (int i = 0; i < 4 && i < a.length(); i++) cams[i].read(a.getJSONObject(i));
+            // Settings made for the other camera model (for example 3.6.0's guesses) don't carry over.
+            for (int i = 0; i < 4 && i < a.length(); i++) {
+                JSONObject o = a.getJSONObject(i);
+                if (o.optBoolean("kb", false) == kb) cams[i].read(o);
+            }
         } catch (Throwable ignored) {}
         return cams;
     }
@@ -240,6 +285,7 @@ public final class Aerial {
         final TextView adjust;
         final Gl gl;
         final float L, W;
+        final boolean kb;
         final Cam[] cams;
         float span;
         int focus = -1;
@@ -249,8 +295,9 @@ public final class Aerial {
         AerialView(Context c) {
             super(c);
             setBackgroundColor(0xFF1C1F21);
-            float[] d = dims(c); L = d[0]; W = d[1];
-            cams = load(c, L, W);
+            kb = atto3(c);
+            float[] d = kb ? new float[]{ ATTO3_L, ATTO3_W } : dims(c); L = d[0]; W = d[1];
+            cams = load(c, L, W, kb);
             span = Math.max(6f, Math.min(20f, sp(c).getFloat("span", L + 6.5f)));
             tex = new TextureView(c);
             tex.setOpaque(true);
@@ -394,7 +441,9 @@ public final class Aerial {
             panel.addView(top);
 
             TextView hint = new TextView(c);
-            hint.setText(Tr.ts("Park beside straight lines, like a parking bay. Adjust each camera until the lines are straight and meet where the cameras join. Pinch to zoom."));
+            hint.setText(Tr.ts(kb
+                ? "Your car's factory camera settings are already in. If a line doesn't meet where two cameras join, nudge that camera a little. Pinch to zoom."
+                : "Park beside straight lines, like a parking bay. Adjust each camera until the lines are straight and meet where the cameras join. Pinch to zoom."));
             hint.setTextColor(0xB3FFFFFF); hint.setTextSize(12);
             hint.setPadding(0, dp(8), 0, dp(4));
             panel.addView(hint);
@@ -408,17 +457,30 @@ public final class Aerial {
 
             final int i = focus;
             final float base = YAW[i];
-            slider(list, "Tilt", 0, 90, 1, "°", new Get() { public float get(Cam k) { return k.pitch; } public void set(Cam k, float v) { k.pitch = v; } });
-            slider(list, "Turn", -30, 30, 0.5f, "°", new Get() { public float get(Cam k) { return k.yaw - base; } public void set(Cam k, float v) { k.yaw = base + v; } });
-            slider(list, "Lean", -30, 30, 0.5f, "°", new Get() { public float get(Cam k) { return k.roll; } public void set(Cam k, float v) { k.roll = v; } });
-            slider(list, "Height", 0.2f, 2.0f, 0.01f, " m", new Get() { public float get(Cam k) { return k.z; } public void set(Cam k, float v) { k.z = v; } });
-            slider(list, "Forward / back", -L/2 - 1, L/2 + 1, 0.01f, " m", new Get() { public float get(Cam k) { return k.x; } public void set(Cam k, float v) { k.x = v; } });
-            slider(list, "Sideways", -W/2 - 1, W/2 + 1, 0.01f, " m", new Get() { public float get(Cam k) { return k.y; } public void set(Cam k, float v) { k.y = v; } });
-            slider(list, "Field of view", 90, 230, 1, "°", new Get() { public float get(Cam k) { return k.hfov; } public void set(Cam k, float v) { k.hfov = v; } });
-            slider(list, "Fisheye", 0, 100, 1, "%", new Get() { public float get(Cam k) { return k.fish * 100; } public void set(Cam k, float v) { k.fish = v / 100f; } });
-            slider(list, "Picture shift ↔", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.ox * 100; } public void set(Cam k, float v) { k.ox = v / 100f; } });
-            slider(list, "Picture shift ↕", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.oy * 100; } public void set(Cam k, float v) { k.oy = v / 100f; } });
-
+            if (kb) {
+                // Factory calibration: small corrections on top of BYD's values.
+                slider(list, "Tilt", -15, 15, 0.2f, "°", new Get() { public float get(Cam k) { return k.dTilt; } public void set(Cam k, float v) { k.dTilt = v; } });
+                slider(list, "Turn", -15, 15, 0.2f, "°", new Get() { public float get(Cam k) { return k.dTurn; } public void set(Cam k, float v) { k.dTurn = v; } });
+                slider(list, "Lean", -15, 15, 0.2f, "°", new Get() { public float get(Cam k) { return k.dLean; } public void set(Cam k, float v) { k.dLean = v; } });
+                slider(list, "Height", -0.3f, 0.3f, 0.01f, " m", new Get() { public float get(Cam k) { return k.dz; } public void set(Cam k, float v) { k.dz = v; } });
+                slider(list, "Forward / back", -0.3f, 0.3f, 0.01f, " m", new Get() { public float get(Cam k) { return k.dx; } public void set(Cam k, float v) { k.dx = v; } });
+                slider(list, "Sideways", -0.3f, 0.3f, 0.01f, " m", new Get() { public float get(Cam k) { return k.dy; } public void set(Cam k, float v) { k.dy = v; } });
+            } else {
+                slider(list, "Tilt", 0, 90, 1, "°", new Get() { public float get(Cam k) { return k.pitch; } public void set(Cam k, float v) { k.pitch = v; } });
+                slider(list, "Turn", -30, 30, 0.5f, "°", new Get() { public float get(Cam k) { return k.yaw - base; } public void set(Cam k, float v) { k.yaw = base + v; } });
+                slider(list, "Lean", -30, 30, 0.5f, "°", new Get() { public float get(Cam k) { return k.roll; } public void set(Cam k, float v) { k.roll = v; } });
+                slider(list, "Height", 0.2f, 2.0f, 0.01f, " m", new Get() { public float get(Cam k) { return k.z; } public void set(Cam k, float v) { k.z = v; } });
+                slider(list, "Forward / back", -L/2 - 1, L/2 + 1, 0.01f, " m", new Get() { public float get(Cam k) { return k.x; } public void set(Cam k, float v) { k.x = v; } });
+                slider(list, "Sideways", -W/2 - 1, W/2 + 1, 0.01f, " m", new Get() { public float get(Cam k) { return k.y; } public void set(Cam k, float v) { k.y = v; } });
+                slider(list, "Field of view", 90, 230, 1, "°", new Get() { public float get(Cam k) { return k.hfov; } public void set(Cam k, float v) { k.hfov = v; } });
+                slider(list, "Fisheye", 0, 100, 1, "%", new Get() { public float get(Cam k) { return k.fish * 100; } public void set(Cam k, float v) { k.fish = v / 100f; } });
+                slider(list, "Picture shift ↔", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.ox * 100; } public void set(Cam k, float v) { k.ox = v / 100f; } });
+                slider(list, "Picture shift ↕", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.oy * 100; } public void set(Cam k, float v) { k.oy = v / 100f; } });
+            }
+            if (kb) {
+                slider(list, "Picture shift ↔", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.ox * 100; } public void set(Cam k, float v) { k.ox = v / 100f; } });
+                slider(list, "Picture shift ↕", -20, 20, 0.2f, "%", new Get() { public float get(Cam k) { return k.oy * 100; } public void set(Cam k, float v) { k.oy = v / 100f; } });
+            }
             LinearLayout row = new LinearLayout(c);
             row.setPadding(0, dp(8), 0, dp(4));
             TextView turn = pill(c, Tr.ts("Turn picture"));
@@ -427,7 +489,7 @@ public final class Aerial {
             mir.setOnClickListener(new OnClickListener() { public void onClick(View v) { edit(i, new Get() { public float get(Cam k) { return 0; } public void set(Cam k, float x) { k.mirror = !k.mirror; } }, 0); } });
             TextView rst = pill(c, Tr.ts("Reset"));
             rst.setOnClickListener(new OnClickListener() { public void onClick(View v) {
-                synchronized (cams) { cams[i].set(def(i, L, W)); }
+                synchronized (cams) { cams[i].set(def(i, L, W, kb)); }
                 save(getContext(), cams, span); buildPanel(); gl.redraw();
             } });
             for (TextView b : new TextView[]{ turn, mir, rst }) {
@@ -477,6 +539,11 @@ public final class Aerial {
         }
 
         String fmt(float v, float step, String unit) {
+            String sign = kb && v > 0.0001f && !unit.equals("%") ? "+" : "";
+            return sign + fmt0(v, step, unit);
+        }
+
+        String fmt0(float v, float step, String unit) {
             String n = step >= 1 ? String.valueOf(Math.round(v)) : step >= 0.1f ? String.format(Locale.US, "%.1f", v) : String.format(Locale.US, "%.2f", v);
             return n + unit;
         }
@@ -484,7 +551,7 @@ public final class Aerial {
 
     // ---------------------------------------------------------------- the renderer
 
-    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground.\n// Per camera i: R (rows: image right, image down, optical axis), C (position),\n// K = (f, a, maxTheta, 0) with r = f * tan(a*theta) / a, I = (cos rot, sin rot, mirror, tile aspect w/h),\n// O = centre offset, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\nuniform float uBlend;\nvarying vec2 vG;\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z || K.y * th > 1.5) return vec4(0.0);\n    float r = K.x * tan(K.y * th) / K.y;\n    vec2 p = rho > 1e-6 ? v.xy / rho * r : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvoid main() {\n    vec3 P = vec3(vG, 0.0);\n    float u = vG.x / uHalf.x, w = vG.y / uHalf.y;\n    vec4 wt = vec4(u - abs(w), -w - abs(u), -u - abs(w), w - abs(u)); // front, right, rear, left\n    wt = smoothstep(-uBlend, uBlend, wt);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 s0 = cam(P, uR0, uC0, uK0, uI0, uO0, uT0); s0.rgb *= uD0; s0 *= wt.x;\n    vec4 s1 = cam(P, uR1, uC1, uK1, uI1, uO1, uT1); s1.rgb *= uD1; s1 *= wt.y;\n    vec4 s2 = cam(P, uR2, uC2, uK2, uI2, uO2, uT2); s2.rgb *= uD2; s2 *= wt.z;\n    vec4 s3 = cam(P, uR3, uC3, uK3, uI3, uO3, uT3); s3.rgb *= uD3; s3 *= wt.w;\n    vec4 a = s0 + s1 + s2 + s3;\n    gl_FragColor = a.a > 0.001 ? vec4(a.rgb / a.a, 1.0) : vec4(0.11, 0.12, 0.13, 1.0);\n}\n";
+    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground.\n// Per camera i: R (columns: image right, image down, optical axis, in car axes), C (position),\n// K = (f, a, maxTheta, mode). mode 0: r = f * tan(a*theta) / a (adjustable lens). mode 1: BYD's factory lens,\n// equidistant fisheye theta_d = theta * (1 + k1 t^2 + k2 t^4 + k3 t^6 + k4 t^8) with L = (k1..k4).\n// F = (fx, fy) in picture widths. I = (cos rot, sin rot, mirror, picture aspect w/h).\n// O = principal point offset plus the user's shift, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\nuniform float uBlend;\nvarying vec2 vG;\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 L, vec2 F, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z) return vec4(0.0);\n    float td;\n    if (K.w > 0.5) {\n        float t2 = th * th;\n        td = th * (1.0 + t2 * (L.x + t2 * (L.y + t2 * (L.z + t2 * L.w))));\n    } else {\n        if (K.y * th > 1.5) return vec4(0.0);\n        td = tan(K.y * th) / K.y;\n    }\n    vec2 p = rho > 1e-6 ? v.xy / rho * td * F : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvoid main() {\n    vec3 P = vec3(vG, 0.0);\n    float u = vG.x / uHalf.x, w = vG.y / uHalf.y;\n    vec4 wt = vec4(u - abs(w), -w - abs(u), -u - abs(w), w - abs(u)); // front, right, rear, left\n    wt = smoothstep(-uBlend, uBlend, wt);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 s0 = cam(P, uR0, uC0, uK0, uL0, uF0, uI0, uO0, uT0); s0.rgb *= uD0; s0 *= wt.x;\n    vec4 s1 = cam(P, uR1, uC1, uK1, uL1, uF1, uI1, uO1, uT1); s1.rgb *= uD1; s1 *= wt.y;\n    vec4 s2 = cam(P, uR2, uC2, uK2, uL2, uF2, uI2, uO2, uT2); s2.rgb *= uD2; s2 *= wt.z;\n    vec4 s3 = cam(P, uR3, uC3, uK3, uL3, uF3, uI3, uO3, uT3); s3.rgb *= uD3; s3 *= wt.w;\n    vec4 a = s0 + s1 + s2 + s3;\n    gl_FragColor = a.a > 0.001 ? vec4(a.rgb / a.a, 1.0) : vec4(0.11, 0.12, 0.13, 1.0);\n}\n";
 
     static final class Gl implements SurfaceTexture.OnFrameAvailableListener {
         final AerialView v;
@@ -501,7 +568,7 @@ public final class Aerial {
         final float[] stm = new float[16];
         FloatBuffer quad;
         int aP, uView, uST, uHalf, uBlend, uTex;
-        final int[][] uc = new int[4][7];
+        final int[][] uc = new int[4][9];
 
         Gl(AerialView view) {
             v = view;
@@ -559,7 +626,8 @@ public final class Aerial {
         void build() {
             StringBuilder cams = new StringBuilder();
             for (int i = 0; i < 4; i++) cams.append("uniform mat3 uR").append(i).append(";uniform vec3 uC").append(i).append(";uniform vec4 uK").append(i)
-                .append(";uniform vec4 uI").append(i).append(";uniform vec2 uO").append(i).append(";uniform vec4 uT").append(i).append(";uniform float uD").append(i).append(";\n");
+                .append(";uniform vec4 uI").append(i).append(";uniform vec2 uO").append(i).append(";uniform vec4 uT").append(i).append(";uniform float uD").append(i)
+                .append(";uniform vec4 uL").append(i).append(";uniform vec2 uF").append(i).append(";\n");
             String fs = "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n#define TEX texture2D\n"
                 + GLSL.replace("#CAMS", cams.toString());
             String vs = "attribute vec2 aP;uniform vec4 uView;varying vec2 vG;void main(){gl_Position=vec4(aP,0.,1.);vG=vec2(uView.x+aP.y*uView.z,uView.y-aP.x*uView.w);}";
@@ -573,8 +641,8 @@ public final class Aerial {
             uHalf = GLES20.glGetUniformLocation(prog, "uHalf");
             uBlend = GLES20.glGetUniformLocation(prog, "uBlend");
             uTex = GLES20.glGetUniformLocation(prog, "uTex");
-            String[] nm = { "uR", "uC", "uK", "uI", "uO", "uT", "uD" };
-            for (int i = 0; i < 4; i++) for (int k = 0; k < 7; k++) uc[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
+            String[] nm = { "uR", "uC", "uK", "uI", "uO", "uT", "uD", "uL", "uF" };
+            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
         }
 
         void window(final SurfaceTexture s, final int ww, final int hh) {
@@ -652,6 +720,8 @@ public final class Aerial {
         }
 
         void uniforms(int i, Cam q, float aspect, float[] tile, float dim) {
+            if (q.kb) { factoryUniforms(i, q, tile, dim); return; }
+            GLES20.glUniform4f(uc[i][7], 0, 0, 0, 0);
             double r = Math.PI / 180, y = q.yaw * r, p = q.pitch * r, ro = q.roll * r;
             double[] d = { Math.cos(p) * Math.cos(y), Math.cos(p) * Math.sin(y), -Math.sin(p) };
             double[] r0 = { Math.sin(y), -Math.cos(y), 0 };
@@ -668,11 +738,41 @@ public final class Aerial {
             if (a * th > 1.45) a = 1.45 / th;
             double f = 0.5 / (Math.tan(a * th) / a);
             GLES20.glUniform4f(uc[i][2], (float) f, (float) a, (float) Math.min(th + 15 * r, 100 * r), 0);
+            GLES20.glUniform2f(uc[i][8], (float) f, (float) f);
             double k = q.rot * Math.PI / 2;
             GLES20.glUniform4f(uc[i][3], (float) Math.cos(k), (float) Math.sin(k), q.mirror ? -1 : 1, aspect);
             GLES20.glUniform2f(uc[i][4], q.ox, q.oy);
             GLES20.glUniform4f(uc[i][5], tile[0], tile[1], .5f, .5f);
             GLES20.glUniform1f(uc[i][6], dim);
+        }
+
+        /** BYD factory calibration with the user's small corrections applied on top. */
+        void factoryUniforms(int i, Cam q, float[] tile, float dim) {
+            double d = Math.PI / 180;
+            double[][] r0 = new double[3][3];
+            for (int col = 0; col < 3; col++) for (int row = 0; row < 3; row++) r0[row][col] = q.R0[col * 3 + row];
+            // R = Rz(turn, about the car's up axis) * R0 * Rx(-tilt, camera's right axis) * Rz(lean, camera's axis)
+            double[][] m = mul(mul(rotZ(q.dTurn * d), r0), mul(rotX(-q.dTilt * d), rotZ(q.dLean * d)));
+            float[] cm = new float[9];
+            for (int col = 0; col < 3; col++) for (int row = 0; row < 3; row++) cm[col * 3 + row] = (float) m[row][col];
+            GLES20.glUniformMatrix3fv(uc[i][0], 1, false, cm, 0);
+            GLES20.glUniform3f(uc[i][1], q.C0[0] + q.dx, q.C0[1] + q.dy, q.C0[2] + q.dz);
+            GLES20.glUniform4f(uc[i][2], 0, 0, 1.72f, 1);
+            GLES20.glUniform4f(uc[i][7], q.K[0], q.K[1], q.K[2], q.K[3]);
+            GLES20.glUniform2f(uc[i][8], q.F[0], q.F[1]);
+            double k = q.rot * Math.PI / 2;
+            GLES20.glUniform4f(uc[i][3], (float) Math.cos(k), (float) Math.sin(k), q.mirror ? -1 : 1, ATTO3_ASPECT);
+            GLES20.glUniform2f(uc[i][4], q.O0[0] + q.ox, q.O0[1] + q.oy);
+            GLES20.glUniform4f(uc[i][5], tile[0], tile[1], .5f, .5f);
+            GLES20.glUniform1f(uc[i][6], dim);
+        }
+
+        static double[][] rotX(double a) { double c = Math.cos(a), s = Math.sin(a); return new double[][]{ {1,0,0}, {0,c,-s}, {0,s,c} }; }
+        static double[][] rotZ(double a) { double c = Math.cos(a), s = Math.sin(a); return new double[][]{ {c,-s,0}, {s,c,0}, {0,0,1} }; }
+        static double[][] mul(double[][] a, double[][] b) {
+            double[][] o = new double[3][3];
+            for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) for (int k = 0; k < 3; k++) o[r][c] += a[r][k] * b[k][c];
+            return o;
         }
 
         void quit() {

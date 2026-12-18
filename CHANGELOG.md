@@ -5,6 +5,16 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.6.1 — 18 Dec 2026
+
+### Changed
+- **Aerial view on the Atto 3 uses BYD's factory camera calibration**: the exact lens, angle and position of
+  each camera, from the car's own 360 view app, and the cameras' real 1920 × 1300 shape. It should line up
+  without adjusting; **Adjust** now makes small corrections on top. Other models work as before.
+  [Aerial view](docs/aerial-view.md)
+
+---
+
 ## 3.6.0 — 18 Dec 2026
 
 ### Added

@@ -1,12 +1,12 @@
 {
-  "versionCode": 44,
-  "versionName": "3.6.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.0.apk",
-  "sha256": "77bd374bd5ad8814f1462b31cf5ba0362398e8bf5421b4b84914f8e9244aab6c",
+  "versionCode": 45,
+  "versionName": "3.6.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.1.apk",
+  "sha256": "6d85cb300dff520fdfd169a9fc2538d9eb68ea438543479d43ad3c4d273d32e3",
   "notes": {
-    "en": "New: Aerial view in Live view. See the car from above, with your 3D car in the middle. Tap Adjust once to line up the cameras.",
-    "es": "Nuevo: vista aérea en Vista en directo. Ve el coche desde arriba, con tu coche 3D en el centro. Toca Ajustar una vez para alinear las cámaras.",
-    "fr": "Nouveau : vue aérienne dans Vue en direct. Voyez la voiture d'en haut, avec votre voiture 3D au centre. Touchez Ajuster une fois pour aligner les caméras.",
-    "ar": "جديد: العرض العلوي في البث المباشر. شاهد السيارة من الأعلى مع سيارتك ثلاثية الأبعاد في المنتصف. اضغط «ضبط» مرة واحدة لمحاذاة الكاميرات."
+    "en": "Aerial view on the Atto 3 now uses BYD's own factory camera calibration, so it lines up without adjusting. Adjust makes small corrections.",
+    "es": "La vista aérea en el Atto 3 usa ahora la calibración de fábrica de BYD, así que se alinea sin ajustes. Ajustar hace pequeñas correcciones.",
+    "fr": "La vue aérienne de l'Atto 3 utilise maintenant le calibrage d'usine de BYD : elle s'aligne sans réglage. Ajuster fait de petites corrections.",
+    "ar": "يستخدم العرض العلوي في Atto 3 الآن معايرة المصنع من BYD، فيتطابق دون ضبط. «ضبط» يجري تصحيحات صغيرة."
   }
 }
