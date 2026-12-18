@@ -1,9 +1,9 @@
 {
-  "versionCode": 47,
-  "versionName": "4.0.0-alpha.1",
-  "apk": "https://raw.githubusercontent.com/Mackess1/OverDrive-Mobile/655db68ba9c00efc7921ea17b5a33aa00c926b49/release/alpha/OverdriveMobile-4.0.0-alpha.1.apk",
-  "sha256": "4021877e560b4773a494805192cd0550fdf16e9fd7266b7f71e451dc74a7e37c",
+  "versionCode": 48,
+  "versionName": "4.0.0-alpha.2",
+  "apk": "https://raw.githubusercontent.com/Mackess1/OverDrive-Mobile/0862d012ed3abecd9ac707d4dd9480fff825865b/release/alpha/OverdriveMobile-4.0.0-alpha.2.apk",
+  "sha256": "cf1e5231a08718eb80e6d09dd1bfd99526022457b96cfef51e8c271692980064",
   "notes": {
-    "en": "Open Sentry on the bottom bar to explore the 4.0 screens. Swipe the top strip for five home layouts. Live fields depend on your car. Preview shows sample data. Surround View is demo-only. Quick Shift opens existing controls for confirmation."
+    "en": "Tap Sentry to open the 15 Mobile 4 screens. Select a recording for events and playback, or a trip for charts and scores. Charging shows the reported limit. Surround can show recent vehicle readings. Lane and traffic graphics are demo only. Availability depends on the car."
   }
 }
