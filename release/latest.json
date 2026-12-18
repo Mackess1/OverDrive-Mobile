@@ -1,12 +1,12 @@
 {
-  "versionCode": 43,
-  "versionName": "3.5.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.5.1.apk",
-  "sha256": "31b86313ca6495723a663e76ebafe88b4cd32c4959921b6b48b85815e7106710",
+  "versionCode": 44,
+  "versionName": "3.6.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.0.apk",
+  "sha256": "77bd374bd5ad8814f1462b31cf5ba0362398e8bf5421b4b84914f8e9244aab6c",
   "notes": {
-    "en": "Update now installs from inside the app again, no browser. Nothing installs until you tap it. Also in 3.5: pick a camera (All, Front, Right, Rear, Left) when playing a clip.",
-    "es": "Actualizar ahora vuelve a instalar desde la app, sin navegador. Nada se instala hasta que lo tocas. También en 3.5: elige una cámara (Todas, Delantera, Derecha, Trasera, Izquierda) al reproducir un clip.",
-    "fr": "Mettre à jour installe de nouveau depuis l'appli, sans navigateur. Rien ne s'installe tant que vous ne touchez pas le bouton. Aussi dans 3.5 : choisissez une caméra (Toutes, Avant, Droite, Arrière, Gauche) pendant la lecture d'un clip.",
-    "ar": "يثبّت زر «التحديث الآن» التحديث من داخل التطبيق مجددًا، دون متصفح. لا يُثبَّت شيء حتى تضغط عليه. وأيضًا في 3.5: اختر كاميرا (الكل، الأمامية، اليمنى، الخلفية، اليسرى) عند تشغيل مقطع."
+    "en": "New: Aerial view in Live view. See the car from above, with your 3D car in the middle. Tap Adjust once to line up the cameras.",
+    "es": "Nuevo: vista aérea en Vista en directo. Ve el coche desde arriba, con tu coche 3D en el centro. Toca Ajustar una vez para alinear las cámaras.",
+    "fr": "Nouveau : vue aérienne dans Vue en direct. Voyez la voiture d'en haut, avec votre voiture 3D au centre. Touchez Ajuster une fois pour aligner les caméras.",
+    "ar": "جديد: العرض العلوي في البث المباشر. شاهد السيارة من الأعلى مع سيارتك ثلاثية الأبعاد في المنتصف. اضغط «ضبط» مرة واحدة لمحاذاة الكاميرات."
   }
 }

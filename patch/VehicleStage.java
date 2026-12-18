@@ -144,8 +144,11 @@ final class VehicleStage extends FrameLayout {
     private int snapTries;
     private final Runnable snapshot = new Runnable() { public void run() {
         final WebView w = web;
-        if (w == null || !ready || Car.snapFresh(getContext()) || snapTries++ > 30) return;
-        w.evaluateJavascript("window.carSnapshot?window.carSnapshot():''", new android.webkit.ValueCallback<String>() {
+        if (w == null || !ready || snapTries++ > 30) return;
+        final boolean top = Car.snapFresh(getContext());
+        if (top && Car.topFresh(getContext())) return;
+        // First the side still for widgets, then the top-down one for the Live aerial view.
+        w.evaluateJavascript(top ? "window.carTopSnapshot?window.carTopSnapshot():''" : "window.carSnapshot?window.carSnapshot():''", new android.webkit.ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 try {
                     String url = new org.json.JSONArray("[" + v + "]").getString(0);
@@ -155,7 +158,8 @@ final class VehicleStage extends FrameLayout {
                     final android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length);
                     if (b == null) return;
                     final Context app = getContext().getApplicationContext();
-                    new Thread(new Runnable() { public void run() { Car.saveSnapshot(app, b); } }).start();
+                    new Thread(new Runnable() { public void run() { if (top) Car.saveTop(app, b); else Car.saveSnapshot(app, b); } }).start();
+                    if (!top) postDelayed(snapshot, 1500);
                 } catch (Throwable ignored) {}
             }
         });

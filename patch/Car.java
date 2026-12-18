@@ -63,6 +63,38 @@ public final class Car {
             return snap;
         } catch (Throwable t) { return null; }
     }
+    // ---- a straight-down still of the 3D car, for the Live aerial view
+    static Bitmap topSnap; static long topAt;
+    static File topFile(Context c) { return new File(c.getFilesDir(), "cartop.png"); }
+    static boolean topFresh(Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("od_car", 0);
+        return topFile(c).exists() && snapKey(c).equals(p.getString("topKey", ""));
+    }
+    /** The top-down picture of the car (front at the top), or null if the 3D car hasn't made one yet. */
+    static Bitmap top(Context c) {
+        try {
+            if (!GarageSettings.enabled(c) || !topFresh(c)) return null;
+            File f = topFile(c);
+            if (topSnap != null && topAt == f.lastModified()) return topSnap;
+            topSnap = BitmapFactory.decodeFile(f.getAbsolutePath());
+            topAt = f.lastModified();
+            return topSnap;
+        } catch (Throwable t) { return null; }
+    }
+    static void saveTop(Context c, Bitmap b) {
+        try {
+            if (b.getWidth() < 20 || b.getHeight() < 40) return;
+            if (b.getHeight() > 700) b = Bitmap.createScaledBitmap(b, Math.max(1, 700 * b.getWidth() / b.getHeight()), 700, true);
+            File tmp = new File(c.getFilesDir(), "cartop.tmp");
+            java.io.FileOutputStream o = new java.io.FileOutputStream(tmp);
+            b.compress(Bitmap.CompressFormat.PNG, 100, o);
+            o.close();
+            if (!tmp.renameTo(topFile(c))) return;
+            c.getSharedPreferences("od_car", 0).edit().putString("topKey", snapKey(c)).apply();
+            topSnap = null;
+        } catch (Throwable ignored) {}
+    }
+
     static void saveSnapshot(Context c, Bitmap b) {
         try {
             b = trim(b);

@@ -23,6 +23,12 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
      ([`UpJob`](../patch/UpJob.java)) does the check in the background. The manifest gains `POST_NOTIFICATIONS`
      and `REQUEST_INSTALL_PACKAGES` (removed in 3.4.4 and 3.5.0, back in 3.5.1).
    - **Home**: `MainActivity` creates [`Dash1`](../patch/Dash1.java), the dashboard, instead of the original home page.
+   - **Aerial view**: `LiveActivity` gets a sixth mode, *Aerial*. `onCreate` calls
+     [`Aerial`](../patch/Aerial.java)`.attach(activity)`, and `switchMode` and the stream start pass the mode through
+     `Aerial.select`/`Aerial.view`, which ask the car for the four-camera picture (view 0). `H264Decoder` calls
+     `Aerial.out` before `configure`, `Aerial.tick` at the start of `drain` (to move the output to the aerial
+     renderer and back with `setOutputSurface`) and `Aerial.gone` in `release`. The garage page's
+     `carTopSnapshot()` saves the top-down car.
    - **Clip player**: `PlayerActivity.onCreate` hands over to [`ClipPlayer`](../patch/ClipPlayer.java)`.open(activity, api,
      path)` once it has the path and `Api`, then returns. `ClipsPage.clipRow` starts by passing its `JSONObject` to
      `ClipPlayer.note(...)`. Camera positions are in [`ClipRegion`](../patch/ClipRegion.java).

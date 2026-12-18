@@ -5,6 +5,23 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.6.0 — 18 Dec 2026
+
+### Added
+- **Aerial view in Live view**: a bird's-eye view of the car, like the 360° view on the car's screen. Your phone
+  joins the four cameras into one picture of the ground around the car, with your 3D car in the middle. Pinch to
+  zoom. [See it](docs/aerial-view.md)
+- **Adjust**: line up each camera once (tilt, height, position, lens) so the lines meet where the cameras join.
+  Settings are saved on your phone.
+
+### Changed
+- The 3D car also saves a top-down picture of itself, used in the middle of the aerial view.
+
+### Permissions
+- None added.
+
+---
+
 ## 3.5.1 — 17 Dec 2026
 
 ### Changed

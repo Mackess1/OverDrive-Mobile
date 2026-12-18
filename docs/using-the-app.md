@@ -99,7 +99,8 @@ linked under Home and are in **All features**. Home style is at the top of the T
 
 ## Live cameras
 
-Open from **More → Live view**, the **Live view** link under Home in most styles, or **Quick actions → Live view** in the Classic style. Choose **All**, **Front**, **Right**, **Rear** or **Left**. Video is decoded
+Open from **More → Live view**, the **Live view** link under Home in most styles, or **Quick actions → Live view** in the Classic style. Choose **All**, **Front**, **Right**, **Rear**, **Left** or **Aerial**,
+a bird's-eye view of the car and the ground around it ([Aerial view](aerial-view.md)). Video is decoded
 by your phone's hardware, so it's smooth and light on battery. Pick **Low** quality in Settings if you're on mobile
 data.
 

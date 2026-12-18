@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.5.1 (APK)](release/OverdriveMobile-3.5.1.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 3.6.0 (APK)](release/OverdriveMobile-3.6.0.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -35,6 +35,15 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - Your OverDrive **access code**, the one you type into the OverDrive web login
 
 ## Features
+
+### New in 3.6 · Aerial view
+
+- **See the car from above** in Live view: tap **Aerial**. Your phone joins the four cameras into a bird's-eye picture
+  of the ground around the car, with your 3D car in the middle. Pinch to zoom.
+- **Line it up once** with **Adjust**, so the lines meet where the cameras join. [How](docs/aerial-view.md)
+
+<p align="center"><img src="docs/images/aerial-view.jpg" width="640" alt="Illustration of the aerial view and its Adjust panel"></p>
+<p align="center"><sub>Illustration made with sample camera pictures from the open-source AVM project, not a BYD.</sub></p>
 
 ### New in 3.5 · Pick a camera in clips
 

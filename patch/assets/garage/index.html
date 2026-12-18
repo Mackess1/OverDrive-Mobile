@@ -828,6 +828,32 @@ window.carSnapshot=()=>{try{
  keep.forEach(o=>o.visible=true);wake()
  return url
 }catch(e){return ''}}
+// Straight-down picture of the car for the Live aerial view: front at the top, cropped to the car, transparent around it.
+window.carTopSnapshot=()=>{try{
+ if(!model||dragging)return ''
+ if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01))return ''
+ const keep=[],hide=o=>{if(o&&o.visible){keep.push(o);o.visible=false}}
+ hide(ground);hide(road);hide(air);hide(port);hide(cable);beams.forEach(hide);flow.forEach(hide);tyreRings.forEach(hide);pulses.forEach(p=>hide(p.m))
+ const y0=car.rotation.y;car.rotation.y=0;car.updateMatrixWorld(true);if(model)U.uInv.value.copy(car.matrixWorld).invert()
+ const b=new THREE.Box3().setFromObject(car,true),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3())
+ const long=Math.max(s.x,s.z),half=long/2*1.04,top=new THREE.OrthographicCamera(-half,half,half,-half,.1,40)
+ top.position.set(c.x,b.max.y+10,c.z);top.up.set(0,0,-1);top.lookAt(c.x,c.y,c.z);top.updateProjectionMatrix()
+ const pr=R.getPixelRatio(),N=768;R.setPixelRatio(1);R.setSize(N,N,false);R.render(scene,top)
+ const c2=document.createElement('canvas');c2.width=N;c2.height=N;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(cv,0,0)
+ const d=x2.getImageData(0,0,N,N).data;let x0=N,x1=-1,yA=N,yB=-1
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>170){if(x<x0)x0=x;if(x>x1)x1=x;if(y<yA)yA=y;if(y>yB)yB=y}
+ let url=''
+ if(x1>x0&&yB>yA){
+  // Long side vertical: if the car lies across, turn the picture so its front is at the top.
+  const cw=x1-x0+1,ch=yB-yA+1,out=document.createElement('canvas'),o=out.getContext('2d')
+  if(ch>=cw){out.width=cw;out.height=ch;o.drawImage(c2,x0,yA,cw,ch,0,0,cw,ch)}
+  else{out.width=ch;out.height=cw;o.translate(0,cw);o.rotate(-Math.PI/2);o.drawImage(c2,x0,yA,cw,ch,0,0,cw,ch)}
+  url=out.toDataURL('image/png')
+ }
+ R.setPixelRatio(pr);car.rotation.y=y0;car.updateMatrixWorld(true);if(model)U.uInv.value.copy(car.matrixWorld).invert()
+ keep.forEach(o=>o.visible=true);resize();wake()
+ return url
+}catch(e){return ''}}
 var frames=0,queued=false,ready=false
 function wake(){frames=90;if(!queued){queued=true;requestAnimationFrame(loop)}}
 new ResizeObserver(resize).observe(stage)
