@@ -1091,3 +1091,24 @@ Stable	Estable	Stable	مستقر
 Alpha	Alfa	Alpha	ألفا
 Alpha gets new versions first, before they're checked. They may have bugs.	Alfa recibe las versiones nuevas primero, antes de comprobarlas. Pueden tener errores.	Alpha reçoit les nouvelles versions en premier, avant leur vérification. Elles peuvent contenir des bugs.	تحصل ألفا على الإصدارات الجديدة أولًا قبل فحصها. قد تحتوي على أخطاء.
 Stable gets versions once they've been tried on Alpha.	Estable recibe las versiones cuando ya se han probado en Alfa.	Stable reçoit les versions une fois testées sur Alpha.	تحصل القناة المستقرة على الإصدارات بعد تجربتها على ألفا.
+Fuel	Combustible	Carburant	الوقود
+Communicate	Comunicar	Communiquer	التواصل
+Talk through the car or show a message	Habla a través del coche o muestra un mensaje	Parler dans la voiture ou afficher un message	تحدث عبر السيارة أو اعرض رسالة
+Event recordings	Grabaciones de eventos	Enregistrements d’événements	تسجيلات الأحداث
+360° and front camera together, save as one video	Cámara 360° y frontal juntas, guardar como un solo vídeo	Caméras 360° et avant ensemble, enregistrer en une seule vidéo	كاميرا 360° والأمامية معًا، مع الحفظ كفيديو واحد
+Factory dashcam	Dashcam de fábrica	Dashcam d’origine	كاميرا القيادة الأصلية
+Original BYD recordings	Grabaciones originales de BYD	Enregistrements BYD d’origine	تسجيلات BYD الأصلية
+Back up clips and trips	Copia de seguridad de clips y viajes	Sauvegarder les clips et les trajets	نسخ احتياطي للمقاطع والرحلات
+Module faults	Fallos de módulos	Défauts des modules	أعطال الوحدات
+Warnings, tyres, 12 V and charging	Avisos, neumáticos, 12 V y carga	Alertes, pneus, 12 V et charge	التحذيرات والإطارات وبطارية 12 فولت والشحن
+Service mode	Modo taller	Mode atelier	وضع الصيانة
+Hide apps and pause features for a workshop visit	Oculta apps y pausa funciones para una visita al taller	Masquer des applis et suspendre des fonctions pour un passage à l’atelier	إخفاء التطبيقات وإيقاف الميزات مؤقتًا لزيارة الورشة
+Background services	Servicios en segundo plano	Services en arrière-plan	خدمات الخلفية
+Cameras, sentry, tunnels and bots	Cámaras, centinela, túneles y bots	Caméras, sentinelle, tunnels et bots	الكاميرات والحراسة والأنفاق والبوتات
+Car screen widgets	Widgets de la pantalla del coche	Widgets de l’écran de la voiture	أدوات شاشة السيارة
+Glass widgets and floating shortcuts	Widgets de cristal y accesos flotantes	Widgets en verre et raccourcis flottants	أدوات زجاجية واختصارات عائمة
+Widget builder	Creador de widgets	Créateur de widgets	منشئ الأدوات
+Design a widget for the car screen	Diseña un widget para la pantalla del coche	Concevoir un widget pour l’écran de la voiture	صمّم أداة لشاشة السيارة
+Dashboard builder	Creador de cuadro de instrumentos	Créateur de tableau de bord	منشئ لوحة العدادات
+Lay out the car's instrument display	Organiza la pantalla de instrumentos del coche	Agencer l’affichage des instruments de la voiture	تنسيق شاشة عدادات السيارة
+Allow the microphone, then hold to talk again	Permite el micrófono y vuelve a mantener pulsado para hablar	Autorisez le micro, puis maintenez à nouveau pour parler	اسمح بالميكروفون ثم اضغط مطولًا للتحدث مرة أخرى

@@ -36,6 +36,15 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 3.7 (Alpha) · Climate on every Home, fuel and more car pages
+
+- **Climate − and +** in all 16 Home styles. [How](docs/styles.md#climate-in-every-style)
+- **Hold a button** on Home to open its full page.
+- **Fuel level and range** for plug-in hybrids. [How](docs/using-the-app.md#fuel-plug-in-hybrids)
+- **More → On the car**: Communicate, SafeKeep, Module faults, Service mode and more. [How](docs/using-the-app.md#on-the-car)
+
+On the [Alpha channel](docs/updates.md#stable-or-alpha) first; the download below is the Stable version.
+
 ### New in 3.6.2 · 3D view and update channels
 
 - **3D (beta)** in Live view: look around the car from any side, with the cameras on a bowl around your 3D car. [How](docs/aerial-view.md#3d-beta)

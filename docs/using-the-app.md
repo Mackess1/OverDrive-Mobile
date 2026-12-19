@@ -29,6 +29,11 @@ Your car at a glance.
   Charging, Trips, and Sentry & surveillance.
 - **Location**: the car's last GPS position and an **Open in Maps** button.
 
+### Fuel (plug-in hybrids)
+
+If your car reports a fuel level, Home shows a **Fuel** bar with the percentage and the range on fuel alone. The battery
+and its range stay separate. Electric cars, and cars that don't report fuel, don't show the bar.
+
 Home refreshes itself every 30 seconds while it's open.
 
 While a command is running, its button dims and pulses. A message then tells you whether it worked.
@@ -96,6 +101,23 @@ linked under Home and are in **All features**. Home style is at the top of the T
 - **Connectivity**: remote access, network and hotspot, VPN / WireGuard, MQTT and Home Assistant, ABRP route
   planner
 - **System**: app settings, signed-in devices, versions and updates
+
+### On the car
+
+At the bottom of **All features**, these open the car's own pages inside the app. They need a recent OverDrive on the car.
+
+| Page | What it's for |
+|---|---|
+| **Communicate** | Hold to talk through the car, or show a message on its screen. Talking needs an HTTPS tunnel address, not plain home Wi-Fi. |
+| **Event recordings** | The 360° and front recordings of an event together, and saving them as one video. |
+| **Factory dashcam** | The original BYD recordings. |
+| **SafeKeep** | Back up clips and trips: where to, when, data limits and the upload queue. |
+| **Module faults** | Warnings, tyre pressure, 12 V and charging readings. |
+| **Service mode** | Hide apps and pause features during a workshop visit. |
+| **Background services** | Status of the camera, sentry, tunnel and bot services. |
+| **Car screen widgets** | Glass widgets and the floating shortcuts button on the car's screen. |
+| **Widget builder** | Design your own widget for the car's screen. |
+| **Dashboard builder** | Lay out the car's instrument display. |
 
 ## Live cameras
 

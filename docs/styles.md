@@ -11,6 +11,14 @@ takes you straight to **Home** so you see the change.
 Every style follows one rule: nothing is shown twice. The car's state (**Parked**, **Charging**, **Car on**) is shown
 once, in the top-right of the top bar; the car's name is in the top bar; and each button appears once.
 
+### Climate in every style
+
+Every style has **−** and **+** with the temperature you've set between them. Each tap is one degree, from 16 to 32 °C.
+While the climate is running, the car changes straight away; otherwise it's used the next time you start it.
+
+**Hold** a climate button to open the full **Climate** page. Holding Sentry opens its page, and holding a lock, window,
+trunk, horn or light button opens **Controls**. Buttons that already open a page, like Charging, do the same when held.
+
 ### Preview all styles
 
 <p align="center"><img src="images/style-preview.png" width="300" alt="Preview styles: swipe through live previews"></p>

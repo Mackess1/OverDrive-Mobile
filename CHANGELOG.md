@@ -5,6 +5,30 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.7.0 — 19 Dec 2026 · Alpha
+
+### Added
+- **Climate − and + in every Home style**, with the temperature you've set between them. Both buttons are the same
+  size. [Home styles](docs/styles.md#climate-in-every-style)
+- **Hold a button to open its page**: hold a climate button for Climate, Sentry for Sentry & surveillance, and locks,
+  windows, trunk, horn or lights for Controls. Letting go does nothing else.
+- **Fuel level for plug-in hybrids** on Home: a bar, the percentage and the fuel-only range, apart from the battery.
+  Electric cars don't show it. [Fuel](docs/using-the-app.md#fuel-plug-in-hybrids)
+- **More → On the car** opens ten car pages the app couldn't reach: Communicate, Event recordings, Factory dashcam,
+  SafeKeep, Module faults, Service mode, Background services, Car screen widgets, Widget builder and Dashboard
+  builder. [What they do](docs/using-the-app.md#on-the-car)
+
+### Fixed
+- The app could crash the first time it opened after a fresh install.
+- Style previews were blank in Arabic, and mostly empty before the car had sent any data.
+- The + button was much smaller than − in some Home styles.
+- Home now shows the target temperature you set on the Climate page.
+
+### Permissions
+- **Microphone**, only for talking through the car in **Communicate**. Android asks the first time you use it.
+
+---
+
 ## 3.6.2 — 18 Dec 2026 · Stable and Alpha
 
 ### Added

@@ -1,12 +1,12 @@
 {
-  "versionCode": 46,
-  "versionName": "3.6.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.2.apk",
-  "sha256": "2f7dc7c34427723504bcad4648b57874b3d666ef61e1eef43f113a34caaf7feb",
+  "versionCode": 50,
+  "versionName": "3.7.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-3.7.0.apk",
+  "sha256": "40f9464ae73abae14c7f7c136987a73dbea8b31cf82d1a5ce814726e780527b6",
   "notes": {
-    "en": "New: 3D (beta) in Live view: look around the car from any side. And Settings → Updates now lets you pick Stable or Alpha.",
-    "es": "Nuevo: 3D (beta) en Vista en directo: mira alrededor del coche desde cualquier lado. Y Ajustes → Actualizaciones permite elegir Estable o Alfa.",
-    "fr": "Nouveau : 3D (bêta) dans la vue en direct : regardez autour de la voiture sous tous les angles. Et Réglages → Mises à jour permet de choisir Stable ou Alpha.",
-    "ar": "جديد: عرض ثلاثي الأبعاد (تجريبي) في العرض المباشر للنظر حول السيارة من أي جهة. ويمكنك الآن اختيار المستقر أو ألفا من الإعدادات ← التحديثات."
+    "en": "New: climate − and + in every Home style, hold a button to open its page, fuel level for plug-in hybrids, and More → On the car with Communicate, SafeKeep, Module faults and more. Fixes a crash on new installs and blank style previews.",
+    "es": "Nuevo: clima − y + en todos los estilos de Inicio, mantén pulsado un botón para abrir su página, nivel de combustible para híbridos enchufables y Más → En el coche con Comunicar, SafeKeep, Fallos de módulos y más. Corrige un cierre en instalaciones nuevas y vistas previas en blanco.",
+    "fr": "Nouveau : clim − et + dans tous les styles d’accueil, appui long sur un bouton pour ouvrir sa page, niveau de carburant pour les hybrides rechargeables, et Plus → Sur la voiture avec Communiquer, SafeKeep, Défauts des modules, etc. Corrige un plantage à la première installation et des aperçus vides.",
+    "ar": "جديد: أزرار − و + للتكييف في كل أنماط الشاشة الرئيسية، والضغط المطوّل على زر لفتح صفحته، ومستوى الوقود للسيارات الهجينة القابلة للشحن، وقسم «على السيارة» في المزيد مع التواصل وSafeKeep وأعطال الوحدات وغيرها. إصلاح توقف التطبيق عند التثبيت الجديد والمعاينات الفارغة."
   }
 }

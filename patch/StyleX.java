@@ -123,6 +123,7 @@ final class StyleX {
         t.setEllipsize(TextUtils.TruncateAt.END);
         b.addView(t, h.lp(-2, -2, 0, 0, 8, 0, 0));
         b.setOnClickListener(click(r));
+        StyleHome.hold(act, b, icn);
         return b;
     }
 
@@ -246,6 +247,7 @@ final class StyleX {
         boxA = new LinearLayout(act);
         boxA.setBaselineAligned(false);
         col.addView(boxA, h.lp(-1, -2, 14, 0, 0, 0, 0));
+        col.addView(h.tempRow(100, null), h.lp(-1, -2, 10, 0, 0, 0, 0));
         boxB = new LinearLayout(act);
         boxB.setBaselineAligned(false);
         col.addView(boxB, h.lp(-1, -2, 10, 0, 0, 0, 0));
@@ -274,7 +276,7 @@ final class StyleX {
         boxB.removeAllViews();
         boxB.addView(pill("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
         boxB.addView(pill("ux_horn", "Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 10, 0, 1f));
-        t1.setText(cabin(s) + (s.getAcOn() ? "  →  " + Units.temp(new Prefs(act).getClimateTemp()) : ""));
+        t1.setText(cabin(s));
         if (charging) {
             String eta = h.eta(s, soc);
             t2.setText(s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) + (eta.isEmpty() ? "" : " · " + eta) : eta.isEmpty() ? "--" : eta);
@@ -375,13 +377,15 @@ final class StyleX {
         boxA = h.hbox();
         boxA.setGravity(Gravity.CENTER);
         col.addView(boxA, h.lp(-1, -2, 16, 0, 0, 0, 0));
+        h.addTempRow(col, 10);
     }
 
-    TextView link(String s, int color, Runnable r) {
+    TextView link(String icn, String s, int color, Runnable r) {
         TextView t = h.text(ts(s), 14, color, true);
         t.setPadding(dp(14), dp(10), dp(14), dp(10));
         t.setBackground(h.press(h.round(0, 100, 0)));
         t.setOnClickListener(click(r));
+        StyleHome.hold(act, t, icn);
         return t;
     }
 
@@ -400,11 +404,11 @@ final class StyleX {
             } else h.send("Lock", new StyleHome.Cmd() { public JSONObject run(Api a) { return a.lock(); } });
         } });
         boxA.removeAllViews();
-        boxA.addView(link(s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn() ? Th.BLUE : Th.ACCENT, climR()));
+        boxA.addView(link("ic_climate", s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn() ? Th.BLUE : Th.ACCENT, climR()));
         boxA.addView(h.text("·", 14, Th.MUTED, false));
-        boxA.addView(link("Horn", Th.ACCENT, hornR()));
+        boxA.addView(link("ux_horn", "Horn", Th.ACCENT, hornR()));
         boxA.addView(h.text("·", 14, Th.MUTED, false));
-        boxA.addView(link("Trunk", Th.ACCENT, trunkR()));
+        boxA.addView(link("ux_trunk", "Trunk", Th.ACCENT, trunkR()));
     }
 
     /** Slide-to-lock bar: drag the knob to the end to send the command. */
@@ -507,6 +511,7 @@ final class StyleX {
         boxA = new LinearLayout(act);
         boxA.setBaselineAligned(false);
         col.addView(boxA, h.lp(-1, -2, 16, 0, 0, 0, 0));
+        h.addTempRow(col, 10);
         col.addView(h.addressRow(false), h.lp(-1, -2, 4, 0, 0, 0, 0));
     }
 
@@ -679,6 +684,7 @@ final class StyleX {
         col.addView(h.alertBox, h.lp(-1, -2, 0, 0, 0, 0, 0));
         boxA = h.vbox();
         col.addView(boxA, h.lp(-1, -2, 14, 0, 0, 0, 0));
+        col.addView(h.tempRow(6, Typeface.MONOSPACE), h.lp(-1, -2, 8, 0, 0, 0, 0));
         LinearLayout cmds = h.vbox();
         cmds.setPadding(dp(14), dp(10), dp(14), dp(10));
         cmds.setBackground(h.round(Th.light() ? 0xFF10161A : 0xE6050A0C, 16, Th.veil(0x1C)));
@@ -705,7 +711,7 @@ final class StyleX {
         return t;
     }
 
-    View termBtn(String label, boolean on, int color, Runnable r) {
+    View termBtn(String icn, String label, boolean on, int color, Runnable r) {
         TextView t = mono("[ " + ts(label).toUpperCase(Locale.getDefault()) + " ]", 13, on ? (Th.light() ? 0xFF10161A : 0xFF050A0C) : color);
         t.setGravity(Gravity.CENTER);
         t.setMaxLines(1);
@@ -713,6 +719,7 @@ final class StyleX {
         GradientDrawable g = h.round(on ? color : 0, 6, a(color, 0xAA));
         t.setBackground(h.press(g));
         t.setOnClickListener(click(r));
+        StyleHome.hold(act, t, icn);
         return t;
     }
 
@@ -744,13 +751,13 @@ final class StyleX {
         boolean locked = lk == 1;
         boxA.removeAllViews();
         LinearLayout r1 = new LinearLayout(act);
-        r1.addView(termBtn(locked ? "Unlock" : "Lock", locked, lockColor(lk), lockR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
-        r1.addView(termBtn(s.getAcOn() ? "Climate off" : "Climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
+        r1.addView(termBtn("ic_lock", locked ? "Unlock" : "Lock", locked, lockColor(lk), lockR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
+        r1.addView(termBtn("ic_climate", s.getAcOn() ? "Climate off" : "Climate", s.getAcOn(), Th.BLUE, climR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         boxA.addView(r1);
         LinearLayout r2 = new LinearLayout(act);
-        r2.addView(termBtn("Trunk", false, Th.ACCENT, trunkR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
-        r2.addView(termBtn("Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
-        r2.addView(termBtn("Windows", false, Th.ACCENT, winR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
+        r2.addView(termBtn("ux_trunk", "Trunk", false, Th.ACCENT, trunkR()), h.lp(0, -2, 0, 0, 0, 0, 1f));
+        r2.addView(termBtn("ux_horn", "Horn", false, Th.ACCENT, hornR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
+        r2.addView(termBtn("ic_window", "Windows", false, Th.ACCENT, winR()), h.lp(0, -2, 0, 0, 8, 0, 1f));
         boxA.addView(r2, h.lp(-1, -2, 8, 0, 0, 0, 0));
     }
 
@@ -819,7 +826,7 @@ final class StyleX {
         col.addView(boxA, h.lp(-1, dp(128), 10, 0, 0, 0, 0));
         boxB = new LinearLayout(act);
         boxB.setBaselineAligned(false);
-        col.addView(boxB, h.lp(-1, dp(132), 10, 0, 0, 0, 0));
+        col.addView(boxB, h.lp(-1, -2, 10, 0, 0, 0, 0));
         boxC = new LinearLayout(act);
         boxC.setBaselineAligned(false);
         col.addView(boxC, h.lp(-1, dp(96), 10, 0, 0, 0, 0));
@@ -850,8 +857,9 @@ final class StyleX {
         lt.addView(h.text(ts(locked ? "Locked" : "Unlocked"), 16, lc, true), h.lp(-2, -2, 10, 0, 0, 0, 0));
         lt.addView(h.text(ts(locked ? "Tap to unlock" : "Tap to lock"), 11, Th.MUTED2, false), h.lp(-2, -2, 3, 0, 0, 0, 0));
         lt.setOnClickListener(click(lockR()));
+        StyleHome.hold(act, lt, "ic_lock");
         boxA.addView(lt, h.lp(0, -1, 0, 0, 10, 0, 1f));
-        // row 3: climate + location
+        // row 3: climate + location, as tall as the climate tile needs
         boxB.removeAllViews();
         LinearLayout cl = tileBox(14);
         LinearLayout ch = h.hbox();
@@ -864,11 +872,11 @@ final class StyleX {
         LinearLayout tr = h.hbox();
         h.acTemp = h.text(Units.temp(new Prefs(act).getClimateTemp()), 30, Th.TEXT, true);
         tr.addView(h.acTemp, h.lp(0, -2, 0, 0, 0, 0, 1f));
-        tr.addView(h.stepper("−", -1));
-        tr.addView(h.stepper("+", 1), h.lp(-2, -2, 0, 0, 6, 0, 0));
         cl.addView(tr, h.lp(-1, -2, 8, 0, 0, 0, 0));
+        cl.addView(h.stepRow(), h.lp(-1, -2, 8, 0, 0, 0, 0));
         cl.addView(h.text((s.getAcOn() ? ts("On") : ts("Tap to start")) + "  ·  " + ts("Cabin") + " " + cabin(s), 11, Th.MUTED2, false), h.lp(-2, -2, 8, 0, 0, 0, 0));
         cl.setOnClickListener(click(climR()));
+        StyleHome.hold(act, cl, "ic_climate");
         boxB.addView(cl, h.lp(0, -1, 0, 0, 0, 0, 1.25f));
         LinearLayout lo = tileBox(14);
         lo.addView(ic("ic_pin", Th.AMBER), new LinearLayout.LayoutParams(dp(22), dp(22)));
@@ -895,7 +903,7 @@ final class StyleX {
         v.setEllipsize(TextUtils.TruncateAt.END);
         c.addView(v, h.lp(-2, -2, 10, 0, 0, 0, 0));
         c.addView(h.text(ts(label), 11, Th.MUTED2, false), h.lp(-2, -2, 2, 0, 0, 0, 0));
-        if (r != null) c.setOnClickListener(click(r));
+        if (r != null) { c.setOnClickListener(click(r)); StyleHome.hold(act, c, icn); }
         return c;
     }
 
@@ -1017,12 +1025,13 @@ final class StyleX {
         LinearLayout tr = h.hbox();
         h.acTemp = h.text(Units.temp(new Prefs(act).getClimateTemp()), 56, Th.TEXT, true);
         tr.addView(h.acTemp, h.lp(0, -2, 0, 0, 0, 0, 1f));
-        tr.addView(h.stepper("−", -1));
-        tr.addView(h.stepper("+", 1), h.lp(-2, -2, 0, 0, 8, 0, 0));
+        tr.addView(h.stepper("−", -1), h.lp(dp(StyleHome.STEP), dp(StyleHome.STEP), 0, 0, 0, 0, 0));
+        tr.addView(h.stepper("+", 1), h.lp(dp(StyleHome.STEP), dp(StyleHome.STEP), 0, 0, 8, 0, 0));
         p2.addView(tr, h.lp(-1, -2, 16, 0, 0, 0, 0));
         p2.addView(h.text(ts("Cabin") + " " + cabin(s) + (s.getAcOn() ? "  ·  " + ts("A/C on") : ""), 13, Th.SUB, false), h.lp(-2, -2, 12, 0, 0, 0, 0));
         p2.addView(spacer(), h.lp(-1, 0, 0, 0, 0, 0, 1f));
         p2.addView(pill("ic_power", s.getAcOn() ? "Stop climate" : "Start climate", s.getAcOn(), Th.BLUE, climR()));
+        StyleHome.hold(act, p2, "ic_climate");
         boxA.addView(p2, h.lp(pw, -1, 0, 0, 0, 12, 0));
         // security
         LinearLayout p3 = page("Security", "ic_shield", lockColor(lk));
@@ -1093,6 +1102,7 @@ final class StyleX {
         boxA.setGravity(Gravity.CENTER_HORIZONTAL);
         fob.addView(boxA, new FrameLayout.LayoutParams(-1, -1));
         col.addView(fob, h.lp(dp(200), dp(400), 18, 0, 0, 0, 0));
+        h.addTempRow(col, 16);
         t2 = h.text("", 12, Th.MUTED2, false);
         t2.setGravity(Gravity.CENTER);
         col.addView(t2, h.lp(-1, -2, 14, 0, 0, 0, 0));
@@ -1109,6 +1119,7 @@ final class StyleX {
         b.addView(ic(icn, on ? color : 0xFFE6EBEE), new FrameLayout.LayoutParams(dp(sizeDp * 0.38f), dp(sizeDp * 0.38f), Gravity.CENTER));
         b.setContentDescription(ts(desc));
         b.setOnClickListener(click(r));
+        StyleHome.hold(act, b, icn);
         return b;
     }
 
@@ -1186,6 +1197,7 @@ final class StyleX {
         boxA = new LinearLayout(act);
         boxA.setBaselineAligned(false);
         col.addView(boxA, h.lp(-1, -2, 14, 0, 0, 0, 0));
+        h.addTempRow(col, 10);
     }
 
     void applyRings(CarSnapshot s, int soc, int range, boolean charging, int lk) {
@@ -1199,7 +1211,7 @@ final class StyleX {
         rings.set(new float[]{soc < 0 ? 0 : soc / 100f, comfort, tyre}, new int[]{c0, Th.BLUE, c2}, "");
         legend[0].setText((soc >= 0 ? soc + "%" : "--") + (range >= 0 ? "  ·  " + range + " " + StyleHome.unit(s) : ""));
         legend[0].setTextColor(c0);
-        legend[1].setText(cab != null ? Units.temp(cab) + " → " + Units.temp(target) : "--");
+        legend[1].setText(cab != null ? Units.temp(cab) : "--");
         legend[1].setTextColor(Th.BLUE);
         String ty = tyreSummary(s, null, null);
         legend[2].setText(ty != null ? ty : "--");
@@ -1280,6 +1292,7 @@ final class StyleX {
         col.addView(h.alertBox, h.lp(-1, -2, 0, 0, 0, 0, 0));
         boxA = new LinearLayout(act);
         col.addView(boxA, h.lp(-1, -2, 8, 0, 0, 0, 0));
+        col.addView(h.tempRow(4, Typeface.MONOSPACE), h.lp(-1, -2, 8, 0, 0, 0, 0));
         boxB = new LinearLayout(act);
         col.addView(boxB, h.lp(-1, -2, 8, 0, 0, 0, 0));
     }
@@ -1295,6 +1308,7 @@ final class StyleX {
         t.setEllipsize(TextUtils.TruncateAt.END);
         b.addView(t, h.lp(-2, -2, 0, 0, 8, 0, 0));
         b.setOnClickListener(click(r));
+        StyleHome.hold(act, b, icn);
         return b;
     }
 
@@ -1390,6 +1404,7 @@ final class StyleX {
         col.addView(h.label("Quick actions"), h.lp(-1, -2, 20, 0, 0, 0, 0));
         boxA = new LinearLayout(act);
         col.addView(boxA, h.lp(-1, -2, 10, 0, 0, 0, 0));
+        col.addView(h.tempRow(100, null), h.lp(-1, -2, 10, 0, 0, 0, 0));
         boxB = new LinearLayout(act);
         col.addView(boxB, h.lp(-1, -2, 10, 0, 0, 0, 0));
     }

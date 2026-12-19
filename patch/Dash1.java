@@ -89,6 +89,8 @@ public final class Dash1 extends Page {
     private Gauge gauge;
     private Tile tLock, tUnlock, tClimate, tSentry;
     private LinearLayout statusBox;
+    private TextView acTemp;
+    private Fuel fuel;
     private ValueAnimator hover;
 
     public Dash1(MainActivity host) {
@@ -236,6 +238,21 @@ public final class Dash1 extends Page {
         });
     }
 
+    /** Climate - or +. While the climate runs, the car gets the new target straight away. */
+    TextView step(String s, final int delta) {
+        TextView t = text(s, 22, TEXT, true);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(press(round(CARD, 100, STROKE)));
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            final int to = StyleHome.stepTemp(act, delta);
+            acTemp.setText(Units.temp(to));
+            if (snap != null && snap.getAcOn())
+                send(null, "Climate " + Units.temp(to), new Cmd() { public JSONObject run(Api a) { return a.climateTemp(to); } });
+        } });
+        StyleHome.hold(act, t, "ic_climate");
+        return t;
+    }
+
     void confirm(String title, String msg, String yes, final Runnable r) {
         Tr.show(new AlertDialog.Builder(act, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(title).setMessage(msg)
@@ -298,6 +315,8 @@ public final class Dash1 extends Page {
         TextView cap = text("Estimated range · Battery", 12, MUTED, false);
         cap.setGravity(Gravity.CENTER);
         col.addView(cap, full(4));
+        fuel = new Fuel(act);
+        col.addView(fuel, full(10));
 
         FrameLayout stage = new FrameLayout(act);
         glow = new Glow(act);
@@ -389,6 +408,14 @@ public final class Dash1 extends Page {
         List<View> qa = new ArrayList<View>();
         qa.add(tClimate); qa.add(tSentry); qa.add(tLive); qa.add(trunk[0]); qa.add(close[0]); qa.add(vent[0]);
         qa.add(tCharge); qa.add(tTrips); qa.add(tMap);
+        LinearLayout temp = hbox();
+        acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 20, TEXT, true);
+        acTemp.setGravity(Gravity.CENTER);
+        temp.addView(step("−", -1), lp(0, dp(StyleHome.STEP), 0, 0, 0, 0, 1f));
+        temp.addView(acTemp, lp(dp(76), -2, 0, 0, 0, 0, 0));
+        temp.addView(step("+", 1), lp(0, dp(StyleHome.STEP), 0, 0, 0, 0, 1f));
+        StyleHome.hold(act, temp, "ic_climate");
+        col.addView(temp, lp(-1, -2, 0, 10, 0, 0, 0));
         col.addView(grid(3, qa));
 
         LinearLayout st = card(18);
@@ -512,6 +539,7 @@ public final class Dash1 extends Page {
     @Override public void onShown() {
         if (shown) return;
         shown = true;
+        acTemp.setText(Units.temp(new Prefs(act).getClimateTemp()));
         startHover();
         live.removeCallbacks(tick);
         live.postDelayed(tick, 15000);
@@ -594,6 +622,8 @@ public final class Dash1 extends Page {
         tSentry.setActive(s.getSentryEnabled(), ACCENT);
         tSentry.caption.setText(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Sentry on" : "Sentry");
 
+        acTemp.setText(Units.temp(new Prefs(act).getClimateTemp()));
+        fuel.update(s);
         statusBox.removeAllViews();
         Double cab = s.getInsideTempC();
         statusBox.addView(statusRow("ic_temp", "Cabin", cab != null ? Units.tempU(cab) : "--", TEXT));
@@ -654,6 +684,7 @@ public final class Dash1 extends Page {
             setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { if (!busy) { v.performHapticFeedback(1); click.onClick(v); } }
             });
+            StyleHome.hold(d.act, this, ic);
             spring(this);
         }
 

@@ -32,6 +32,9 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
    - **Clip player**: `PlayerActivity.onCreate` hands over to [`ClipPlayer`](../patch/ClipPlayer.java)`.open(activity, api,
      path)` once it has the path and `Api`, then returns. `ClipsPage.clipRow` starts by passing its `JSONObject` to
      `ClipPlayer.note(...)`. Camera positions are in [`ClipRegion`](../patch/ClipRegion.java).
+   - **3.7.0**: `Api.status()` passes its reply to `Hooks.fuel`. `WebFeaturesActivity` sends its page list through
+     `Hooks.carPages` and uses [`CarChrome`](../patch/CarChrome.java) for microphone requests. `MorePage.compose` ends
+     with `Hooks.moreExtras`. The manifest gains `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS`.
    - App name and icon.
 3. Rebuild with `apktool b`.
 4. Compile [`patch/*.java`](../patch) with `javac -source 8` (against stubs of the app's classes) and

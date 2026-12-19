@@ -132,7 +132,7 @@ public final class WhatsNew {
             int ht = Math.min(a.getResources().getDisplayMetrics().heightPixels - (int) (120 * d), (int) (620 * d));
             w.setLayout(wd, ViewGroup.LayoutParams.WRAP_CONTENT);
             col.setMinimumHeight(0);
-            col.setLayoutParams(new ViewGroup.LayoutParams(wd, ht));
+            col.setLayoutParams(new android.widget.FrameLayout.LayoutParams(wd, ht));
         }
         dlg.show();
     }

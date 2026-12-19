@@ -223,6 +223,52 @@ public final class Hooks {
     }
 
     /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
+    /** Called with each /status reply, before Home is updated. Electric cars send no fuel level. */
+    public static void fuel(org.json.JSONObject status) {
+        android.content.SharedPreferences p = Fuel.sp();
+        if (p == null || status == null) return;
+        org.json.JSONObject r = status.optJSONObject("range");
+        double pct = r == null ? Double.NaN : r.optDouble("fuelPercent", Double.NaN);
+        if (pct >= 0 && pct <= 100) p.edit().putInt("pct", (int) Math.round(pct)).putInt("km", r.optInt("fuelRangeKm", -1)).apply();
+        else p.edit().clear().apply();
+    }
+
+    /** Car pages the app had no way to open: title, subtitle, icon, path. */
+    static final String[][] CAR_PAGES = {
+        {"Communicate", "Talk through the car or show a message", "ux_send", "/communicate.html"},
+        {"Event recordings", "360° and front camera together, save as one video", "ic_clips", "/events.html"},
+        {"Factory dashcam", "Original BYD recordings", "ux_rec", "/factory-dvr.html"},
+        {"SafeKeep", "Back up clips and trips", "ux_cloud", "/safekeep.html"},
+        {"Module faults", "Warnings, tyres, 12 V and charging", "ux_warn", "/module-faults.html"},
+        {"Service mode", "Hide apps and pause features for a workshop visit", "ux_settings", "/service-mode.html"},
+        {"Background services", "Cameras, sentry, tunnels and bots", "ux_list", "/daemons.html"},
+        {"Car screen widgets", "Glass widgets and floating shortcuts", "ux_widgets", "/widgets.html"},
+        {"Widget builder", "Design a widget for the car screen", "ux_brush", "/widget-builder.html"},
+        {"Dashboard builder", "Lay out the car's instrument display", "ic_tune", "/dashboard-builder.html"},
+    };
+
+    /** Lets WebFeaturesActivity open CAR_PAGES; it falls back to the dashboard for any page it doesn't list. */
+    public static java.util.List carPages(java.util.List base) {
+        java.util.List<Object> l = new java.util.ArrayList<Object>(base);
+        for (String[] p : CAR_PAGES) l.add(new kotlin.Pair<String, String>(p[0], p[3]));
+        return l;
+    }
+
+    /** More: the "On the car" section. */
+    public static void moreExtras(com.overdrive.remote.ux.ScrollPage page) {
+        final com.overdrive.remote.MainActivity c = page.getHost();
+        View[] rows = new View[CAR_PAGES.length];
+        for (int i = 0; i < rows.length; i++) {
+            final String[] p = CAR_PAGES[i];
+            rows[i] = com.overdrive.remote.ux.KitKt.row(c, p[0], p[1], p[2], Th.ACCENT, null, true, new kotlin.jvm.functions.Function0<kotlin.Unit>() {
+                public kotlin.Unit invoke() {
+                    c.startActivity(new android.content.Intent(c, com.overdrive.remote.WebFeaturesActivity.class).putExtra("page", p[3]));
+                    return kotlin.Unit.INSTANCE;
+                } });
+        }
+        page.section("On the car", com.overdrive.remote.ux.KitKt.group(c, rows), 22);
+    }
+
     public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
         final android.content.Context c = page.getHost();
         carSection(page);

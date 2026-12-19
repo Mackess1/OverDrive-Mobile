@@ -281,11 +281,25 @@ public final class StyleHome extends Page {
         send(on ? "Climate off" : "Climate " + Units.temp(t), new Cmd() { public JSONObject run(Api a) { return on ? a.climateOff() : a.climateOn(t); } });
     }
 
-    void setTemp(int delta) {
-        Prefs p = new Prefs(act);
-        final int t = Math.max(16, Math.min(32, p.getClimateTemp() + delta));
+    /** Moves the saved climate target one step, within what the car accepts, and returns it. */
+    static int stepTemp(android.content.Context c, int delta) {
+        Prefs p = new Prefs(c);
+        int t = Math.max(16, Math.min(32, p.getClimateTemp() + delta));
         p.setClimateTemp(t);
+        return t;
+    }
+
+    /** Shows the saved target; it may have been changed on the Climate page. */
+    void showTemp() {
+        int t = new Prefs(act).getClimateTemp();
         if (acTemp != null) acTemp.setText(Units.temp(t));
+        if (acTempBig != null) acTempBig.setText(Units.tempU(t));
+    }
+
+    void setTemp(int delta) {
+        final int t = stepTemp(act, delta);
+        showTemp();
+        if (style == Sty.RINGS && snap != null) apply(snap, false); // the comfort ring depends on the target
         if (snap != null && snap.getAcOn())
             send("Climate " + Units.temp(t), new Cmd() { public JSONObject run(Api a) { return a.climateTemp(t); } });
     }
@@ -326,6 +340,8 @@ public final class StyleHome extends Page {
             else buildSport(col);
             if (style != Sty.TESLA) buildBelow(col);
         }
+        fuel = new Fuel(act);
+        col.addView(fuel, 0, lp(-1, -2, 4, 4, 0, 0, 0));
         CarSnapshot cached = null;
         try { cached = CarRepo.INSTANCE.cached(act); } catch (Throwable ignored) {}
         if (cached != null) apply(cached, false);
@@ -398,6 +414,7 @@ public final class StyleHome extends Page {
         controls = new LinearLayout(act);
         controls.setBaselineAligned(false);
         col.addView(controls, lp(-1, -2, 18, 0, 0, 0, 0));
+        addTempRow(col, 10);
     }
 
     void buildCards(LinearLayout col) {
@@ -465,14 +482,15 @@ public final class StyleHome extends Page {
         acSwitch = new android.widget.Switch(act);
         acSwitch.setThumbTintList(ColorStateList.valueOf(Th.ACCENT));
         acSwitch.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleClimate(); } });
+        hold(act, acSwitch, "ic_climate");
+        hold(act, ac, "ic_climate");
         ah.addView(acSwitch);
         ac.addView(ah);
         LinearLayout tr = hbox();
         acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 32, Th.TEXT, true);
         tr.addView(acTemp, lp(0, -2, 0, 0, 0, 0, 1f));
-        tr.addView(stepper("−", -1));
-        tr.addView(stepper("+", 1), lp(-2, -2, 0, 0, 6, 0, 0));
         ac.addView(tr, lp(-1, -2, 8, 0, 0, 0, 0));
+        ac.addView(stepRow(), lp(-1, -2, 8, 0, 0, 0, 0));
         acSub = text("", 12, Th.MUTED, false);
         ac.addView(acSub, lp(-1, -2, 6, 0, 0, 0, 0));
         two.addView(ac, lp(0, -1, 0, 0, 0, 6, 1f));
@@ -497,12 +515,59 @@ public final class StyleHome extends Page {
         col.addView(two, lp(-1, -2, 12, 0, 0, 0, 0));
     }
 
+    /** Height (and, side by side with other controls, width) of the climate - and + buttons, in dp. */
+    static final int STEP = 48;
+
+    /** Climate - and + sharing the full width equally, for cards too narrow to fit them beside the temperature. */
+    LinearLayout stepRow() {
+        LinearLayout r = hbox();
+        r.addView(stepper("−", -1), lp(0, dp(STEP), 0, 0, 0, 0, 1f));
+        r.addView(stepper("+", 1), lp(0, dp(STEP), 0, 0, 8, 0, 1f));
+        return r;
+    }
+
+    /** -, target temperature and +, for styles that have no climate card. */
+    LinearLayout tempRow(float radius, Typeface face) {
+        LinearLayout r = hbox();
+        TextView minus = stepper("−", -1), plus = stepper("+", 1);
+        minus.setBackground(press(round(Th.veil(0x12), radius, 0)));
+        plus.setBackground(press(round(Th.veil(0x12), radius, 0)));
+        acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 20, Th.TEXT, true);
+        if (face != null) acTemp.setTypeface(face);
+        acTemp.setGravity(Gravity.CENTER);
+        r.addView(minus, lp(0, dp(STEP), 0, 0, 0, 0, 1f));
+        r.addView(acTemp, lp(dp(76), -2, 0, 0, 0, 0, 0));
+        r.addView(plus, lp(0, dp(STEP), 0, 0, 0, 0, 1f));
+        hold(act, r, "ic_climate");
+        return r;
+    }
+
+    /** tempRow at a fixed width in the middle, under round buttons. */
+    void addTempRow(LinearLayout col, int top) {
+        LinearLayout.LayoutParams p = lp(dp(220), -2, top, 0, 0, 0, 0);
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(tempRow(100, null), p);
+    }
+
+    /** Long-press opens the page a button belongs to. Returning true means letting go never also presses it. */
+    static void hold(final MainActivity act, View v, final String ic) {
+        final boolean sentry = "ic_shield".equals(ic);
+        final int tab = "ic_climate".equals(ic) || "ic_power".equals(ic) ? 2
+            : java.util.Arrays.asList("ic_lock", "ic_unlock", "ux_trunk", "ic_up", "ic_down", "ic_window", "ux_horn", "ic_light", "ic_flame").contains(ic) ? 1 : -1;
+        if (!sentry && tab < 0) return; // a tap already opens the page
+        v.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) {
+            if (sentry) act.push(MorePageKt.SentryPage(act)); else act.selectTab(tab);
+            return true;
+        } });
+    }
+
+    /** One climate button. The caller must give both buttons of a pair the same size. */
     TextView stepper(String s, final int delta) {
-        TextView t = text(s, 18, Th.TEXT, true);
+        TextView t = text(s, 22, Th.TEXT, true);
         t.setGravity(Gravity.CENTER);
         t.setBackground(press(round(Th.veil(0x12), 100, 0)));
-        t.setLayoutParams(new LinearLayout.LayoutParams(dp(34), dp(34)));
         t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { setTemp(delta); } });
+        hold(act, t, "ic_climate");
         return t;
     }
 
@@ -643,6 +708,7 @@ public final class StyleHome extends Page {
             v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(new Runnable() { public void run() {
                 c.animate().scaleX(1f).scaleY(1f).setDuration(160).start(); } }).start();
             click.run(); } });
+        hold(act, c, ic);
         return b;
     }
 
@@ -656,6 +722,7 @@ public final class StyleHome extends Page {
         iv.setImageTintList(ColorStateList.valueOf(on ? color : Th.TEXT));
         t.addView(iv, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
         t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); click.run(); } });
+        hold(act, t, ic);
         return t;
     }
 
@@ -680,6 +747,7 @@ public final class StyleHome extends Page {
         sideRow = hbox();
         sideRow.setGravity(Gravity.CENTER);
         col.addView(sideRow, lp(-1, -2, 4, 0, 0, 0, 0));
+        addTempRow(col, 16);
         rowsBox = vbox();
         col.addView(rowsBox, lp(-1, -2, 18, 0, 0, 0, 0));
     }
@@ -697,6 +765,7 @@ public final class StyleHome extends Page {
         iv.setImageTintList(ColorStateList.valueOf(on ? color : Th.TEXT));
         c.addView(iv, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
         c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); click.run(); } });
+        hold(act, c, ic);
         return c;
     }
 
@@ -853,14 +922,16 @@ public final class StyleHome extends Page {
         acSub = text(Tr.ts("A/C temperature"), 12.5f, Th.MUTED, false);
         at.addView(acSub, lp(-2, -2, 4, 0, 0, 0, 0));
         ah.addView(at, lp(0, -2, 0, 0, 0, 0, 1f));
-        ah.addView(stepper("−", -1));
-        ah.addView(stepper("+", 1), lp(-2, -2, 0, 0, 6, 10, 0));
+        ah.addView(stepper("−", -1), lp(dp(STEP), dp(STEP), 0, 0, 0, 0, 0));
+        ah.addView(stepper("+", 1), lp(dp(STEP), dp(STEP), 0, 0, 8, 10, 0));
         FrameLayout pw = new FrameLayout(act);
         ImageView pi = new ImageView(act);
         pi.setImageResource(icon("ic_power"));
         pw.addView(pi, new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
         pw.setContentDescription(Tr.ts("A/C"));
         pw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleClimate(); } });
+        hold(act, pw, "ic_climate");
+        hold(act, ac, "ic_climate");
         acPower = pw;
         ah.addView(pw, new LinearLayout.LayoutParams(dp(44), dp(44)));
         ac.addView(ah);
@@ -868,6 +939,8 @@ public final class StyleHome extends Page {
         rowsBox = card(4, 18);
         col.addView(rowsBox, lp(-1, -2, 12, 0, 0, 0, 0));
     }
+
+    Fuel fuel;
 
     void showAlerts(List<String> list) {
         if (list.isEmpty()) return;
@@ -900,7 +973,6 @@ public final class StyleHome extends Page {
         sideRow.addView(circle("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), new LinearLayout.LayoutParams(0, -2, 1f));
         sideRow.addView(circle("ic_light", "Flash lights", false, Th.ACCENT, new Runnable() { public void run() {
             send("Flash lights", new Cmd() { public JSONObject run(Api a) { return a.flash(); } }); } }), new LinearLayout.LayoutParams(0, -2, 1f));
-        acTempBig.setText(Units.tempU(new Prefs(act).getClimateTemp()));
         GradientDrawable pg = new GradientDrawable();
         pg.setCornerRadius(dp(12));
         pg.setColor(s.getAcOn() ? Th.ACCENT : Th.veil(0x14));
@@ -973,6 +1045,7 @@ public final class StyleHome extends Page {
         sideRow = hbox();
         sideRow.setGravity(Gravity.CENTER);
         col.addView(sideRow, lp(-1, -2, 22, 0, 0, 0, 0));
+        addTempRow(col, 18);
     }
 
     ImageView reflection;
@@ -1026,6 +1099,7 @@ public final class StyleHome extends Page {
         big.addView(inner, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         big.setContentDescription(Tr.ts(s.getAcOn() ? "Climate off" : "Climate on"));
         big.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { v.performHapticFeedback(1); toggleClimate(); } });
+        hold(act, big, "ic_climate");
         sideRow.addView(big, lp(dp(128), dp(128), 0, 0, 26, 26, 0));
         sideRow.addView(outline("ux_horn", "Horn", false, Th.ACCENT, new Runnable() { public void run() { flash(); } }), lp(dp(54), dp(54), 0, 0, 0, 0, 0));
     }
@@ -1058,6 +1132,7 @@ public final class StyleHome extends Page {
     @Override public void onShown() {
         if (shown) return;
         shown = true;
+        showTemp();
         entrance();
         startHover();
         tickHost.removeCallbacks(tick);
@@ -1119,6 +1194,8 @@ public final class StyleHome extends Page {
         else if (style == Sty.TESLA) applyTesla(s, soc, range, charging, lk);
         else if (style == Sty.BYD) applyByd(s, soc, range, charging, lk);
         else applySport(s, soc, range, charging, lk);
+        showTemp();
+        fuel.update(s);
         if (addressText != null) address(s);
         if (alertBox != null) alerts(s);
         if (statusBox != null) status(s);

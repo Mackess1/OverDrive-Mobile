@@ -78,6 +78,8 @@ public final class StylePreviewPage extends Page {
         pager.setHorizontalScrollBarEnabled(false);
         pager.setOverScrollMode(View.OVER_SCROLL_NEVER);
         strip = new LinearLayout(act);
+        // Scroll positions are worked out from the left, so cards run left to right in every language.
+        pager.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         strip.setPadding(dp(32), 0, dp(32), 0);
         float h = act.getResources().getDisplayMetrics().heightPixels;
         int frameH = (int) Math.max(dp(380), Math.min(h * 0.62f, dp(640)));
@@ -107,6 +109,7 @@ public final class StylePreviewPage extends Page {
 
         LinearLayout dl = new LinearLayout(act);
         dl.setGravity(Gravity.CENTER);
+        dl.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         dots = new View[n];
         for (int i = 0; i < n; i++) {
             dots[i] = new View(act);
@@ -239,13 +242,20 @@ public final class StylePreviewPage extends Page {
 
     boolean glideRunning() { return glide != null && glide.isRunning(); }
 
-    /** The page for style i: a live StyleHome view (or the schematic for Classic). */
+    /** Most styles only add their tiles once there is car data, so without any they would look empty. */
+    boolean hasData() {
+        try { return com.overdrive.remote.CarRepo.INSTANCE.cached(act) != null; } catch (Throwable t) { return false; }
+    }
+
+    /** The page for style i: a live StyleHome view (or the schematic for Classic, or before any car data has arrived). */
     View makeContent(int i) {
         View content = null;
-        try { if (i != Sty.CLASSIC) content = StyleHome.forPreview(act, i).build(); } catch (Throwable t) { content = null; }
+        try { if (i != Sty.CLASSIC && hasData()) content = StyleHome.forPreview(act, i).build(); } catch (Throwable t) { content = null; }
         if (content == null) return new Sty.Prev(act, i);
         LinearLayout inner = new LinearLayout(act);
         inner.setOrientation(LinearLayout.VERTICAL);
+        // The pager is left to right; the preview itself reads the way Home does.
+        inner.setLayoutDirection(act.getWindow().getDecorView().getLayoutDirection());
         LinearLayout bar = new LinearLayout(act);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(20), dp(18), dp(20), dp(8));
@@ -284,12 +294,22 @@ public final class StylePreviewPage extends Page {
             FrameLayout f = holders[i];
             for (int k = f.getChildCount() - 1; k >= 1; k--) if (f.getChildAt(k) != liveView) f.removeViewAt(k);
             f.addView(iv, 1, new FrameLayout.LayoutParams(-1, -1));
+            if (i == live && liveView != null) iv.setVisibility(View.INVISIBLE);
         } catch (Throwable ignored) {}
     }
 
+    /** Shows or hides the still image of card i, so it never shows through the live view on top of it. */
+    void still(int i, boolean show) {
+        if (i < 0) return;
+        FrameLayout f = holders[i];
+        for (int k = 1; k < f.getChildCount(); k++)
+            if (f.getChildAt(k) instanceof android.widget.ImageView) f.getChildAt(k).setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+    }
+
     /** When the swipe stops, the card in front comes alive (animations running); the others stay still. */
-    void goLive(int i) {
+    void goLive(final int i) {
         if (live == i) return;
+        still(live, true);
         if (liveView != null && liveView.getParent() != null) ((ViewGroup) liveView.getParent()).removeView(liveView);
         liveView = null;
         live = i;
@@ -302,7 +322,7 @@ public final class StylePreviewPage extends Page {
         v.setScaleX(scale); v.setScaleY(scale);
         v.setAlpha(0f);
         f.addView(v, l);
-        v.animate().alpha(1f).setDuration(220).start();
+        v.animate().alpha(1f).setDuration(220).withEndAction(new Runnable() { public void run() { if (live == i) still(i, false); } }).start();
         liveView = v;
     }
 
