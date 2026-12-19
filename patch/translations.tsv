@@ -1112,3 +1112,413 @@ Design a widget for the car screen	Diseña un widget para la pantalla del coche	
 Dashboard builder	Creador de cuadro de instrumentos	Créateur de tableau de bord	منشئ لوحة العدادات
 Lay out the car's instrument display	Organiza la pantalla de instrumentos del coche	Agencer l’affichage des instruments de la voiture	تنسيق شاشة عدادات السيارة
 Allow the microphone, then hold to talk again	Permite el micrófono y vuelve a mantener pulsado para hablar	Autorisez le micro, puis maintenez à nouveau pour parler	اسمح بالميكروفون ثم اضغط مطولًا للتحدث مرة أخرى
+It's charging at %s.	Está cargando a %s.	Elle charge à %s.	يشحن بقدرة %s.
+The car sent something this version can't read.	El coche envió algo que esta versión no puede leer.	La voiture a envoyé quelque chose que cette version ne peut pas lire.	أرسلت السيارة شيئًا لا يمكن لهذا الإصدار قراءته.
+That number is out of range.	Ese número está fuera del rango.	Ce nombre est hors limites.	هذا الرقم خارج النطاق.
+That link isn't valid.	Ese enlace no es válido.	Ce lien n'est pas valide.	هذا الرابط غير صالح.
+No browser found	No se encontró ningún navegador	Aucun navigateur trouvé	لم يتم العثور على متصفح
+Toast	Aviso breve	Bandeau	إشعار عابر
+Dialog	Ventana	Fenêtre	نافذة
+Info	Información	Info	معلومات
+Warning	Aviso	Avertissement	تحذير
+Alert	Alerta	Alerte	تنبيه
+Center	Centro	Centre	الوسط
+Short	Corto	Court	قصير
+Long	Largo	Long	طويل
+Talk	Hablar	Parler	تحدث
+Hold to talk, up to 30 seconds.	Mantén pulsado para hablar, hasta 30 segundos.	Maintenez pour parler, jusqu'à 30 secondes.	اضغط مطولًا للتحدث، حتى 30 ثانية.
+Listen to the cabin	Escuchar el habitáculo	Écouter l'habitacle	الاستماع إلى المقصورة
+Plays the car's microphone on this phone	Reproduce el micrófono del coche en este teléfono	Diffuse le micro de la voiture sur ce téléphone	يشغّل ميكروفون السيارة على هذا الهاتف
+Use custom voice level	Usar un volumen de voz propio	Utiliser un volume de voix personnalisé	استخدام مستوى صوت مخصص
+Otherwise the car's own volume is used	Si no, se usa el volumen del coche	Sinon, le volume de la voiture est utilisé	وإلا يُستخدم مستوى صوت السيارة
+Voice level	Volumen de voz	Volume de la voix	مستوى الصوت
+Sound	Sonido	Son	الصوت
+Presentation	Presentación	Présentation	طريقة العرض
+Severity	Importancia	Gravité	الأهمية
+Position	Posición	Position	الموضع
+Message on the car's screen	Mensaje en la pantalla del coche	Message sur l'écran de la voiture	رسالة على شاشة السيارة
+Message	Mensaje	Message	رسالة
+Send	Enviar	Envoyer	إرسال
+Type a message first.	Escribe antes un mensaje.	Saisissez d'abord un message.	اكتب رسالة أولًا.
+Shown as a toast while the car is moving	Se muestra como aviso breve con el coche en marcha	Affiché en bandeau quand la voiture roule	تظهر كإشعار عابر أثناء سير السيارة
+Shown on the car's screen	Se muestra en la pantalla del coche	Affiché sur l'écran de la voiture	تم عرضها على شاشة السيارة
+Allow talking	Permitir hablar	Autoriser la parole	السماح بالتحدث
+Allow listening	Permitir escuchar	Autoriser l'écoute	السماح بالاستماع
+Allow messages	Permitir mensajes	Autoriser les messages	السماح بالرسائل
+Allowed on this car	Permitido en este coche	Autorisé sur cette voiture	المسموح به على هذه السيارة
+Communicate was stopped with the emergency stop. Turn it back on in OverDrive on the car.	Comunicar se detuvo con la parada de emergencia. Vuelve a activarlo en OverDrive en el coche.	Communiquer a été coupé par l'arrêt d'urgence. Réactivez-le dans OverDrive sur la voiture.	تم إيقاف التواصل بزر الطوارئ. أعد تشغيله من OverDrive في السيارة.
+Reason	Motivo	Raison	السبب
+Guidance	Indicaciones	Conseils	إرشادات
+Not available right now	No disponible ahora	Indisponible pour le moment	غير متاح الآن
+Release to stop	Suelta para parar	Relâchez pour arrêter	ارفع إصبعك للإيقاف
+Hold to talk	Mantén pulsado para hablar	Maintenir pour parler	اضغط مطولًا للتحدث
+Car audio connection was lost	Se perdió la conexión de audio con el coche	La connexion audio avec la voiture est perdue	انقطع اتصال الصوت بالسيارة
+The microphone is in use by another app	Otra app está usando el micrófono	Le micro est utilisé par une autre app	الميكروفون مستخدم من تطبيق آخر
+LIVE	EN VIVO	EN DIRECT	مباشر
+The microphone stopped	El micrófono se detuvo	Le micro s'est arrêté	توقف الميكروفون
+Partly read	Leído en parte	Lu en partie	قُرئ جزئيًا
+Not scanned	Sin analizar	Non analysé	لم يُفحص
+Warnings	Avisos	Avertissements	التحذيرات
+Summary	Resumen	Résumé	ملخص
+No readings are available yet. Make sure the car is awake and refresh.	Aún no hay lecturas. Comprueba que el coche esté activo y actualiza.	Aucune mesure pour l'instant. Vérifiez que la voiture est réveillée, puis actualisez.	لا توجد قراءات بعد. تأكد من أن السيارة نشطة ثم حدّث.
+Copy report	Copiar informe	Copier le rapport	نسخ التقرير
+Copied	Copiado	Copié	تم النسخ
+Restoring apps and features…	Restaurando apps y funciones…	Restauration des apps et fonctions…	جارٍ استعادة التطبيقات والميزات…
+Service mode is on, OverDrive hidden	Modo taller activado, OverDrive oculto	Mode atelier activé, OverDrive masqué	وضع الصيانة مفعّل وOverDrive مخفي
+Service mode is on	Modo taller activado	Mode atelier activé	وضع الصيانة مفعّل
+The car keeps trying until everything is back.	El coche sigue intentándolo hasta que todo vuelva.	La voiture réessaie jusqu'à ce que tout soit rétabli.	تواصل السيارة المحاولة حتى يعود كل شيء.
+Ends by itself	Termina solo	Se termine tout seul	ينتهي تلقائيًا
+Apps hidden	Apps ocultas	Apps masquées	التطبيقات المخفية
+Paused	En pausa	En pause	متوقف مؤقتًا
+Last problem	Último problema	Dernier problème	آخر مشكلة
+Now	Ahora	Maintenant	الآن
+Try again now	Reintentar ahora	Réessayer maintenant	أعد المحاولة الآن
+End and restore	Terminar y restaurar	Terminer et restaurer	إنهاء واستعادة
+Service mode ended. Apps and features are back.	Modo taller terminado. Las apps y funciones han vuelto.	Mode atelier terminé. Les apps et fonctions sont rétablies.	انتهى وضع الصيانة. عادت التطبيقات والميزات.
+Hides the apps you choose and pauses features while the car is at a workshop. Everything comes back on the end date, or when you end it here.	Oculta las apps que elijas y pausa funciones mientras el coche está en el taller. Todo vuelve en la fecha de fin o cuando lo termines aquí.	Masque les apps choisies et met des fonctions en pause pendant que la voiture est à l'atelier. Tout revient à la date de fin, ou quand vous y mettez fin ici.	يخفي التطبيقات التي تختارها ويوقف ميزات مؤقتًا أثناء وجود السيارة في الورشة. يعود كل شيء في تاريخ الانتهاء أو عند إنهائه من هنا.
+End date	Fecha de fin	Date de fin	تاريخ الانتهاء
+How long	Duración	Durée	المدة
+Hide OverDrive too	Ocultar también OverDrive	Masquer aussi OverDrive	إخفاء OverDrive أيضًا
+OverDrive leaves the car's screens until the visit ends	OverDrive desaparece de las pantallas del coche hasta que termine la visita	OverDrive disparaît des écrans de la voiture jusqu'à la fin de la visite	يختفي OverDrive من شاشات السيارة حتى انتهاء الزيارة
+Keep the dashcam recording	Mantener la grabación de la cámara	Garder la dashcam active	إبقاء تسجيل الكاميرا
+Keep cabin audio	Mantener el audio del habitáculo	Garder le son de l'habitacle	إبقاء صوت المقصورة
+Keep alerts	Mantener las alertas	Garder les alertes	إبقاء التنبيهات
+Paused while OverDrive is hidden	En pausa mientras OverDrive está oculto	En pause pendant qu'OverDrive est masqué	متوقف أثناء إخفاء OverDrive
+No apps to hide	No hay apps que ocultar	Aucune app à masquer	لا توجد تطبيقات لإخفائها
+No apps you installed were found on the car.	No se encontraron apps instaladas por ti en el coche.	Aucune app installée par vous n'a été trouvée sur la voiture.	لم يُعثر على تطبيقات ثبّتها في السيارة.
+Apps to hide	Apps que ocultar	Apps à masquer	التطبيقات المراد إخفاؤها
+Start service mode	Iniciar modo taller	Démarrer le mode atelier	بدء وضع الصيانة
+Hide OverDrive now?	¿Ocultar OverDrive ahora?	Masquer OverDrive maintenant ?	إخفاء OverDrive الآن؟
+OverDrive leaves the car's screens until the visit ends. End it here, with /service off on Telegram, or with the key combo on the car.	OverDrive desaparece de las pantallas del coche hasta que termine la visita. Termínala aquí, con /service off en Telegram o con la combinación de teclas del coche.	OverDrive disparaît des écrans de la voiture jusqu'à la fin de la visite. Mettez-y fin ici, avec /service off sur Telegram, ou avec la combinaison de touches de la voiture.	يختفي OverDrive من شاشات السيارة حتى انتهاء الزيارة. أنهِها من هنا، أو بالأمر /service off في Telegram، أو بتركيبة الأزرار في السيارة.
+Hide and start	Ocultar e iniciar	Masquer et démarrer	إخفاء وبدء
+The key combo that ends a hidden visit is set in OverDrive on the car.	La combinación de teclas que termina una visita oculta se configura en OverDrive en el coche.	La combinaison de touches qui met fin à une visite masquée se règle dans OverDrive sur la voiture.	تُضبط تركيبة الأزرار التي تنهي الزيارة المخفية من OverDrive في السيارة.
+Service mode started.	Modo taller iniciado.	Mode atelier démarré.	بدأ وضع الصيانة.
+Running	En marcha	En marche	يعمل
+Turned off	Desactivado	Désactivé	متوقف
+Stopped	Detenido	Arrêté	متوقف
+The car is parked and OverDrive has shut its services down to save the battery.	El coche está aparcado y OverDrive ha cerrado sus servicios para ahorrar batería.	La voiture est garée et OverDrive a arrêté ses services pour économiser la batterie.	السيارة متوقفة وقد أوقف OverDrive خدماته لتوفير البطارية.
+Core	Esenciales	Essentiels	أساسية
+Optional	Opcionales	Facultatifs	اختيارية
+Connection error	Error de conexión	Erreur de connexion	خطأ في الاتصال
+Connected	Conectado	Connecté	متصل
+Address hidden while public streaming is on	Dirección oculta mientras la emisión pública está activada	Adresse masquée pendant la diffusion publique	العنوان مخفي أثناء البث العام
+Waiting for the public address…	Esperando la dirección pública…	En attente de l'adresse publique…	في انتظار العنوان العام…
+Tunnels	Túneles	Tunnels	الأنفاق
+Wi-Fi	Wi-Fi	Wi-Fi	واي فاي
+Turns the car's Wi-Fi on or off now. While off, OverDrive won't turn it back on by itself.	Activa o desactiva ahora el Wi-Fi del coche. Mientras esté apagado, OverDrive no lo volverá a encender solo.	Active ou coupe maintenant le Wi-Fi de la voiture. Tant qu'il est coupé, OverDrive ne le rallume pas tout seul.	يشغّل واي فاي السيارة أو يوقفه الآن. أثناء إيقافه لن يعيد OverDrive تشغيله من تلقاء نفسه.
+Turn the car's Wi-Fi off?	¿Apagar el Wi-Fi del coche?	Couper le Wi-Fi de la voiture ?	إيقاف واي فاي السيارة؟
+If this phone reaches the car over Wi-Fi, the app loses the connection until Wi-Fi is turned on in the car.	Si este teléfono accede al coche por Wi-Fi, la app pierde la conexión hasta que se active el Wi-Fi en el coche.	Si ce téléphone joint la voiture par Wi-Fi, l'app perd la connexion jusqu'à ce que le Wi-Fi soit rallumé dans la voiture.	إذا كان هذا الهاتف يتصل بالسيارة عبر واي فاي، فسيفقد التطبيق الاتصال حتى يُشغَّل واي فاي من السيارة.
+Cloudflare: use my own tunnel	Cloudflare: usar mi propio túnel	Cloudflare : utiliser mon propre tunnel	Cloudflare: استخدام نفقي الخاص
+A token is saved on the car	Hay un token guardado en el coche	Un jeton est enregistré sur la voiture	يوجد رمز محفوظ في السيارة
+Needs a tunnel token	Necesita un token de túnel	Nécessite un jeton de tunnel	يحتاج إلى رمز نفق
+Replace the tunnel token	Cambiar el token del túnel	Remplacer le jeton du tunnel	استبدال رمز النفق
+Add a tunnel token	Añadir un token de túnel	Ajouter un jeton de tunnel	إضافة رمز نفق
+Sent to the car and stored there. It is never shown again.	Se envía al coche y se guarda allí. No se vuelve a mostrar.	Envoyé à la voiture et enregistré là-bas. Il n'est plus jamais affiché.	يُرسل إلى السيارة ويُحفظ فيها ولا يظهر مرة أخرى.
+Remove the tunnel token	Quitar el token del túnel	Supprimer le jeton du tunnel	إزالة رمز النفق
+Remove the tunnel token?	¿Quitar el token del túnel?	Supprimer le jeton du tunnel ?	إزالة رمز النفق؟
+The car goes back to a free Cloudflare address, which changes.	El coche vuelve a una dirección gratuita de Cloudflare, que cambia.	La voiture revient à une adresse Cloudflare gratuite, qui change.	تعود السيارة إلى عنوان Cloudflare مجاني يتغيّر.
+Remove	Quitar	Supprimer	إزالة
+Cloudflare tunnel token	Token del túnel de Cloudflare	Jeton du tunnel Cloudflare	رمز نفق Cloudflare
+Token	Token	Jeton	الرمز
+Saved. It applies when the tunnel restarts.	Guardado. Se aplica al reiniciar el túnel.	Enregistré. Appliqué au redémarrage du tunnel.	تم الحفظ. يُطبَّق عند إعادة تشغيل النفق.
+No BYD dashcam folder was found. Check the microSD card in the car.	No se encontró la carpeta de la cámara BYD. Revisa la tarjeta microSD del coche.	Aucun dossier de dashcam BYD trouvé. Vérifiez la carte microSD de la voiture.	لم يُعثر على مجلد كاميرا BYD. تحقق من بطاقة microSD في السيارة.
+No BYD dashcam videos were found.	No se encontraron vídeos de la cámara BYD.	Aucune vidéo de la dashcam BYD trouvée.	لم يُعثر على مقاطع من كاميرا BYD.
+Save to phone	Guardar en el teléfono	Enregistrer sur le téléphone	حفظ على الهاتف
+Show more	Mostrar más	Afficher plus	عرض المزيد
+The car lists only the newest recordings.	El coche muestra solo las grabaciones más recientes.	La voiture ne liste que les enregistrements les plus récents.	تعرض السيارة أحدث التسجيلات فقط.
+Saving to Downloads/OverDrive	Guardando en Descargas/OverDrive	Enregistrement dans Téléchargements/OverDrive	جارٍ الحفظ في التنزيلات/OverDrive
+Couldn't start the download	No se pudo iniciar la descarga	Impossible de lancer le téléchargement	تعذّر بدء التنزيل
+Battery & range	Batería y autonomía	Batterie et autonomie	البطارية والمدى
+Charge and range left	Carga y autonomía restantes	Charge et autonomie restantes	الشحن والمدى المتبقيان
+Time to full and the charge limit	Tiempo hasta completar y límite de carga	Temps avant charge complète et limite de charge	الوقت حتى الاكتمال وحد الشحن
+Live trip	Viaje en vivo	Trajet en direct	الرحلة المباشرة
+Distance, time and efficiency	Distancia, tiempo y eficiencia	Distance, durée et efficacité	المسافة والوقت والكفاءة
+Live drive	Conducción en vivo	Conduite en direct	القيادة المباشرة
+Power, regen and speed over five minutes	Potencia, regeneración y velocidad en cinco minutos	Puissance, régénération et vitesse sur cinq minutes	القدرة والاسترجاع والسرعة خلال خمس دقائق
+Drive dynamics	Dinámica de conducción	Dynamique de conduite	ديناميكية القيادة
+Speed inside a power ring	Velocidad dentro de un anillo de potencia	Vitesse dans un anneau de puissance	السرعة داخل حلقة القدرة
+Speed breakers, potholes and rough road ahead	Badenes, baches y firme irregular más adelante	Ralentisseurs, nids-de-poule et route dégradée devant	المطبات والحفر والطرق الوعرة أمامك
+Vehicle power & tyres	Potencia y neumáticos	Puissance et pneus	قدرة المركبة والإطارات
+Power flow and tyre pressures	Flujo de potencia y presión de los neumáticos	Flux d'énergie et pression des pneus	تدفق الطاقة وضغط الإطارات
+Lock, climate, boot, lights and windows, in Park only	Cierre, clima, maletero, luces y ventanillas, solo en P	Verrouillage, climatisation, coffre, feux et vitres, en P uniquement	القفل والمناخ والصندوق والأضواء والنوافذ، في وضع الركن فقط
+Automation shortcuts	Atajos de automatización	Raccourcis d'automatisation	اختصارات الأتمتة
+Three keys that each run an automation	Tres botones que ejecutan una automatización cada uno	Trois touches qui lancent chacune une automatisation	ثلاثة أزرار يشغّل كل منها أتمتة
+Your saved positions, in Park only	Tus posiciones guardadas, solo en P	Vos positions enregistrées, en P uniquement	مواضعك المحفوظة، في وضع الركن فقط
+Home screen only	Solo en la pantalla de inicio	Écran d'accueil uniquement	الشاشة الرئيسية فقط
+Over every app	Sobre todas las apps	Par-dessus toutes les apps	فوق كل التطبيقات
+Bottom left	Abajo a la izquierda	En bas à gauche	أسفل اليسار
+Bottom centre	Abajo en el centro	En bas au centre	أسفل الوسط
+Bottom right	Abajo a la derecha	En bas à droite	أسفل اليمين
+Top left	Arriba a la izquierda	En haut à gauche	أعلى اليسار
+Top right	Arriba a la derecha	En haut à droite	أعلى اليمين
+Left edge	Borde izquierdo	Bord gauche	الحافة اليسرى
+Right edge	Borde derecho	Bord droit	الحافة اليمنى
+Always night	Siempre noche	Toujours nuit	ليلي دائمًا
+Always day	Siempre día	Toujours jour	نهاري دائمًا
+Front motor	Motor delantero	Moteur avant	المحرك الأمامي
+Rear motor	Motor trasero	Moteur arrière	المحرك الخلفي
+Dual motor	Dos motores	Deux moteurs	محركان
+Show widgets on screen	Mostrar widgets en pantalla	Afficher les widgets à l'écran	عرض الأدوات على الشاشة
+Where	Dónde	Où	أين
+Floating shortcuts button	Botón flotante de atajos	Bouton flottant de raccourcis	زر الاختصارات العائم
+Your automation shortcuts, over any app	Tus atajos de automatización, sobre cualquier app	Vos raccourcis d'automatisation, par-dessus toute app	اختصارات الأتمتة فوق أي تطبيق
+On the car's screen	En la pantalla del coche	Sur l'écran de la voiture	على شاشة السيارة
+Change the order	Cambiar el orden	Changer l'ordre	تغيير الترتيب
+Arrange on screen	Colocar en pantalla	Disposer à l'écran	ترتيب على الشاشة
+Opens arrange mode on the car's screen: drag them there, then tap Done	Abre el modo de colocación en la pantalla del coche: arrástralos allí y toca Listo	Ouvre le mode disposition sur l'écran de la voiture : déplacez-les, puis touchez Terminé	يفتح وضع الترتيب على شاشة السيارة: اسحبها هناك ثم اضغط تم
+Arrange mode is open on the car's screen	El modo de colocación está abierto en la pantalla del coche	Le mode disposition est ouvert sur l'écran de la voiture	وضع الترتيب مفتوح على شاشة السيارة
+Put them back in a row	Volver a ponerlos en fila	Les remettre en ligne	إعادتها في صف
+Undoes the arrangement made on the car	Deshace la colocación hecha en el coche	Annule la disposition faite sur la voiture	يلغي الترتيب الذي تم في السيارة
+Distance from the side	Distancia al lateral	Distance du côté	المسافة من الجانب
+Distance from the top or bottom	Distancia arriba o abajo	Distance du haut ou du bas	المسافة من الأعلى أو الأسفل
+Size	Tamaño	Taille	الحجم
+Placement	Colocación	Emplacement	المكان
+Day / night look	Aspecto día / noche	Aspect jour / nuit	مظهر النهار / الليل
+Glass tint	Tinte del cristal	Teinte du verre	تعتيم الزجاج
+Reduce motion	Reducir movimiento	Réduire les animations	تقليل الحركة
+Motors	Motores	Moteurs	المحركات
+Show charging only while charging	Mostrar la carga solo mientras carga	Afficher la recharge seulement en charge	عرض الشحن أثناء الشحن فقط
+Show blind-spot detections	Mostrar detecciones de ángulo muerto	Afficher les détections d'angle mort	عرض اكتشافات النقطة العمياء
+Altitude and slope on RoadSense	Altitud y pendiente en RoadSense	Altitude et pente dans RoadSense	الارتفاع والميل في RoadSense
+Look	Aspecto	Aspect	المظهر
+Which widget?	¿Qué widget?	Quel widget ?	أي أداة؟
+Move up	Subir	Monter	نقل لأعلى
+Move down	Bajar	Descendre	نقل لأسفل
+Apps & displays	Apps y pantallas	Apps et écrans	التطبيقات والشاشات
+OverDrive doesn't support instrument layouts on this car yet.	OverDrive aún no admite diseños en el cuadro de este coche.	OverDrive ne gère pas encore les dispositions du combiné sur cette voiture.	لا يدعم OverDrive تخطيطات شاشة العدادات في هذه السيارة بعد.
+That layout is no longer on the car.	Ese diseño ya no está en el coche.	Cette disposition n'est plus sur la voiture.	لم يعد هذا التخطيط موجودًا في السيارة.
+Showing	En pantalla	Affichée	معروض
+Show on the instrument display	Mostrar en el cuadro	Afficher sur le combiné	عرض على شاشة العدادات
+Opening on the instrument display	Abriendo en el cuadro	Ouverture sur le combiné	جارٍ الفتح على شاشة العدادات
+Delete this layout?	¿Eliminar este diseño?	Supprimer cette disposition ?	حذف هذا التخطيط؟
+No layouts saved yet	Aún no hay diseños guardados	Aucune disposition enregistrée	لا توجد تخطيطات محفوظة بعد
+Make one in OverDrive on the car, then start it from here.	Crea uno en OverDrive en el coche y luego inícialo desde aquí.	Créez-en une dans OverDrive sur la voiture, puis lancez-la d'ici.	أنشئ واحدًا في OverDrive بالسيارة ثم شغّله من هنا.
+Instrument display layouts	Diseños del cuadro	Dispositions du combiné	تخطيطات شاشة العدادات
+The car is changing the display…	El coche está cambiando la pantalla…	La voiture change l'affichage…	تغيّر السيارة العرض…
+Stop showing it	Dejar de mostrarlo	Ne plus l'afficher	إيقاف عرضه
+Open full screen	Abrir a pantalla completa	Ouvrir en plein écran	فتح بملء الشاشة
+Open in split screen	Abrir en pantalla dividida	Ouvrir en écran partagé	فتح في شاشة مقسومة
+Open side by side with…	Abrir junto a…	Ouvrir à côté de…	فتح جنبًا إلى جنب مع…
+Second app	Segunda app	Deuxième app	التطبيق الثاني
+Open an app on the car	Abrir una app en el coche	Ouvrir une app sur la voiture	فتح تطبيق في السيارة
+Show all apps	Mostrar todas las apps	Afficher toutes les apps	عرض كل التطبيقات
+Opened on the car	Abierta en el coche	Ouverte sur la voiture	فُتح في السيارة
+Couldn't delete it	No se pudo eliminar	Suppression impossible	تعذّر الحذف
+app	app	app	تطبيق
+apps	apps	apps	تطبيقات
+Events & saved clips	Eventos y clips guardados	Événements et clips enregistrés	الأحداث والمقاطع المحفوظة
+Sentry events, proximity alerts and clips you save	Eventos de centinela, alertas de proximidad y clips que guardas	Événements sentinelle, alertes de proximité et clips enregistrés	أحداث الحراسة وتنبيهات الاقتراب والمقاطع التي تحفظها
+Dashcam recordings	Grabaciones de la cámara	Enregistrements de la dashcam	تسجيلات الكاميرا
+Everything you drive, about 1.3 GB an hour. Best for a NAS on home Wi-Fi	Todo lo que conduces, unos 1,3 GB por hora. Ideal para un NAS en el Wi-Fi de casa	Tous vos trajets, environ 1,3 Go par heure. Idéal pour un NAS sur le Wi-Fi de la maison	كل قيادتك، نحو 1.3 غيغابايت في الساعة. الأفضل لجهاز NAS على واي فاي المنزل
+Trip history	Historial de viajes	Historique des trajets	سجل الرحلات
+Trip summaries and GPS tracks	Resúmenes de viajes y trazados GPS	Résumés de trajets et traces GPS	ملخصات الرحلات ومسارات GPS
+Trip GPX files	Archivos GPX de viajes	Fichiers GPX des trajets	ملفات GPX للرحلات
+A track per trip that opens in any maps app	Un trazado por viaje que se abre en cualquier app de mapas	Une trace par trajet, lisible dans toute app de cartes	مسار لكل رحلة يُفتح في أي تطبيق خرائط
+Settings backup	Copia de los ajustes	Sauvegarde des réglages	نسخة احتياطية للإعدادات
+Your OverDrive settings, without passwords or keys	Tus ajustes de OverDrive, sin contraseñas ni claves	Vos réglages OverDrive, sans mots de passe ni clés	إعدادات OverDrive بدون كلمات مرور أو مفاتيح
+Any Wi-Fi	Cualquier Wi-Fi	N'importe quel Wi-Fi	أي شبكة واي فاي
+Home Wi-Fi, parked	Wi-Fi de casa, aparcado	Wi-Fi maison, garée	واي فاي المنزل، أثناء التوقف
+Wi-Fi + mobile data	Wi-Fi + datos móviles	Wi-Fi + données mobiles	واي فاي + بيانات الجوال
+Home, while charging	En casa, mientras carga	À la maison, en charge	في المنزل أثناء الشحن
+Home, overnight	En casa, por la noche	À la maison, la nuit	في المنزل ليلًا
+Only when I ask	Solo cuando lo pida	Seulement à ma demande	عندما أطلب فقط
+Network folder (SMB)	Carpeta de red (SMB)	Dossier réseau (SMB)	مجلد شبكة (SMB)
+S3 storage	Almacenamiento S3	Stockage S3	تخزين S3
+1 day	1 día	1 jour	يوم واحد
+Pause for 1 hour	Pausar 1 hora	Pause d'1 heure	إيقاف مؤقت لساعة
+Pause for 8 hours	Pausar 8 horas	Pause de 8 heures	إيقاف مؤقت لـ 8 ساعات
+Pause for 24 hours	Pausar 24 horas	Pause de 24 heures	إيقاف مؤقت لـ 24 ساعة
+Pause until resumed	Pausar hasta reanudar	Pause jusqu'à la reprise	إيقاف مؤقت حتى الاستئناف
+No internet connection	Sin conexión a internet	Pas de connexion internet	لا يوجد اتصال بالإنترنت
+Waiting for Wi-Fi	Esperando Wi-Fi	En attente du Wi-Fi	في انتظار واي فاي
+Waiting for home Wi-Fi	Esperando el Wi-Fi de casa	En attente du Wi-Fi maison	في انتظار واي فاي المنزل
+On a phone hotspot, which counts as mobile data	En un punto de acceso del teléfono, que cuenta como datos móviles	Sur un partage de connexion, compté comme données mobiles	على نقطة اتصال هاتف، وتُحتسب كبيانات جوال
+Waiting until the car is parked	Esperando a que el coche esté aparcado	En attente que la voiture soit garée	في انتظار توقف السيارة
+Waiting until the car is driving	Esperando a que el coche circule	En attente que la voiture roule	في انتظار سير السيارة
+Waiting for charging	Esperando a la carga	En attente de la recharge	في انتظار الشحن
+Outside the upload time window	Fuera del horario de subida	Hors de la plage horaire d'envoi	خارج وقت الرفع المحدد
+Uploads only when you ask	Solo sube cuando lo pides	Envoi seulement à votre demande	يرفع عندما تطلب فقط
+Waiting for your custom conditions	Esperando tus condiciones personalizadas	En attente de vos conditions personnalisées	في انتظار شروطك المخصصة
+Waiting for the car clock to be set	Esperando a que se ponga en hora el reloj del coche	En attente du réglage de l'horloge de la voiture	في انتظار ضبط ساعة السيارة
+Paused to protect the 12 V battery	En pausa para proteger la batería de 12 V	En pause pour protéger la batterie 12 V	متوقف مؤقتًا لحماية بطارية 12 فولت
+Parked upload time used up for this stop	Tiempo de subida aparcado agotado en esta parada	Temps d'envoi à l'arrêt épuisé pour cette pause	انتهى وقت الرفع لهذا التوقف
+Paused: the head unit is hot	En pausa: la pantalla está caliente	En pause : l'unité centrale est chaude	متوقف مؤقتًا: الشاشة ساخنة
+Paused: the recorder needs the card	En pausa: la grabadora necesita la tarjeta	En pause : l'enregistreur a besoin de la carte	متوقف مؤقتًا: المسجّل يحتاج إلى البطاقة
+Paused while an event is recording	En pausa mientras se graba un evento	En pause pendant l'enregistrement d'un événement	متوقف مؤقتًا أثناء تسجيل حدث
+Paused while live view is open	En pausa mientras la vista en vivo está abierta	En pause pendant la vue en direct	متوقف مؤقتًا أثناء فتح العرض المباشر
+Monthly mobile data allowance used	Datos móviles del mes agotados	Forfait mobile du mois épuisé	استُهلكت حصة بيانات الجوال الشهرية
+Paused by you	Pausado por ti	Mis en pause par vous	أوقفته أنت مؤقتًا
+Retrying shortly	Reintentando en breve	Nouvelle tentative sous peu	إعادة المحاولة قريبًا
+The storage asked to slow down	El almacenamiento pidió ir más despacio	Le stockage demande de ralentir	طلبت جهة التخزين الإبطاء
+Sign-in expired. Reconnect the storage	Sesión caducada. Vuelve a conectar el almacenamiento	Connexion expirée. Reconnectez le stockage	انتهت صلاحية تسجيل الدخول. أعد ربط التخزين
+Storage is full	El almacenamiento está lleno	Le stockage est plein	التخزين ممتلئ
+Could not reach the storage	No se pudo acceder al almacenamiento	Stockage injoignable	تعذّر الوصول إلى التخزين
+The storage did not answer in time	El almacenamiento no respondió a tiempo	Le stockage n'a pas répondu à temps	لم يستجب التخزين في الوقت المناسب
+The storage refused the test file	El almacenamiento rechazó el archivo de prueba	Le stockage a refusé le fichier test	رفض التخزين ملف الاختبار
+The car clock is wrong, so the storage refused	El reloj del coche está mal y el almacenamiento lo rechazó	L'horloge de la voiture est fausse, le stockage a refusé	ساعة السيارة غير صحيحة فرفض التخزين
+Storage settings need attention	Revisa los ajustes del almacenamiento	Les réglages du stockage sont à vérifier	إعدادات التخزين تحتاج إلى مراجعة
+No sign-in app is set up for this provider	No hay app de inicio de sesión para este proveedor	Aucune app de connexion configurée pour ce fournisseur	لا يوجد تطبيق تسجيل دخول معدّ لهذا المزوّد
+Access was declined	Acceso rechazado	Accès refusé	رُفض الوصول
+Sign-in is already in progress	Ya hay un inicio de sesión en curso	Une connexion est déjà en cours	تسجيل الدخول جارٍ بالفعل
+This sign-in has expired. Start again	Este inicio de sesión ha caducado. Empieza de nuevo	Cette connexion a expiré. Recommencez	انتهت صلاحية تسجيل الدخول هذا. ابدأ من جديد
+Paste the code first	Pega antes el código	Collez d'abord le code	الصق الرمز أولًا
+Enter your server address	Introduce la dirección de tu servidor	Saisissez l'adresse de votre serveur	أدخل عنوان الخادم
+Copies clips and trips from the car to your own storage	Copia clips y viajes del coche a tu propio almacenamiento	Copie les clips et trajets de la voiture vers votre stockage	ينسخ المقاطع والرحلات من السيارة إلى تخزينك الخاص
+Backup	Copia de seguridad	Sauvegarde	النسخ الاحتياطي
+Custom upload rules and encrypted backups are set up on the car's own page.	Las reglas de subida propias y las copias cifradas se configuran en la página del coche.	Les règles d'envoi personnalisées et les sauvegardes chiffrées se règlent sur la page de la voiture.	تُضبط قواعد الرفع المخصصة والنسخ المشفرة من صفحة السيارة.
+Open the car's SafeKeep page	Abrir la página SafeKeep del coche	Ouvrir la page SafeKeep de la voiture	فتح صفحة SafeKeep في السيارة
+Uploading	Subiendo	Envoi en cours	جارٍ الرفع
+Waiting	En espera	En attente	في الانتظار
+waiting	en espera	en attente	في الانتظار
+failed	con error	en échec	فشل
+Up to date	Al día	À jour	محدّث
+Last upload	Última subida	Dernier envoi	آخر رفع
+Mobile data used	Datos móviles usados	Données mobiles utilisées	بيانات الجوال المستخدمة
+Upload list	Lista de subidas	Liste d'envoi	قائمة الرفع
+Waiting, failed and saved	En espera, con error y guardados	En attente, en échec et enregistrés	المنتظرة والفاشلة والمحفوظة
+Resume	Reanudar	Reprendre	استئناف
+Upload now	Subir ahora	Envoyer maintenant	الرفع الآن
+Checking for uploads now	Buscando subidas ahora	Recherche d'envois en cours	جارٍ البحث عن ملفات للرفع
+Don't upload this	No subir esto	Ne pas envoyer	لا ترفع هذا
+Nothing here.	No hay nada aquí.	Rien ici.	لا يوجد شيء هنا.
+Files	Archivos	Fichiers	الملفات
+Try them all again	Reintentar todos	Tout réessayer	إعادة محاولة الكل
+Connect storage	Conectar almacenamiento	Connecter un stockage	ربط التخزين
+Google Drive, OneDrive, Dropbox, a NAS and more	Google Drive, OneDrive, Dropbox, un NAS y más	Google Drive, OneDrive, Dropbox, un NAS et plus	Google Drive وOneDrive وDropbox وNAS والمزيد
+Turn SafeKeep on to connect storage.	Activa SafeKeep para conectar almacenamiento.	Activez SafeKeep pour connecter un stockage.	فعّل SafeKeep لربط التخزين.
+Test the connection	Probar la conexión	Tester la connexion	اختبار الاتصال
+Edit connection	Editar conexión	Modifier la connexion	تعديل الاتصال
+Turn on	Activar	Activer	تشغيل
+Name	Nombre	Nom	الاسم
+Remove this storage?	¿Quitar este almacenamiento?	Retirer ce stockage ?	إزالة هذا التخزين؟
+Uploads to it stop. Files already there stay where they are.	Dejan de subirse archivos. Los que ya están allí se quedan.	Les envois s'arrêtent. Les fichiers déjà présents restent en place.	يتوقف الرفع إليه. تبقى الملفات الموجودة فيه كما هي.
+Writing a small test file…	Escribiendo un pequeño archivo de prueba…	Écriture d'un petit fichier test…	جارٍ كتابة ملف اختبار صغير…
+The server's key has changed	La clave del servidor ha cambiado	La clé du serveur a changé	تغيّر مفتاح الخادم
+Trust this server?	¿Confiar en este servidor?	Faire confiance à ce serveur ?	الوثوق بهذا الخادم؟
+This is expected only if the server was reinstalled. Trust it only if the key matches your server:	Solo es normal si se reinstaló el servidor. Confía solo si la clave coincide con tu servidor:	Normal uniquement si le serveur a été réinstallé. N'acceptez que si la clé correspond à votre serveur :	هذا متوقع فقط إذا أُعيد تثبيت الخادم. ثق به فقط إذا طابق المفتاح خادمك:
+Trust it only if this key matches your server:	Confía solo si esta clave coincide con tu servidor:	N'acceptez que si cette clé correspond à votre serveur :	ثق به فقط إذا طابق هذا المفتاح خادمك:
+Trust	Confiar	Faire confiance	وثوق
+Works. A test file was written and removed.	Funciona. Se escribió y se borró un archivo de prueba.	Fonctionne. Un fichier test a été écrit puis supprimé.	يعمل. كُتب ملف اختبار ثم حُذف.
+Trust this certificate?	¿Confiar en este certificado?	Faire confiance à ce certificat ?	الوثوق بهذه الشهادة؟
+The car doesn't know this server's certificate, which is common for a home NAS. Trust it only if the fingerprint matches your server:	El coche no conoce el certificado de este servidor, algo habitual en un NAS doméstico. Confía solo si la huella coincide con tu servidor:	La voiture ne connaît pas le certificat de ce serveur, ce qui est courant pour un NAS domestique. N'acceptez que si l'empreinte correspond à votre serveur :	لا تعرف السيارة شهادة هذا الخادم، وهذا شائع في أجهزة NAS المنزلية. ثق بها فقط إذا طابقت البصمة خادمك:
+Enter the sign-in details again. The connection is tested before it is saved.	Introduce de nuevo los datos de acceso. La conexión se prueba antes de guardarla.	Saisissez à nouveau les identifiants. La connexion est testée avant d'être enregistrée.	أدخل بيانات الدخول مرة أخرى. يُختبر الاتصال قبل حفظه.
+This OverDrive build has no sign-in app for this provider, so it needs your own.	Esta versión de OverDrive no tiene app de inicio de sesión para este proveedor; necesitas la tuya.	Cette version d'OverDrive n'a pas d'app de connexion pour ce fournisseur : il faut la vôtre.	لا يحتوي إصدار OverDrive هذا على تطبيق تسجيل دخول لهذا المزوّد، لذا يلزم تطبيقك الخاص.
+Client ID	ID de cliente	ID client	معرّف العميل
+Client secret	Secreto de cliente	Secret client	سر العميل
+App key	Clave de la app	Clé d'app	مفتاح التطبيق
+Enter a client ID	Introduce un ID de cliente	Saisissez un ID client	أدخل معرّف العميل
+Server address (https://…)	Dirección del servidor (https://…)	Adresse du serveur (https://…)	عنوان الخادم (https://…)
+WebDAV address (https://nas:5006/folder)	Dirección WebDAV (https://nas:5006/carpeta)	Adresse WebDAV (https://nas:5006/dossier)	عنوان WebDAV ‏(https://nas:5006/folder)
+Username	Usuario	Nom d'utilisateur	اسم المستخدم
+Password or app password	Contraseña o contraseña de app	Mot de passe ou mot de passe d'app	كلمة المرور أو كلمة مرور التطبيق
+Save & test	Guardar y probar	Enregistrer et tester	حفظ واختبار
+Enter an address starting with https://	Introduce una dirección que empiece por https://	Saisissez une adresse commençant par https://	أدخل عنوانًا يبدأ بـ https://
+Host (NAS address)	Host (dirección del NAS)	Hôte (adresse du NAS)	المضيف (عنوان NAS)
+Port	Puerto	Port	المنفذ
+Share name (e.g. backups)	Carpeta compartida (p. ej. backups)	Nom du partage (ex. backups)	اسم المشاركة (مثل backups)
+Folder within share (optional)	Carpeta dentro de la compartida (opcional)	Dossier dans le partage (facultatif)	مجلد داخل المشاركة (اختياري)
+Domain or workgroup (optional)	Dominio o grupo de trabajo (opcional)	Domaine ou groupe de travail (facultatif)	النطاق أو مجموعة العمل (اختياري)
+Password	Contraseña	Mot de passe	كلمة المرور
+Enter a host, valid port, share and username	Introduce host, puerto válido, carpeta compartida y usuario	Saisissez un hôte, un port valide, un partage et un nom d'utilisateur	أدخل المضيف ومنفذًا صالحًا والمشاركة واسم المستخدم
+Password (or use a key below)	Contraseña (o usa una clave abajo)	Mot de passe (ou une clé ci-dessous)	كلمة المرور (أو استخدم مفتاحًا أدناه)
+Private key (RSA or ECDSA, optional)	Clave privada (RSA o ECDSA, opcional)	Clé privée (RSA ou ECDSA, facultative)	المفتاح الخاص (RSA أو ECDSA، اختياري)
+Key passphrase (optional)	Frase de la clave (opcional)	Phrase secrète de la clé (facultative)	عبارة مرور المفتاح (اختياري)
+Folder on the server (e.g. /volume1/dashcam)	Carpeta en el servidor (p. ej. /volume1/dashcam)	Dossier sur le serveur (ex. /volume1/dashcam)	مجلد على الخادم (مثل ‎/volume1/dashcam)
+Enter a host and a valid port	Introduce un host y un puerto válido	Saisissez un hôte et un port valide	أدخل المضيف ومنفذًا صالحًا
+Works with Cloudflare R2, Backblaze B2, Amazon S3, Wasabi, MinIO and others. Use a key limited to this one bucket.	Funciona con Cloudflare R2, Backblaze B2, Amazon S3, Wasabi, MinIO y otros. Usa una clave limitada a este bucket.	Compatible avec Cloudflare R2, Backblaze B2, Amazon S3, Wasabi, MinIO et d'autres. Utilisez une clé limitée à ce bucket.	يعمل مع Cloudflare R2 وBackblaze B2 وAmazon S3 وWasabi وMinIO وغيرها. استخدم مفتاحًا مقتصرًا على هذه الحاوية.
+Endpoint URL	URL del endpoint	URL du point d'accès	رابط نقطة النهاية
+Region	Región	Région	المنطقة
+Bucket	Bucket	Bucket	الحاوية
+Folder prefix (optional)	Prefijo de carpeta (opcional)	Préfixe de dossier (facultatif)	بادئة المجلد (اختياري)
+Access key ID	ID de clave de acceso	ID de clé d'accès	معرّف مفتاح الوصول
+Secret access key	Clave de acceso secreta	Clé d'accès secrète	مفتاح الوصول السري
+Enter the endpoint URL and bucket	Introduce la URL del endpoint y el bucket	Saisissez l'URL du point d'accès et le bucket	أدخل رابط نقطة النهاية والحاوية
+Allow SafeKeep in the browser, then paste the code here.	Autoriza SafeKeep en el navegador y pega aquí el código.	Autorisez SafeKeep dans le navigateur, puis collez le code ici.	اسمح لـ SafeKeep في المتصفح ثم الصق الرمز هنا.
+Code	Código	Code	الرمز
+Open the sign-in page and approve SafeKeep. This closes by itself when the car is connected.	Abre la página de inicio de sesión y aprueba SafeKeep. Esto se cierra solo cuando el coche se conecta.	Ouvrez la page de connexion et approuvez SafeKeep. Ceci se ferme tout seul une fois la voiture connectée.	افتح صفحة تسجيل الدخول ووافق على SafeKeep. تُغلق هذه النافذة تلقائيًا عند اتصال السيارة.
+Open the sign-in page and enter this code. This closes by itself when the car is connected.	Abre la página de inicio de sesión e introduce este código. Esto se cierra solo cuando el coche se conecta.	Ouvrez la page de connexion et saisissez ce code. Ceci se ferme tout seul une fois la voiture connectée.	افتح صفحة تسجيل الدخول وأدخل هذا الرمز. تُغلق هذه النافذة تلقائيًا عند اتصال السيارة.
+Open sign-in page	Abrir página de inicio de sesión	Ouvrir la page de connexion	فتح صفحة تسجيل الدخول
+The code expired. Try again.	El código ha caducado. Inténtalo de nuevo.	Le code a expiré. Réessayez.	انتهت صلاحية الرمز. حاول مرة أخرى.
+Back this up	Guardar copia de esto	Sauvegarder ceci	نسخ هذا احتياطيًا
+Connect storage first	Conecta antes un almacenamiento	Connectez d'abord un stockage	اربط التخزين أولًا
+Send to	Enviar a	Envoyer vers	إرسال إلى
+When	Cuándo	Quand	متى
+Set on the car's own page	Configurado en la página del coche	Réglé sur la page de la voiture	مضبوط من صفحة السيارة
+Sentry events	Eventos de centinela	Événements sentinelle	أحداث الحراسة
+Sentry event photos	Fotos de eventos de centinela	Photos des événements sentinelle	صور أحداث الحراسة
+Proximity alerts	Alertas de proximidad	Alertes de proximité	تنبيهات الاقتراب
+Clips you save	Clips que guardas	Clips enregistrés	المقاطع التي تحفظها
+Send snapshots over mobile data	Enviar instantáneas por datos móviles	Envoyer les instantanés en données mobiles	إرسال اللقطات عبر بيانات الجوال
+Only the small event files; videos wait	Solo los archivos pequeños del evento; los vídeos esperan	Seulement les petits fichiers d'événement ; les vidéos attendent	ملفات الأحداث الصغيرة فقط، وتنتظر المقاطع
+Include the windscreen camera	Incluir la cámara del parabrisas	Inclure la caméra du pare-brise	تضمين كاميرا الزجاج الأمامي
+Also back up existing clips from the last	Copiar también los clips existentes de los últimos	Sauvegarder aussi les clips existants des derniers	نسخ المقاطع الموجودة أيضًا من آخر
+Choose at least one	Elige al menos uno	Choisissez-en au moins un	اختر واحدًا على الأقل
+Check my rules now	Comprobar mis reglas ahora	Vérifier mes règles maintenant	فحص قواعدي الآن
+Shows what would upload right now. Nothing is sent.	Muestra qué se subiría ahora mismo. No se envía nada.	Montre ce qui serait envoyé maintenant. Rien n'est envoyé.	يعرض ما سيُرفع الآن. لا يُرسل شيء.
+Uploads now	Se sube ahora	Envoi immédiat	يُرفع الآن
+Snapshots only	Solo instantáneas	Instantanés uniquement	اللقطات فقط
+Nothing is set to back up yet.	Aún no hay nada configurado para copiar.	Rien n'est encore configuré pour la sauvegarde.	لم يُضبط شيء للنسخ الاحتياطي بعد.
+Back up past trips	Copiar viajes anteriores	Sauvegarder les trajets passés	نسخ الرحلات السابقة
+1 year	1 año	1 an	سنة واحدة
+Past trips are being queued	Añadiendo viajes anteriores a la cola	Trajets passés mis en file d'attente	تُضاف الرحلات السابقة إلى القائمة
+Restore trips	Restaurar viajes	Restaurer les trajets	استعادة الرحلات
+Adds trips from your storage that the car no longer has	Añade los viajes de tu almacenamiento que el coche ya no tiene	Ajoute les trajets de votre stockage que la voiture n'a plus	يضيف من تخزينك الرحلات التي لم تعد في السيارة
+Downloading trips…	Descargando viajes…	Téléchargement des trajets…	جارٍ تنزيل الرحلات…
+Found	Encontrados	Trouvés	عُثر على
+Added	Añadidos	Ajoutés	أُضيف
+Restore settings	Restaurar ajustes	Restaurer les réglages	استعادة الإعدادات
+Puts back the newest settings backup	Recupera la copia de ajustes más reciente	Remet la sauvegarde de réglages la plus récente	يعيد أحدث نسخة من الإعدادات
+Check & restore	Comprobar y restaurar	Vérifier et restaurer	الفحص والاستعادة
+Trip finished	Viaje terminado	Trajet terminé	انتهت الرحلة
+Trip finished and clip saved	Viaje terminado y clip guardado	Trajet terminé et clip enregistré	انتهاء الرحلة وحفظ المقطع
+Clip saved	Clip guardado	Clip enregistré	حُفظ المقطع
+Remove this webhook?	¿Quitar este webhook?	Supprimer ce webhook ?	إزالة هذا الـ webhook؟
+Add a webhook	Añadir un webhook	Ajouter un webhook	إضافة webhook
+Sends a JSON message when a trip ends or a clip is saved	Envía un mensaje JSON al terminar un viaje o guardar un clip	Envoie un message JSON à la fin d'un trajet ou à l'enregistrement d'un clip	يرسل رسالة JSON عند انتهاء رحلة أو حفظ مقطع
+Send a message when	Enviar un mensaje cuando	Envoyer un message quand	إرسال رسالة عند
+Address (https://…)	Dirección (https://…)	Adresse (https://…)	العنوان (https://…)
+Signing secret (optional)	Secreto de firma (opcional)	Secret de signature (facultatif)	سر التوقيع (اختياري)
+Add	Añadir	Ajouter	إضافة
+Restore from	Restaurar desde	Restaurer depuis	الاستعادة من
+Secret key	Clave secreta	Clé secrète	المفتاح السري
+Only encrypted backups need this. Leave it empty if yours aren't.	Solo la necesitan las copias cifradas. Déjala vacía si las tuyas no lo están.	Seules les sauvegardes chiffrées en ont besoin. Laissez vide si les vôtres ne le sont pas.	تحتاجه النسخ المشفرة فقط. اتركه فارغًا إن لم تكن نسخك مشفرة.
+No settings backups found there.	No hay copias de ajustes ahí.	Aucune sauvegarde de réglages à cet endroit.	لم يُعثر على نسخ إعدادات هناك.
+Replace the car's settings?	¿Reemplazar los ajustes del coche?	Remplacer les réglages de la voiture ?	استبدال إعدادات السيارة؟
+This replaces the car's current OverDrive settings. SafeKeep's own setup and your passwords stay as they are.	Esto reemplaza los ajustes actuales de OverDrive en el coche. La configuración de SafeKeep y tus contraseñas no cambian.	Ceci remplace les réglages OverDrive actuels de la voiture. La configuration de SafeKeep et vos mots de passe ne changent pas.	يستبدل هذا إعدادات OverDrive الحالية في السيارة. يبقى إعداد SafeKeep وكلمات مرورك كما هي.
+Restore	Restaurar	Restaurer	استعادة
+Settings restored. Restart OverDrive on the car to finish.	Ajustes restaurados. Reinicia OverDrive en el coche para terminar.	Réglages restaurés. Redémarrez OverDrive sur la voiture pour terminer.	استُعيدت الإعدادات. أعد تشغيل OverDrive في السيارة للإنهاء.
+Settings restored.	Ajustes restaurados.	Réglages restaurés.	استُعيدت الإعدادات.
+Home network	Red de casa	Réseau maison	شبكة المنزل
+Remove this home network?	¿Quitar esta red de casa?	Retirer ce réseau maison ?	إزالة شبكة المنزل هذه؟
+Add a home network	Añadir una red de casa	Ajouter un réseau maison	إضافة شبكة منزلية
+Used by the Home Wi-Fi rules	La usan las reglas de Wi-Fi de casa	Utilisé par les règles Wi-Fi maison	تستخدمها قواعد واي فاي المنزل
+Wi-Fi name	Nombre del Wi-Fi	Nom du Wi-Fi	اسم شبكة واي فاي
+Home Wi-Fi	Wi-Fi de casa	Wi-Fi maison	واي فاي المنزل
+Mobile data a month	Datos móviles al mes	Données mobiles par mois	بيانات الجوال شهريًا
+0 = no mobile data	0 = sin datos móviles	0 = aucune donnée mobile	0 = بدون بيانات جوال
+Allowance starts again on day	Los datos se reinician el día	Le forfait repart le	تبدأ الحصة من جديد في يوم
+Speed while driving	Velocidad al conducir	Débit en roulant	السرعة أثناء القيادة
+0 = no limit	0 = sin límite	0 = sans limite	0 = بلا حد
+Speed on mobile data	Velocidad con datos móviles	Débit en données mobiles	السرعة على بيانات الجوال
+Speed on Wi-Fi	Velocidad en Wi-Fi	Débit en Wi-Fi	السرعة على واي فاي
+Longest upload while parked	Subida máxima aparcado	Envoi maximal à l'arrêt	أطول رفع أثناء التوقف
+No limit while charging	Sin límite mientras carga	Sans limite pendant la recharge	بلا حد أثناء الشحن
+Stop when the 12 V battery drops to	Parar cuando la batería de 12 V baje a	Arrêter quand la batterie 12 V descend à	التوقف عند انخفاض بطارية 12 فولت إلى
+Uploads at once	Subidas a la vez	Envois simultanés	عمليات رفع متزامنة
+Space to hold clips waiting to upload	Espacio para clips pendientes de subir	Espace pour les clips en attente d'envoi	مساحة للمقاطع المنتظرة للرفع
+Space for locked clips	Espacio para clips bloqueados	Espace pour les clips verrouillés	مساحة للمقاطع المقفلة
+Pause while live view is open	Pausar mientras la vista en vivo está abierta	Pause pendant la vue en direct	إيقاف مؤقت أثناء فتح العرض المباشر
+Limits	Límites	Limites	الحدود
+Sign-in expired	Sesión caducada	Connexion expirée	انتهت صلاحية الدخول
+Mobile data used up	Datos móviles agotados	Données mobiles épuisées	نفدت بيانات الجوال
+An event was saved	Se guardó un evento	Un événement a été enregistré	حُفظ حدث
+Tell me when	Avisarme cuando	Me prévenir quand	أخبرني عند
+Folder name for this car	Nombre de carpeta de este coche	Nom du dossier de cette voiture	اسم مجلد هذه السيارة
+Open apps on the car and show instrument layouts	Abre apps en el coche y muestra diseños en el cuadro	Ouvrir des apps sur la voiture et afficher des dispositions du combiné	فتح التطبيقات في السيارة وعرض تخطيطات العدادات
+Steering wheel	Volante	Volant	عجلة القيادة
+Steering wheel heater	Calefacción del volante	Volant chauffant	تدفئة عجلة القيادة
+Steering wheel heater on	Calefacción del volante activada	Volant chauffant activé	شُغّلت تدفئة عجلة القيادة
+Steering wheel heater off	Calefacción del volante desactivada	Volant chauffant désactivé	أُوقفت تدفئة عجلة القيادة
+Certificate doesn't match the car's address	El certificado no coincide con la dirección del coche	Le certificat ne correspond pas à l'adresse de la voiture	الشهادة لا تطابق عنوان السيارة
+The car refused the audio connection	El coche rechazó la conexión de audio	La voiture a refusé la connexion audio	رفضت السيارة اتصال الصوت
+The car can't open an audio connection	El coche no puede abrir una conexión de audio	La voiture ne peut pas ouvrir de connexion audio	لا تستطيع السيارة فتح اتصال صوتي

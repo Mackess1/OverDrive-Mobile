@@ -11,7 +11,7 @@ import com.overdrive.remote.api.CarSnapshot;
 
 import org.json.JSONObject;
 
-/** Fuel level and fuel-only range of plug-in hybrids. Hidden unless the car reports a fuel level. */
+/** Fuel level and fuel-only range of plug-in hybrids. Hidden on electric cars. */
 final class Fuel extends LinearLayout {
     static SharedPreferences sp() { return Units.app == null ? null : Units.app.getSharedPreferences("od_fuel", 0); }
 

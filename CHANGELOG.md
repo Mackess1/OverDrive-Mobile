@@ -5,6 +5,26 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 3.8.0 — 19 Dec 2026 · Alpha
+
+### Added
+- **Phone screens for eight car features** under **More → On the car**. These were the car's web pages in 3.7.0; now
+  they're part of the app, in your theme and language. [What they do](docs/using-the-app.md#on-the-car)
+  - **Communicate**: hold to talk, listen to the cabin, or show a message on the car's screen
+  - **SafeKeep**: connect storage, choose what to back up and when, limits, the upload list, restore and webhooks
+  - **Factory dashcam**: play the original BYD recordings or save them to your phone
+  - **Module faults**, **Service mode** and **Background services**
+  - **Car screen widgets**: choose, order, place and style the widgets on the car's screen
+  - **Apps & displays** (new): open an app on the car, or show a saved layout on the instrument display
+- **Steering wheel heater** on the Climate page, when the car has one.
+- The **Story** Home style says how fast the car is charging, in kW.
+
+### Changed
+- **Fuel** shows only on cars that identify themselves as a plug-in hybrid (DM-i).
+- When the car refuses something, the app shows the car's reason instead of only "HTTP 400".
+
+Event recordings, Widget builder and Dashboard builder still open as the car's own pages.
+
 ## 3.7.0 — 19 Dec 2026 · Alpha
 
 ### Added

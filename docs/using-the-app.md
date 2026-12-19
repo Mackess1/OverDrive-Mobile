@@ -31,8 +31,8 @@ Your car at a glance.
 
 ### Fuel (plug-in hybrids)
 
-If your car reports a fuel level, Home shows a **Fuel** bar with the percentage and the range on fuel alone. The battery
-and its range stay separate. Electric cars, and cars that don't report fuel, don't show the bar.
+On a plug-in hybrid (DM-i), Home shows a **Fuel** bar with the percentage and the range on fuel alone. The battery
+and its range stay separate. Electric cars don't show the bar.
 
 Home refreshes itself every 30 seconds while it's open.
 
@@ -53,7 +53,7 @@ marked *Not supported on this car*.
 ## Climate
 
 Set the target cabin temperature, start or stop the climate, change the fan speed, and set driver and passenger seat
-heating or ventilation. You'll also find quick comfort presets (Warm, Comfort, Cool), battery preheat and daytime
+heating or ventilation. If the car has a heated steering wheel, you can turn it on here too. You'll also find quick comfort presets (Warm, Comfort, Cool), battery preheat and daytime
 running lights.
 
 ## Clips
@@ -104,20 +104,24 @@ linked under Home and are in **All features**. Home style is at the top of the T
 
 ### On the car
 
-At the bottom of **All features**, these open the car's own pages inside the app. They need a recent OverDrive on the car.
+At the bottom of **All features**. These need a recent OverDrive on the car.
 
 | Page | What it's for |
 |---|---|
 | **Communicate** | Hold to talk through the car, or show a message on its screen. Talking needs an HTTPS tunnel address, not plain home Wi-Fi. |
-| **Event recordings** | The 360° and front recordings of an event together, and saving them as one video. |
-| **Factory dashcam** | The original BYD recordings. |
-| **SafeKeep** | Back up clips and trips: where to, when, data limits and the upload queue. |
+| **Event recordings** (car page) | The 360° and front recordings of an event together, and saving them as one video. |
+| **Factory dashcam** | The original BYD recordings: play them, or save them to Downloads on your phone. |
+| **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Custom rules and encryption are on the car's page. |
 | **Module faults** | Warnings, tyre pressure, 12 V and charging readings. |
 | **Service mode** | Hide apps and pause features during a workshop visit. |
-| **Background services** | Status of the camera, sentry, tunnel and bot services. |
-| **Car screen widgets** | Glass widgets and the floating shortcuts button on the car's screen. |
-| **Widget builder** | Design your own widget for the car's screen. |
-| **Dashboard builder** | Lay out the car's instrument display. |
+| **Background services** | Status of the camera, sentry, tunnel and bot services, the car's Wi-Fi switch and your Cloudflare tunnel. |
+| **Car screen widgets** | Choose, order, place and style the glass widgets on the car's screen, and the floating shortcuts button. |
+| **Apps & displays** | Open an app on the car, full or split screen. Show or stop a layout saved for the instrument display. |
+| **Widget builder** (car page) | Design your own widget for the car's screen. |
+| **Dashboard builder** (car page) | Lay out the car's instrument display. |
+
+The ones marked *car page* open the car's own page inside the app. If you turned on the Face ID / fingerprint lock in
+OverDrive, the car asks you to make some changes, such as adding storage, from its screen or your secure link.
 
 ## Live cameras
 

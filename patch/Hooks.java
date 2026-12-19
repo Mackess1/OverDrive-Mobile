@@ -223,12 +223,12 @@ public final class Hooks {
     }
 
     /** Adds a "Car data" section with a refresh button to the end of the Settings page. */
-    /** Called with each /status reply, before Home is updated. Electric cars send no fuel level. */
+    /** Called with each /status reply, before Home is updated. Only a car that says it is a plug-in hybrid (DM-i) shows fuel. */
     public static void fuel(org.json.JSONObject status) {
         android.content.SharedPreferences p = Fuel.sp();
         if (p == null || status == null) return;
         org.json.JSONObject r = status.optJSONObject("range");
-        double pct = r == null ? Double.NaN : r.optDouble("fuelPercent", Double.NaN);
+        double pct = r == null || !r.optBoolean("isPhev") ? Double.NaN : r.optDouble("fuelPercent", Double.NaN);
         if (pct >= 0 && pct <= 100) p.edit().putInt("pct", (int) Math.round(pct)).putInt("km", r.optInt("fuelRangeKm", -1)).apply();
         else p.edit().clear().apply();
     }
@@ -243,6 +243,7 @@ public final class Hooks {
         {"Service mode", "Hide apps and pause features for a workshop visit", "ux_settings", "/service-mode.html"},
         {"Background services", "Cameras, sentry, tunnels and bots", "ux_list", "/daemons.html"},
         {"Car screen widgets", "Glass widgets and floating shortcuts", "ux_widgets", "/widgets.html"},
+        {"Apps & displays", "Open apps on the car and show instrument layouts", "ux_apps", "screens"},
         {"Widget builder", "Design a widget for the car screen", "ux_brush", "/widget-builder.html"},
         {"Dashboard builder", "Lay out the car's instrument display", "ic_tune", "/dashboard-builder.html"},
     };
@@ -250,8 +251,63 @@ public final class Hooks {
     /** Lets WebFeaturesActivity open CAR_PAGES; it falls back to the dashboard for any page it doesn't list. */
     public static java.util.List carPages(java.util.List base) {
         java.util.List<Object> l = new java.util.ArrayList<Object>(base);
-        for (String[] p : CAR_PAGES) l.add(new kotlin.Pair<String, String>(p[0], p[3]));
+        for (String[] p : CAR_PAGES) if (p[3].startsWith("/")) l.add(new kotlin.Pair<String, String>(p[0], p[3]));
         return l;
+    }
+
+    /** The native screen for a car page, or null when only the car's own page has it. */
+    static com.overdrive.remote.ux.Page carPage(com.overdrive.remote.MainActivity c, String path) {
+        switch (path) {
+            case "/communicate.html": return new CommunicatePage(c);
+            case "/factory-dvr.html": return new DvrPage(c);
+            case "/safekeep.html": return new SafeKeepPage(c);
+            case "/module-faults.html": return new FaultsPage(c);
+            case "/service-mode.html": return new ServicePage(c);
+            case "/daemons.html": return new ServicesPage(c);
+            case "/widgets.html": return new GlassPage(c);
+            case "screens": return new ScreensPage(c);
+            default: return null;
+        }
+    }
+
+    /** Climate: the steering-wheel heater, once the car says it has one. */
+    public static void climateExtras(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.content.Context c = page.getCtx();
+        page.get("/api/vehicle/state", (j, e) -> {
+            org.json.JSONObject s = j == null ? null : j.optJSONObject("seats");
+            if (s == null || s.optBoolean("steeringHeatSupported", true) == false || !(s.has("steeringHeatSupported") || s.has("steeringHeat"))) return kotlin.Unit.INSTANCE;
+            android.widget.LinearLayout g = com.overdrive.remote.ux.KitKt.group(c, new android.view.View[]{steerRow(page, s.opt("steeringHeat"))});
+            page.section("Steering wheel", g, 22);
+            return kotlin.Unit.INSTANCE;
+        });
+    }
+    /** The car may not know the heater's state yet, so this shows a blank instead of claiming it is off. */
+    private static android.view.View steerRow(final com.overdrive.remote.ux.ScrollPage page, Object on) {
+        final android.content.Context c = page.getCtx();
+        final android.view.View[] me = new android.view.View[1];
+        me[0] = com.overdrive.remote.ux.KitKt.row(c, "Steering wheel heater", null, "ic_flame", Th.AMBER, on instanceof Boolean ? Tr.ts((Boolean) on ? "On" : "Off") : null, true, () -> {
+            Tr.show(new android.app.AlertDialog.Builder(c, CarPage.THEME).setTitle("Steering wheel heater").setNegativeButton("Cancel", null)
+                .setItems(new String[]{Tr.ts("Turn on"), Tr.ts("Turn off")}, (d, i) -> page.post("/api/vehicle/climate", CarPage.o("action", i == 0 ? "steering_heat_on" : "steering_heat_off"), 45000, (ok, m, r) -> {
+                    Tr.makeText(c, !ok ? (r == null ? m : CarPage.why(r)) : i == 0 ? "Steering wheel heater on" : "Steering wheel heater off", 1).show();
+                    android.view.ViewGroup g = (android.view.ViewGroup) me[0].getParent();
+                    if (ok && g != null) { int at = g.indexOfChild(me[0]); g.removeViewAt(at); g.addView(steerRow(page, i == 0), at); }
+                    return kotlin.Unit.INSTANCE;
+                })));
+            return kotlin.Unit.INSTANCE;
+        });
+        return me[0];
+    }
+
+    /** A refusal in the car's own words, or the plain "HTTP 400" when it gives none. */
+    public static String httpError(String plain, String body) {
+        try {
+            org.json.JSONObject j = new org.json.JSONObject(body);
+            for (String k : new String[]{"message", "reason", "error"}) {
+                String s = j.isNull(k) ? "" : j.optString(k).trim();
+                if (!s.isEmpty() && s.length() < 400 && !s.startsWith("{")) return s;
+            }
+        } catch (Exception notJson) { /* keep the plain text */ }
+        return plain;
     }
 
     /** More: the "On the car" section. */
@@ -262,7 +318,9 @@ public final class Hooks {
             final String[] p = CAR_PAGES[i];
             rows[i] = com.overdrive.remote.ux.KitKt.row(c, p[0], p[1], p[2], Th.ACCENT, null, true, new kotlin.jvm.functions.Function0<kotlin.Unit>() {
                 public kotlin.Unit invoke() {
-                    c.startActivity(new android.content.Intent(c, com.overdrive.remote.WebFeaturesActivity.class).putExtra("page", p[3]));
+                    com.overdrive.remote.ux.Page n = carPage(c, p[3]);
+                    if (n != null) page.push(n);
+                    else c.startActivity(new android.content.Intent(c, com.overdrive.remote.WebFeaturesActivity.class).putExtra("page", p[3]));
                     return kotlin.Unit.INSTANCE;
                 } });
         }

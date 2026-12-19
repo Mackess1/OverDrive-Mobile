@@ -1,12 +1,12 @@
 {
-  "versionCode": 50,
-  "versionName": "3.7.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-3.7.0.apk",
-  "sha256": "40f9464ae73abae14c7f7c136987a73dbea8b31cf82d1a5ce814726e780527b6",
+  "versionCode": 51,
+  "versionName": "3.8.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-3.8.0.apk",
+  "sha256": "5f33fd53f371bc666b0270dd9055a2327a31288de03a6921a751361bebd54e18",
   "notes": {
-    "en": "New: climate − and + in every Home style, hold a button to open its page, fuel level for plug-in hybrids, and More → On the car with Communicate, SafeKeep, Module faults and more. Fixes a crash on new installs and blank style previews.",
-    "es": "Nuevo: clima − y + en todos los estilos de Inicio, mantén pulsado un botón para abrir su página, nivel de combustible para híbridos enchufables y Más → En el coche con Comunicar, SafeKeep, Fallos de módulos y más. Corrige un cierre en instalaciones nuevas y vistas previas en blanco.",
-    "fr": "Nouveau : clim − et + dans tous les styles d’accueil, appui long sur un bouton pour ouvrir sa page, niveau de carburant pour les hybrides rechargeables, et Plus → Sur la voiture avec Communiquer, SafeKeep, Défauts des modules, etc. Corrige un plantage à la première installation et des aperçus vides.",
-    "ar": "جديد: أزرار − و + للتكييف في كل أنماط الشاشة الرئيسية، والضغط المطوّل على زر لفتح صفحته، ومستوى الوقود للسيارات الهجينة القابلة للشحن، وقسم «على السيارة» في المزيد مع التواصل وSafeKeep وأعطال الوحدات وغيرها. إصلاح توقف التطبيق عند التثبيت الجديد والمعاينات الفارغة."
+    "en": "New: phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service mode, Background services, Car screen widgets and Apps & displays (More → On the car), and the steering wheel heater. Story shows the charging kW. Fuel shows only on DM-i cars.",
+    "es": "Nuevo: pantallas propias para Comunicar, SafeKeep, cámara de fábrica, fallos de módulos, modo taller, servicios, widgets del coche y Apps y pantallas (Más → En el coche), y la calefacción del volante. Story muestra los kW de carga. El combustible solo aparece en coches DM-i.",
+    "fr": "Nouveau : écrans natifs pour Communiquer, SafeKeep, dashcam d’origine, défauts des modules, mode atelier, services, widgets de la voiture et Apps et écrans (Plus → Sur la voiture), et le volant chauffant. Story affiche les kW de recharge. Le carburant n’apparaît que sur les DM-i.",
+    "ar": "جديد: شاشات أصلية للتواصل وSafeKeep وكاميرا المصنع وأعطال الوحدات ووضع الصيانة والخدمات وأدوات شاشة السيارة والتطبيقات والشاشات (المزيد ← على السيارة)، وتدفئة عجلة القيادة. يعرض نمط Story قدرة الشحن بالكيلوواط. يظهر الوقود في سيارات DM-i فقط."
   }
 }

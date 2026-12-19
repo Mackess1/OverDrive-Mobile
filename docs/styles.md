@@ -65,7 +65,7 @@ arrows shimmer.
 | **Key fob** | Your phone becomes the car key: a glossy fob with a big Lock button, Unlock, Trunk, Horn and A/C. |
 | **Rings** | Battery, comfort (cabin vs your set temperature) and tyres as three activity rings with a legend. |
 | **HUD** | A sci-fi heads-up display: corner brackets, scan lines, readouts in each corner (BAT, RNG, CAB, TYR), and bracket buttons for lock, climate, trunk, horn, lights and windows. |
-| **Story** | *Good evening.* The status as a few sentences (doors, battery and range, cabin), with the numbers highlighted, then quick actions. |
+| **Story** | *Good evening.* The status as a few sentences (doors, battery and range, charging power, cabin), with the numbers highlighted, then quick actions. |
 
 <p align="center">
 <img src="images/style-blueprint.png" width="240" alt="Blueprint style">

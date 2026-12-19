@@ -36,6 +36,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 3.8 (Alpha) · Car features as phone screens
+
+- **More → On the car** now has real phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service
+  mode, Background services, Car screen widgets, and Apps & displays. [How](docs/using-the-app.md#on-the-car)
+- **Steering wheel heater** on the Climate page, when the car has one.
+- **Story** shows the charging power in kW, and **Fuel** shows only on DM-i cars.
+
 ### New in 3.7 (Alpha) · Climate on every Home, fuel and more car pages
 
 - **Climate − and +** in all 16 Home styles. [How](docs/styles.md#climate-in-every-style)

@@ -35,14 +35,17 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
    - **3.7.0**: `Api.status()` passes its reply to `Hooks.fuel`. `WebFeaturesActivity` sends its page list through
      `Hooks.carPages` and uses [`CarChrome`](../patch/CarChrome.java) for microphone requests. `MorePage.compose` ends
      with `Hooks.moreExtras`. The manifest gains `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS`.
+   - **3.8.0**: `ClimatePage.compose` ends with `Hooks.climateExtras`, and `Api.request` passes a refused reply through
+     `Hooks.httpError`, so the car's own reason is shown. The screens under *On the car* extend
+     [`CarPage`](../patch/CarPage.java).
    - App name and icon.
 3. Rebuild with `apktool b`.
 4. Compile [`patch/*.java`](../patch) with `javac -source 8` (against stubs of the app's classes) and
-   `dalvik-exchange --min-sdk-version=26`, then add the result as `classes3.dex`.
+   `d8 --min-api 26`, then add the result as `classes3.dex`.
 5. `zipalign` and sign with `apksigner`.
 
-The patch code is plain Java with no lambdas. Lambdas compiled for newer Java can crash on Android when the build
-tools don't convert them. Every release is checked so that each method the patch calls exists in the app with the
+The patch code is plain Java 8. Build it with `d8`, which converts lambdas for Android; the older `dalvik-exchange`
+doesn't, and the app would crash. Every release is checked so that each method the patch calls exists in the app with the
 same signature, and vice versa.
 
 ## 1.x (older)

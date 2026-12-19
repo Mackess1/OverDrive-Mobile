@@ -1437,6 +1437,7 @@ final class StyleX {
             if (range >= 0) sentence(b, "The battery is at %s, about %s of range.", charging ? warn : ac, soc + "%", range + " " + StyleHome.unit(s));
             else sentence(b, "The battery is at %s.", charging ? warn : ac, soc + "%");
         }
+        if (charging && s.getChargingKw() > 0.05) sentence(b, "It's charging at %s.", warn, String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()));
         if (charging) { String e = h.eta(s, soc); if (!e.isEmpty()) sentence(b, "It should be full in about %s.", warn, e); }
         Double cab = s.getInsideTempC();
         if (s.getAcOn()) sentence(b, "The climate is running and the cabin is %s.", Th.BLUE, cab != null ? Units.temp(cab) : "--");
