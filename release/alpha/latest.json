@@ -1,9 +1,12 @@
 {
-  "versionCode": 49,
-  "versionName": "4.0.0-alpha.3",
-  "apk": "https://raw.githubusercontent.com/Mackess1/OverDrive-Mobile/758387df5e9d326d6c82fdb0e3fddaa1b53831fe/release/alpha/OverdriveMobile-4.0.0-alpha.3.apk",
-  "sha256": "c365316dc59bd257b15b678335ece0ba71e543e4c6d922c64d4994f6ac2a447c",
+  "versionCode": 46,
+  "versionName": "3.6.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.2.apk",
+  "sha256": "2f7dc7c34427723504bcad4648b57874b3d666ef61e1eef43f113a34caaf7feb",
   "notes": {
-    "en": "Choose a new home in More → Theme & style → Home style. Sentry now sits before More. Open More → All features for charging, trips, command wheel and ADAS. ADAS shows available vehicle readings and delayed blind-spot events. Lane and traffic tracks are demo only."
+    "en": "New: 3D (beta) in Live view: look around the car from any side. And Settings → Updates now lets you pick Stable or Alpha.",
+    "es": "Nuevo: 3D (beta) en Vista en directo: mira alrededor del coche desde cualquier lado. Y Ajustes → Actualizaciones permite elegir Estable o Alfa.",
+    "fr": "Nouveau : 3D (bêta) dans la vue en direct : regardez autour de la voiture sous tous les angles. Et Réglages → Mises à jour permet de choisir Stable ou Alpha.",
+    "ar": "جديد: عرض ثلاثي الأبعاد (تجريبي) في العرض المباشر للنظر حول السيارة من أي جهة. ويمكنك الآن اختيار المستقر أو ألفا من الإعدادات ← التحديثات."
   }
 }
