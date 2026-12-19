@@ -1,12 +1,12 @@
 {
-  "versionCode": 52,
-  "versionName": "4.0.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.0.0.apk",
-  "sha256": "319b112ed43a3da2af7cc6c06f14833415af7c06b46deb790bea5ad12d51b471",
+  "versionCode": 53,
+  "versionName": "4.1.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.1.0.apk",
+  "sha256": "c2ae332aef6ab54af00cde8e8749b74b285979bf0ad47ef3a5c389ae5ff55dc3",
   "notes": {
-    "en": "New: Sentry tab with rings around the car, a page for each recording, battery report as PDF, charging gauge, trips you can drag through, driving score and savings, command wheel, automations with ready-made ones, and five Home styles. Event recordings, the widget builder and all of SafeKeep are phone screens now. The fuel bar no longer flashes on cars that aren’t DM-i.",
-    "es": "Nuevo: pestaña Centinela con anillos alrededor del coche, una página por grabación, informe de batería en PDF, indicador de carga, viajes que puedes recorrer, puntuación y ahorro, rueda de órdenes, automatizaciones listas para usar y cinco estilos de Inicio. Las grabaciones de eventos, el creador de widgets y todo SafeKeep ya son pantallas propias. La barra de combustible ya no parpadea en coches que no son DM-i.",
-    "fr": "Nouveau : onglet Sentinelle avec des anneaux autour de la voiture, une page par enregistrement, rapport de batterie en PDF, jauge de charge, trajets à parcourir, score et économies, roue de commandes, automatisations prêtes à l’emploi et cinq styles d’accueil. Les enregistrements d’événements, le créateur de widgets et tout SafeKeep sont désormais des écrans natifs. La barre de carburant ne clignote plus sur les voitures non DM-i.",
-    "ar": "جديد: تبويب الحارس مع حلقات حول السيارة، وصفحة لكل تسجيل، وتقرير البطارية بصيغة PDF، ومقياس الشحن، ورحلات يمكن التنقل فيها، ودرجة القيادة والتوفير، وعجلة الأوامر، وأتمتة جاهزة، وخمسة أنماط للرئيسية. تسجيلات الأحداث ومنشئ الأدوات وSafeKeep بالكامل أصبحت شاشات أصلية. لم يعد شريط الوقود يومض في السيارات غير DM-i."
+    "en": "Important fix: Vent now opens all four windows 10%. In 4.0.0, Vent on Controls and in the newest Home styles opened them all the way. New: Start car / Turn car off and Vent buttons in every Home style, separate power buttons for widgets, and a new widget settings screen. The round command wheel button on Home is gone.",
+    "es": "Corrección importante: Ventilar abre ahora las cuatro ventanas un 10 %. En 4.0.0, desde Controles y los estilos de Inicio más nuevos se abrían del todo. Nuevo: botones para encender o apagar el coche y ventilar en todos los estilos de Inicio, botones de encendido separados para los widgets y una nueva pantalla de ajustes de widgets. Se ha quitado la rueda de órdenes de Inicio.",
+    "fr": "Correction importante : Aérer ouvre désormais les quatre vitres de 10 %. Dans la 4.0.0, depuis Commandes et les styles d’accueil les plus récents, elles s’ouvraient entièrement. Nouveau : boutons pour démarrer ou éteindre la voiture et aérer dans tous les styles d’accueil, boutons séparés pour les widgets et un nouvel écran de réglages des widgets. La roue de commandes de l’accueil a été retirée.",
+    "ar": "إصلاح مهم: التهوية تفتح الآن النوافذ الأربع بنسبة 10%. في 4.0.0 كانت تفتحها بالكامل من صفحة التحكم ومن أحدث أنماط الرئيسية. جديد: أزرار تشغيل السيارة وإيقافها والتهوية في كل أنماط الرئيسية، وأزرار تشغيل وإيقاف منفصلة للأدوات، وشاشة إعدادات جديدة للأدوات. أُزيل زر عجلة الأوامر من الرئيسية."
   }
 }

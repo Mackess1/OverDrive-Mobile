@@ -14,12 +14,24 @@ import com.overdrive.remote.api.CarSnapshot;
 
 import org.json.JSONObject;
 
-/** Runs the newer widget / tile commands: vent, closewin, power (start / stop the car). */
+/** Runs the newer widget / tile commands: vent, closewin, power (start / stop the car), poweron, poweroff. */
 public final class CmdReceiver extends BroadcastReceiver {
     static final String ACTION = "com.overdrive.remote.ALIVE_CMD";
     static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    public static boolean handles(String cmd) { return "vent".equals(cmd) || "closewin".equals(cmd) || "power".equals(cmd); }
+    public static boolean handles(String cmd) { return "vent".equals(cmd) || "closewin".equals(cmd) || (cmd != null && cmd.startsWith("power")); }
+
+    // ---- the three original widgets (smali calls these): icons, names and taps for the newer buttons
+    public static int widgetIcon(Context c, String cmd, int res) {
+        int r = Wid.doorsIcon(res), i = newer(cmd) ? Wid.drawable(c, Wid.ACTION_ICONS[Wid.actionIndex(cmd)]) : 0;
+        return i != 0 ? i : r;
+    }
+    public static CharSequence widgetLabel(String cmd, CharSequence was) {
+        return "poweron".equals(cmd) ? "Start" : "poweroff".equals(cmd) ? "Turn off" : "closewin".equals(cmd) ? "Close windows" : "live".equals(cmd) ? "Live view" : was;
+    }
+    /** Null: the original widget code handles it. */
+    public static android.app.PendingIntent widgetTap(Context c, String cmd, int req) { return newer(cmd) ? Wid.cmd(c, cmd, req) : null; }
+    static boolean newer(String cmd) { return handles(cmd) || "live".equals(cmd) || "map".equals(cmd); }
 
     static Intent intent(Context c, String cmd) {
         return new Intent(c, CmdReceiver.class).setAction(ACTION).putExtra("cmd", cmd);
@@ -41,7 +53,7 @@ public final class CmdReceiver extends BroadcastReceiver {
         String path; JSONObject body = new JSONObject(); String doing, ok;
         try {
             if ("vent".equals(cmd)) {
-                path = "/api/vehicle/window"; body.put("action", "vent");
+                path = null;
                 doing = "Venting windows…"; ok = "Windows vented";
             } else if ("closewin".equals(cmd)) {
                 path = "/api/vehicle/window"; body.put("area", 0).put("command", 2);
@@ -49,7 +61,7 @@ public final class CmdReceiver extends BroadcastReceiver {
             } else {
                 CarSnapshot s = null;
                 try { s = CarRepo.INSTANCE.cached(c); } catch (Throwable ignored) {}
-                boolean on = s != null && s.getAccOn();
+                boolean on = "power".equals(cmd) ? s != null && s.getAccOn() : "poweroff".equals(cmd);
                 path = on ? "/api/vehicle/power-off" : "/api/vehicle/power-on";
                 doing = on ? "Turning the car off…" : "Starting the car…";
                 ok = on ? "Car turned off" : "Car started";
@@ -58,7 +70,8 @@ public final class CmdReceiver extends BroadcastReceiver {
         toast(c, Tr.ts(doing));
         String msg;
         try {
-            JSONObject r = new Api(new Prefs(c)).post(path, body, 60000);
+            Api api = new Api(new Prefs(c));
+            JSONObject r = path == null ? OdCmd.vent(api) : api.post(path, body, 60000);
             boolean good = r != null && r.optBoolean("success", false);
             msg = good ? Tr.ts(ok) : (r == null ? Tr.ts("No answer from the car.") : r.optString("error", r.optString("message", Tr.ts("The car didn't do it."))));
         } catch (Throwable t) {

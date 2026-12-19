@@ -26,9 +26,9 @@ public final class AuthActivity extends Activity {
         if (b != null) return; // recreated: the prompt is still showing
         String title = i == null ? null : i.getStringExtra("title");
         String sub = i == null ? null : i.getStringExtra("sub");
-        if ("power".equals(cmd)) {
-            boolean on = false;
-            try { com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(getApplicationContext()); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
+        if (cmd != null && cmd.startsWith("power")) {
+            boolean on = "poweroff".equals(cmd);
+            if ("power".equals(cmd)) try { com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(getApplicationContext()); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
             title = on ? "Turn your car off" : "Start your car";
             sub = on ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on";
         }

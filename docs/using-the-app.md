@@ -22,11 +22,12 @@ Your car at a glance.
 - **Your car**: hovers over a soft glow. The glow turns **amber and pulses while charging**, and the charging power
   shows underneath.
 - **Vehicle status** with **Lock**, **Unlock**, **Find** and **Lights**. The current lock state is highlighted.
-- **Quick actions**: Climate, Sentry, Live view, Trunk, Close windows, Vent, Charging, Trips and Location.
-  Trunk, Vent and Unlock ask before they act.
+- **Quick actions**: Climate, Sentry, Live view, Trunk, Close windows, Vent, Start car / Turn car off, Trips and Location.
+  Trunk, Vent and Unlock ask before they act. **Start car** works only while parked and asks for your fingerprint or PIN.
 - **Status**: cabin temperature, climate, windows, sentry and whether the car is on.
-- **Explore**: Live view, **Start car / Turn car off** (parked only; asks for your fingerprint or PIN), Battery health,
-  Charging, Trips, and Sentry & surveillance.
+- **Explore**: Battery health, Sentry & surveillance, Charging and Trips.
+
+Every Home style has a **Start car / Turn car off** button and a **Vent** button.
 - **Location**: the car's last GPS position and an **Open in Maps** button.
 
 ### Fuel (plug-in hybrids)
@@ -47,6 +48,8 @@ While a command is running, its button dims and pulses. A message then tells you
 Everything you can operate on the car: lock and unlock, windows (each one or all), trunk, lights and signals, power
 and battery (including battery preheat), driver presets and parking. Controls your car doesn't support are
 marked *Not supported on this car*.
+
+**Vent** sets all four windows to 10% open, to let heat out. A window that is open further moves back to 10%.
 
 <br clear="right">
 
@@ -85,12 +88,6 @@ camera.
 
 Drag the bar to move through the clip, or skip 10 seconds back or forward. Turn the phone sideways for a bigger
 picture. Clips from the car's own DVR have a single camera, so they don't show the camera buttons.
-
-## Command wheel
-
-The round button at the bottom of Home. **Hold** it, slide to Lock, Unlock, Climate, Vent windows, Open boot or Live view,
-and let go to send. Let go on the button to cancel. A **tap** opens the same commands as a list. Unlock, boot and vent
-still ask first. Turn it off in **More → App settings → Home style**.
 
 ## Battery report
 
@@ -136,7 +133,7 @@ Tapping **More** in the bottom bar opens a pop-up of round shortcuts above the b
 Mobile Monitor dashboard. It's kept short and only holds what isn't on Home already: **Theme & style**,
 **App settings**, **Donate** and **All features**. Tap outside it (or Back) to close.
 
-Live view and Find my car are on Home in most styles; Live view is also on the command wheel. Charging, Trips, Sentry, Battery health and the Assistant are
+Live view and Find my car are on Home in most styles. Charging, Trips, Sentry, Battery health and the Assistant are
 linked under Home and are in **All features**. Home style is at the top of the Theme page.
 
 **All features** opens the full More page with everything else OverDrive can do, grouped by topic:

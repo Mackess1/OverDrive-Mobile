@@ -52,13 +52,13 @@ All eight widgets can be customised, each one on its own:
   White, Ice blue, Warm yellow, Wisteria purple, Graphite, Black and Midnight blue. The first three widgets keep
   their four colours.
 - **Background opacity**: from fully solid down to see-through.
-- **Buttons**: pick what each button does: lock, unlock, climate, horn, flash lights, trunk or sentry, or *None* to
-  hide it. Range & controls has 4 buttons and Quick pills 3; Range card, Big battery and Status card can show up to 2
+- **Buttons**: pick what each button does: lock, unlock, climate, horn, flash lights, trunk, sentry, start or turn off the car, vent or close the
+  windows, live view and more, or *None* to hide it. Range & controls has 4 buttons and Quick pills 3; Range card, Big battery and Status card can show up to 2
   (hidden until you choose them). Buttons light up when that thing is on, and unlock and trunk still ask first.
 
 **Where:** open the app, then *More → App settings → Widgets* and tap a widget. On Android 12 and newer you can
-also long-press the widget and tap the pencil (*Reconfigure*). The settings screen shows a live preview as you change
-things.
+also long-press the widget and tap the pencil (*Reconfigure*). The live preview stays at the top as you change
+things, and buttons are picked from a grid of icons. Nothing changes on your home screen until you tap **Save**.
 
 ## Adding a widget
 
@@ -93,7 +93,9 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 | Open trunk | Opens the tailgate |
 | Sentry on / off | Arms or disarms sentry mode |
 | Start / stop car | Switches the car on, or off if it's on. Only while parked; always asks for your fingerprint, face, PIN or pattern |
-| Vent windows | Opens all four windows a crack to let heat out |
+| Start car | Only ever switches the car on. Same checks as above |
+| Turn car off | Only ever switches the car off. Same checks as above |
+| Vent windows 10% | Sets all four windows to 10% open to let heat out |
 | Close windows | Closes all windows |
 | Live view | Opens the app on the live cameras |
 | Car on map | Opens the app on Find my car |

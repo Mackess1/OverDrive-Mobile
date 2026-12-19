@@ -129,6 +129,7 @@ public final class StyleHome extends Page {
 
     /** True when built only as a preview on the style picker: no status changes, no refreshes. */
     boolean preview;
+    android.widget.TextView powerBtn;
     boolean entered;
     LinearLayout rootCol;
 
@@ -326,11 +327,12 @@ public final class StyleHome extends Page {
         }
         LinearLayout col = vbox();
         rootCol = col;
-        col.setPadding(dp(18), dp(6), dp(18), dp(28) + (preview ? 0 : OdWheel.room(act)));
+        col.setPadding(dp(18), dp(6), dp(18), dp(28));
         tickHost = col;
         if (style >= Sty.GAUGE) {
             x = new StyleX(this);
             x.build(col);
+            quickButtons(col);
             if (x.below()) buildBelow(col); else if (x.explore()) buildExplore(col);
         } else {
             if (style == Sty.HERO) buildHero(col);
@@ -338,6 +340,7 @@ public final class StyleHome extends Page {
             else if (style == Sty.TESLA) buildTesla(col);
             else if (style == Sty.BYD) buildByd(col);
             else buildSport(col);
+            quickButtons(col);
             if (style != Sty.TESLA) buildBelow(col);
         }
         fuel = new Fuel(act);
@@ -616,7 +619,6 @@ public final class StyleHome extends Page {
     void buildExplore(LinearLayout col) {
         LinearLayout ex = card(12, 22);
         ex.addView(row("ic_camera", "Live view", Th.AMBER, new Runnable() { public void run() { act.openLive(0); } }));
-        ex.addView(powerRow());
         ex.addView(row("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
         ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
         ex.addView(row("ux_route", "Trips", Th.BLUE, new Runnable() { public void run() { push(new TripsPage(act)); } }));
@@ -624,20 +626,11 @@ public final class StyleHome extends Page {
         col.addView(ex, lp(-1, -2, 12, 0, 0, 0, 0));
     }
 
-    /** Start or turn off the car (parked only). Always asks for fingerprint, face, PIN or pattern. */
-    View powerRow() {
-        boolean on = false;
-        try { com.overdrive.remote.api.CarSnapshot s = CarRepo.INSTANCE.cached(act); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
-        final boolean wasOn = on;
-        return row("wa_power", on ? "Turn car off" : "Start car", Th.ACCENT, new Runnable() { public void run() {
-            Auth.confirm(act, wasOn ? "Turn your car off" : "Start your car",
-                wasOn ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on",
-                new Runnable() { public void run() {
-                    send(wasOn ? "Turning off" : "Starting", new Cmd() { public JSONObject run(Api a) {
-                        return a.post(wasOn ? "/api/vehicle/power-off" : "/api/vehicle/power-on", new JSONObject(), 60000);
-                    } });
-                } });
-        } });
+    /** Power and vent, above Explore in every style. */
+    void quickButtons(LinearLayout col) {
+        powerBtn = OdKit.button(act, OdCmd.powerName(snap), false, new View.OnClickListener() { public void onClick(View v) { OdCmd.power(act); } });
+        View vent = OdKit.button(act, Tr.ts("Vent"), false, new View.OnClickListener() { public void onClick(View v) { OdCmd.vent(act); } });
+        col.addView(OdKit.pair(act, powerBtn, vent), lp(-1, -2, 14, 0, 0, 0, 0));
     }
 
     View row(String ic, String t, int color, final Runnable click) {
@@ -1195,6 +1188,7 @@ public final class StyleHome extends Page {
         else if (style == Sty.BYD) applyByd(s, soc, range, charging, lk);
         else applySport(s, soc, range, charging, lk);
         showTemp();
+        powerBtn.setText(OdCmd.powerName(s));
         fuel.update(s);
         if (addressText != null) address(s);
         if (alertBox != null) alerts(s);

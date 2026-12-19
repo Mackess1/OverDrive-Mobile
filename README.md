@@ -36,13 +36,18 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 4.1 (Alpha) · Power and vent buttons, new widget settings
+
+- **Start car / Turn car off** and **Vent** buttons in every Home style. [How](docs/using-the-app.md#home)
+- **Vent opens the windows 10%** everywhere, not further. [How](docs/using-the-app.md#controls)
+- **New widget settings screen**, with power and vent buttons for all widgets that have buttons. [Widgets](docs/widgets.md#customise-any-widget)
+
 ### New in 4.0 (Alpha) · Sentry rings, reports and five Home styles
 
 - **Sentry tab**: who came near the car in the last hour, on rings around it, and a page for each recording.
   [How](docs/using-the-app.md#sentry)
 - **Battery report** you can share as a PDF, a **charging gauge**, **trips** you can drag through, and a **driving score**
   with your savings next to a petrol car. [How](docs/using-the-app.md#battery-report)
-- **Command wheel**: hold, slide and let go to send a command from Home. [How](docs/using-the-app.md#command-wheel)
 - **Automations** with switches and ready-made ones. [How](docs/using-the-app.md#automations)
 - **Five Home styles**: Watch, Command centre, One hand, Daylight and Map. [Styles](docs/styles.md#new-in-40)
 - **No more web pages** under **More → On the car**. [What's there](docs/using-the-app.md#on-the-car)

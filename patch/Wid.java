@@ -80,7 +80,7 @@ public final class Wid {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         }
-        if ("power".equals(cmd)) {
+        if ("power".equals(cmd) || "poweron".equals(cmd) || "poweroff".equals(cmd)) {
             Intent i = new Intent(c, AuthActivity.class).putExtra("cmd", cmd).setData(id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -130,11 +130,11 @@ public final class Wid {
         {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0}};
     static final int[] ORIGINAL = {2, 2, 6, 7, 6};
     static final String[] ACTIONS = {"none", "doors", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
-        "power", "vent", "closewin", "live", "map", "refresh"};
+        "power", "poweron", "poweroff", "vent", "closewin", "live", "map", "refresh"};
     static final String[] ACTION_NAMES = {"None", "Lock / unlock", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",
-        "Start / stop car", "Vent windows", "Close windows", "Live view", "Car on map", "Refresh"};
+        "Start / stop car", "Start car", "Turn car off", "Vent windows 10%", "Close windows", "Live view", "Car on map", "Refresh"};
     static final String[] ACTION_ICONS = {"", "wa_lock", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
-        "wa_power", "wa_vent", "wa_closewin", "wa_live", "wa_map", "wa_refresh"};
+        "wa_power", "wa_power", "wa_power", "wa_vent", "wa_closewin", "wa_live", "wa_map", "wa_refresh"};
     static final int[] SLOTS = {2, 4, 3, 2, 2};
     static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"doors", "climate", "find", "trunk"}, {"doors", "climate", "find"}, {"none", "none"}, {"none", "none"}};
     /** Offered in the button picker: "doors" replaces the separate Lock and Unlock (old widgets keep working). */
@@ -219,8 +219,7 @@ public final class Wid {
         boolean dark;
     }
 
-    static Look look(Context c, int kind, int wid) {
-        int ci = color(c, wid);
+    static Look lookForColor(Context c, int kind, int ci) {
         Look l = new Look();
         if (ci == 1) {
             try { Th.load(c); } catch (Throwable ignored) {}
@@ -259,10 +258,15 @@ public final class Wid {
     }
 
     static RemoteViews render(Context c, int kind, int wid, CarSnapshot s) {
+        return render(c, kind, wid, s, color(c, wid), opacity(c, wid), null);
+    }
+
+    // A non-null draft renders a preview without migrations or live button intents.
+    static RemoteViews render(Context c, int kind, int wid, CarSnapshot s, int color, int opacity, String[] draft) {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout(c, LAYOUT[kind]));
-        Look lk = look(c, kind, wid);
-        try { v.setImageViewBitmap(id(c, "w2_bg"), background(c, wid, lk, opacity(c, wid))); } catch (Throwable ignored) {}
-        v.setOnClickPendingIntent(id(c, "w2_root"), open(c));
+        Look lk = lookForColor(c, kind, color);
+        try { v.setImageViewBitmap(id(c, "w2_bg"), background(c, wid, lk, opacity)); } catch (Throwable ignored) {}
+        if (draft == null) v.setOnClickPendingIntent(id(c, "w2_root"), open(c));
         Bitmap car = car(c);
         if (car != null) v.setImageViewBitmap(id(c, "w2_car"), car);
         String nm = name(c);
@@ -347,18 +351,18 @@ public final class Wid {
                 break;
             }
         }
-        buttons(c, v, kind, wid, s, lk, base);
+        buttons(c, v, kind, wid, s, lk, base, draft);
         return v;
     }
 
     /** The widget's chosen buttons: icon, command, lit when that thing is on; hidden when set to None. */
-    static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base) {
+    static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base, String[] draft) {
         boolean any = false;
         int lock = s != null ? s.getLockOverall() : 0;
-        mergeDoors(c, kind, wid);
+        if (draft == null) mergeDoors(c, kind, wid);
         for (int i = 0; i < SLOTS[kind]; i++) {
             int bid = id(c, "w2_b" + (i + 1));
-            String a = button(c, kind, wid, i);
+            String a = draft == null ? button(c, kind, wid, i) : draft[i];
             int ai = actionIndex(a);
             if (ai == 0) { v.setViewVisibility(bid, android.view.View.GONE); continue; }
             any = true;
@@ -372,7 +376,7 @@ public final class Wid {
             }
             v.setImageViewResource(bid, drawable(c, icon));
             v.setContentDescription(bid, Tr.ts(ACTION_NAMES[ai]));
-            v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
+            if (draft == null) v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
             boolean on = s != null && (("lock".equals(a) && lock == 2) || ("unlock".equals(a) && lock == 2)
                 || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled())
                 || ("power".equals(a) && s.getAccOn()));

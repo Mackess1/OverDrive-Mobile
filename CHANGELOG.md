@@ -5,6 +5,26 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.1.0 — 19 Dec 2026 · Alpha
+
+### Added
+- **Start car / Turn car off** and **Vent** buttons in every Home style. Starting or turning off asks for your
+  fingerprint, face, PIN or pattern, and works only while parked.
+- **Start car** and **Turn car off** as separate widget buttons, next to the combined Start / stop car.
+- The three original widgets can now use the power, vent, close windows, live view and map buttons too.
+  [All buttons](docs/widgets.md#customising-a-widget)
+
+### Changed
+- **New widget settings screen**: the preview stays in view, buttons are picked from a grid of icons, and all eight
+  widgets share it. [Widgets](docs/widgets.md#customise-any-widget)
+
+### Fixed
+- **Vent opens all four windows to 10%** everywhere. On Controls and in the five newest Home styles, Vent sent the car's
+  command to open the windows all the way.
+
+### Removed
+- The **command wheel** button on Home.
+
 ## 4.0.0 — 19 Dec 2026 · Alpha
 
 ### Added
@@ -21,7 +41,7 @@ Download the latest from the [release folder](release).
 - **Driving score and savings**: a score with a tip, 0–100 and 40–80 km/h times, hard starts and stops, and the cost
   next to a petrol car.
 - **Command wheel** on Home: hold the round button, slide to a command, let go to send. A tap opens a list. Turn it off
-  in **Settings → Home style**. [How](docs/using-the-app.md#command-wheel)
+  in **Settings → Home style**.
 - **Automations**: what's on, off or run by hand, a switch on each, and four ready-made ones.
   [How](docs/using-the-app.md#automations)
 - **Five Home styles**: Watch, Command centre, One hand, Daylight and Map. [Styles](docs/styles.md#new-in-40)

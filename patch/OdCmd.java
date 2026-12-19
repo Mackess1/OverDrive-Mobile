@@ -65,9 +65,29 @@ final class OdCmd {
             send(a, Tr.ts("Trunk"), new Cmd() { public JSONObject run(Api x) { return x.trunk("open"); } }); } });
     }
 
+    /** All four windows to 10%. The car's "all windows" command only opens them fully, so each one is sent its own target. */
+    static JSONObject vent(Api x) {
+        JSONObject r = null;
+        for (int area = 1; area <= 4; area++) {
+            r = x.windowPercent(area, 10);
+            if (r == null || !r.optBoolean("success", true)) return r;
+        }
+        return r;
+    }
+
+    static String powerName(CarSnapshot s) { return Tr.ts(s != null && s.getAccOn() ? "Turn car off" : "Start car"); }
+
+    /** Start or turn off the car (parked only). Always asks for fingerprint, face, PIN or pattern. */
+    static void power(final Activity a) {
+        CarSnapshot s = snap(a);
+        final boolean on = s != null && s.getAccOn();
+        Auth.confirm(a, on ? "Turn your car off" : "Start your car", on ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on", new Runnable() { public void run() {
+            send(a, Tr.ts(on ? "Turning off" : "Starting"), new Cmd() { public JSONObject run(Api x) { return x.post(on ? "/api/vehicle/power-off" : "/api/vehicle/power-on", new JSONObject(), 60000); } }); } });
+    }
+
     static void vent(final Activity a) {
-        confirm(a, "Vent the windows?", "All windows open a little.", "Vent", new Runnable() { public void run() {
-            send(a, Tr.ts("Vent windows"), new Cmd() { public JSONObject run(Api x) { return x.windows(0, 1); } }); } });
+        confirm(a, "Vent the windows?", "All four windows will open 10%.", "Vent", new Runnable() { public void run() {
+            send(a, Tr.ts("Vent windows"), new Cmd() { public JSONObject run(Api x) { return vent(x); } }); } });
     }
 
     static void closeWindows(Activity a) { send(a, Tr.ts("Close windows"), new Cmd() { public JSONObject run(Api x) { return x.windows(0, 2); } }); }

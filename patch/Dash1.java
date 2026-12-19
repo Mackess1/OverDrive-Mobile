@@ -87,7 +87,7 @@ public final class Dash1 extends Page {
     private Pulse live;
     private Glow glow;
     private Gauge gauge;
-    private Tile tLock, tUnlock, tClimate, tSentry;
+    private Tile tLock, tUnlock, tClimate, tSentry, tPower;
     private LinearLayout statusBox;
     private TextView acTemp;
     private Fuel fuel;
@@ -389,25 +389,23 @@ public final class Dash1 extends Page {
         final Tile[] vent = new Tile[1];
         vent[0] = new Tile(this, "ic_down", "Vent", new View.OnClickListener() {
             public void onClick(View v) {
-                confirm("Vent the windows?", "All windows will open slightly.", "Vent", new Runnable() { public void run() {
+                confirm("Vent the windows?", "All four windows will open 10%.", "Vent", new Runnable() { public void run() {
                     send(vent[0], "Vent windows", new Cmd() { public JSONObject run(Api a) {
-                        JSONObject last = new JSONObject();
-                        for (int area = 1; area <= 4; area++) last = a.windowPercent(area, 15);
-                        return last; } }); } });
+                        return OdCmd.vent(a); } }); } });
             }
         });
         Tile tMap = new Tile(this, "ic_pin", "Find my car", new View.OnClickListener() {
             public void onClick(View v) { push(new FindCarPage(act)); }
         });
-        Tile tCharge = new Tile(this, "ic_bolt", "Charging", new View.OnClickListener() {
-            public void onClick(View v) { push(new ChargingPage(act)); }
+        tPower = new Tile(this, "wa_power", "Start car", new View.OnClickListener() {
+            public void onClick(View v) { OdCmd.power(act); }
         });
         Tile tTrips = new Tile(this, "ux_route", "Trips", new View.OnClickListener() {
             public void onClick(View v) { push(new TripsPage(act)); }
         });
         List<View> qa = new ArrayList<View>();
         qa.add(tClimate); qa.add(tSentry); qa.add(tLive); qa.add(trunk[0]); qa.add(close[0]); qa.add(vent[0]);
-        qa.add(tCharge); qa.add(tTrips); qa.add(tMap);
+        qa.add(tPower); qa.add(tTrips); qa.add(tMap);
         LinearLayout temp = hbox();
         acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 20, TEXT, true);
         acTemp.setGravity(Gravity.CENTER);
@@ -442,7 +440,6 @@ public final class Dash1 extends Page {
         loc.addView(locText);
         loc.addView(pill("Open in Maps", false, new View.OnClickListener() { public void onClick(View v) { openMap(); } }), full(12));
         col.addView(loc, lp(-1, -2, 12, 28, 0, 0, 0));
-        col.setPadding(col.getPaddingLeft(), col.getPaddingTop(), col.getPaddingRight(), col.getPaddingBottom() + OdWheel.room(act));
 
         CarSnapshot cached = null;
         try { cached = CarRepo.INSTANCE.cached(act); } catch (Throwable ignored) {}
@@ -621,6 +618,8 @@ public final class Dash1 extends Page {
         tClimate.setActive(s.getAcOn(), CYAN);
         tClimate.caption.setText(s.getAcOn() ? "Climate on" : "Climate");
         tSentry.setActive(s.getSentryEnabled(), ACCENT);
+        tPower.setActive(s.getAccOn(), ACCENT);
+        tPower.caption.setText(OdCmd.powerName(s));
         tSentry.caption.setText(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Sentry on" : "Sentry");
 
         acTemp.setText(Units.temp(new Prefs(act).getClimateTemp()));

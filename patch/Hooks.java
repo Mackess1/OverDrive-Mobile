@@ -51,7 +51,7 @@ public final class Hooks {
         d.dp = v.getResources().getDisplayMetrics().density;
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
-        v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); OdWheel.install(v); } });
+        v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); } });
         if (v.getContext() instanceof com.overdrive.remote.MainActivity && reopen != 0) {
             final com.overdrive.remote.MainActivity m = (com.overdrive.remote.MainActivity) v.getContext();
             final int what = reopen, y = reopenScroll;
@@ -812,6 +812,9 @@ public final class Hooks {
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Updates", box, 0, 4, null);
     }
 
+    /** The Controls page's Vent button. */
+    public static void vent(com.overdrive.remote.ux.Page page) { OdCmd.vent(page.getHost()); }
+
     /** Settings section: Home style, with a preview; tap to open the Style page. */
     static void styleRow(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
@@ -821,8 +824,6 @@ public final class Hooks {
         android.widget.LinearLayout box = new android.widget.LinearLayout(act);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
         box.addView(row);
-        box.addView(switchRow(act, box, "Command wheel", "A round button on Home: hold it, slide to a command and let go", Od4.wheelOn(act), new Toggle() {
-            public void set(boolean on) { Od4.setWheel(act, on); } }));
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", box, 0, 4, null);
     }
 
@@ -862,9 +863,8 @@ public final class Hooks {
                 rb.setColor(Th.veil(0x0A));
                 rb.setStroke((int) d, Th.veil(0x1A));
                 r.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
-                final boolean mine = cls.startsWith("com.overdrive.remote.alive.");
                 r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                    android.content.Intent i = new android.content.Intent().setClassName(act, mine ? "com.overdrive.remote.alive.W2Config" : "com.overdrive.remote.widget.WidgetConfigActivity")
+                    android.content.Intent i = new android.content.Intent().setClassName(act, "com.overdrive.remote.alive.W2Config")
                         .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, wid);
                     try { act.startActivity(i); } catch (Throwable ignored) {}
                 } });
@@ -1094,7 +1094,6 @@ public final class Hooks {
 
     /** Frosted glass nav bar (Mobile Monitor) with a slow light sheen sweeping across. */
     public static void navBar(View v) {
-        OdWheel.navBar = v;
         final GlassDrawable d = new GlassDrawable(v);
         v.setBackground(d);
         // the More button opens the shortcut pop-up (once the buttons exist)

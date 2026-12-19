@@ -1,7 +1,5 @@
 package com.overdrive.remote.alive;
 
-import android.content.Context;
-
 import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.AutomationsPage;
@@ -46,8 +44,4 @@ public final class Od4 {
     public static Page sentryRoot(MainActivity m) {
         try { return new OdSentry(m); } catch (Throwable t) { return new ClipsPage(m, false); }
     }
-
-    static boolean wheelOn(Context c) { return c.getSharedPreferences("od4", 0).getBoolean("wheel", true); }
-
-    static void setWheel(Context c, boolean on) { c.getSharedPreferences("od4", 0).edit().putBoolean("wheel", on).apply(); }
 }

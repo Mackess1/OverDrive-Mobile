@@ -43,6 +43,7 @@ final class OdLook extends Page {
     boolean preview;
     CarSnapshot snap;
     LinearLayout col, chips, seen;
+    TextView mapPower;
     TextView rangeT, socT, timer, since, inside, target, km, kwh, cost, mapTop;
     final TextView[] tyres = new TextView[4];
     OdKit.Rev bar;
@@ -106,7 +107,7 @@ final class OdLook extends Page {
             s.setVerticalScrollBarEnabled(false);
             if (day()) s.setBackgroundColor(0xFFF1F5F8);
             col = OdKit.col(act);
-            col.setPadding(dp(18), dp(10), dp(18), dp(24) + OdWheel.room(act));
+            col.setPadding(dp(18), dp(10), dp(18), dp(24));
             s.addView(col, new ScrollView.LayoutParams(-1, -2));
             if (style == Sty.SENTINEL) watch(); else if (style == Sty.PITWALL) centre(); else if (style == Sty.THUMB) oneHand(); else daylight();
             v = s;
@@ -149,14 +150,17 @@ final class OdLook extends Page {
         Ctl(int id, View box, ImageView icon, TextView label, TextView state) { this.id = id; this.box = box; this.icon = icon; this.label = label; this.state = state; }
     }
 
-    static final int LOCK = 0, CLIMATE = 1, WINDOWS = 2, BOOT = 3, FIND = 4;
-    static final String[] ICONS = {"ic_lock", "ic_climate", "ic_window", "ux_trunk", "ic_light"}, NAMES = {"Lock", "Climate", "Windows", "Boot", "Find"};
+    static final int LOCK = 0, CLIMATE = 1, WINDOWS = 2, BOOT = 3, FIND = 4, POWER = 5;
+    static final String[] ICONS = {"ic_lock", "ic_climate", "ic_window", "ux_trunk", "ic_light", "wa_power"}, NAMES = {"Lock", "Climate", "Windows", "Boot", "Find", "Start car"};
+
+    static final int[] ORDER = {LOCK, CLIMATE, POWER, WINDOWS, BOOT, FIND};
 
     void press(int id) {
         if (id == LOCK) OdCmd.lockToggle(act);
         else if (id == CLIMATE) OdCmd.climate(act);
         else if (id == WINDOWS) { if (windowsOpen(snap)) OdCmd.closeWindows(act); else OdCmd.vent(act); }
         else if (id == BOOT) OdCmd.trunk(act);
+        else if (id == POWER) OdCmd.power(act);
         else OdCmd.flash(act);
     }
 
@@ -220,11 +224,15 @@ final class OdLook extends Page {
     }
 
     LinearLayout rounds() {
-        LinearLayout r = OdKit.row(act);
-        r.setGravity(Gravity.TOP);
-        r.setBaselineAligned(false);
-        for (int id = LOCK; id <= FIND; id++) r.addView(round(id), new LinearLayout.LayoutParams(0, -2, 1f));
-        return r;
+        LinearLayout c = OdKit.col(act);
+        for (int k = 0; k < 2; k++) {
+            LinearLayout r = OdKit.row(act);
+            r.setGravity(Gravity.TOP);
+            r.setBaselineAligned(false);
+            for (int i = 0; i < 3; i++) r.addView(round(ORDER[k * 3 + i]), new LinearLayout.LayoutParams(0, -2, 1f));
+            c.addView(r, OdKit.lpTop(act, -1, -2, k * 12));
+        }
+        return c;
     }
 
     /** Big tile: icon, name and what is true now. */
@@ -306,13 +314,13 @@ final class OdLook extends Page {
         set.addView(temp(), OdKit.lpTop(act, -1, -2, 4));
         temps.addView(set, OdKit.weight(act, 10));
         add(temps, 10);
-        for (int k = 0; k < 2; k++) {
+        for (int k = 0; k < 3; k++) {
             LinearLayout q = OdKit.row(act);
             q.setBaselineAligned(false);
-            q.addView(big(k * 2), new LinearLayout.LayoutParams(0, -1, 1f));
+            q.addView(big(ORDER[k * 2]), new LinearLayout.LayoutParams(0, -1, 1f));
             LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, -1, 1f);
             l2.setMarginStart(dp(10));
-            q.addView(big(k * 2 + 1), l2);
+            q.addView(big(ORDER[k * 2 + 1]), l2);
             add(q, 10);
         }
     }
@@ -405,7 +413,7 @@ final class OdLook extends Page {
         FrameLayout f = new FrameLayout(act);
         map = new OdMap(act);
         map.topPad = dp(64);
-        map.bottomPad = dp(256) + OdWheel.room(act);
+        map.bottomPad = dp(316);
         f.addView(map, new FrameLayout.LayoutParams(-1, -1));
         mapTop = OdKit.tag(act, "Today", Th.TEXT, OdKit.alpha(Th.BG, 0xE6));
         FrameLayout.LayoutParams tl = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
@@ -418,8 +426,10 @@ final class OdLook extends Page {
         c.addView(temp(), OdKit.lpTop(act, -1, -2, 8));
         c.addView(OdKit.pair(act, OdKit.button(act, "Find my car", true, preview ? null : v -> act.push(new FindCarPage(act))),
             OdKit.button(act, "All trips", false, preview ? null : v -> act.push(new TripsPage(act)))), OdKit.lpTop(act, -1, -2, 12));
+        mapPower = OdKit.button(act, OdCmd.powerName(snap), false, preview ? null : v -> OdCmd.power(act));
+        c.addView(OdKit.pair(act, mapPower, OdKit.button(act, Tr.ts("Vent"), false, preview ? null : v -> OdCmd.vent(act))), OdKit.lpTop(act, -1, -2, 10));
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
-        cl.setMargins(dp(14), 0, dp(14), dp(14) + OdWheel.room(act));
+        cl.setMargins(dp(14), 0, dp(14), dp(14));
         f.addView(c, cl);
         return f;
     }
@@ -459,11 +469,12 @@ final class OdLook extends Page {
         if (fuel != null) fuel.update(s);
         if (inside != null) inside.setText(in == null ? "–" : Units.tempU(in));
         if (target != null) target.setText(Units.tempU((double) set));
+        if (mapPower != null) mapPower.setText(OdCmd.powerName(s));
         for (Ctl c : ctls) {
-            boolean on = c.id == LOCK ? !locked : c.id == CLIMATE ? s.getAcOn() : c.id == WINDOWS && open;
-            String name = c.id == LOCK ? locked ? "Unlock" : "Lock" : c.id == CLIMATE ? s.getAcOn() ? "Climate off" : "Climate on" : c.id == WINDOWS ? open ? "Close windows" : "Vent windows" : NAMES[c.id];
+            boolean on = c.id == LOCK ? !locked : c.id == CLIMATE ? s.getAcOn() : c.id == POWER ? s.getAccOn() : c.id == WINDOWS && open;
+            String name = c.id == LOCK ? locked ? "Unlock" : "Lock" : c.id == CLIMATE ? s.getAcOn() ? "Climate off" : "Climate on" : c.id == WINDOWS ? open ? "Close windows" : "Vent windows" : c.id == POWER && s.getAccOn() ? "Turn car off" : NAMES[c.id];
             c.label.setText(Tr.ts(name));
-            if (c.state != null) c.state.setText(c.id == LOCK ? Tr.ts(locked ? "Locked" : "Unlocked") : c.id == CLIMATE ? Tr.ts(s.getAcOn() ? "On" : "Off") : c.id == WINDOWS ? Tr.ts(open ? "Open" : "Closed") : Tr.ts("Asks before it opens"));
+            if (c.state != null) c.state.setText(c.id == LOCK ? Tr.ts(locked ? "Locked" : "Unlocked") : c.id == CLIMATE ? Tr.ts(s.getAcOn() ? "On" : "Off") : c.id == WINDOWS ? Tr.ts(open ? "Open" : "Closed") : c.id == POWER ? Tr.ts(s.getAccOn() ? "On" : "Off") : Tr.ts("Asks before it opens"));
             int amber = c.id == LOCK || c.id == WINDOWS ? day() ? 0xFFB35C00 : Th.AMBER : acc();
             if (c.state == null) {
                 c.box.setBackground(on ? OdKit.box(act, amber, 99) : card(99));
