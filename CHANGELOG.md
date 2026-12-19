@@ -5,6 +5,40 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.0.0 — 19 Dec 2026 · Alpha
+
+### Added
+- **Sentry tab** (was Clips): rings around the car with the people, animals and vehicles of the last hour, roughly
+  where they were, and the same events as a list. **Recordings** holds the clips. [How](docs/using-the-app.md#sentry)
+- **A page for each recording**: a timeline of what was seen and when, play, share, **Keep** so it isn't deleted
+  automatically, save the cameras as one video, or delete.
+- **Battery report**: health, cell voltage and temperature, 12 V, average use, drain while parked and the last
+  charges. Share it as a PDF. [How](docs/using-the-app.md#battery-report)
+- **Charging** opens on a big gauge while the car charges: power, the power so far, time to your limit and a limit
+  slider. [How](docs/using-the-app.md#charging)
+- **Trips**: the map coloured by speed, with speed, pedal, brake and battery charts. Drag along them and the map
+  follows. [How](docs/using-the-app.md#trips)
+- **Driving score and savings**: a score with a tip, 0–100 and 40–80 km/h times, hard starts and stops, and the cost
+  next to a petrol car.
+- **Command wheel** on Home: hold the round button, slide to a command, let go to send. A tap opens a list. Turn it off
+  in **Settings → Home style**. [How](docs/using-the-app.md#command-wheel)
+- **Automations**: what's on, off or run by hand, a switch on each, and four ready-made ones.
+  [How](docs/using-the-app.md#automations)
+- **Five Home styles**: Watch, Command centre, One hand, Daylight and Map. [Styles](docs/styles.md#new-in-40)
+- **Phone screens instead of the last web pages**: Event recordings, a Widget builder, and SafeKeep's custom upload
+  rules and encrypted backups.
+
+### Fixed
+- The fuel bar no longer flashes when Home opens on a car that isn't a DM-i.
+
+### Removed
+- **Dashboard builder** from **More → On the car**. It could only open the car's web page. Showing a saved instrument
+  layout is still in **Apps & displays**.
+
+### Good to know
+- The car doesn't store where in the picture something was, so clips have a timeline but no boxes on the video.
+- OverDrive has no command to stop charging. Use the limit instead.
+
 ## 3.8.0 — 19 Dec 2026 · Alpha
 
 ### Added

@@ -15,6 +15,9 @@ import org.json.JSONObject;
 final class Fuel extends LinearLayout {
     static SharedPreferences sp() { return Units.app == null ? null : Units.app.getSharedPreferences("od_fuel", 0); }
 
+    /** True once the car has said it is a DM-i since the app opened. A saved level alone never shows the bar. */
+    static volatile boolean dmi;
+
     final StyleHome.Bar bar;
     final TextView value;
 
@@ -42,7 +45,7 @@ final class Fuel extends LinearLayout {
 
     void update(CarSnapshot s) {
         SharedPreferences p = sp();
-        int pct = p == null ? -1 : p.getInt("pct", -1), km = p == null ? -1 : p.getInt("km", -1);
+        int pct = p == null || !dmi ? -1 : p.getInt("pct", -1), km = p == null ? -1 : p.getInt("km", -1);
         setVisibility(pct < 0 ? View.GONE : View.VISIBLE);
         if (pct < 0) return;
         bar.set(pct, pct <= 15 ? 0xFFFF6B6B : pct <= 30 ? Th.AMBER : Th.ACCENT, false);

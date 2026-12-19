@@ -33,6 +33,11 @@ public final class Units {
         if ("mi".equals(d)) return true;
         return s != null ? "mi".equalsIgnoreCase(s.getDistanceUnit()) : carMiles;
     }
+    /** A distance in the chosen unit, e.g. "38.6 km" or "24.0 mi". */
+    static String dist(Context c, double km) {
+        boolean mi = miles(null);
+        return String.format(java.util.Locale.getDefault(), "%.1f %s", mi ? km * 0.621371 : km, mi ? "mi" : "km");
+    }
     public static String distUnit(CarSnapshot s) { return miles(s) ? "mi" : "km"; }
     /** Range in the chosen unit, or -1 if unknown. */
     public static int range(CarSnapshot s) {

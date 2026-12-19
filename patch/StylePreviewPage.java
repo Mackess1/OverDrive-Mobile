@@ -250,7 +250,7 @@ public final class StylePreviewPage extends Page {
     /** The page for style i: a live StyleHome view (or the schematic for Classic, or before any car data has arrived). */
     View makeContent(int i) {
         View content = null;
-        try { if (i != Sty.CLASSIC && hasData()) content = StyleHome.forPreview(act, i).build(); } catch (Throwable t) { content = null; }
+        try { if (i != Sty.CLASSIC && hasData()) content = Sty.previewView(act, i); } catch (Throwable t) { content = null; }
         if (content == null) return new Sty.Prev(act, i);
         LinearLayout inner = new LinearLayout(act);
         inner.setOrientation(LinearLayout.VERTICAL);

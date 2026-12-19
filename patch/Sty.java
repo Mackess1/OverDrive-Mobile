@@ -22,9 +22,11 @@ public final class Sty {
     private Sty() {}
 
     public static final int CLASSIC = 0, HERO = 1, CARDS = 2, TESLA = 3, BYD = 4, SPORT = 5,
-        GAUGE = 6, ZEN = 7, BLUEPRINT = 8, TERMINAL = 9, BENTO = 10, GLANCE = 11, FOB = 12, RINGS = 13, HUD = 14, STORY = 15;
+        GAUGE = 6, ZEN = 7, BLUEPRINT = 8, TERMINAL = 9, BENTO = 10, GLANCE = 11, FOB = 12, RINGS = 13, HUD = 14, STORY = 15,
+        SENTINEL = 16, PITWALL = 17, THUMB = 18, DAYLIGHT = 19, ROUTE = 20;
     public static final String[] NAMES = {"Classic", "Hero", "Cards", "Tesla", "BYD", "Sport",
-        "Gauge", "Zen", "Blueprint", "Terminal", "Bento", "Glance", "Key fob", "Rings", "HUD", "Story"};
+        "Gauge", "Zen", "Blueprint", "Terminal", "Bento", "Glance", "Key fob", "Rings", "HUD", "Story",
+        "Watch", "Command centre", "One hand", "Daylight", "Map"};
     public static final String[] DESCS = {
         "Range and battery up top, the car, and a grid of actions",
         "Big status, your car on a glowing ring, battery and round controls",
@@ -42,6 +44,11 @@ public final class Sty {
         "Battery, comfort and tyres as three activity rings",
         "Sci-fi heads-up display with readouts in each corner",
         "Your car's status written as a short story, with quick actions",
+        "How long it has been parked, who came near, and the tyres",
+        "Range, tyres, temperature and four big controls",
+        "One sentence up top, all the controls where your thumb is",
+        "Light and plain for bright sun, with today's driving",
+        "Today's drives and your car on a full-screen map",
     };
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_style", Context.MODE_PRIVATE); }
@@ -57,10 +64,14 @@ public final class Sty {
     public static Page home(MainActivity m) {
         try {
             int s = get(m);
+            if (s >= SENTINEL && s < NAMES.length) return new OdLook(m, s);
             if (s >= HERO && s < NAMES.length) return new StyleHome(m, s);
         } catch (Throwable ignored) {}
         return new Dash1(m);
     }
+
+    /** A full-size view of a style for the style picker. */
+    static View previewView(MainActivity m, int s) { return s >= SENTINEL ? OdLook.forPreview(m, s).build() : StyleHome.forPreview(m, s).build(); }
 
     /** A small schematic of a style, drawn in the current theme's colours with the car picture. */
     public static final class Prev extends View {
@@ -89,6 +100,52 @@ public final class Sty {
             c.drawBitmap(car, null, r, p);
         }
 
+        /** Schematics of the 4.0 looks. */
+        void odPrev(Canvas c, float w, float h, float d, float pad, int text, int muted, int acc, int card) {
+            if (style == DAYLIGHT) { rr(c, 0, 0, w, h, 0, 0xFFF1F5F8); text = 0xFF0F1B2A; muted = 0xFF8796A6; card = 0xFFFFFFFF; }
+            float iw = w - 2 * pad, g = 4 * d;
+            if (style == SENTINEL) {
+                rr(c, pad, pad, w * 0.4f, pad + 4 * d, 2 * d, muted);
+                rr(c, pad, pad + 8 * d, w * 0.6f, pad + 22 * d, 3 * d, text);
+                float cx = w / 2, cy = h * 0.46f;
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(d); p.setColor(muted);
+                for (int i = 1; i <= 3; i++) c.drawCircle(cx, cy, i * w * 0.13f, p);
+                rr(c, cx - 5 * d, cy - 11 * d, cx + 5 * d, cy + 11 * d, 4 * d, text);
+                p.setColor(Th.AMBER); c.drawCircle(cx - w * 0.24f, cy - 4 * d, 3.5f * d, p);
+                p.setColor(acc); c.drawCircle(cx + w * 0.18f, cy + w * 0.2f, 3.5f * d, p);
+                rr(c, pad, h * 0.74f, w - pad, h - pad, 7 * d, card);
+            } else if (style == PITWALL) {
+                for (int k = 0; k < 4; k++) for (int i = 0; i < 2; i++) {
+                    float x = pad + i * (iw + g) / 2, y = pad + k * (h - 2 * pad + g) / 4;
+                    rr(c, x, y, x + (iw - g) / 2, y + (h - 2 * pad - 3 * g) / 4, 7 * d, k == 2 && i == 1 ? acc : card);
+                    rr(c, x + 6 * d, y + 7 * d, x + 24 * d, y + 13 * d, 2 * d, text);
+                }
+            } else if (style == THUMB) {
+                rr(c, pad, pad, w * 0.82f, pad + 7 * d, 2 * d, text);
+                rr(c, pad, pad + 11 * d, w * 0.6f, pad + 18 * d, 2 * d, text);
+                rr(c, pad, pad + 25 * d, w - pad, pad + 29 * d, 2 * d, acc);
+                carAt(c, w / 2, h * 0.42f, w * 0.7f);
+                rr(c, pad, h * 0.64f, w - pad, h - pad, 9 * d, card);
+                for (int i = 0; i < 5; i++) { p.setColor(i == 1 ? acc : muted); c.drawCircle(pad + iw * (i + 0.5f) / 5, h * 0.64f + 13 * d, 5 * d, p); }
+                rr(c, pad + 8 * d, h * 0.87f, w - pad - 8 * d, h * 0.87f + 4 * d, 2 * d, muted);
+            } else if (style == DAYLIGHT) {
+                rr(c, pad, pad, w - pad, h * 0.54f, 9 * d, card);
+                rr(c, pad + 7 * d, pad + 7 * d, w * 0.6f, pad + 21 * d, 3 * d, text);
+                carAt(c, w / 2, h * 0.38f, w * 0.62f);
+                for (int i = 0; i < 5; i++) { p.setColor(i == 0 ? 0xFF0B6E7F : card); c.drawCircle(pad + iw * (i + 0.5f) / 5, h * 0.65f, 6 * d, p); }
+                rr(c, pad, h * 0.76f, w - pad, h - pad, 8 * d, card);
+            } else {
+                rr(c, 0, 0, w, h, 0, Th.light() ? 0xFFE3E8EC : 0xFF0C171C);
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4 * d); p.setColor(Th.veil(0x18));
+                c.drawLine(0, h * 0.3f, w, h * 0.36f, p); c.drawLine(w * 0.3f, 0, w * 0.42f, h, p);
+                Path q = new Path(); q.moveTo(w * 0.2f, h * 0.55f); q.lineTo(w * 0.35f, h * 0.45f); q.lineTo(w * 0.5f, h * 0.42f); q.lineTo(w * 0.62f, h * 0.24f); q.lineTo(w * 0.76f, h * 0.2f);
+                p.setStrokeWidth(2.5f * d); p.setColor(acc); c.drawPath(q, p);
+                rr(c, pad, h * 0.66f, w - pad, h - pad, 9 * d, (Th.BG & 0x00FFFFFF) | 0xF0000000);
+                rr(c, pad + 8 * d, h * 0.66f + 8 * d, w * 0.5f, h * 0.66f + 20 * d, 3 * d, text);
+                rr(c, pad + 8 * d, h * 0.66f + 26 * d, w - pad - 8 * d, h * 0.66f + 30 * d, 2 * d, acc);
+            }
+        }
+
         @Override protected void onDraw(Canvas c) {
             float w = getWidth(), h = getHeight(), d = getResources().getDisplayMetrics().density;
             if (w <= 0 || h <= 0) return;
@@ -97,7 +154,9 @@ public final class Sty {
             try { Bg.paintTheme(c, w, h, Th.current, d * 0.5f, 0, true, true); } catch (Throwable e) { c.drawColor(Th.BG); }
             float pad = 10 * d;
             int text = Th.TEXT, muted = Th.veil(0x66), acc = Th.ACCENT, card = Th.light() ? 0xF2FFFFFF : Th.veil(0x16);
-            if (style >= GAUGE) {
+            if (style >= SENTINEL) {
+                odPrev(c, w, h, d, pad, text, muted, acc, card);
+            } else if (style >= GAUGE) {
                 StyleX.prev(this, c, style, w, h, d);
             } else if (style == HERO) {
                 rr(c, pad, pad, w * 0.62f, pad + 11 * d, 3 * d, text);

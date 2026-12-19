@@ -3,7 +3,7 @@
 **Themes** change the app's colours. **Styles** change the layout of the Home tab. Every style works with every theme.
 
 Choose one in **More → App settings → Home style**, from the More pop-up (**Home style**), or from the top of the
-Theme page. There are **16 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
+Theme page. There are **21 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
 takes you straight to **Home** so you see the change.
 
 ### No repeats
@@ -23,7 +23,7 @@ trunk, horn or light button opens **Controls**. Buttons that already open a page
 
 <p align="center"><img src="images/style-preview.png" width="300" alt="Preview styles: swipe through live previews"></p>
 
-Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 16 styles, drawn live
+Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 21 styles, drawn live
 with your car's data, nickname, picture and theme, then tap **Use this style**.
 
 ### Alive
@@ -77,6 +77,16 @@ arrows shimmer.
 <img src="images/style-terminal.png" width="240" alt="Terminal style">
 <img src="images/style-story.png" width="240" alt="Story style">
 </p>
+
+## New in 4.0
+
+| Style | What it looks like |
+|---|---|
+| **Watch** | How long the car has been parked, rings with who came near in the last hour, the four tyres at the corners, and round controls. |
+| **Command centre** | Range and tyres side by side, the cabin and your set temperature, and four big controls that say what's true now: locked, on, open. |
+| **One hand** | One sentence about the car at the top. Every control, with sliders for the front windows, sits in a sheet by your thumb. |
+| **Daylight** | Always light, for reading in bright sun: range, your car, controls and today's driving. It keeps your theme's accent if that can be read on white. |
+| **Map** | Today's drives and the car on a full-screen map, with range, climate and Find my car in a card. Swipe between tabs from the card, not the map. |
 
 Below the main part, most styles show links to Battery health, Charging, Trips and Sentry.
 

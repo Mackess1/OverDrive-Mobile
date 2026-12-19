@@ -51,7 +51,7 @@ public final class Hooks {
         d.dp = v.getResources().getDisplayMetrics().density;
         v.setBackground(d);
         // remove the top-bar refresh icon (refresh lives in Settings and runs automatically)
-        v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); } });
+        v.post(new Runnable() { public void run() { installStatus(v); systemBars(v); OdWheel.install(v); } });
         if (v.getContext() instanceof com.overdrive.remote.MainActivity && reopen != 0) {
             final com.overdrive.remote.MainActivity m = (com.overdrive.remote.MainActivity) v.getContext();
             final int what = reopen, y = reopenScroll;
@@ -229,13 +229,15 @@ public final class Hooks {
         if (p == null || status == null) return;
         org.json.JSONObject r = status.optJSONObject("range");
         double pct = r == null || !r.optBoolean("isPhev") ? Double.NaN : r.optDouble("fuelPercent", Double.NaN);
-        if (pct >= 0 && pct <= 100) p.edit().putInt("pct", (int) Math.round(pct)).putInt("km", r.optInt("fuelRangeKm", -1)).apply();
+        Fuel.dmi = pct >= 0 && pct <= 100;
+        if (Fuel.dmi) p.edit().putInt("pct", (int) Math.round(pct)).putInt("km", r.optInt("fuelRangeKm", -1)).apply();
         else p.edit().clear().apply();
     }
 
     /** Car pages the app had no way to open: title, subtitle, icon, path. */
     static final String[][] CAR_PAGES = {
         {"Communicate", "Talk through the car or show a message", "ux_send", "/communicate.html"},
+        {"Driving score and savings", "Your score, and what driving cost next to a petrol car", "ux_spark", "savings"},
         {"Event recordings", "360° and front camera together, save as one video", "ic_clips", "/events.html"},
         {"Factory dashcam", "Original BYD recordings", "ux_rec", "/factory-dvr.html"},
         {"SafeKeep", "Back up clips and trips", "ux_cloud", "/safekeep.html"},
@@ -245,7 +247,6 @@ public final class Hooks {
         {"Car screen widgets", "Glass widgets and floating shortcuts", "ux_widgets", "/widgets.html"},
         {"Apps & displays", "Open apps on the car and show instrument layouts", "ux_apps", "screens"},
         {"Widget builder", "Design a widget for the car screen", "ux_brush", "/widget-builder.html"},
-        {"Dashboard builder", "Lay out the car's instrument display", "ic_tune", "/dashboard-builder.html"},
     };
 
     /** Lets WebFeaturesActivity open CAR_PAGES; it falls back to the dashboard for any page it doesn't list. */
@@ -255,9 +256,12 @@ public final class Hooks {
         return l;
     }
 
-    /** The native screen for a car page, or null when only the car's own page has it. */
+    /** The native screen for a car page. */
     static com.overdrive.remote.ux.Page carPage(com.overdrive.remote.MainActivity c, String path) {
         switch (path) {
+            case "savings": return new OdSavings(c, null);
+            case "/events.html": return new EventsPage(c);
+            case "/widget-builder.html": return new WidgetsPage(c);
             case "/communicate.html": return new CommunicatePage(c);
             case "/factory-dvr.html": return new DvrPage(c);
             case "/safekeep.html": return new SafeKeepPage(c);
@@ -318,9 +322,7 @@ public final class Hooks {
             final String[] p = CAR_PAGES[i];
             rows[i] = com.overdrive.remote.ux.KitKt.row(c, p[0], p[1], p[2], Th.ACCENT, null, true, new kotlin.jvm.functions.Function0<kotlin.Unit>() {
                 public kotlin.Unit invoke() {
-                    com.overdrive.remote.ux.Page n = carPage(c, p[3]);
-                    if (n != null) page.push(n);
-                    else c.startActivity(new android.content.Intent(c, com.overdrive.remote.WebFeaturesActivity.class).putExtra("page", p[3]));
+                    page.push(carPage(c, p[3]));
                     return kotlin.Unit.INSTANCE;
                 } });
         }
@@ -814,9 +816,14 @@ public final class Hooks {
     static void styleRow(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
         android.widget.LinearLayout row = navRow(act, new Sty.Prev(act, Sty.get(act)), Tr.ts(Sty.NAMES[Sty.get(act)]),
-            Tr.ts("16 Home layouts, with a swipe-through preview"));
+            Tr.ts("21 Home layouts, with a swipe-through preview"));
         row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { page.push(new StylePage(act)); } });
-        com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", row, 0, 4, null);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.addView(row);
+        box.addView(switchRow(act, box, "Command wheel", "A round button on Home: hold it, slide to a command and let go", Od4.wheelOn(act), new Toggle() {
+            public void set(boolean on) { Od4.setWheel(act, on); } }));
+        com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", box, 0, 4, null);
     }
 
     /** Settings section: every widget on the home screen, tap one to change its colour, opacity and buttons. */
@@ -1087,6 +1094,7 @@ public final class Hooks {
 
     /** Frosted glass nav bar (Mobile Monitor) with a slow light sheen sweeping across. */
     public static void navBar(View v) {
+        OdWheel.navBar = v;
         final GlassDrawable d = new GlassDrawable(v);
         v.setBackground(d);
         // the More button opens the shortcut pop-up (once the buttons exist)

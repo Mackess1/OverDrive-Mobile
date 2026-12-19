@@ -326,7 +326,7 @@ public final class StyleHome extends Page {
         }
         LinearLayout col = vbox();
         rootCol = col;
-        col.setPadding(dp(18), dp(6), dp(18), dp(28));
+        col.setPadding(dp(18), dp(6), dp(18), dp(28) + (preview ? 0 : OdWheel.room(act)));
         tickHost = col;
         if (style >= Sty.GAUGE) {
             x = new StyleX(this);

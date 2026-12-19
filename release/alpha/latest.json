@@ -1,12 +1,12 @@
 {
-  "versionCode": 51,
-  "versionName": "3.8.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-3.8.0.apk",
-  "sha256": "5f33fd53f371bc666b0270dd9055a2327a31288de03a6921a751361bebd54e18",
+  "versionCode": 52,
+  "versionName": "4.0.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.0.0.apk",
+  "sha256": "319b112ed43a3da2af7cc6c06f14833415af7c06b46deb790bea5ad12d51b471",
   "notes": {
-    "en": "New: phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service mode, Background services, Car screen widgets and Apps & displays (More → On the car), and the steering wheel heater. Story shows the charging kW. Fuel shows only on DM-i cars.",
-    "es": "Nuevo: pantallas propias para Comunicar, SafeKeep, cámara de fábrica, fallos de módulos, modo taller, servicios, widgets del coche y Apps y pantallas (Más → En el coche), y la calefacción del volante. Story muestra los kW de carga. El combustible solo aparece en coches DM-i.",
-    "fr": "Nouveau : écrans natifs pour Communiquer, SafeKeep, dashcam d’origine, défauts des modules, mode atelier, services, widgets de la voiture et Apps et écrans (Plus → Sur la voiture), et le volant chauffant. Story affiche les kW de recharge. Le carburant n’apparaît que sur les DM-i.",
-    "ar": "جديد: شاشات أصلية للتواصل وSafeKeep وكاميرا المصنع وأعطال الوحدات ووضع الصيانة والخدمات وأدوات شاشة السيارة والتطبيقات والشاشات (المزيد ← على السيارة)، وتدفئة عجلة القيادة. يعرض نمط Story قدرة الشحن بالكيلوواط. يظهر الوقود في سيارات DM-i فقط."
+    "en": "New: Sentry tab with rings around the car, a page for each recording, battery report as PDF, charging gauge, trips you can drag through, driving score and savings, command wheel, automations with ready-made ones, and five Home styles. Event recordings, the widget builder and all of SafeKeep are phone screens now. The fuel bar no longer flashes on cars that aren’t DM-i.",
+    "es": "Nuevo: pestaña Centinela con anillos alrededor del coche, una página por grabación, informe de batería en PDF, indicador de carga, viajes que puedes recorrer, puntuación y ahorro, rueda de órdenes, automatizaciones listas para usar y cinco estilos de Inicio. Las grabaciones de eventos, el creador de widgets y todo SafeKeep ya son pantallas propias. La barra de combustible ya no parpadea en coches que no son DM-i.",
+    "fr": "Nouveau : onglet Sentinelle avec des anneaux autour de la voiture, une page par enregistrement, rapport de batterie en PDF, jauge de charge, trajets à parcourir, score et économies, roue de commandes, automatisations prêtes à l’emploi et cinq styles d’accueil. Les enregistrements d’événements, le créateur de widgets et tout SafeKeep sont désormais des écrans natifs. La barre de carburant ne clignote plus sur les voitures non DM-i.",
+    "ar": "جديد: تبويب الحارس مع حلقات حول السيارة، وصفحة لكل تسجيل، وتقرير البطارية بصيغة PDF، ومقياس الشحن، ورحلات يمكن التنقل فيها، ودرجة القيادة والتوفير، وعجلة الأوامر، وأتمتة جاهزة، وخمسة أنماط للرئيسية. تسجيلات الأحداث ومنشئ الأدوات وSafeKeep بالكامل أصبحت شاشات أصلية. لم يعد شريط الوقود يومض في السيارات غير DM-i."
   }
 }

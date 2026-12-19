@@ -442,6 +442,7 @@ public final class Dash1 extends Page {
         loc.addView(locText);
         loc.addView(pill("Open in Maps", false, new View.OnClickListener() { public void onClick(View v) { openMap(); } }), full(12));
         col.addView(loc, lp(-1, -2, 12, 28, 0, 0, 0));
+        col.setPadding(col.getPaddingLeft(), col.getPaddingTop(), col.getPaddingRight(), col.getPaddingBottom() + OdWheel.room(act));
 
         CarSnapshot cached = null;
         try { cached = CarRepo.INSTANCE.cached(act); } catch (Throwable ignored) {}

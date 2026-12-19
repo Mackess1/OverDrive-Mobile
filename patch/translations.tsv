@@ -1522,3 +1522,273 @@ Steering wheel heater off	Calefacción del volante desactivada	Volant chauffant 
 Certificate doesn't match the car's address	El certificado no coincide con la dirección del coche	Le certificat ne correspond pas à l'adresse de la voiture	الشهادة لا تطابق عنوان السيارة
 The car refused the audio connection	El coche rechazó la conexión de audio	La voiture a refusé la connexion audio	رفضت السيارة اتصال الصوت
 The car can't open an audio connection	El coche no puede abrir una conexión de audio	La voiture ne peut pas ouvrir de connexion audio	لا تستطيع السيارة فتح اتصال صوتي
+Charge now	Carga actual	Charge actuelle	الشحن الآن
+Cell voltage	Voltaje de celdas	Tension des cellules	جهد الخلايا
+Cell temperature	Temperatura de celdas	Température des cellules	حرارة الخلايا
+Pack voltage	Voltaje de la batería	Tension du pack	جهد البطارية
+12 V battery	Batería de 12 V	Batterie 12 V	بطارية 12 فولت
+Average use	Consumo medio	Consommation moyenne	متوسط الاستهلاك
+Drain while parked	Pérdida aparcado	Perte à l’arrêt	الاستنزاف أثناء الوقوف
+Battery report	Informe de batería	Rapport de batterie	تقرير البطارية
+Share as PDF	Compartir como PDF	Partager en PDF	مشاركة كملف PDF
+Waiting for the car's estimate	Esperando la estimación del coche	En attente de l’estimation de la voiture	بانتظار تقدير السيارة
+Last charges	Últimas cargas	Dernières recharges	آخر عمليات الشحن
+Loading…	Cargando…	Chargement…	جارٍ التحميل…
+All charges	Todas las cargas	Toutes les recharges	كل عمليات الشحن
+Battery settings	Ajustes de batería	Réglages de la batterie	إعدادات البطارية
+OverDrive's estimate	Estimación de OverDrive	Estimation d’OverDrive	تقدير OverDrive
+a day	al día	par jour	يوميًا
+Power so far	Potencia hasta ahora	Puissance jusqu’ici	القدرة حتى الآن
+Time to your limit	Tiempo hasta tu límite	Temps jusqu’à votre limite	الوقت حتى حدّك
+Range now	Autonomía actual	Autonomie actuelle	المدى الآن
+Charge history	Historial de cargas	Historique des recharges	سجل الشحن
+Peak	Pico	Pic	الذروة
+about	hacia las	vers	حوالي
+The car didn't report a charge limit.	El coche no indicó un límite de carga.	La voiture n’a pas indiqué de limite de charge.	لم تُبلغ السيارة عن حد للشحن.
+Builds up while this page is open.	Se completa mientras esta página está abierta.	Se remplit tant que cette page est ouverte.	يتكوّن أثناء فتح هذه الصفحة.
+Play 360°	Reproducir 360°	Lire la vue 360°	تشغيل 360°
+Play front camera	Reproducir cámara frontal	Lire la caméra avant	تشغيل الكاميرا الأمامية
+What was seen, and when	Qué se vio y cuándo	Ce qui a été vu, et quand	ما الذي شوهد ومتى
+Keep	Conservar	Conserver	احتفاظ
+Share clip	Compartir clip	Partager le clip	مشاركة المقطع
+A kept clip isn't deleted when the car makes space. This uses SafeKeep.	Un clip conservado no se borra cuando el coche libera espacio. Usa SafeKeep.	Un clip conservé n’est pas supprimé quand la voiture libère de la place. Utilise SafeKeep.	المقطع المحتفظ به لا يُحذف عندما تفرّغ السيارة مساحة. يستخدم SafeKeep.
+Save cameras as one video	Guardar las cámaras en un vídeo	Réunir les caméras en une vidéo	حفظ الكاميرات في فيديو واحد
+Delete this recording?	¿Eliminar esta grabación?	Supprimer cet enregistrement ?	حذف هذا التسجيل؟
+It is removed from the car and can't be restored.	Se elimina del coche y no se puede recuperar.	Il est supprimé de la voiture et ne peut pas être restauré.	يُحذف من السيارة ولا يمكن استعادته.
+Kept. Tap to undo	Conservado. Toca para deshacer	Conservé. Touchez pour annuler	محتفظ به. اضغط للتراجع
+This clip is kept	Este clip se conserva	Ce clip est conservé	تم الاحتفاظ بهذا المقطع
+This clip can be deleted automatically again	Este clip vuelve a poder borrarse solo	Ce clip peut de nouveau être supprimé automatiquement	يمكن حذف هذا المقطع تلقائيًا مجددًا
+The car is making the video	El coche está creando el vídeo	La voiture crée la vidéo	السيارة تُنشئ الفيديو
+Making the video	Creando el vídeo	Création de la vidéo	جارٍ إنشاء الفيديو
+Share the one video	Compartir el vídeo	Partager la vidéo	مشاركة الفيديو
+The car couldn't make that video	El coche no pudo crear ese vídeo	La voiture n’a pas pu créer cette vidéo	تعذّر على السيارة إنشاء الفيديو
+The car couldn't delete it	El coche no pudo eliminarlo	La voiture n’a pas pu le supprimer	تعذّر على السيارة حذفه
+No detail saved for this clip.	No hay detalles guardados de este clip.	Aucun détail enregistré pour ce clip.	لا توجد تفاصيل محفوظة لهذا المقطع.
+Only parked things or movement were seen.	Solo se vieron cosas aparcadas o movimiento.	Seuls des objets garés ou du mouvement ont été vus.	شوهدت أشياء متوقفة أو حركة فقط.
+All windows open a little.	Todas las ventanas se abren un poco.	Toutes les vitres s’ouvrent un peu.	تُفتح كل النوافذ قليلًا.
+Getting it ready…	Preparándolo…	Préparation…	جارٍ التحضير…
+Couldn't get the file from the car	No se pudo obtener el archivo del coche	Impossible d’obtenir le fichier de la voiture	تعذّر جلب الملف من السيارة
+Saved in the app's folder	Guardado en la carpeta de la app	Enregistré dans le dossier de l’app	حُفظ في مجلد التطبيق
+Saved to Downloads/OverDrive	Guardado en Descargas/OverDrive	Enregistré dans Téléchargements/OverDrive	حُفظ في التنزيلات/OverDrive
+Share	Compartir	Partager	مشاركة
+Boot	Maletero	Coffre	الصندوق
+Parked for	Aparcado desde hace	Garée depuis	متوقفة منذ
+Last hour	Última hora	Dernière heure	آخر ساعة
+Inside	Interior	Intérieur	الداخل
+Climate set to	Clima ajustado a	Climat réglé sur	المكيف مضبوط على
+Front left window	Ventana delantera izquierda	Vitre avant gauche	النافذة الأمامية اليسرى
+Front right window	Ventana delantera derecha	Vitre avant droite	النافذة الأمامية اليمنى
+Today	Hoy	Aujourd’hui	اليوم
+All trips	Todos los viajes	Tous les trajets	كل الرحلات
+Asks before it opens	Pregunta antes de abrir	Demande avant d’ouvrir	يسأل قبل الفتح
+a window is open	hay una ventana abierta	une vitre est ouverte	نافذة مفتوحة
+windows closed	ventanas cerradas	vitres fermées	النوافذ مغلقة
+inside	en el interior	à l’intérieur	في الداخل
+Nothing seen in the last hour.	No se vio nada en la última hora.	Rien vu dans la dernière heure.	لم يُشاهد شيء في آخر ساعة.
+Not parked	No aparcado	Pas garée	غير متوقفة
+since	desde	depuis	منذ
+Couldn't show this page.	No se pudo mostrar esta página.	Impossible d’afficher cette page.	تعذّر عرض هذه الصفحة.
+Battery at 20%	Batería al 20 %	Batterie à 20 %	البطارية عند 20%
+Tells you when the battery drops to 20% away from a charger	Te avisa cuando la batería baja al 20 % sin estar cargando	Vous prévient quand la batterie tombe à 20 % hors charge	يُعلمك عندما تنخفض البطارية إلى 20% دون شحن
+Battery is at 20%	La batería está al 20 %	La batterie est à 20 %	البطارية عند 20%
+Tells you when the car starts charging	Te avisa cuando el coche empieza a cargar	Vous prévient quand la charge commence	يُعلمك عند بدء الشحن
+Tells you when charging ends	Te avisa cuando termina la carga	Vous prévient quand la charge se termine	يُعلمك عند انتهاء الشحن
+Window left open	Ventana abierta al salir	Vitre laissée ouverte	نافذة تُركت مفتوحة
+Tells you when you switch the car off with a window open	Te avisa si apagas el coche con una ventana abierta	Vous prévient si vous éteignez la voiture avec une vitre ouverte	يُعلمك عند إطفاء السيارة ونافذة مفتوحة
+The car is off and a window is open	El coche está apagado y hay una ventana abierta	La voiture est éteinte et une vitre est ouverte	السيارة مطفأة ونافذة مفتوحة
+They run on the car, even when the phone is away.	Funcionan en el coche, aunque el teléfono no esté cerca.	Elles tournent dans la voiture, même sans le téléphone.	تعمل في السيارة حتى لو كان الهاتف بعيدًا.
+By hand	A mano	À la main	يدويًا
+Yours	Tuyas	Les vôtres	خاصتك
+Ready-made	Listas para usar	Prêtes à l’emploi	جاهزة
+Run one now or see its details	Ejecutar una ahora o ver sus detalles	En lancer une ou voir ses détails	تشغيل واحدة الآن أو عرض تفاصيلها
+If	Si	Si	إذا
+Then	Entonces	Alors	عندها
+Last ran	Última ejecución	Dernière exécution	آخر تشغيل
+Hasn't run yet	Aún no se ha ejecutado	Pas encore exécutée	لم تعمل بعد
+Added and switched on	Añadida y activada	Ajoutée et activée	أُضيفت وفُعّلت
+Look further ahead and lift off earlier; braking late costs the most here.	Mira más lejos y suelta antes el pedal; frenar tarde es lo que más resta.	Regardez plus loin et levez le pied plus tôt ; freiner tard coûte le plus ici.	انظر أبعد وارفع قدمك أبكر؛ الفرملة المتأخرة هي الأكثر تأثيرًا.
+Press and release the pedal more gently.	Pisa y suelta el pedal con más suavidad.	Appuyez et relâchez la pédale plus doucement.	اضغط الدواسة وارفع عنها بلطف أكثر.
+Hold a steadier, slightly lower speed on fast roads.	Mantén una velocidad más constante y algo menor en vías rápidas.	Gardez une vitesse plus stable et un peu plus basse sur voie rapide.	حافظ على سرعة أثبت وأقل قليلًا على الطرق السريعة.
+Shorter bursts of power and milder climate settings use less.	Acelerones más cortos y un clima más moderado gastan menos.	Des accélérations plus courtes et un climat plus doux consomment moins.	التسارع الأقصر وإعدادات المكيف المعتدلة تستهلك أقل.
+Keep the same calm style from trip to trip.	Mantén el mismo estilo tranquilo en cada viaje.	Gardez le même style calme d’un trajet à l’autre.	حافظ على الأسلوب الهادئ نفسه في كل رحلة.
+Driving score and savings	Puntuación de conducción y ahorro	Score de conduite et économies	درجة القيادة والتوفير
+Drive a few more trips and the score shows up here.	Haz algunos viajes más y la puntuación aparecerá aquí.	Faites encore quelques trajets et le score s’affichera ici.	قم ببضع رحلات أخرى لتظهر الدرجة هنا.
+This trip's score	Puntuación de este viaje	Score de ce trajet	درجة هذه الرحلة
+Your 30-day score	Tu puntuación de 30 días	Votre score sur 30 jours	درجتك خلال 30 يومًا
+Very smooth. Keep it up.	Muy suave. Sigue así.	Très fluide. Continuez.	قيادة سلسة جدًا. استمر.
+Hard starts	Arranques bruscos	Démarrages brusques	انطلاقات حادة
+Hard stops	Frenazos	Freinages brusques	توقفات حادة
+Times come from the recorded trip, so they're approximate. A dash means the trip had no such run.	Los tiempos salen del viaje grabado, así que son aproximados. Un guion significa que no hubo esa aceleración.	Les temps viennent du trajet enregistré et sont approximatifs. Un tiret signifie qu’il n’y en a pas eu.	الأزمنة من الرحلة المسجلة لذا فهي تقريبية. الشرطة تعني عدم وجود تسارع كهذا.
+Energy and savings	Energía y ahorro	Énergie et économies	الطاقة والتوفير
+days	días	jours	يومًا
+No trips in this period.	No hay viajes en este periodo.	Aucun trajet sur cette période.	لا توجد رحلات في هذه الفترة.
+Petrol car	Coche de gasolina	Voiture à essence	سيارة بنزين
+Cost more than petrol	Costó más que la gasolina	A coûté plus que l’essence	كلّف أكثر من البنزين
+You saved	Has ahorrado	Vous avez économisé	وفّرت
+Set a petrol price to compare.	Indica un precio de gasolina para comparar.	Indiquez un prix de l’essence pour comparer.	حدّد سعر البنزين للمقارنة.
+Petrol price and use	Precio y consumo de gasolina	Prix et consommation d’essence	سعر البنزين والاستهلاك
+Petrol price per litre	Precio de la gasolina por litro	Prix de l’essence au litre	سعر لتر البنزين
+Petrol car, L/100 km	Coche de gasolina, L/100 km	Voiture à essence, L/100 km	سيارة بنزين، لتر/100 كم
+Currency symbol	Símbolo de moneda	Symbole monétaire	رمز العملة
+The cost of your car comes from OverDrive, at the rates you set for charging.	El coste de tu coche viene de OverDrive, con las tarifas de carga que pusiste.	Le coût de votre voiture vient d’OverDrive, selon vos tarifs de recharge.	تكلفة سيارتك من OverDrive حسب أسعار الشحن التي حددتها.
+Around the car	Alrededor del coche	Autour de la voiture	حول السيارة
+Person	Persona	Personne	شخص
+Animal	Animal	Animal	حيوان
+Bike	Bici	Vélo	دراجة
+Movement	Movimiento	Mouvement	حركة
+people	personas	personnes	أشخاص
+Roughly where they were: the side is the camera that saw them.	Dónde estaban, más o menos: el lado es la cámara que los vio.	Leur position approximative : le côté est la caméra qui les a vus.	مواقعهم التقريبية: الجانب هو الكاميرا التي رصدتهم.
+Open clip	Abrir clip	Ouvrir le clip	فتح المقطع
+Watch live	Ver en directo	Voir en direct	مشاهدة مباشرة
+Recording now	Grabando ahora	Enregistrement en cours	يسجل الآن
+Sentry is on	Centinela activado	Sentinelle activée	الحارس مفعّل
+Sentry is off	Centinela desactivado	Sentinelle désactivée	الحارس متوقف
+front	delante	avant	الأمام
+rear	detrás	arrière	الخلف
+right side	lado derecho	côté droit	الجانب الأيمن
+left side	lado izquierdo	côté gauche	الجانب الأيسر
+Very close	Muy cerca	Très près	قريب جدًا
+A few metres away	A unos metros	À quelques mètres	على بعد أمتار
+Far	Lejos	Loin	بعيد
+Drag to move along the trip	Arrastra para recorrer el viaje	Glissez pour parcourir le trajet	اسحب للتنقل على الرحلة
+Trip details and options	Detalles y opciones del viaje	Détails et options du trajet	تفاصيل الرحلة وخياراتها
+No samples	Sin datos	Aucune donnée	لا توجد بيانات
+Speed	Velocidad	Vitesse	السرعة
+Pedal	Pedal	Pédale	الدواسة
+Brake	Freno	Frein	الفرامل
+on	sí	oui	نعم
+off	no	non	لا
+Open boot	Abrir maletero	Ouvrir le coffre	فتح الصندوق
+Quick commands	Órdenes rápidas	Commandes rapides	أوامر سريعة
+Slide to a command	Desliza hasta una orden	Glissez vers une commande	اسحب إلى أمر
+Let go here to cancel	Suelta aquí para cancelar	Relâchez ici pour annuler	اترك هنا للإلغاء
+Let go to send	Suelta para enviar	Relâchez pour envoyer	اترك للإرسال
+Everything	Todo	Tout	الكل
+Drives	Conducción	Conduite	القيادة
+Drive	Conducción	Conduite	قيادة
+Show	Mostrar	Afficher	عرض
+Saved clip	Clip guardado	Clip enregistré	مقطع محفوظ
+360° and front camera	360° y cámara frontal	360° et caméra avant	360° والكاميرا الأمامية
+No recordings of this kind.	No hay grabaciones de este tipo.	Aucun enregistrement de ce type.	لا توجد تسجيلات من هذا النوع.
+Home Wi-Fi only	Solo Wi-Fi de casa	Wi-Fi maison uniquement	واي فاي المنزل فقط
+Never	Nunca	Jamais	أبدًا
+Any time	En cualquier momento	À tout moment	في أي وقت
+All conditions	Todas las condiciones	Toutes les conditions	كل الشروط
+Any condition	Cualquier condición	N’importe quelle condition	أي شرط
+Monday	Lunes	Lundi	الاثنين
+Tuesday	Martes	Mardi	الثلاثاء
+Wednesday	Miércoles	Mercredi	الأربعاء
+Thursday	Jueves	Jeudi	الخميس
+Friday	Viernes	Vendredi	الجمعة
+Saturday	Sábado	Samedi	السبت
+Sunday	Domingo	Dimanche	الأحد
+is	es	est	هو
+is not	no es	n’est pas	ليس
+Place	Lugar	Lieu	المكان
+Car power	Encendido	Contact	التشغيل
+Gear	Marcha	Rapport	الغيار
+Time of day	Hora	Heure	الوقت
+Day	Día	Jour	اليوم
+Custom rule	Regla propia	Règle personnalisée	قاعدة مخصصة
+Custom…	Personalizada…	Personnalisée…	مخصص…
+Accessory	Accesorios	Accessoires	ملحقات
+Disconnected	Desconectado	Déconnecté	غير متصل
+Time (HH:MM)	Hora (HH:MM)	Heure (HH:MM)	الوقت (HH:MM)
+Enter a time like 22:30	Escribe una hora como 22:30	Saisissez une heure comme 22:30	أدخل وقتًا مثل 22:30
+Mobile data	Datos móviles	Données mobiles	بيانات الجوال
+Only while charging	Solo mientras carga	Seulement en charge	أثناء الشحن فقط
+Speed limit	Límite de velocidad	Limite de débit	حد السرعة
+0 means no limit	0 significa sin límite	0 signifie sans limite	0 يعني بلا حد
+When to upload	Cuándo subir	Quand envoyer	وقت الرفع
+Only at certain hours	Solo a ciertas horas	Seulement à certaines heures	في ساعات معينة فقط
+From	Desde	De	من
+To	Hasta	À	إلى
+Days	Días	Jours	الأيام
+Every day	Todos los días	Tous les jours	كل يوم
+Hours	Horario	Horaires	الساعات
+Change	Cambiar	Modifier	تغيير
+Match	Coincidir	Correspondance	المطابقة
+Add a condition	Añadir una condición	Ajouter une condition	إضافة شرط
+For example, only at Home or above 30% battery	Por ejemplo, solo en casa o con más del 30 % de batería	Par exemple, seulement à la maison ou au-dessus de 30 %	مثلًا: في المنزل فقط أو فوق 30% من البطارية
+Extra conditions	Condiciones adicionales	Conditions supplémentaires	شروط إضافية
+This condition can only be removed here.	Esta condición solo se puede quitar aquí.	Cette condition peut seulement être supprimée ici.	يمكن إزالة هذا الشرط فقط من هنا.
+The name of a safe location, for example Home.	El nombre de un lugar seguro, por ejemplo Home.	Le nom d’un lieu sûr, par exemple Home.	اسم موقع آمن، مثل Home.
+Enter a name	Escribe un nombre	Saisissez un nom	أدخل اسمًا
+Encryption is on	El cifrado está activado	Le chiffrement est activé	التشفير مفعّل
+Encrypt backups	Cifrar las copias	Chiffrer les sauvegardes	تشفير النسخ الاحتياطية
+Make a new key	Crear una clave nueva	Créer une nouvelle clé	إنشاء مفتاح جديد
+Use my own public key	Usar mi propia clave pública	Utiliser ma propre clé publique	استخدام مفتاحي العام
+Turn encryption off	Desactivar el cifrado	Désactiver le chiffrement	إيقاف التشفير
+Turn encryption off?	¿Desactivar el cifrado?	Désactiver le chiffrement ?	إيقاف التشفير؟
+New backups to this storage can be opened by anyone who can reach it. Older ones still need your secret key.	Quien acceda a este almacenamiento podrá abrir las copias nuevas. Las antiguas aún necesitan tu clave secreta.	Toute personne ayant accès à ce stockage pourra ouvrir les nouvelles sauvegardes. Les anciennes exigent toujours votre clé secrète.	يمكن لمن يصل إلى هذا التخزين فتح النسخ الجديدة. القديمة لا تزال تحتاج مفتاحك السري.
+Keep the matching secret key safe. Without it, encrypted backups can never be opened.	Guarda bien la clave secreta correspondiente. Sin ella, las copias cifradas nunca se podrán abrir.	Gardez la clé secrète correspondante en lieu sûr. Sans elle, les sauvegardes chiffrées ne pourront jamais être ouvertes.	احتفظ بالمفتاح السري المطابق بأمان. بدونه لا يمكن فتح النسخ المشفرة أبدًا.
+Public key (age1…)	Clave pública (age1…)	Clé publique (age1…)	المفتاح العام (age1…)
+A public key starts with age1	Una clave pública empieza por age1	Une clé publique commence par age1	المفتاح العام يبدأ بـ age1
+New backups to this storage are encrypted	Las copias nuevas en este almacenamiento se cifran	Les nouvelles sauvegardes vers ce stockage sont chiffrées	النسخ الجديدة إلى هذا التخزين مشفرة
+This is your secret key. It is shown once and kept nowhere. Without it, encrypted backups can never be opened. Save it in a password manager or print it.	Esta es tu clave secreta. Se muestra una vez y no se guarda en ningún sitio. Sin ella, las copias cifradas nunca se podrán abrir. Guárdala en un gestor de contraseñas o imprímela.	Voici votre clé secrète. Elle n’est affichée qu’une fois et n’est conservée nulle part. Sans elle, les sauvegardes chiffrées ne pourront jamais être ouvertes. Gardez-la dans un gestionnaire de mots de passe ou imprimez-la.	هذا مفتاحك السري. يُعرض مرة واحدة ولا يُحفظ في أي مكان. بدونه لا يمكن فتح النسخ المشفرة أبدًا. احفظه في مدير كلمات مرور أو اطبعه.
+Copy	Copiar	Copier	نسخ
+Save as a file	Guardar como archivo	Enregistrer en fichier	حفظ كملف
+I have saved my secret key	He guardado mi clave secreta	J’ai enregistré ma clé secrète	حفظتُ مفتاحي السري
+Your secret key	Tu clave secreta	Votre clé secrète	مفتاحك السري
+Save the key first, then tick the box	Guarda primero la clave y marca la casilla	Enregistrez d’abord la clé, puis cochez la case	احفظ المفتاح أولًا ثم ضع علامة
+Small	Pequeño	Petit	صغير
+Wide	Ancho	Large	عريض
+Charge ring	Anillo de carga	Anneau de charge	حلقة الشحن
+Tyres & regen	Neumáticos y regeneración	Pneus et régénération	الإطارات والاسترداد
+Hazard ahead	Peligro delante	Danger devant	خطر أمامك
+Battery pack	Paquete de batería	Pack batterie	حزمة البطارية
+Speed & power	Velocidad y potencia	Vitesse et puissance	السرعة والقدرة
+Trip efficiency	Eficiencia del viaje	Efficacité du trajet	كفاءة الرحلة
+Battery cell	Celda de batería	Cellule de batterie	خلية البطارية
+Widget	Widget	Widget	أداة
+Shown	Visible	Affiché	ظاهرة
+Hidden	Oculto	Masqué	مخفية
+Your widgets	Tus widgets	Vos widgets	أدواتك
+No widgets of your own yet.	Aún no tienes widgets propios.	Vous n’avez pas encore de widgets.	لا توجد أدوات خاصة بك بعد.
+Make a widget	Crear un widget	Créer un widget	إنشاء أداة
+Add a ready-made one	Añadir uno ya hecho	En ajouter un tout prêt	إضافة أداة جاهزة
+The car is full. Delete a widget to make another.	El coche está lleno. Elimina un widget para crear otro.	La voiture est pleine. Supprimez un widget pour en créer un autre.	السيارة ممتلئة. احذف أداة لإنشاء أخرى.
+Where they show on the car	Dónde aparecen en el coche	Où ils s’affichent dans la voiture	مكان ظهورها في السيارة
+Hide on the car	Ocultar en el coche	Masquer dans la voiture	إخفاء في السيارة
+Show on the car	Mostrar en el coche	Afficher dans la voiture	إظهار في السيارة
+Delete this widget?	¿Eliminar este widget?	Supprimer ce widget ?	حذف هذه الأداة؟
+This car's OverDrive doesn't have that widget	El OverDrive de este coche no tiene ese widget	L’OverDrive de cette voiture n’a pas ce widget	نسخة OverDrive في هذه السيارة لا تحتوي هذه الأداة
+Added to the car	Añadido al coche	Ajouté à la voiture	أُضيفت إلى السيارة
+Ring	Anillo	Anneau	حلقة
+Bar	Barra	Barre	شريط
+The car's accent	Color del coche	Couleur de la voiture	لون السيارة
+Green	Verde	Vert	أخضر
+Amber	Ámbar	Ambre	كهرماني
+Red	Rojo	Rouge	أحمر
+Edit widget	Editar widget	Modifier le widget	تعديل الأداة
+My widget	Mi widget	Mon widget	أداتي
+With the car's readings now. A dash means the car has no reading.	Con las lecturas actuales del coche. Un guion significa que no hay lectura.	Avec les valeurs actuelles de la voiture. Un tiret signifie qu’il n’y a pas de valeur.	بقراءات السيارة الحالية. الشرطة تعني عدم وجود قراءة.
+Enter a name of up to 40 characters	Escribe un nombre de hasta 40 caracteres	Saisissez un nom de 40 caractères maximum	أدخل اسمًا حتى 40 حرفًا
+The gauge shows	El indicador muestra	La jauge affiche	يعرض المقياس
+Reading	Lectura	Valeur	قراءة
+Add a reading	Añadir una lectura	Ajouter une valeur	إضافة قراءة
+Readings beside it	Lecturas al lado	Valeurs à côté	قراءات بجانبه
+Save and show on the car	Guardar y mostrar en el coche	Enregistrer et afficher dans la voiture	حفظ وإظهار في السيارة
+Saved on the car	Guardado en el coche	Enregistré dans la voiture	حُفظت في السيارة
+No	No	Non	لا
+Your score, and what driving cost next to a petrol car	Tu puntuación y lo que costó conducir frente a un coche de gasolina	Votre score et le coût de conduite face à une voiture à essence	درجتك وتكلفة القيادة مقارنة بسيارة بنزين
+21 Home layouts, with a swipe-through preview	21 diseños de Inicio, con vista previa deslizable	21 mises en page d’accueil, avec aperçu à faire glisser	21 تخطيطًا للرئيسية مع معاينة بالسحب
+Command wheel	Rueda de órdenes	Roue de commandes	عجلة الأوامر
+A round button on Home: hold it, slide to a command and let go	Un botón redondo en Inicio: mantenlo, desliza hasta una orden y suelta	Un bouton rond sur l’accueil : maintenez, glissez vers une commande et relâchez	زر دائري في الرئيسية: اضغط مطولًا واسحب إلى أمر ثم اترك
+Watch	Vigilancia	Surveillance	المراقبة
+Command centre	Centro de mando	Centre de commande	مركز القيادة
+One hand	Una mano	Une main	يد واحدة
+Daylight	Luz de día	Plein jour	ضوء النهار
+Map	Mapa	Carte	الخريطة
+How long it has been parked, who came near, and the tyres	Cuánto lleva aparcado, quién se acercó y los neumáticos	Durée de stationnement, qui s’est approché et les pneus	مدة الوقوف ومن اقترب والإطارات
+Range, tyres, temperature and four big controls	Autonomía, neumáticos, temperatura y cuatro controles grandes	Autonomie, pneus, température et quatre grandes commandes	المدى والإطارات والحرارة وأربعة أزرار كبيرة
+One sentence up top, all the controls where your thumb is	Una frase arriba y los controles junto a tu pulgar	Une phrase en haut, les commandes sous le pouce	جملة في الأعلى وكل الأزرار عند إبهامك
+Light and plain for bright sun, with today's driving	Claro y sencillo para pleno sol, con la conducción de hoy	Clair et simple en plein soleil, avec la conduite du jour	فاتح وبسيط لضوء الشمس مع قيادة اليوم
+Today's drives and your car on a full-screen map	Los viajes de hoy y tu coche en un mapa a pantalla completa	Les trajets du jour et votre voiture sur une carte plein écran	رحلات اليوم وسيارتك على خريطة كاملة الشاشة
+Charging state	Estado de carga	État de charge	حالة الشحن
+Battery level	Nivel de batería	Niveau de batterie	مستوى البطارية
+Window state	Estado de ventanas	État des vitres	حالة النوافذ
+Charging power	Potencia de carga	Puissance de charge	قدرة الشحن
+Nearby	Cerca	Près	قريب
+Cooler	Más frío	Plus froid	أبرد
+Warmer	Más calor	Plus chaud	أدفأ

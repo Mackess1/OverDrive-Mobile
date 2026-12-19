@@ -236,8 +236,4 @@ abstract class CarPage extends ScrollPage {
         if (url == null || !url.matches("(?i)https?://.+")) { say("That link isn't valid."); return; }
         try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (RuntimeException e) { say("No browser found"); }
     }
-
-    void web(String path) {
-        c.startActivity(new Intent(c, com.overdrive.remote.WebFeaturesActivity.class).putExtra("page", path));
-    }
 }

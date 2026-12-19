@@ -36,6 +36,17 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 4.0 (Alpha) · Sentry rings, reports and five Home styles
+
+- **Sentry tab**: who came near the car in the last hour, on rings around it, and a page for each recording.
+  [How](docs/using-the-app.md#sentry)
+- **Battery report** you can share as a PDF, a **charging gauge**, **trips** you can drag through, and a **driving score**
+  with your savings next to a petrol car. [How](docs/using-the-app.md#battery-report)
+- **Command wheel**: hold, slide and let go to send a command from Home. [How](docs/using-the-app.md#command-wheel)
+- **Automations** with switches and ready-made ones. [How](docs/using-the-app.md#automations)
+- **Five Home styles**: Watch, Command centre, One hand, Daylight and Map. [Styles](docs/styles.md#new-in-40)
+- **No more web pages** under **More → On the car**. [What's there](docs/using-the-app.md#on-the-car)
+
 ### New in 3.8 (Alpha) · Car features as phone screens
 
 - **More → On the car** now has real phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service
@@ -45,7 +56,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ### New in 3.7 (Alpha) · Climate on every Home, fuel and more car pages
 
-- **Climate − and +** in all 16 Home styles. [How](docs/styles.md#climate-in-every-style)
+- **Climate − and +** in every Home style. [How](docs/styles.md#climate-in-every-style)
 - **Hold a button** on Home to open its full page.
 - **Fuel level and range** for plug-in hybrids. [How](docs/using-the-app.md#fuel-plug-in-hybrids)
 - **More → On the car**: Communicate, SafeKeep, Module faults, Service mode and more. [How](docs/using-the-app.md#on-the-car)
@@ -154,7 +165,7 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
 | **Quick access** | Quick Settings tiles (Car lock, Climate, Find car) and app icon shortcuts (Lock car, Climate, Live view, Find my car). [Guide](docs/quick-access.md) |
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts; reminders when parked unlocked (with a Lock button) or with a window open. [Notifications guide](docs/notifications.md) |
-| **Home styles** | 16 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD and Story. [Styles guide](docs/styles.md) |
+| **Home styles** | 21 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD, Story, Watch, Command centre, One hand, Daylight and Map. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
 | **Themes** | 57 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
@@ -176,7 +187,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 <p align="center"><img src="docs/images/styles-more.png" width="900" alt="Ten more Home styles"></p>
 
-16 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
+21 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
 
 ## Find my car
 

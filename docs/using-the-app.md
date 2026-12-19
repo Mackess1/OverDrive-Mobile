@@ -4,7 +4,7 @@ The bottom bar has five tabs. The selected tab glows amber with a dot underneath
 
 ## Swipe between tabs
 
-Swipe left or right on Home, Controls, Climate or Clips to move to the next or previous tab. Sliders, maps and
+Swipe left or right on Home, Controls, Climate or Sentry to move to the next or previous tab. Sliders, maps and
 sideways lists keep their own swipes, and inside a page you opened (like Charging) swiping does nothing.
 
 ## Home
@@ -56,6 +56,21 @@ Set the target cabin temperature, start or stop the climate, change the fan spee
 heating or ventilation. If the car has a heated steering wheel, you can turn it on here too. You'll also find quick comfort presets (Warm, Comfort, Cool), battery preheat and daytime
 running lights.
 
+## Sentry
+
+The fourth tab. It was called Clips before 4.0.
+
+**Around the car** shows your car from above with rings around it. Each dot is something a sentry or proximity camera
+saw in the last hour: amber for people, blue for animals, your accent colour for vehicles. The side comes from the
+camera and the distance from OverDrive's near / far reading, so it's **roughly** where they were. The same events are
+listed below. **Open clip** opens the newest, and **Watch live** opens the cameras.
+
+Tap an event for its page: a timeline of what was seen and when, then **Play**, **Share clip**, **Keep**, **Save cameras
+as one video** and **Delete**. Keep stops the car deleting a clip when it makes space; it needs SafeKeep to be on. The
+car doesn't store where in the picture something was, so the video has no boxes.
+
+**Recordings** opens the full list of clips.
+
 ## Clips
 
 Sentry, proximity and dashcam recordings from the car, with thumbnails and what was detected (people, vehicles,
@@ -70,6 +85,38 @@ camera.
 
 Drag the bar to move through the clip, or skip 10 seconds back or forward. Turn the phone sideways for a bigger
 picture. Clips from the car's own DVR have a single camera, so they don't show the camera buttons.
+
+## Command wheel
+
+The round button at the bottom of Home. **Hold** it, slide to Lock, Unlock, Climate, Vent windows, Open boot or Live view,
+and let go to send. Let go on the button to cancel. A **tap** opens the same commands as a list. Unlock, boot and vent
+still ask first. Turn it off in **More → App settings → Home style**.
+
+## Battery report
+
+**More → All features → Battery health**, or the link under Home. Battery health, cell voltage and the gap between the
+highest and lowest cell, cell temperature, the 12 V battery, average use over 30 days, how much it loses a day while
+parked, and your last five charges. A dash means the car gave no reading. **Share as PDF** makes a one-page report.
+
+## Charging
+
+While the car charges, **Charging** opens on a gauge with the battery, the power and your limit. Below it are the power
+since the cable went in, the time to your limit and a slider to change the limit. The time assumes the power stays as it
+is, so a fast charger takes longer than shown once it slows down. **Charge history** has every session.
+OverDrive has no command to stop a charge.
+
+## Trips
+
+A trip opens on its map, coloured by speed. Drag along the speed, pedal, brake and battery charts and the marker on the
+map follows. **Driving score and savings** shows that trip's score with a tip, 0–100 and 40–80 km/h times, hard starts
+and stops, and what your driving cost next to a petrol car. Set the petrol price and use there. Times come from the
+recorded trip, so they're approximate.
+
+## Automations
+
+**More → All features → Automations** counts what's on, run by hand and off, and says in words what each one does, with a
+switch. **Ready-made** adds one that sends a notification: battery at 20%, charging started, charging stopped, or a window
+left open. To build one from scratch, use OverDrive on the car.
 
 ## Confirmations
 
@@ -89,7 +136,7 @@ Tapping **More** in the bottom bar opens a pop-up of round shortcuts above the b
 Mobile Monitor dashboard. It's kept short and only holds what isn't on Home already: **Theme & style**,
 **App settings**, **Donate** and **All features**. Tap outside it (or Back) to close.
 
-Live view and Find my car are on Home in every style. Charging, Trips, Sentry, Battery health and the Assistant are
+Live view and Find my car are on Home in most styles; Live view is also on the command wheel. Charging, Trips, Sentry, Battery health and the Assistant are
 linked under Home and are in **All features**. Home style is at the top of the Theme page.
 
 **All features** opens the full More page with everything else OverDrive can do, grouped by topic:
@@ -109,18 +156,18 @@ At the bottom of **All features**. These need a recent OverDrive on the car.
 | Page | What it's for |
 |---|---|
 | **Communicate** | Hold to talk through the car, or show a message on its screen. Talking needs an HTTPS tunnel address, not plain home Wi-Fi. |
-| **Event recordings** (car page) | The 360° and front recordings of an event together, and saving them as one video. |
+| **Driving score and savings** | Your 30-day score with a tip, and what driving cost next to a petrol car. |
+| **Event recordings** | The 360° and front recordings of an event together, filtered by kind, and saving them as one video. |
 | **Factory dashcam** | The original BYD recordings: play them, or save them to Downloads on your phone. |
-| **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Custom rules and encryption are on the car's page. |
+| **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Rules can be your own (Wi-Fi, parked, hours, place, battery level), and backups can be encrypted with a key only you have. |
 | **Module faults** | Warnings, tyre pressure, 12 V and charging readings. |
 | **Service mode** | Hide apps and pause features during a workshop visit. |
 | **Background services** | Status of the camera, sentry, tunnel and bot services, the car's Wi-Fi switch and your Cloudflare tunnel. |
 | **Car screen widgets** | Choose, order, place and style the glass widgets on the car's screen, and the floating shortcuts button. |
 | **Apps & displays** | Open an app on the car, full or split screen. Show or stop a layout saved for the instrument display. |
-| **Widget builder** (car page) | Design your own widget for the car's screen. |
-| **Dashboard builder** (car page) | Lay out the car's instrument display. |
+| **Widget builder** | Make a widget for the car's screen from a gauge and up to four readings, with a live preview, or add a ready-made one. Widgets made on the car can be shown, hidden or deleted here, but not edited. |
 
-The ones marked *car page* open the car's own page inside the app. If you turned on the Face ID / fingerprint lock in
+If you turned on the Face ID / fingerprint lock in
 OverDrive, the car asks you to make some changes, such as adding storage, from its screen or your secure link.
 
 ## Live cameras

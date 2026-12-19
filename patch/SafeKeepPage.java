@@ -25,7 +25,7 @@ final class SafeKeepPage extends CarPage {
         {"tripExports", "Trip GPX files", "A track per trip that opens in any maps app", "wifi_any"},
         {"settings", "Settings backup", "Your OverDrive settings, without passwords or keys", "wifi_any"}};
     static final String[][] RULES = {{"wifi_any", "Any Wi-Fi"}, {"wifi_home", "Home Wi-Fi, parked"}, {"wifi_or_mobile", "Wi-Fi + mobile data"},
-        {"home_charging", "Home, while charging"}, {"home_night", "Home, overnight"}, {"manual", "Only when I ask"}};
+        {"home_charging", "Home, while charging"}, {"home_night", "Home, overnight"}, {"manual", "Only when I ask"}, {"custom", "Custom…"}};
     static final String[][] TYPES = {{"gdrive", "Google Drive"}, {"onedrive", "OneDrive"}, {"dropbox", "Dropbox"}, {"nextcloud", "Nextcloud"},
         {"webdav", "WebDAV"}, {"smb", "Network folder (SMB)"}, {"sftp", "SFTP"}, {"s3", "S3 storage"}};
     static final String[][] BACKFILL = {{"0", "None"}, {"1", "1 day"}, {"7", "7 days"}, {"30", "30 days"}};
@@ -67,8 +67,6 @@ final class SafeKeepPage extends CarPage {
             if (on) overview();
             storage(on);
             if (on) { lanes(); limits(); more(); }
-            note("Custom upload rules and encrypted backups are set up on the car's own page.");
-            button("Open the car's SafeKeep page", 1, "ux_link", () -> web("/safekeep.html"));
         }, "/api/safekeep/status", "/api/safekeep/config");
     }
 
@@ -156,6 +154,9 @@ final class SafeKeepPage extends CarPage {
         l.add(new String[]{"test", "Test the connection"});
         l.add(oauth(type) || nc ? new String[]{"relink", "Sign in again"} : new String[]{"edit", "Edit connection"});
         l.add(new String[]{"name", "Rename"});
+        JSONObject en0 = d.optJSONObject("encryption");
+        final boolean locked = en0 != null && "age".equals(en0.optString("mode")) && en0.optJSONArray("recipients") != null && en0.optJSONArray("recipients").length() > 0;
+        l.add(new String[]{"encrypt", locked ? "Encryption is on" : "Encrypt backups"});
         l.add(new String[]{"on", en ? "Turn off" : "Turn on"});
         l.add(new String[]{"remove", "Remove"});
         choose(d.optString("name", id), l.toArray(new String[0][]), "", w -> {
@@ -165,10 +166,56 @@ final class SafeKeepPage extends CarPage {
                 case "edit": connect(type, d); break;
                 case "name": form("Rename", null, new String[][]{{"Name", d.optString("name"), ""}}, "Save", v -> {
                     if (!v[0].trim().isEmpty()) send("/api/safekeep/dest/update", o("id", id, "name", v[0].trim()), j -> load()); }); break;
+                case "encrypt": encrypt(id, locked); break;
                 case "on": send("/api/safekeep/dest/update", o("id", id, "enabled", !en), j -> load()); break;
                 default: ask("Remove this storage?", "Uploads to it stop. Files already there stay where they are.", "Remove", true, () -> send("/api/safekeep/dest/remove", o("id", id), j -> load()));
             }
         });
+    }
+
+    // ---- encrypted backups: the car keeps only the public key, so the secret one has to be saved by you
+
+    private void encrypt(final String id, boolean on) {
+        choose("Encrypt backups", on ? new String[][]{{"new", "Make a new key"}, {"own", "Use my own public key"}, {"off", "Turn encryption off"}}
+            : new String[][]{{"new", "Make a new key"}, {"own", "Use my own public key"}}, "", w -> {
+            if ("off".equals(w)) ask("Turn encryption off?", "New backups to this storage can be opened by anyone who can reach it. Older ones still need your secret key.", "Turn encryption off", true,
+                () -> send("/api/safekeep/dest/update", o("id", id, "encryption", o("mode", "off")), j -> load()));
+            else if ("own".equals(w)) form("Use my own public key", "Keep the matching secret key safe. Without it, encrypted backups can never be opened.", new String[][]{{"Public key (age1…)", "", ""}}, "Save", v -> {
+                if (v[0].trim().startsWith("age1")) lock(id, v[0].trim()); else say("A public key starts with age1"); });
+            else call("/api/safekeep/keys/generate", new JSONObject(), r -> { if (r.optBoolean("success")) kit(id, r.optString("identity"), r.optString("recipient")); else say(err(r)); });
+        });
+    }
+
+    private void lock(String id, String key) {
+        send("/api/safekeep/dest/update", o("id", id, "encryption", o("mode", "age", "recipients", new JSONArray().put(key))), j -> { say("New backups to this storage are encrypted"); load(); });
+    }
+
+    /** The secret key is shown once. Neither the car nor this app keeps it, so encryption only starts once it is said to be saved. */
+    private void kit(final String id, final String secret, final String key) {
+        android.widget.LinearLayout box = new android.widget.LinearLayout(c);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(dp(22), dp(10), dp(22), dp(6));
+        box.addView(com.overdrive.remote.ux.KitKt.text(c, "This is your secret key. It is shown once and kept nowhere. Without it, encrypted backups can never be opened. Save it in a password manager or print it.", 13.5f, Th.SUB, 0));
+        android.widget.TextView t = com.overdrive.remote.ux.KitKt.text(c, secret, 13.5f, Th.TEXT, 0);
+        t.setTypeface(android.graphics.Typeface.MONOSPACE);
+        t.setPadding(0, dp(14), 0, dp(14));
+        box.addView(t);
+        box.addView(OdKit.pair(c, OdKit.button(c, "Copy", false, v -> {
+            android.content.ClipData d = android.content.ClipData.newPlainText("key", secret);
+            android.os.PersistableBundle x = new android.os.PersistableBundle();
+            x.putBoolean("android.content.extra.IS_SENSITIVE", true);
+            d.getDescription().setExtras(x);
+            ((android.content.ClipboardManager) c.getSystemService(android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(d);
+        }), OdKit.button(c, "Save as a file", false, v -> OdKit.share(c, "overdrive-safekeep-key.txt", "text/plain", s ->
+            s.write(("# OverDrive SafeKeep recovery key. Keep this private.\n# public key: " + key + "\n" + secret + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8))))));
+        final android.widget.CheckBox saved = new android.widget.CheckBox(c);
+        saved.setText(Tr.ts("I have saved my secret key"));
+        saved.setTextColor(Th.TEXT);
+        saved.setMinHeight(dp(48));
+        box.addView(saved);
+        final AlertDialog a = Tr.show(new AlertDialog.Builder(c, THEME).setTitle("Your secret key").setView(box).setCancelable(false).setNegativeButton("Cancel", null).setPositiveButton("Encrypt backups", null));
+        View yes = a.getButton(AlertDialog.BUTTON_POSITIVE);
+        if (yes != null) yes.setOnClickListener(v -> { if (!saved.isChecked()) { say("Save the key first, then tick the box"); return; } a.dismiss(); lock(id, key); });
     }
 
     /** Posts and always hands back the answer, refused or not (null when the car didn't answer). */
@@ -353,8 +400,8 @@ final class SafeKeepPage extends CarPage {
                 JSONObject rule = route.optJSONObject("rule");
                 String preset = rule == null ? l[3] : rule.optString("preset", l[3]);
                 final boolean snap = rule != null && rule.optJSONObject("network") != null && "snapshots".equals(rule.optJSONObject("network").optString("mobile"));
-                rows.add(row("When", "custom".equals(preset) ? "Set on the car's own page" : null, null, Th.ACCENT, Tr.ts("custom".equals(preset) ? "Custom" : nameOf(RULES, preset)), () ->
-                    choose("When", RULES, preset, x -> { JSONObject n = o("preset", x); if (snap) put(n, "network", o("mobile", "snapshots")); put(route, "rule", n); saveRoute(l[0], route); })));
+                rows.add(row("When", null, null, Th.ACCENT, Tr.ts("custom".equals(preset) ? "Custom" : nameOf(RULES, preset)), () ->
+                    choose("When", RULES, preset, x -> { if ("custom".equals(x)) { push(new SafeKeepRule(c, rule, n -> { put(route, "rule", n); saveRoute(l[0], route); })); return; } JSONObject n = o("preset", x); if (snap) put(n, "network", o("mobile", "snapshots")); put(route, "rule", n); saveRoute(l[0], route); })));
                 if ("evidence".equals(l[0])) {
                     for (final String[] k : new String[][]{{"includeSentry", "Sentry events"}, {"includeSentryThumbnails", "Sentry event photos"}, {"includeProximity", "Proximity alerts"}, {"includeReplay", "Clips you save"}})
                         rows.add(sw(k[1], null, route.optBoolean(k[0], true), on -> { put(route, k[0], on); saveRoute(l[0], route); }));

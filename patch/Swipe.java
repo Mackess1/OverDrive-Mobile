@@ -99,7 +99,7 @@ public final class Swipe {
         if (x < loc[0] || y < loc[1] || x >= loc[0] + v.getWidth() || y >= loc[1] + v.getHeight()) return false;
         if (v instanceof HorizontalScrollView || v instanceof AbsSeekBar
             || v instanceof android.webkit.WebView || v instanceof android.view.TextureView || v instanceof android.view.SurfaceView
-            || v instanceof StyleX.Slide || v instanceof FindCarPage.MapView
+            || v instanceof StyleX.Slide || v instanceof FindCarPage.MapView || "od_wheel".equals(v.getTag())
             || (v.canScrollHorizontally(1) || v.canScrollHorizontally(-1))) return true;
         String n = v.getClass().getName();
         if (n.contains("ViewPager") || n.contains("RecyclerView") && v.canScrollHorizontally(1) || n.contains("Slider") || n.contains("Map")) return true;
