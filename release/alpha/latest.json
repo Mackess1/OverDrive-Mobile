@@ -1,12 +1,12 @@
 {
-  "versionCode": 56,
-  "versionName": "4.2.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.2.apk",
-  "sha256": "19b0de2b46fc7bb2093547bd127ea6e8b2eeb6c1242c856611f203852d110a3e",
+  "versionCode": 57,
+  "versionName": "4.2.3",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.3.apk",
+  "sha256": "1654ef411d86478aca2bce12f779e971b1390b9c4a5da9069dea7ca222cdd852",
   "notes": {
-    "en": "Widget colours: the ten new colours are now on all eight widgets, including Battery, Controls and Status, and every colour shows in a grid. From 4.2.1: Cabin shows your actual 3D car from above, and Remote access settings load again.",
-    "es": "Colores de widgets: los diez colores nuevos están ahora en los ocho widgets, incluidos Batería, Controles y Estado, y todos se muestran en una cuadrícula. De 4.2.1: Cabin muestra tu coche 3D real desde arriba y los ajustes de acceso remoto vuelven a cargarse.",
-    "fr": "Couleurs des widgets : les dix nouvelles couleurs sont désormais disponibles sur les huit widgets, y compris Batterie, Commandes et État, et toutes s’affichent dans une grille. Depuis la 4.2.1 : Cabin affiche votre vraie voiture 3D vue de dessus et les réglages d’accès à distance se chargent à nouveau.",
-    "ar": "ألوان الأدوات: الألوان العشرة الجديدة متاحة الآن في الأدوات الثماني كلها، بما فيها البطارية والتحكم والحالة، وتظهر كل الألوان في شبكة. من 4.2.1: يعرض نمط Cabin سيارتك ثلاثية الأبعاد الفعلية من الأعلى، وعادت إعدادات الوصول عن بُعد إلى العمل."
+    "en": "New: predicted range. Show the range OverDrive has learned from your own trips instead of the car's reading, on Home, widgets and notifications. Turn it on in App settings → Units → Range.",
+    "es": "Nuevo: autonomía prevista. Muestra la autonomía que OverDrive ha aprendido de tus viajes en lugar de la lectura del coche, en Inicio, widgets y notificaciones. Actívala en Ajustes de la app → Unidades → Autonomía.",
+    "fr": "Nouveau : autonomie prévue. Affichez l’autonomie qu’OverDrive a apprise de vos trajets au lieu de la valeur de la voiture, sur l’accueil, les widgets et les notifications. Activez-la dans Réglages de l’app → Unités → Autonomie.",
+    "ar": "جديد: المدى المتوقع. اعرض المدى الذي تعلّمه OverDrive من رحلاتك بدلًا من قراءة السيارة، في الرئيسية والأدوات والإشعارات. فعّله من إعدادات التطبيق ← الوحدات ← المدى."
   }
 }

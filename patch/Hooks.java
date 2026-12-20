@@ -488,8 +488,10 @@ public final class Hooks {
         box.addView(choiceRow(act, box, "Tyre pressure", "pressure", new String[]{"auto", "bar", "psi", "kpa"}, new String[]{"Automatic", "bar", "psi", "kPa"}));
         box.addView(choiceRow(act, box, "Temperature", "temp", new String[]{"auto", "f"}, new String[]{"°C", "°F"}));
         box.addView(choiceRow(act, box, "Distance", "distance", new String[]{"auto", "km", "mi"}, new String[]{"Automatic", "km", "mi"}));
+        box.addView(choiceRow(act, box, "Range", "range", new String[]{"auto", "predicted"}, new String[]{"Car's reading", "Predicted"}));
         android.widget.TextView note = new android.widget.TextView(act);
-        note.setText(Tr.ts("Automatic follows your car. Used on Home, widgets, tiles and notifications. The car's own Controls and Climate pages keep the car's units."));
+        note.setText(Tr.ts("Predicted is what OverDrive has learned from your own trips. Until it has learned enough, you see the car's reading.")
+            + "\n\n" + Tr.ts("Automatic follows your car. Used on Home, widgets, tiles and notifications. The car's own Controls and Climate pages keep the car's units."));
         note.setTextSize(12f);
         note.setTextColor(Th.MUTED2);
         android.widget.LinearLayout.LayoutParams nl = new android.widget.LinearLayout.LayoutParams(-1, -2);
@@ -537,12 +539,12 @@ public final class Hooks {
                 v.performHapticFeedback(1);
                 Units.set(key, values[k]);
                 paint.run();
-                try {
-                    com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(act);
-                    if (s != null) Wid.updateAll(act, s);
-                    com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act);
-                    QsTile.refreshAll(act);
-                } catch (Throwable ignored) {}
+                redraw(act);
+                if (!"range".equals(key) || !Predicted.on()) return;
+                Predicted.last = 0;
+                com.overdrive.remote.CarRepo.INSTANCE.refresh(act, new kotlin.jvm.functions.Function2<Object, Exception, kotlin.Unit>() {
+                    public kotlin.Unit invoke(Object s, Exception e) { redraw(act); return kotlin.Unit.INSTANCE; }
+                });
             } });
             pills[i] = p;
             android.widget.LinearLayout.LayoutParams pl = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
@@ -551,6 +553,16 @@ public final class Hooks {
         }
         paint.run();
         return col;
+    }
+
+    /** Widgets and tiles, from the last reading. */
+    static void redraw(android.app.Activity act) {
+        try {
+            com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(act);
+            if (s != null) Wid.updateAll(act, s);
+            com.overdrive.remote.widget.Widgets.INSTANCE.updateAll(act);
+            QsTile.refreshAll(act);
+        } catch (Throwable ignored) {}
     }
 
     /** Update channel: Stable, or Alpha for new versions first. */

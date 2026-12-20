@@ -39,6 +39,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 ### New in 4.2 (Alpha) · Five more Home styles and widget colours
 
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
+- **Predicted range** (4.2.3): the range learned from your own trips instead of the car's reading. [How](docs/units.md#predicted-range)
 - **Ten more widget colours** for all eight widgets. [Widgets](docs/widgets.md#customise-any-widget)
 
 ### New in 4.1 (Alpha) · Power and vent buttons, new widget settings

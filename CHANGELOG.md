@@ -5,6 +5,12 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.3 — 20 Dec 2026 · Alpha
+
+### Added
+- **Predicted range**: show the range OverDrive has learned from your own trips instead of the car's reading, on Home,
+  widgets and notifications. Turn it on in *App settings → Units → Range*. [How](docs/units.md#predicted-range)
+
 ## 4.2.2 — 20 Dec 2026 · Alpha
 
 ### Changed

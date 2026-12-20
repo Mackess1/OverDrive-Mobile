@@ -1835,3 +1835,6 @@ Parked phone audio off	Audio del teléfono apagado al aparcar	Audio du télépho
 Dry run	Solo prueba	Essai à blanc	تشغيل تجريبي
 Notify push	Avisos push	Notifications push	إشعارات فورية
 Notify telegram	Avisos por Telegram	Notifications Telegram	إشعارات تيليجرام
+Car's reading	Lectura del coche	Valeur de la voiture	قراءة السيارة
+Predicted	Prevista	Prévue	المتوقع
+Predicted is what OverDrive has learned from your own trips. Until it has learned enough, you see the car's reading.	Prevista es lo que OverDrive ha aprendido de tus viajes. Hasta que haya aprendido lo suficiente, verás la lectura del coche.	Prévue correspond à ce qu’OverDrive a appris de vos trajets. Tant qu’il n’en sait pas assez, vous voyez la valeur de la voiture.	«المتوقع» هو ما تعلّمه OverDrive من رحلاتك. إلى أن يتعلّم ما يكفي، ستظهر لك قراءة السيارة.

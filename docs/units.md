@@ -9,6 +9,16 @@ Choose how numbers are shown in **More → App settings → Units**.
 | **Tyre pressure** | Automatic · bar · psi · kPa | psi if your car uses miles, otherwise bar |
 | **Temperature** | °C · °F | — (°C is the default) |
 | **Distance** | Automatic · km · mi | whatever unit your car reports |
+| **Range** | Car's reading · Predicted | — (the car's reading is the default) |
+
+## Predicted range
+
+**Predicted** replaces the range your car shows with the one OverDrive works out from your own trips, so it follows
+how you really drive. Home, widgets and notifications all use it. It's checked at most once a minute, each time the
+app reads the car. Until OverDrive has learned enough from your trips, or if it can't be reached, you see the car's
+reading.
+
+On a plug-in hybrid (DM-i) this is the electric range. The fuel bar keeps the car's number.
 
 Your choice applies everywhere the app draws numbers itself:
 
