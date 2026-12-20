@@ -249,11 +249,14 @@ R.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const homeStyle=Number(new URLSearchParams(location.search).get("style"))
 const isEvo=current.id==="atto3-evo"
+// The Cabin style: straight down into the car, front at the top, with the roof cut away.
+const inside=new URLSearchParams(location.search).get("view")==="inside", icam=new THREE.PerspectiveCamera(16,1,.1,60), roofCut=new THREE.Plane(new THREE.Vector3(0,-1,0),9)
 const cam = isEvo ? new THREE.PerspectiveCamera(32,1,.1,60) : new THREE.OrthographicCamera(-3,3,2,-2,.1,60);
 scene.add(new THREE.HemisphereLight(0xdffcff, 0x6b727c, 1.85));
 const fill=new THREE.DirectionalLight(0xfff8ed,1.15);fill.position.set(3,3,5);scene.add(fill);
 const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 6, -3); scene.add(key);
 const rim = new THREE.DirectionalLight(0x5eead4, 1.6); rim.position.set(5, 2, 4); scene.add(rim);
+if(inside){const lamp=new THREE.DirectionalLight(0xffffff,1.5);lamp.position.set(.6,6,.9);scene.add(lamp,new THREE.HemisphereLight(0xffffff,0x9aa4ae,1.5));key.intensity=1.2}
 const cabin = new THREE.PointLight(0x5eb8ff, 0, 2.2); cabin.position.set(0, 0.35, 0.2);
 
 // environment for reflections
@@ -625,6 +628,12 @@ loadModel(g => {
     if (!axles[kz]) { const p = new THREE.Group(); p.position.set(0, -0.47, cc.z < 0 ? -1.33 : 1.39); car.add(p); axles[kz] = p; wheels.push(p); }
     axles[kz].attach(n);
   }
+  // The Evo's cabin is one almost black mesh: lighten it so the seats can be seen.
+  if(inside)model.traverse(n=>{if(n.isMesh&&n.name==='47'){n.material=n.material.clone();n.material.color.setHex(0x484f57);n.material.metalness=0;n.material.roughness=.7;
+   n.material.onBeforeCompile=sh=>{ // darker towards the floor, for depth
+     sh.vertexShader='varying float vUp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvUp=(modelMatrix*vec4(transformed,1.)).y;')
+     sh.fragmentShader='varying float vUp;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=mix(.06,1.,smoothstep(-.42,.42,vUp));')
+   }}});
   if(isEvo && homeStyle===1) collectOutline();
   rig(); paint(1);
   $('load').remove();
@@ -767,6 +776,15 @@ function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   if(!w||!h)return
   R.setSize(w,h,false)
+  if(inside){
+    if(model&&!R.clippingPlanes.length){ // once, while everything is closed
+      roofCut.constant=new THREE.Box3().setFromObject(model).max.y-.22
+      R.clippingPlanes=[roofCut]
+    }
+    icam.aspect=w/h;icam.up.set(0,0,-1)
+    icam.position.set(0,2.36/Math.tan(icam.fov*Math.PI/360),0)
+    icam.lookAt(0,0,0);icam.updateProjectionMatrix();wake();return
+  }
   // Project the tyre contact plane onto the native stage, independent of model height.
   const hero=homeStyle===1, sport=homeStyle===5
   const angle=hero?.246:.22
@@ -888,6 +906,7 @@ function loop() {
   const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
   const k = 1 - Math.pow(0.002, dt);
   if(!dragging){yaw+=yawV;yawV*=.9}
+  if(inside)yaw=0
   car.rotation.y=yaw;
 
   for (let i = 0; i < 4; i++) { A.win[i] = ease(A.win[i], S.win[i], k * 0.6); A.door[i] = ease(A.door[i], S.door[i], k); }
@@ -946,6 +965,7 @@ function loop() {
   queued=false
   if(!model)return
   if(orbit){applyOrbit();R.render(scene,ocam)}
+  else if(inside)R.render(scene,icam)
   else{
   if(heroSize)fitHero()
   R.render(scene,cam)

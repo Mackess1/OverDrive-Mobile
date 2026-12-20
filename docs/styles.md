@@ -93,7 +93,7 @@ arrows shimmer.
 | Style | What it looks like |
 |---|---|
 | **Studio** | Your car large on black, then cards: climate with a switch and temperature, windows, the address, the lock, and a battery in ten cells next to a small map. |
-| **Cabin** | The car from above. Tap a seat for heating or ventilation (off, low, high), read the tyres at the wheels, and lock in the middle. Vent with fan speed, and climate, sit below. |
+| **Cabin** | Your own 3D car from above with the roof off, so you look into its real interior. Open doors and windows show, and the cabin glows while the climate is on. Seat heating and ventilation (off, low, high) sit beside the doors, tyre pressures by the wheels and the lock on the bonnet. With the 3D car off, or a model without one, you get a drawing. Vent with fan speed, and climate, sit below. |
 | **Pulse** | Your car with a glow around it, then battery, map, climate and the lowest tyre pressure. While it charges, the car is shown from above with a line at the charge level, the power and the time to full. |
 | **Glow** | A greeting, your car in a soft light, a wide map with the address, battery, climate and lock, and the distance you drove each day this week. |
 | **Dock** | Your car with its reflection on near black, small tiles, a **slide up to unlock, down to lock** tile, today's route, and a floating row with the power button in the middle. |

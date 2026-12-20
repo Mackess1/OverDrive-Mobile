@@ -36,10 +36,10 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
-### New in 4.2 (Alpha) · Five more Home styles and a widget editor
+### New in 4.2 (Alpha) · Five more Home styles and widget colours
 
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
-- **Widget editor**: styles, photos, clock and date, many more colours, borders and layouts. [Widgets](docs/widgets.md#the-widget-editor)
+- **Ten more widget colours** (4.2.1) for the five newer widgets. [Widgets](docs/widgets.md#customise-any-widget)
 
 ### New in 4.1 (Alpha) · Power and vent buttons, new widget settings
 

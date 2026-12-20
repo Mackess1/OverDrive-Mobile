@@ -1,12 +1,12 @@
 {
-  "versionCode": 54,
-  "versionName": "4.2.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.0.apk",
-  "sha256": "9d569e2e487b420b7f0ffc3b05c41af082d2aa42711b13fd939ebc5a140a4a26",
+  "versionCode": 55,
+  "versionName": "4.2.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.1.apk",
+  "sha256": "7f090a802b77aa0e736ea5ddf623199f0a9b82064c49195d25953f8be77d030c",
   "notes": {
-    "en": "New: five Home styles (Studio, Cabin, Pulse, Glow and Dock) with three matching themes, and a widget editor for the five newer widgets: ready-made looks, your own photo, clock and date, many more colours, borders and layouts. Existing widgets keep their look until you change it.",
-    "es": "Nuevo: cinco estilos de Inicio (Studio, Cabin, Pulse, Glow y Dock) con tres temas a juego, y un editor para los cinco widgets más nuevos: diseños listos, tu propia foto, reloj y fecha, muchos más colores, bordes y distribuciones. Los widgets que ya tienes conservan su aspecto hasta que lo cambies.",
-    "fr": "Nouveau : cinq styles d’accueil (Studio, Cabin, Pulse, Glow et Dock) avec trois thèmes assortis, et un éditeur pour les cinq widgets les plus récents : modèles prêts à l’emploi, votre propre photo, horloge et date, bien plus de couleurs, bordures et dispositions. Vos widgets actuels gardent leur apparence tant que vous ne la modifiez pas.",
-    "ar": "جديد: خمسة أنماط للشاشة الرئيسية (Studio وCabin وPulse وGlow وDock) مع ثلاث سمات متناسقة، ومحرر للأدوات الخمس الأحدث: تصاميم جاهزة وصورتك الخاصة وساعة وتاريخ وألوان وحدود وتخطيطات أكثر بكثير. تحتفظ أدواتك الحالية بمظهرها حتى تغيّره."
+    "en": "Cabin now shows your actual 3D car from above, interior included. Remote access settings load again. The simpler widget settings from 4.1.0 are back, with ten more colours. Photos, clocks, borders and custom text set in the 4.2.0 widget editor are removed.",
+    "es": "Cabin muestra ahora tu coche 3D real desde arriba, con su interior. Los ajustes de acceso remoto vuelven a cargarse. Vuelven los ajustes de widgets más sencillos de 4.1.0, con diez colores más. Se eliminan las fotos, relojes, bordes y textos propios del editor de widgets de 4.2.0.",
+    "fr": "Cabin affiche désormais votre vraie voiture 3D vue de dessus, intérieur compris. Les réglages d’accès à distance se chargent à nouveau. Les réglages de widgets plus simples de la 4.1.0 sont de retour, avec dix couleurs de plus. Les photos, horloges, bordures et textes personnalisés de l’éditeur de widgets 4.2.0 sont supprimés.",
+    "ar": "يعرض نمط Cabin الآن سيارتك ثلاثية الأبعاد الفعلية من الأعلى مع مقصورتها الداخلية. عادت إعدادات الوصول عن بُعد إلى العمل. عادت إعدادات الأدوات الأبسط من 4.1.0 مع عشرة ألوان إضافية. أُزيلت الصور والساعات والحدود والنصوص المخصصة من محرر الأدوات في 4.2.0."
   }
 }

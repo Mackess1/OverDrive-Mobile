@@ -32,8 +32,14 @@ final class VehicleStage extends FrameLayout {
             }
         };
 
-    VehicleStage(ImageView image) {
+    /** From above with the roof cut away (the Cabin style), instead of from the side. */
+    private final boolean inside;
+
+    VehicleStage(ImageView image) { this(image, false); }
+
+    VehicleStage(ImageView image, boolean inside) {
         super(image.getContext());
+        this.inside = inside;
         photo = image;
         addView(photo, new LayoutParams(-1, -1));
     }
@@ -187,13 +193,14 @@ final class VehicleStage extends FrameLayout {
                     update();
                     snapTries = 0;
                     removeCallbacks(snapshot);
-                    postDelayed(snapshot, 2600);
+                    if (!inside) postDelayed(snapshot, 2600);
                     v.animate().alpha(1f).setDuration(380).start();
                 }
             });
             web.setOnTouchListener(new OnTouchListener() {
                 float x,y;
                 public boolean onTouch(View v, MotionEvent e) {
+                    if (inside) return true; // it does not turn
                     if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x=e.getX(); y=e.getY(); }
                     if (e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.abs(e.getX()-x)>Math.abs(e.getY()-y))
                         v.getParent().requestDisallowInterceptTouchEvent(true);
@@ -212,7 +219,7 @@ final class VehicleStage extends FrameLayout {
             setTranslationY(offset * getResources().getDisplayMetrics().density);
             postDelayed(giveUp, 12000);
             addView(web, new LayoutParams(-1,-1));
-            web.loadUrl(ORIGIN + "index.html?style=" + Sty.get(getContext()) + "#" + model);
+            web.loadUrl(ORIGIN + "index.html?style=" + Sty.get(getContext()) + (inside ? "&view=inside" : "") + "#" + model);
         } catch (RuntimeException ignored) { release(); }
     }
 

@@ -81,41 +81,35 @@ public final class PickActivity extends Activity {
         Car.cached = null;
     }
 
-    /** A photo at most max pixels long, turned upright. */
-    static Bitmap read(android.content.Context c, Uri uri, int max) throws Exception {
+    void save(Uri uri) throws Exception {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
-        InputStream in = c.getContentResolver().openInputStream(uri);
+        InputStream in = getContentResolver().openInputStream(uri);
         BitmapFactory.decodeStream(in, null, o);
         in.close();
         int s = 1;
-        while (Math.max(o.outWidth, o.outHeight) / (s * 2) >= max) s *= 2;
+        while (Math.max(o.outWidth, o.outHeight) / (s * 2) >= 1600) s *= 2;
         BitmapFactory.Options o2 = new BitmapFactory.Options();
         o2.inSampleSize = s;
-        in = c.getContentResolver().openInputStream(uri);
+        in = getContentResolver().openInputStream(uri);
         Bitmap b = BitmapFactory.decodeStream(in, null, o2);
         in.close();
         if (b == null) throw new Exception("decode");
         int rot = 0;
         try {
-            in = c.getContentResolver().openInputStream(uri);
+            in = getContentResolver().openInputStream(uri);
             android.media.ExifInterface ex = new android.media.ExifInterface(in);
             int or = ex.getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1);
             rot = or == 6 ? 90 : or == 3 ? 180 : or == 8 ? 270 : 0;
             in.close();
         } catch (Throwable ignored) {}
-        float scale = Math.min(1f, (float) max / Math.max(b.getWidth(), b.getHeight()));
+        float scale = Math.min(1f, 1600f / Math.max(b.getWidth(), b.getHeight()));
         if (rot != 0 || scale < 1f) {
             Matrix m = new Matrix();
             m.postScale(scale, scale);
             m.postRotate(rot);
             b = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
         }
-        return b;
-    }
-
-    void save(Uri uri) throws Exception {
-        Bitmap b = read(this, uri, 1600);
         FileOutputStream out = new FileOutputStream(Bg.imageFile(this));
         b.compress(Bitmap.CompressFormat.JPEG, 88, out);
         out.close();

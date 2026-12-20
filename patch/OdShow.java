@@ -22,6 +22,9 @@ final class OdShow extends OdLook {
     ImageView photo, mirror, climateSwitch, ventSwitch;
     TextView lock, lockState, windows, windowState, address, low, charge, eta, power, weekly;
     View hero, charging, slide, mapBlank;
+    /** Cabin: the slot of the 3D car seen from above, and the drawing that stands in for it. */
+    ImageView above;
+    Art drawn;
     boolean held;
     SeekBar fan;
     final TextView[] seats = new TextView[4];
@@ -398,7 +401,12 @@ final class OdShow extends OdLook {
     FrameLayout cabin(boolean scan) {
         FrameLayout f = new FrameLayout(act);
         f.setLayoutDirection(View.LAYOUT_DIRECTION_LTR); // Physical wheel and seat positions.
-        f.addView(new Art(BODY), new FrameLayout.LayoutParams(-1, dp(scan ? 270 : 420)));
+        Art body = new Art(BODY);
+        f.addView(body, new FrameLayout.LayoutParams(-1, dp(scan ? 270 : 420)));
+        if (!scan && !preview) {
+            drawn = body;
+            f.addView(new VehicleStage(above = new ImageView(act), true), new FrameLayout.LayoutParams(-1, dp(420)));
+        }
         if (scan) {
             ImageView bolt = circle("ic_bolt", "Charging");
             bolt.setBackground(OdKit.box(act, acc(), 36));
@@ -408,8 +416,8 @@ final class OdShow extends OdLook {
         } else {
             keyButton = circle("ic_lock", "Lock");
             wire(keyButton, LOCK);
-            FrameLayout.LayoutParams center = new FrameLayout.LayoutParams(dp(50), dp(50), Gravity.CENTER);
-            center.topMargin = dp(36);
+            FrameLayout.LayoutParams center = new FrameLayout.LayoutParams(dp(50), dp(50), Gravity.CENTER_HORIZONTAL); // on the bonnet
+            center.topMargin = dp(46);
             f.addView(keyButton, center);
             for (int i = 0; i < 4; i++) {
                 TextView t = tyres[i] = label("–", 12);
@@ -420,10 +428,17 @@ final class OdShow extends OdLook {
                 f.addView(t, lp);
                 final int k = i;
                 TextView s = seats[i] = label("–", 13);
-                FrameLayout.LayoutParams seat = new FrameLayout.LayoutParams(dp(48), dp(48), Gravity.CENTER_HORIZONTAL);
-                seat.topMargin = dp(i % 2 == 0 ? 118 : 170);
-                s.setTranslationX(dp(i < 2 ? -51 : 51));
+                // Beside the front doors, so the seats stay in view.
+                int side = i < 2 ? Gravity.LEFT : Gravity.RIGHT;
+                FrameLayout.LayoutParams seat = new FrameLayout.LayoutParams(dp(48), dp(48), side);
+                seat.topMargin = dp(i % 2 == 0 ? 152 : 206);
+                seat.leftMargin = seat.rightMargin = dp(8);
                 f.addView(s, seat);
+                if (i % 2 == 0) {
+                    FrameLayout.LayoutParams who = new FrameLayout.LayoutParams(dp(64), -2, side);
+                    who.topMargin = dp(130);
+                    f.addView(label(i < 2 ? "Driver" : "Passenger", 11), who);
+                }
                 if (!preview) {
                     s.setOnClickListener(v -> seat(k));
                     s.setOnLongClickListener(v -> { act.selectTab(2); return true; });
@@ -543,6 +558,7 @@ final class OdShow extends OdLook {
             if (plugged) estimate();
         }
         if (photo != null && !preview && s != null && hero.getVisibility() == VISIBLE) VehicleStage.bind(photo, s, mirror);
+        if (above != null && s != null) VehicleStage.bind(above, s, drawn);
         Double pct = s == null ? null : s.getSoc();
         socT.setText(pct == null ? "–" : OdKit.fmt0(pct) + "%");
         if (charge != null) {

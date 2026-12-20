@@ -570,7 +570,6 @@ Your driving style over 30 days	Tu estilo de conducción en 30 días	Votre style
 ⚡ Charging	⚡ Cargando	⚡ En charge	⚡ يشحن
 e.g. 192.168.1.50:8080 on home Wi-Fi	p. ej. 192.168.1.50:8080 en el Wi-Fi de casa	ex. 192.168.1.50:8080 sur le Wi-Fi maison	مثال: 192.168.1.50:8080 على شبكة المنزل
 just now	ahora mismo	à l’instant	الآن
-# ---- Home dashboard, theme picker, settings extras and updates (added by the patch)
 Estimated range · Battery	Autonomía estimada · Batería	Autonomie estimée · Batterie	المدى المقدّر · البطارية
 Live view 	Vista en directo 	Vue en direct 	البث المباشر
 Sentry on	Centinela activo	Sentinelle active	الحراسة تعمل
@@ -610,7 +609,6 @@ Allow Overdrive Mobile to install updates, then tap Update again.	Permite a Over
 Check automatically	Comprobar automáticamente	Vérifier automatiquement	التحقق تلقائيًا
 Installed version 	Versión instalada 	Version installée 	الإصدار المثبت
 Latest version 	Última versión 	Dernière version 	أحدث إصدار
-# ---- 2.3.0: theme groups and names, updates
 Classic	Clásicos	Classiques	كلاسيكي
 Light	Claros	Clairs	فاتح
 True black	Negro puro	Noir pur	أسود حقيقي
@@ -648,7 +646,6 @@ Tap to finish updating Overdrive Mobile.	Toca para terminar de actualizar Overdr
 Update failed	Error al actualizar	Échec de la mise à jour	فشل التحديث
 Installing update…	Instalando actualización…	Installation de la mise à jour…	جارٍ تثبيت التحديث…
 Downloading update 	Descargando actualización 	Téléchargement de la mise à jour 	جارٍ تنزيل التحديث 
-# ---- 2.4.0: theme page, new themes, patterns, custom theme, More pop-up
 Patterns	Patrones	Motifs	أنماط
 Elements	Elementos	Éléments	العناصر
 Space	Espacio	Espace	الفضاء
@@ -753,7 +750,6 @@ Brightness	Brillo	Luminosité	السطوع
 57 themes, patterns, animations and your own	57 temas, patrones, animaciones y el tuyo	57 thèmes, motifs, animations et le vôtre	57 مظهرًا وأنماط ورسوم متحركة ومظهرك الخاص
 All features	Todas las funciones	Toutes les fonctions	كل الميزات
 Assistant	Asistente	Assistant	المساعد
-# ---- 2.4.1: live view status line
 ● Live  ·  	● En directo  ·  	● Direct  ·  	● مباشر  ·  
   ·  All  ·  	  ·  Todas  ·  	  ·  Toutes  ·  	  ·  الكل  ·  
   ·  Front  ·  	  ·  Delantera  ·  	  ·  Avant  ·  	  ·  الأمام  ·  
@@ -763,7 +759,6 @@ Assistant	Asistente	Assistant	المساعد
   ·  low	  ·  baja	  ·  basse	  ·  منخفضة
   ·  medium	  ·  media	  ·  moyenne	  ·  متوسطة
   ·  high	  ·  alta	  ·  élevée	  ·  عالية
-# ---- 2.6.0: charging and tyre notifications
 Car notifications	Notificaciones del coche	Notifications de la voiture	إشعارات السيارة
 Live progress while charging, and when it stops	Progreso en directo durante la carga y aviso al terminar	Progression en direct pendant la recharge, et à l’arrêt	التقدم المباشر أثناء الشحن وعند توقفه
 Tyre pressure	Presión de neumáticos	Pression des pneus	ضغط الإطارات
@@ -777,8 +772,6 @@ range	de autonomía	d’autonomie	مدى
 Full in about	Completa en unos	Pleine dans environ	تمتلئ خلال حوالي
 Low tyre pressure	Presión baja de neumático	Pneu sous-gonflé	ضغط إطار منخفض
 Tyre losing pressure	Neumático perdiendo presión	Pneu qui perd de la pression	إطار يفقد الضغط
-
-# ---- 2.7.0: styles, Find my car, widgets, your car
 PARKED	APARCADO	GARÉE	متوقفة
 CHARGING	CARGANDO	EN CHARGE	يشحن
 CAR ON	COCHE ENCENDIDO	VOITURE ALLUMÉE	السيارة تعمل
@@ -1795,71 +1788,8 @@ Warmer	Más calor	Plus chaud	أدفأ
 All four windows will open 10%.	Las cuatro ventanas se abrirán un 10 %.	Les quatre vitres s'ouvriront de 10 %.	ستُفتح النوافذ الأربع بنسبة 10%.
 Power	Encendido	Contact	تشغيل السيارة
 Vent windows 10%	Abrir las ventanillas un 10 %	Entrouvrir les vitres à 10 %	فتح النوافذ بنسبة 10%
-Style	Estilo	Style	النمط
-Artwork	Ilustración	Illustration	الصور
-Clock & date	Reloj y fecha	Horloge et date	الساعة والتاريخ
-Border	Borde	Bordure	الحدود
-Layout	Distribución	Disposition	التخطيط
-Large	Grande	Grand	كبير
-Compact	Compacto	Compact	مدمج
-Widget defaults	Valores predeterminados de los widgets	Réglages par défaut des widgets	إعدادات الأدوات الافتراضية
-EDITING	EDITANDO	MODIFICATION	قيد التعديل
-More options	Más opciones	Plus d’options	المزيد من الخيارات
-Your launcher sets the exact size; the design adapts to it.	El lanzador determina el tamaño exacto y el diseño se adapta.	Le lanceur définit la taille exacte et le design s’y adapte.	يحدد مشغّل الشاشة الرئيسية الحجم الدقيق ويتكيف التصميم معه.
-Discard changes?	¿Descartar los cambios?	Ignorer les modifications ?	هل تريد تجاهل التغييرات؟
-Discard	Descartar	Ignorer	تجاهل
-Reset to original	Restablecer el original	Rétablir l’original	استعادة الإعدادات الأصلية
-Copy look to all widgets	Copiar el aspecto a todos los widgets	Appliquer le style à tous les widgets	نسخ المظهر إلى كل الأدوات
-About %1$d x %2$d dp · %3$d x %4$d cells	Aprox. %1$d x %2$d dp · %3$d x %4$d celdas	Environ %1$d x %2$d dp · %3$d x %4$d cases	حوالي %1$d × %2$d dp · %3$d × %4$d خلايا
-Car name	Nombre del vehículo	Nom du véhicule	اسم السيارة
-Default	Predeterminado	Par défaut	افتراضي
-Car picture	Imagen del vehículo	Image du véhicule	صورة السيارة
-Car size	Tamaño del vehículo	Taille du véhicule	حجم السيارة
-Car reflection	Reflejo del vehículo	Reflet du véhicule	انعكاس السيارة
-Background photo	Foto de fondo	Photo d’arrière-plan	صورة الخلفية
-Could not open photo	No se pudo abrir la foto	Impossible d’ouvrir la photo	تعذّر فتح الصورة
-Remove photo	Quitar foto	Retirer la photo	إزالة الصورة
-Custom title	Título personalizado	Titre personnalisé	عنوان مخصص
-Second line	Segunda línea	Deuxième ligne	السطر الثاني
-Text colour	Color del texto	Couleur du texte	لون النص
-Dark	Oscuro	Sombre	داكن
-Text size	Tamaño del texto	Taille du texte	حجم النص
-Show clock	Mostrar reloj	Afficher l’horloge	إظهار الساعة
-Show date	Mostrar fecha	Afficher la date	إظهار التاريخ
-Top colour	Color superior	Couleur du haut	اللون العلوي
-Bottom colour	Color inferior	Couleur du bas	اللون السفلي
-Custom accent	Color de acento personalizado	Couleur d’accent personnalisée	لون تمييز مخصص
-Thin	Fino	Fin	رفيع
-Bold	Grueso	Épais	سميك
 Glow	Resplandor	Lueur	توهج
-Border colour	Color del borde	Couleur de la bordure	لون الحدود
-Custom border colour	Color de borde personalizado	Couleur de bordure personnalisée	لون حدود مخصص
-Corner radius	Radio de las esquinas	Rayon des angles	نصف قطر الزوايا
-Battery %	Batería %	Batterie %	نسبة البطارية
-Battery bar	Barra de batería	Barre de batterie	شريط البطارية
-Updated time	Hora de actualización	Heure de mise à jour	وقت التحديث
-Padding	Espaciado interior	Marges intérieures	المساحة الداخلية
-Roomy	Amplio	Aéré	واسع
-Button shape	Forma de los botones	Forme des boutons	شكل الأزرار
-Pill	Cápsula	Capsule	كبسولة
-Square	Cuadrado	Carré	مربع
-No background	Sin fondo	Sans arrière-plan	بلا خلفية
-Button icon colour	Color de los iconos de los botones	Couleur des icônes des boutons	لون أيقونات الأزرار
-Not saved yet	Sin guardar	Non enregistré	لم يُحفظ بعد
-Could not save photo	No se pudo guardar la foto	Impossible d’enregistrer la photo	تعذّر حفظ الصورة
-Touring	Viaje	Voyage	رحلة
-Minimal	Minimalista	Minimaliste	بسيط
 Emerald	Esmeralda	Émeraude	زمردي
-Ice	Hielo	Glace	جليدي
-Sunset	Atardecer	Coucher de soleil	غروب الشمس
-Turquoise	Turquesa	Turquoise	فيروزي
-Blue	Azul	Bleu	أزرق
-Cyan	Cian	Cyan	سماوي
-Purple	Morado	Violet	بنفسجي
-Pink	Rosa	Rose	وردي
-Orange	Naranja	Orange	برتقالي
-Yellow	Amarillo	Jaune	أصفر
-Mint	Menta	Menthe	نعناعي
 Deep teal	Verde azulado oscuro	Sarcelle foncé	أزرق مخضر داكن
 Ocean	Océano	Océan	محيطي
 Cyan night	Noche cian	Nuit cyan	سماوي ليلي
@@ -1868,12 +1798,6 @@ Plum	Ciruela	Prune	برقوقي
 Wine	Vino	Bordeaux	خمري
 Crimson	Carmesí	Cramoisi	قرمزي
 Copper	Cobre	Cuivre	نحاسي
-Sand	Arena	Sable	رملي
-Sky	Cielo	Ciel	لون السماء
-Rose	Rosa claro	Rose pâle	وردي فاتح
-Lavender	Lavanda	Lavande	خزامي
-Slate	Pizarra	Ardoise	أردوازي
-%d dp	%d dp	%d dp	%d dp
 Studio	Estudio	Studio	استوديو
 Pulse	Pulso	Pulsation	نبض
 Dock	Base	Station	منصة
@@ -1898,3 +1822,16 @@ km	km	km	كم
 min	min	min	دقيقة
 100%	100 %	100 %	١٠٠٪
 0%	0 %	0 %	٠٪
+Enabled	Activado	Activé	مفعّل
+Keep bluetooth on	Mantener Bluetooth encendido	Garder le Bluetooth activé	إبقاء البلوتوث قيد التشغيل
+Unlock enabled	Desbloqueo activado	Déverrouillage activé	فتح القفل مفعّل
+Lock enabled	Bloqueo activado	Verrouillage activé	القفل مفعّل
+Key fob enabled	Llave activada	Clé activée	مفتاح السيارة مفعّل
+Key fob lock enabled	Bloqueo con la llave activado	Verrouillage avec la clé activé	القفل بمفتاح السيارة مفعّل
+Lock with key inside	Bloquear con la llave dentro	Verrouiller avec la clé à l’intérieur	القفل والمفتاح في الداخل
+Confirm with vehicle	Confirmar con el coche	Confirmer avec la voiture	التأكيد مع السيارة
+Cloud fallback	Respaldo en la nube	Secours par le cloud	الاحتياط عبر السحابة
+Parked phone audio off	Audio del teléfono apagado al aparcar	Audio du téléphone coupé à l’arrêt	إيقاف صوت الهاتف عند الوقوف
+Dry run	Solo prueba	Essai à blanc	تشغيل تجريبي
+Notify push	Avisos push	Notifications push	إشعارات فورية
+Notify telegram	Avisos por Telegram	Notifications Telegram	إشعارات تيليجرام

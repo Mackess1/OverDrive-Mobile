@@ -5,6 +5,25 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.1 — 20 Dec 2026 · Alpha
+
+### Added
+- **Ten more background colours** for the five newer widgets: Deep teal, Emerald, Forest, Ocean, Cyan night, Indigo,
+  Plum, Wine, Crimson and Copper. [Widgets](docs/widgets.md#customise-any-widget)
+
+### Changed
+- **Cabin** shows your actual 3D car from above with the roof off, interior included, instead of a drawing. It is in
+  your paint and shows open doors and windows. [Styles](docs/styles.md#new-in-42)
+
+### Fixed
+- **Remote access**: Settings showed *Unknown remote-access route*. The settings load now, and the main ones are
+  switches you can change.
+
+### Removed
+- The **widget editor** from 4.2.0. The simpler widget settings from 4.1.0 are back. Colour, opacity and buttons are
+  kept; photos, clock, custom text, borders and layouts are gone. A light or custom colour from 4.2.0 goes back to
+  *Original*.
+
 ## 4.2.0 — 20 Dec 2026 · Alpha
 
 ### Added
@@ -12,7 +31,7 @@ Download the latest from the [release folder](release).
 - **Three themes** to go with them: Ice Cyan, Emerald Night and Deep Lagoon, under **Showroom**.
 - **Widget editor** for the five newer widgets: ten styles, your own background photo, car size and reflection, a custom title and
   second line, clock and date, 16 more background colours plus your own gradient, accent colours, borders, corner
-  radius, and a choice of what is shown. [Widgets](docs/widgets.md#the-widget-editor)
+  radius, and a choice of what is shown. Removed in 4.2.1.
 
 ### Changed
 - The widget editor has a preview for small, medium, large and compact sizes, and asks before it throws away changes.
