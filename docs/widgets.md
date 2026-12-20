@@ -49,8 +49,7 @@ then, and if you use your own photo, widgets keep that photo.
 All eight widgets can be customised, each one on its own:
 
 - **Colour**: the five newer widgets offer *Original* (their own look), *App theme* (matches your colour theme),
-  White, Ice blue, Warm yellow, Wisteria purple, Graphite, Black and Midnight blue. The first three widgets keep
-  their four colours.
+  23 colours and your own gradient. The first three widgets keep their four colours.
 - **Background opacity**: from fully solid down to see-through.
 - **Buttons**: pick what each button does: lock, unlock, climate, horn, flash lights, trunk, sentry, start or turn off the car, vent or close the
   windows, live view and more, or *None* to hide it. Range & controls has 4 buttons and Quick pills 3; Range card, Big battery and Status card can show up to 2
@@ -59,6 +58,27 @@ All eight widgets can be customised, each one on its own:
 **Where:** open the app, then *More → App settings → Widgets* and tap a widget. On Android 12 and newer you can
 also long-press the widget and tap the pencil (*Reconfigure*). The live preview stays at the top as you change
 things, and buttons are picked from a grid of icons. Nothing changes on your home screen until you tap **Save**.
+
+## The widget editor
+
+The five newer widgets have more to change. Each tab shows its own options and the preview updates as you go.
+
+| Tab | What you can change |
+|---|---|
+| **Style** | Ten ready-made looks: Original, Touring, Sport, Minimal, Glow, Emerald, Ice, Aurora, Sunset and Carbon |
+| **Artwork** | Show or hide the car, its size and reflection, and a background photo of your own with a darken slider |
+| **Text** | Your own title and second line, text colour and size |
+| **Clock & date** | Add a clock and the date |
+| **Colour** | Background, opacity and accent, including your own colours |
+| **Border** | None, thin, bold or glow, its colour, and how round the corners are |
+| **Layout** | Show or hide the name, range, battery and update time, and the padding |
+| **Buttons** | What each button does, its shape and its icon colour |
+
+**Small, Medium, Large** and **Compact** only change the preview. Your launcher sets the real size: long-press the
+widget and drag its edges. In a widget one row high, the buttons and smaller lines are left out.
+
+The **•••** menu can reset the widget or copy its look to your other newer widgets. The three original widgets have
+the Colour and Buttons tabs only.
 
 ## Adding a widget
 

@@ -3,7 +3,7 @@
 **Themes** change the app's colours. **Styles** change the layout of the Home tab. Every style works with every theme.
 
 Choose one in **More → App settings → Home style**, from the More pop-up (**Home style**), or from the top of the
-Theme page. There are **21 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
+Theme page. There are **26 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
 takes you straight to **Home** so you see the change.
 
 ### No repeats
@@ -23,7 +23,7 @@ trunk, horn or light button opens **Controls**. Buttons that already open a page
 
 <p align="center"><img src="images/style-preview.png" width="300" alt="Preview styles: swipe through live previews"></p>
 
-Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 21 styles, drawn live
+Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 26 styles, drawn live
 with your car's data, nickname, picture and theme, then tap **Use this style**.
 
 ### Alive
@@ -87,6 +87,18 @@ arrows shimmer.
 | **One hand** | One sentence about the car at the top. Every control, with sliders for the front windows, sits in a sheet by your thumb. |
 | **Daylight** | Always light, for reading in bright sun: range, your car, controls and today's driving. It keeps your theme's accent if that can be read on white. |
 | **Map** | Today's drives and the car on a full-screen map, with range, climate and Find my car in a card. Swipe between tabs from the card, not the map. |
+
+## New in 4.2
+
+| Style | What it looks like |
+|---|---|
+| **Studio** | Your car large on black, then cards: climate with a switch and temperature, windows, the address, the lock, and a battery in ten cells next to a small map. |
+| **Cabin** | The car from above. Tap a seat for heating or ventilation (off, low, high), read the tyres at the wheels, and lock in the middle. Vent with fan speed, and climate, sit below. |
+| **Pulse** | Your car with a glow around it, then battery, map, climate and the lowest tyre pressure. While it charges, the car is shown from above with a line at the charge level, the power and the time to full. |
+| **Glow** | A greeting, your car in a soft light, a wide map with the address, battery, climate and lock, and the distance you drove each day this week. |
+| **Dock** | Your car with its reflection on near black, small tiles, a **slide up to unlock, down to lock** tile, today's route, and a floating row with the power button in the middle. |
+
+For the colours in the pictures these are based on, try the **Ice Cyan**, **Emerald Night** or **Deep Lagoon** theme.
 
 Below the main part, most styles show links to Battery health, Charging, Trips and Sentry.
 

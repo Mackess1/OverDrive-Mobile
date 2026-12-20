@@ -8,7 +8,7 @@ Open **More → Theme** (or *More → App settings → Theme*). Themes have thei
 - Tap a theme to use it. The app switches straight away and brings you back to the Theme page, so you can keep
   trying them.
 
-## Built-in themes (57)
+## Built-in themes (60)
 
 | Category | Themes |
 |---|---|
@@ -26,6 +26,7 @@ Open **More → Theme** (or *More → App settings → Theme*). Themes have thei
 | **Sport** | Racing Red · Electric Lime |
 | **Luxury** | Rose Gold · Royal |
 | **Accessibility** | High Contrast |
+| **Showroom** | Ice Cyan · Emerald Night · Deep Lagoon |
 
 <p align="center"><img src="images/themes.png" width="900" alt="The classic, light, neon and other colour themes"></p>
 

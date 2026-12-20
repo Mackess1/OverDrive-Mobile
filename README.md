@@ -36,6 +36,11 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 4.2 (Alpha) · Five more Home styles and a widget editor
+
+- **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
+- **Widget editor**: styles, photos, clock and date, many more colours, borders and layouts. [Widgets](docs/widgets.md#the-widget-editor)
+
 ### New in 4.1 (Alpha) · Power and vent buttons, new widget settings
 
 - **Start car / Turn car off** and **Vent** buttons in every Home style. [How](docs/using-the-app.md#home)
@@ -170,10 +175,10 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
 | **Quick access** | Quick Settings tiles (Car lock, Climate, Find car) and app icon shortcuts (Lock car, Climate, Live view, Find my car). [Guide](docs/quick-access.md) |
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts; reminders when parked unlocked (with a Lock button) or with a window open. [Notifications guide](docs/notifications.md) |
-| **Home styles** | 21 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD, Story, Watch, Command centre, One hand, Daylight and Map. [Styles guide](docs/styles.md) |
+| **Home styles** | 26 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD, Story, Watch, Command centre, One hand, Daylight, Map, Studio, Cabin, Pulse, Glow and Dock. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
-| **Themes** | 57 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
+| **Themes** | 60 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
 | **Languages** | English, Español, Français and العربية (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
 | **Updates** | Checks this repo once a day and tells you about new versions, with a *Download* button. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
@@ -192,7 +197,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 <p align="center"><img src="docs/images/styles-more.png" width="900" alt="Ten more Home styles"></p>
 
-21 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
+26 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
 
 ## Find my car
 
@@ -210,7 +215,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 <p align="center"><img src="docs/images/themes.png" width="760" alt="Colour themes"></p>
 
-Open *More → Theme* to browse all 57 by category, or build your own. **[Themes →](docs/themes.md)**
+Open *More → Theme* to browse all 60 by category, or build your own. **[Themes →](docs/themes.md)**
 
 ## Guides
 

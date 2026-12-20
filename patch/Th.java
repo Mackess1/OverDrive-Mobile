@@ -46,6 +46,7 @@ public final class Th {
         "Starfield", "Galaxy", "Warp Speed",
         "Digital Rain", "Bubblegum", "Confetti", "Candy Stripes", "Retro Grid", "8-Bit",
         "Halloween", "Festive", "Valentine", "Summer", "Autumn",
+        "Ice Cyan", "Emerald Night", "Deep Lagoon",
     };
 
     /** Theme page sections, in browsing order: {title, theme indexes...}. */
@@ -64,6 +65,7 @@ public final class Th {
         {"Sport", new int[]{22, 23}},
         {"Luxury", new int[]{18, 19}},
         {"Accessibility", new int[]{24}},
+        {"Showroom", new int[]{57, 58, 59}},
     };
 
     static final int[][] P = {
@@ -192,6 +194,9 @@ public final class Th {
         {Bg.HEARTS, 0xFF3A0C18, 0xFF24070F, 0xFF140308, 0xFFFF4D6D, 0xFFFF8FA3, 0xFFFFD166},
         {Bg.SUNRAYS, 0xFFFFFDF5, 0xFFFFF6E0, 0xFFFFE9BF, 0xFFE65100, 0xFFFFB300, 0xFFBF360C},
         {Bg.LEAVES, 0xFF2A1A0E, 0xFF1C120A, 0xFF100A05, 0xFFFF8F00, 0xFFD84315, 0xFFFFC107},
+        {Bg.NONE, 0xFF081C29, 0xFF040D15, 0xFF02070C, 0xFF35CFFF, 0xFF99EAFF, 0xFFFFBE60},
+        {Bg.NONE, 0xFF09231E, 0xFF051510, 0xFF020C09, 0xFF2FE3A0, 0xFF69D9FF, 0xFFFFBD65},
+        {Bg.NONE, 0xFF010505, 0xFF020B0C, 0xFF052021, 0xFF20D5C4, 0xFF71CFFF, 0xFFFFC369},
     };
 
     public static int count() { return P.length + D.length; }
@@ -214,7 +219,11 @@ public final class Th {
         return i < P.length ? P[i][9] : D[i - P.length][5];
     }
 
-    public static String nameOf(int i) { return i == CUSTOM ? "Custom" : NAMES[Math.max(0, Math.min(NAMES.length - 1, i))]; }
+    public static String nameOf(int i) {
+        if (i == CUSTOM) return "Custom";
+        String name = NAMES[Math.max(0, Math.min(NAMES.length - 1, i))];
+        return i >= 57 ? Tr.ts(name) : name;
+    }
 
     // ------------------------------------------------------------ colour maths
 

@@ -35,8 +35,9 @@ import kotlin.Unit;
  *  One hand: one sentence about the car, with the controls in a sheet where your thumb is.
  *  Daylight: light and plain for bright sun, with today's driving.
  *  Map: today's drives and where the car is, over the whole screen.
+ * OdShow shares these controls for Studio, Cabin, Pulse, Glow and Dock.
  */
-final class OdLook extends Page {
+class OdLook extends Page {
     static final String[] CORNERS = {"Front left", "Front right", "Rear left", "Rear right"};
     final MainActivity act;
     final int style;
@@ -57,7 +58,7 @@ final class OdLook extends Page {
 
     OdLook(MainActivity host, int style) { super(host); act = host; this.style = style; Th.load(host); }
 
-    static OdLook forPreview(MainActivity host, int style) { OdLook l = new OdLook(host, style); l.preview = true; return l; }
+    static OdLook forPreview(MainActivity host, int style) { OdLook l = style >= Sty.STUDIO ? new OdShow(host, style) : new OdLook(host, style); l.preview = true; return l; }
 
     @Override public String getTitle() { return Tr.ts("Home"); }
 
@@ -109,12 +110,16 @@ final class OdLook extends Page {
             col = OdKit.col(act);
             col.setPadding(dp(18), dp(10), dp(18), dp(24));
             s.addView(col, new ScrollView.LayoutParams(-1, -2));
-            if (style == Sty.SENTINEL) watch(); else if (style == Sty.PITWALL) centre(); else if (style == Sty.THUMB) oneHand(); else daylight();
+            layout();
             v = s;
         }
         update(snap);
         if (!preview) extras();
         return v;
+    }
+
+    void layout() {
+        if (style == Sty.SENTINEL) watch(); else if (style == Sty.PITWALL) centre(); else if (style == Sty.THUMB) oneHand(); else daylight();
     }
 
     void add(View v, float top) { col.addView(v, OdKit.lpTop(act, -1, -2, top)); }
@@ -544,7 +549,7 @@ final class OdLook extends Page {
         List<JSONObject> l = CarPage.list(j.optJSONArray("trips"));
         double sum = 0;
         for (JSONObject t : l) sum += t.optDouble("distanceKm", 0);
-        mapTop.setText(Tr.ts("Today") + " · " + Units.dist(act, sum));
+        if (mapTop != null) mapTop.setText(Tr.ts("Today") + " · " + Units.dist(act, sum));
         for (int i = 0; i < Math.min(8, l.size()); i++) {
             final int color = i % 2 == 0 ? Th.ACCENT : Th.BLUE;
             OdKit.get(act, "/api/trips/" + l.get(i).optString("id") + "/gps", 20000, g -> {

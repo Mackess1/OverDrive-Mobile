@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.0 — 20 Dec 2026 · Alpha
+
+### Added
+- **Five Home styles**: Studio, Cabin, Pulse, Glow and Dock, 26 in all. [Styles](docs/styles.md#new-in-42)
+- **Three themes** to go with them: Ice Cyan, Emerald Night and Deep Lagoon, under **Showroom**.
+- **Widget editor** for the five newer widgets: ten styles, your own background photo, car size and reflection, a custom title and
+  second line, clock and date, 16 more background colours plus your own gradient, accent colours, borders, corner
+  radius, and a choice of what is shown. [Widgets](docs/widgets.md#the-widget-editor)
+
+### Changed
+- The widget editor has a preview for small, medium, large and compact sizes, and asks before it throws away changes.
+- The five newer widgets can be made one row high.
+
 ## 4.1.0 — 19 Dec 2026 · Alpha
 
 ### Added

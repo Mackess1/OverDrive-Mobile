@@ -1,12 +1,12 @@
 {
-  "versionCode": 53,
-  "versionName": "4.1.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.1.0.apk",
-  "sha256": "c2ae332aef6ab54af00cde8e8749b74b285979bf0ad47ef3a5c389ae5ff55dc3",
+  "versionCode": 54,
+  "versionName": "4.2.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.0.apk",
+  "sha256": "9d569e2e487b420b7f0ffc3b05c41af082d2aa42711b13fd939ebc5a140a4a26",
   "notes": {
-    "en": "Important fix: Vent now opens all four windows 10%. In 4.0.0, Vent on Controls and in the newest Home styles opened them all the way. New: Start car / Turn car off and Vent buttons in every Home style, separate power buttons for widgets, and a new widget settings screen. The round command wheel button on Home is gone.",
-    "es": "Corrección importante: Ventilar abre ahora las cuatro ventanas un 10 %. En 4.0.0, desde Controles y los estilos de Inicio más nuevos se abrían del todo. Nuevo: botones para encender o apagar el coche y ventilar en todos los estilos de Inicio, botones de encendido separados para los widgets y una nueva pantalla de ajustes de widgets. Se ha quitado la rueda de órdenes de Inicio.",
-    "fr": "Correction importante : Aérer ouvre désormais les quatre vitres de 10 %. Dans la 4.0.0, depuis Commandes et les styles d’accueil les plus récents, elles s’ouvraient entièrement. Nouveau : boutons pour démarrer ou éteindre la voiture et aérer dans tous les styles d’accueil, boutons séparés pour les widgets et un nouvel écran de réglages des widgets. La roue de commandes de l’accueil a été retirée.",
-    "ar": "إصلاح مهم: التهوية تفتح الآن النوافذ الأربع بنسبة 10%. في 4.0.0 كانت تفتحها بالكامل من صفحة التحكم ومن أحدث أنماط الرئيسية. جديد: أزرار تشغيل السيارة وإيقافها والتهوية في كل أنماط الرئيسية، وأزرار تشغيل وإيقاف منفصلة للأدوات، وشاشة إعدادات جديدة للأدوات. أُزيل زر عجلة الأوامر من الرئيسية."
+    "en": "New: five Home styles (Studio, Cabin, Pulse, Glow and Dock) with three matching themes, and a widget editor for the five newer widgets: ready-made looks, your own photo, clock and date, many more colours, borders and layouts. Existing widgets keep their look until you change it.",
+    "es": "Nuevo: cinco estilos de Inicio (Studio, Cabin, Pulse, Glow y Dock) con tres temas a juego, y un editor para los cinco widgets más nuevos: diseños listos, tu propia foto, reloj y fecha, muchos más colores, bordes y distribuciones. Los widgets que ya tienes conservan su aspecto hasta que lo cambies.",
+    "fr": "Nouveau : cinq styles d’accueil (Studio, Cabin, Pulse, Glow et Dock) avec trois thèmes assortis, et un éditeur pour les cinq widgets les plus récents : modèles prêts à l’emploi, votre propre photo, horloge et date, bien plus de couleurs, bordures et dispositions. Vos widgets actuels gardent leur apparence tant que vous ne la modifiez pas.",
+    "ar": "جديد: خمسة أنماط للشاشة الرئيسية (Studio وCabin وPulse وGlow وDock) مع ثلاث سمات متناسقة، ومحرر للأدوات الخمس الأحدث: تصاميم جاهزة وصورتك الخاصة وساعة وتاريخ وألوان وحدود وتخطيطات أكثر بكثير. تحتفظ أدواتك الحالية بمظهرها حتى تغيّره."
   }
 }

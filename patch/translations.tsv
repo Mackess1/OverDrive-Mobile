@@ -1795,3 +1795,106 @@ Warmer	Más calor	Plus chaud	أدفأ
 All four windows will open 10%.	Las cuatro ventanas se abrirán un 10 %.	Les quatre vitres s'ouvriront de 10 %.	ستُفتح النوافذ الأربع بنسبة 10%.
 Power	Encendido	Contact	تشغيل السيارة
 Vent windows 10%	Abrir las ventanillas un 10 %	Entrouvrir les vitres à 10 %	فتح النوافذ بنسبة 10%
+Style	Estilo	Style	النمط
+Artwork	Ilustración	Illustration	الصور
+Clock & date	Reloj y fecha	Horloge et date	الساعة والتاريخ
+Border	Borde	Bordure	الحدود
+Layout	Distribución	Disposition	التخطيط
+Large	Grande	Grand	كبير
+Compact	Compacto	Compact	مدمج
+Widget defaults	Valores predeterminados de los widgets	Réglages par défaut des widgets	إعدادات الأدوات الافتراضية
+EDITING	EDITANDO	MODIFICATION	قيد التعديل
+More options	Más opciones	Plus d’options	المزيد من الخيارات
+Your launcher sets the exact size; the design adapts to it.	El lanzador determina el tamaño exacto y el diseño se adapta.	Le lanceur définit la taille exacte et le design s’y adapte.	يحدد مشغّل الشاشة الرئيسية الحجم الدقيق ويتكيف التصميم معه.
+Discard changes?	¿Descartar los cambios?	Ignorer les modifications ?	هل تريد تجاهل التغييرات؟
+Discard	Descartar	Ignorer	تجاهل
+Reset to original	Restablecer el original	Rétablir l’original	استعادة الإعدادات الأصلية
+Copy look to all widgets	Copiar el aspecto a todos los widgets	Appliquer le style à tous les widgets	نسخ المظهر إلى كل الأدوات
+About %1$d x %2$d dp · %3$d x %4$d cells	Aprox. %1$d x %2$d dp · %3$d x %4$d celdas	Environ %1$d x %2$d dp · %3$d x %4$d cases	حوالي %1$d × %2$d dp · %3$d × %4$d خلايا
+Car name	Nombre del vehículo	Nom du véhicule	اسم السيارة
+Default	Predeterminado	Par défaut	افتراضي
+Car picture	Imagen del vehículo	Image du véhicule	صورة السيارة
+Car size	Tamaño del vehículo	Taille du véhicule	حجم السيارة
+Car reflection	Reflejo del vehículo	Reflet du véhicule	انعكاس السيارة
+Background photo	Foto de fondo	Photo d’arrière-plan	صورة الخلفية
+Could not open photo	No se pudo abrir la foto	Impossible d’ouvrir la photo	تعذّر فتح الصورة
+Remove photo	Quitar foto	Retirer la photo	إزالة الصورة
+Custom title	Título personalizado	Titre personnalisé	عنوان مخصص
+Second line	Segunda línea	Deuxième ligne	السطر الثاني
+Text colour	Color del texto	Couleur du texte	لون النص
+Dark	Oscuro	Sombre	داكن
+Text size	Tamaño del texto	Taille du texte	حجم النص
+Show clock	Mostrar reloj	Afficher l’horloge	إظهار الساعة
+Show date	Mostrar fecha	Afficher la date	إظهار التاريخ
+Top colour	Color superior	Couleur du haut	اللون العلوي
+Bottom colour	Color inferior	Couleur du bas	اللون السفلي
+Custom accent	Color de acento personalizado	Couleur d’accent personnalisée	لون تمييز مخصص
+Thin	Fino	Fin	رفيع
+Bold	Grueso	Épais	سميك
+Glow	Resplandor	Lueur	توهج
+Border colour	Color del borde	Couleur de la bordure	لون الحدود
+Custom border colour	Color de borde personalizado	Couleur de bordure personnalisée	لون حدود مخصص
+Corner radius	Radio de las esquinas	Rayon des angles	نصف قطر الزوايا
+Battery %	Batería %	Batterie %	نسبة البطارية
+Battery bar	Barra de batería	Barre de batterie	شريط البطارية
+Updated time	Hora de actualización	Heure de mise à jour	وقت التحديث
+Padding	Espaciado interior	Marges intérieures	المساحة الداخلية
+Roomy	Amplio	Aéré	واسع
+Button shape	Forma de los botones	Forme des boutons	شكل الأزرار
+Pill	Cápsula	Capsule	كبسولة
+Square	Cuadrado	Carré	مربع
+No background	Sin fondo	Sans arrière-plan	بلا خلفية
+Button icon colour	Color de los iconos de los botones	Couleur des icônes des boutons	لون أيقونات الأزرار
+Not saved yet	Sin guardar	Non enregistré	لم يُحفظ بعد
+Could not save photo	No se pudo guardar la foto	Impossible d’enregistrer la photo	تعذّر حفظ الصورة
+Touring	Viaje	Voyage	رحلة
+Minimal	Minimalista	Minimaliste	بسيط
+Emerald	Esmeralda	Émeraude	زمردي
+Ice	Hielo	Glace	جليدي
+Sunset	Atardecer	Coucher de soleil	غروب الشمس
+Turquoise	Turquesa	Turquoise	فيروزي
+Blue	Azul	Bleu	أزرق
+Cyan	Cian	Cyan	سماوي
+Purple	Morado	Violet	بنفسجي
+Pink	Rosa	Rose	وردي
+Orange	Naranja	Orange	برتقالي
+Yellow	Amarillo	Jaune	أصفر
+Mint	Menta	Menthe	نعناعي
+Deep teal	Verde azulado oscuro	Sarcelle foncé	أزرق مخضر داكن
+Ocean	Océano	Océan	محيطي
+Cyan night	Noche cian	Nuit cyan	سماوي ليلي
+Indigo	Índigo	Indigo	نيلي
+Plum	Ciruela	Prune	برقوقي
+Wine	Vino	Bordeaux	خمري
+Crimson	Carmesí	Cramoisi	قرمزي
+Copper	Cobre	Cuivre	نحاسي
+Sand	Arena	Sable	رملي
+Sky	Cielo	Ciel	لون السماء
+Rose	Rosa claro	Rose pâle	وردي فاتح
+Lavender	Lavanda	Lavande	خزامي
+Slate	Pizarra	Ardoise	أردوازي
+%d dp	%d dp	%d dp	%d dp
+Studio	Estudio	Studio	استوديو
+Pulse	Pulso	Pulsation	نبض
+Dock	Base	Station	منصة
+Ice Cyan	Cian glacial	Cyan glacé	سماوي جليدي
+Emerald Night	Noche esmeralda	Nuit émeraude	ليلة زمردية
+Deep Lagoon	Laguna profunda	Lagon profond	بحيرة عميقة
+Showroom	Sala de exposición	Hall d’exposition	صالة العرض
+Large car with climate, windows and location cards	Auto grande con tarjetas de climatización, ventanillas y ubicación	Voiture en grand et cartes de climatisation, vitres et localisation	صورة كبيرة للسيارة مع بطاقات للمناخ والنوافذ والموقع
+Seat controls and tyre pressures from above	Vista superior con controles de asientos y presión de neumáticos	Vue de dessus avec commandes des sièges et pression des pneus	منظر علوي مع عناصر تحكم بالمقاعد وضغط الإطارات
+Glowing car with a charging scan	Auto iluminado con línea de nivel de carga	Voiture lumineuse avec ligne de niveau de charge	سيارة متوهجة مع خط يوضح مستوى الشحن
+Map, charge level and weekly driving	Mapa, nivel de carga y recorridos semanales	Carte, niveau de charge et trajets de la semaine	الخريطة ومستوى الشحن ورحلات الأسبوع
+Slide to unlock and see today's route	Desliza para desbloquear y ver la ruta de hoy	Faites glisser pour déverrouiller et voir le trajet du jour	اسحب لفتح القفل ومشاهدة مسار اليوم
+Interior climate	Climatización interior	Climatisation intérieure	مناخ المقصورة
+Where's my car	Dónde está mi auto	Où est ma voiture	أين سيارتي
+Ready to have a ride today?	¿Salimos a dar una vuelta hoy?	On fait un tour aujourd’hui ?	هل أنت مستعد لجولة اليوم؟
+This week	Esta semana	Cette semaine	هذا الأسبوع
+Unlock car	Desbloquear auto	Déverrouiller la voiture	فتح قفل السيارة
+Lock car	Bloquear auto	Verrouiller la voiture	قفل السيارة
+Slide up to unlock, down to lock	Desliza hacia arriba para desbloquear y hacia abajo para bloquear	Glissez vers le haut pour déverrouiller et vers le bas pour verrouiller	اسحب لأعلى لفتح القفل ولأسفل للقفل
+kW	kW	kW	كيلوواط
+km	km	km	كم
+min	min	min	دقيقة
+100%	100 %	100 %	١٠٠٪
+0%	0 %	0 %	٠٪

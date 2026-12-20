@@ -103,14 +103,18 @@ public final class Wid {
     }
 
     static String name(Context c) {
-        try { return VehicleProfile.INSTANCE.name(c); } catch (Throwable t) { return "My car"; }
+        try { return VehicleProfile.INSTANCE.name(c); } catch (Throwable t) { return Tr.ts("My car"); }
     }
 
     static Bitmap car(Context c) {
         try {
             Bitmap b = VehicleProfile.INSTANCE.image(c);
             if (b == null) return null;
-            if (b.getWidth() > 500) b = Bitmap.createScaledBitmap(b, 500, Math.max(1, 500 * b.getHeight() / b.getWidth()), true);
+            android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+            float scale = Math.min(500f / b.getWidth(), (float)Math.sqrt(.22 * dm.widthPixels * dm.heightPixels /
+                ((double)b.getWidth() * b.getHeight())));
+            if (scale < 1) b = Bitmap.createScaledBitmap(b, Math.max(1,(int)(scale*b.getWidth())),
+                Math.max(1,(int)(scale*b.getHeight())), true);
             return b;
         } catch (Throwable t) { return null; }
     }
@@ -122,12 +126,20 @@ public final class Wid {
 
     // ---------------------------------------------------------------- per-widget look and buttons
 
-    static final String[] COLOR_NAMES = {"Original", "App theme", "White", "Ice blue", "Warm yellow", "Wisteria purple", "Graphite", "Black", "Midnight blue"};
+    static final String[] COLOR_NAMES = {"Original", "App theme", "White", "Ice blue", "Warm yellow", "Wisteria purple", "Graphite", "Black", "Midnight blue",
+        "Deep teal", "Emerald", "Forest", "Ocean", "Cyan night", "Indigo", "Plum", "Wine", "Crimson", "Copper",
+        "Sand", "Mint", "Sky", "Rose", "Lavender", "Slate", "Custom"};
     /** top, bottom, dark text? (0 = dark background with light text) */
     static final int[][] COLORS = {
         {0, 0, 0}, {0, 0, 0},
         {0xFFF7F9FB, 0xFFEDF1F4, 1}, {0xFFE6FBFF, 0xFFCAE6FF, 1}, {0xFFFFF7D6, 0xFFFFE3A8, 1}, {0xFFF1E8FF, 0xFFD9C6F7, 1},
-        {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0}};
+        {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0},
+        {0xff104848,0xff062427,0}, {0xff08553e,0xff03251e,0}, {0xff2c4a30,0xff0c2014,0},
+        {0xff11547a,0xff092238,0}, {0xff07333f,0xff020810,0}, {0xff393279,0xff131331,0},
+        {0xff552c60,0xff24102f,0}, {0xff712541,0xff300f20,0}, {0xff952136,0xff450a18,0},
+        {0xff814629,0xff341d15,0}, {0xffffedce,0xffe9cda8,1}, {0xffe2fff4,0xffa3edcf,1},
+        {0xffdaf5ff,0xff95cff7,1}, {0xffffedf2,0xffffbccd,1}, {0xfff4edff,0xffcac3ff,1},
+        {0xff364958,0xff101821,0}, {0xff344968,0xff101623,0}};
     static final int[] ORIGINAL = {2, 2, 6, 7, 6};
     static final String[] ACTIONS = {"none", "doors", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
         "power", "poweron", "poweroff", "vent", "closewin", "live", "map", "refresh"};
@@ -233,41 +245,19 @@ public final class Wid {
         return l;
     }
 
-    /** Rounded background in the widget's colour and opacity, sized to the widget. */
-    static Bitmap background(Context c, int wid, Look l, int alpha) {
-        float d = c.getResources().getDisplayMetrics().density;
-        int wDp = 260, hDp = 130;
-        try {
-            android.os.Bundle o = AppWidgetManager.getInstance(c).getAppWidgetOptions(wid);
-            if (o != null) {
-                int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0), h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
-                if (w > 40) wDp = w;
-                if (h > 40) hDp = h;
-            }
-        } catch (Throwable ignored) {}
-        float q = Math.min(1.5f, d);
-        int w = Math.max(40, (int) (wDp * q)), h = Math.max(40, (int) (hDp * q));
-        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        android.graphics.Canvas cv = new android.graphics.Canvas(b);
-        android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        p.setShader(new android.graphics.LinearGradient(0, 0, 0, h, l.top, l.bottom, android.graphics.Shader.TileMode.CLAMP));
-        p.setAlpha(alpha);
-        float r = 24 * q;
-        cv.drawRoundRect(new android.graphics.RectF(0, 0, w, h), r, r, p);
-        return b;
-    }
+    static Bitmap background(Context c, WidLook a, Look l) { return a.backdrop(c,l); }
 
     static RemoteViews render(Context c, int kind, int wid, CarSnapshot s) {
-        return render(c, kind, wid, s, color(c, wid), opacity(c, wid), null);
+        return render(c, kind, wid, s, WidLook.load(c,wid), null);
     }
 
-    // A non-null draft renders a preview without migrations or live button intents.
-    static RemoteViews render(Context c, int kind, int wid, CarSnapshot s, int color, int opacity, String[] draft) {
+    static RemoteViews render(Context c, int kind, int wid, CarSnapshot s, WidLook a, String[] draft) {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout(c, LAYOUT[kind]));
-        Look lk = lookForColor(c, kind, color);
-        try { v.setImageViewBitmap(id(c, "w2_bg"), background(c, wid, lk, opacity)); } catch (Throwable ignored) {}
+        Look lk = a.resolve(c,kind);
+        int bg = id(c,"w2_bg");
+        if (bg != 0) v.setImageViewBitmap(bg,background(c,a,lk));
         if (draft == null) v.setOnClickPendingIntent(id(c, "w2_root"), open(c));
-        Bitmap car = car(c);
+        Bitmap car = a.on("noCar") ? null : a.artwork(car(c));
         if (car != null) v.setImageViewBitmap(id(c, "w2_car"), car);
         String nm = name(c);
         int soc = -1, range = -1;
@@ -319,7 +309,7 @@ public final class Wid {
                 v.setTextViewText(id(c, "w2_name"), nm);
                 v.setTextColor(id(c, "w2_name"), lk.text);
                 v.setTextColor(id(c, "w2_pct"), lk.sub);
-                v.setTextViewText(id(c, "w2_pct"), Notif.join((charging ? "⚡ " : "") + (soc >= 0 ? soc + "%" : "--"), range >= 0 ? range + " " + unit : ""));
+                v.setTextViewText(id(c, "w2_pct"), Notif.join(a.on("pct") ? "" : (charging ? "⚡ " : "") + (soc >= 0 ? soc + "%" : "--"), !a.on("range") && range >= 0 ? range + " " + unit : ""));
                 break;
             }
             case 3: {
@@ -342,7 +332,7 @@ public final class Wid {
                 else if (charging) { title = Tr.ts("CHARGING") + (soc >= 0 ? "\n" + soc + "%" : ""); col = lk.dark ? 0xFFFFC857 : 0xFFE08A00; }
                 else if (alerts != null && !alerts.isEmpty()) { title = Tr.ts("CHECK CAR"); col = lk.dark ? 0xFFFFB15C : 0xFFD9480F; }
                 else title = Tr.ts("ALL GOOD");
-                v.setTextViewText(id(c, "w2_title"), title.replace("ALL GOOD", "ALL\nGOOD"));
+                v.setTextViewText(id(c, "w2_title"), a.h < 90 ? title.replace('\n', ' ') : title.replace("ALL GOOD", "ALL\nGOOD"));
                 v.setTextColor(id(c, "w2_title"), col);
                 v.setTextViewText(id(c, "w2_updated"), time(s));
                 v.setTextColor(id(c, "w2_updated"), lk.sub);
@@ -351,17 +341,19 @@ public final class Wid {
                 break;
             }
         }
-        buttons(c, v, kind, wid, s, lk, base, draft);
+        buttons(c, v, kind, wid, s, lk, base, draft, a);
+        a.apply(c,v,lk,kind);
         return v;
     }
 
     /** The widget's chosen buttons: icon, command, lit when that thing is on; hidden when set to None. */
-    static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base, String[] draft) {
+    static void buttons(Context c, RemoteViews v, int kind, int wid, CarSnapshot s, Look lk, int base, String[] draft, WidLook design) {
         boolean any = false;
         int lock = s != null ? s.getLockOverall() : 0;
         if (draft == null) mergeDoors(c, kind, wid);
         for (int i = 0; i < SLOTS[kind]; i++) {
             int bid = id(c, "w2_b" + (i + 1));
+            if (bid == 0) continue;
             String a = draft == null ? button(c, kind, wid, i) : draft[i];
             int ai = actionIndex(a);
             if (ai == 0) { v.setViewVisibility(bid, android.view.View.GONE); continue; }
@@ -381,13 +373,15 @@ public final class Wid {
                 || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled())
                 || ("power".equals(a) && s.getAccOn()));
             int onCol = "unlock".equals(a) || "lock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
-            v.setInt(bid, "setColorFilter", on ? onCol : lk.icon);
-            if (kind != 1) v.setInt(bid, "setBackgroundResource", drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));
+            v.setInt(bid, "setColorFilter", design.on("icons") ? lk.accent : on ? onCol : lk.icon);
+            if (design.on("shape")) v.setInt(bid, "setBackgroundResource", design.get("shape") == 2 ? 0 :
+                drawable(c, lk.dark ? "w2_square" : "w2_square_light"));
+            else v.setInt(bid, "setBackgroundResource", kind == 1 ? 0 : drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));
         }
         int row = id(c, "w2_brow");
         if (row != 0) {
             v.setViewVisibility(row, any ? android.view.View.VISIBLE : android.view.View.GONE);
-            if (kind == 1) v.setInt(row, "setBackgroundResource", drawable(c, lk.dark ? "w2_btnrow_dark" : "w2_btnrow_bg"));
+            if (kind == 1) v.setInt(row, "setBackgroundResource", design.on("shape") ? 0 : drawable(c, lk.dark ? "w2_btnrow_dark" : "w2_btnrow_bg"));
         }
     }
 
@@ -433,7 +427,11 @@ public final class Wid {
 
         @Override public void onDeleted(Context c, int[] ids) {
             android.content.SharedPreferences.Editor e = sp(c).edit();
-            for (int wid : ids) for (String k : new String[]{"color", "opacity", "b0", "b1", "b2", "b3"}) e.remove(wid + ":" + k);
+            java.util.Set<String> keys = sp(c).getAll().keySet();
+            for (int wid : ids) {
+                for (String k : keys) if (k.startsWith(wid + ":")) e.remove(k);
+                WidLook.file(c,wid).delete();
+            }
             e.apply();
         }
     }
