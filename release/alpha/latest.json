@@ -1,12 +1,12 @@
 {
-  "versionCode": 55,
-  "versionName": "4.2.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.1.apk",
-  "sha256": "7f090a802b77aa0e736ea5ddf623199f0a9b82064c49195d25953f8be77d030c",
+  "versionCode": 56,
+  "versionName": "4.2.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.2.apk",
+  "sha256": "19b0de2b46fc7bb2093547bd127ea6e8b2eeb6c1242c856611f203852d110a3e",
   "notes": {
-    "en": "Cabin now shows your actual 3D car from above, interior included. Remote access settings load again. The simpler widget settings from 4.1.0 are back, with ten more colours. Photos, clocks, borders and custom text set in the 4.2.0 widget editor are removed.",
-    "es": "Cabin muestra ahora tu coche 3D real desde arriba, con su interior. Los ajustes de acceso remoto vuelven a cargarse. Vuelven los ajustes de widgets más sencillos de 4.1.0, con diez colores más. Se eliminan las fotos, relojes, bordes y textos propios del editor de widgets de 4.2.0.",
-    "fr": "Cabin affiche désormais votre vraie voiture 3D vue de dessus, intérieur compris. Les réglages d’accès à distance se chargent à nouveau. Les réglages de widgets plus simples de la 4.1.0 sont de retour, avec dix couleurs de plus. Les photos, horloges, bordures et textes personnalisés de l’éditeur de widgets 4.2.0 sont supprimés.",
-    "ar": "يعرض نمط Cabin الآن سيارتك ثلاثية الأبعاد الفعلية من الأعلى مع مقصورتها الداخلية. عادت إعدادات الوصول عن بُعد إلى العمل. عادت إعدادات الأدوات الأبسط من 4.1.0 مع عشرة ألوان إضافية. أُزيلت الصور والساعات والحدود والنصوص المخصصة من محرر الأدوات في 4.2.0."
+    "en": "Widget colours: the ten new colours are now on all eight widgets, including Battery, Controls and Status, and every colour shows in a grid. From 4.2.1: Cabin shows your actual 3D car from above, and Remote access settings load again.",
+    "es": "Colores de widgets: los diez colores nuevos están ahora en los ocho widgets, incluidos Batería, Controles y Estado, y todos se muestran en una cuadrícula. De 4.2.1: Cabin muestra tu coche 3D real desde arriba y los ajustes de acceso remoto vuelven a cargarse.",
+    "fr": "Couleurs des widgets : les dix nouvelles couleurs sont désormais disponibles sur les huit widgets, y compris Batterie, Commandes et État, et toutes s’affichent dans une grille. Depuis la 4.2.1 : Cabin affiche votre vraie voiture 3D vue de dessus et les réglages d’accès à distance se chargent à nouveau.",
+    "ar": "ألوان الأدوات: الألوان العشرة الجديدة متاحة الآن في الأدوات الثماني كلها، بما فيها البطارية والتحكم والحالة، وتظهر كل الألوان في شبكة. من 4.2.1: يعرض نمط Cabin سيارتك ثلاثية الأبعاد الفعلية من الأعلى، وعادت إعدادات الوصول عن بُعد إلى العمل."
   }
 }

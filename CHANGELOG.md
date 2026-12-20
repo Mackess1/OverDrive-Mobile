@@ -5,6 +5,12 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.2 — 20 Dec 2026 · Alpha
+
+### Changed
+- **Widget colours**: the ten colours from 4.2.1 are now on the three original widgets too, and every colour shows in
+  a grid instead of a row you had to swipe. [Widgets](docs/widgets.md#customise-any-widget)
+
 ## 4.2.1 — 20 Dec 2026 · Alpha
 
 ### Added

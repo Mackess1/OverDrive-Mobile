@@ -132,6 +132,28 @@ public final class Wid {
         {0xFF104848, 0xFF062427, 0}, {0xFF08553E, 0xFF03251E, 0}, {0xFF2C4A30, 0xFF0C2014, 0}, {0xFF11547A, 0xFF092238, 0}, {0xFF07333F, 0xFF020810, 0},
         {0xFF393279, 0xFF131331, 0}, {0xFF552C60, 0xFF24102F, 0}, {0xFF712541, 0xFF300F20, 0}, {0xFF952136, 0xFF450A18, 0}, {0xFF814629, 0xFF341D15, 0}};
     static final int[] ORIGINAL = {2, 2, 6, 7, 6};
+
+    // ---- the three original widgets: their four light colours, then the ten dark ones above
+    static final int FIRST_DARK = 9, ORIGINAL_LIGHT = 4;
+    public static String[] originalNames(String[] own) {
+        String[] all = java.util.Arrays.copyOf(own, own.length + COLORS.length - FIRST_DARK);
+        System.arraycopy(COLOR_NAMES, FIRST_DARK, all, own.length, COLORS.length - FIRST_DARK);
+        return all;
+    }
+    public static int[][] originalPalettes(int[][] own) {
+        int[][] all = java.util.Arrays.copyOf(own, own.length + COLORS.length - FIRST_DARK);
+        for (int i = FIRST_DARK; i < COLORS.length; i++) all[own.length + i - FIRST_DARK] = new int[]{COLORS[i][0], COLORS[i][1]};
+        return all;
+    }
+    /** Their layouts have dark text: turn it light, and the button tiles solid, on a dark colour. */
+    public static void originalText(Context c, RemoteViews v, com.overdrive.remote.widget.WidgetStyle style) {
+        if (style.getColor() < ORIGINAL_LIGHT) return;
+        for (String n : new String[]{"car_name", "range", "soc"}) v.setTextColor(id(c, n), 0xFFFFFFFF);
+        v.setTextColor(id(c, "btn_refresh"), 0xFFC9CFD4);
+        v.setInt(id(c, "widget_settings"), "setColorFilter", 0xFFE6E9EC);
+        if (v.getLayoutId() == layout(c, "widget_battery")) return;
+        for (int i = 0; i < 4; i++) v.setInt(id(c, "action_" + i), "setBackgroundResource", drawable(c, "widget_tile_solid"));
+    }
     static final String[] ACTIONS = {"none", "doors", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
         "power", "poweron", "poweroff", "vent", "closewin", "live", "map", "refresh"};
     static final String[] ACTION_NAMES = {"None", "Lock / unlock", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",

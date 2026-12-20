@@ -50,8 +50,8 @@ All eight widgets can be customised, each one on its own:
 
 - **Colour**: the five newer widgets offer *Original* (their own look), *App theme* (matches your colour theme),
   White, Ice blue, Warm yellow, Wisteria purple, Graphite, Black, Midnight blue, Deep teal, Emerald, Forest, Ocean,
-  Cyan night, Indigo, Plum, Wine, Crimson and Copper. The first three widgets keep
-  their four colours.
+  Cyan night, Indigo, Plum, Wine, Crimson and Copper. The first three widgets offer
+  Ice blue, Warm yellow, Pearl white and Wisteria purple, plus the last ten of those.
 - **Background opacity**: from fully solid down to see-through.
 - **Buttons**: pick what each button does: lock, unlock, climate, horn, flash lights, trunk, sentry, start or turn off the car, vent or close the
   windows, live view and more, or *None* to hide it. Range & controls has 4 buttons and Quick pills 3; Range card, Big battery and Status card can show up to 2

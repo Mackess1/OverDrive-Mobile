@@ -15,7 +15,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RemoteViews;
@@ -41,7 +41,8 @@ public final class W2Config extends Activity {
     String[] buttons, colors;
     CarSnapshot snapshot;
     FrameLayout preview;
-    LinearLayout swatches, buttonRows;
+    GridLayout swatches;
+    LinearLayout buttonRows;
     TextView opLabel;
 
     int dp(float n) { return OdKit.dp(this, n); }
@@ -109,17 +110,11 @@ public final class W2Config extends Activity {
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout palette = card(content, "Colour");
-        HorizontalScrollView strip = new HorizontalScrollView(this);
-        strip.setHorizontalScrollBarEnabled(false);
-        swatches = row(this);
-        strip.addView(swatches);
-        palette.addView(strip, lpTop(this, -1, -2, 12));
+        swatches = new GridLayout(this);
+        swatches.setColumnCount(Math.max(3, (getResources().getConfiguration().screenWidthDp - 64) / 76));
+        palette.addView(swatches, lpTop(this, -1, -2, 2));
         for (int i = 0; i < colors.length; i++) addSwatch(i);
         selectColor(color);
-        swatches.post(() -> {
-            View cell = swatches.getChildAt(color);
-            strip.scrollTo(cell.getLeft() - (strip.getWidth() - cell.getWidth()) / 2, 0);
-        });
 
         LinearLayout alpha = card(content, "Background opacity");
         LinearLayout controls = row(this);
@@ -196,7 +191,11 @@ public final class W2Config extends Activity {
         cell.setContentDescription(name);
         cell.setFocusable(true);
         cell.setOnClickListener(v -> { selectColor(i); refresh(); });
-        swatches.addView(cell, dp(76), -1);
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+            GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+        lp.width = 0;
+        lp.topMargin = dp(10);
+        swatches.addView(cell, lp);
     }
 
     void selectColor(int index) {
