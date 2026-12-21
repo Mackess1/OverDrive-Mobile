@@ -22,6 +22,13 @@ The app uses your connected model ID. If it cannot match that ID or your Android
 
 ![Eight paint options rendered on an Atto 3 Evo](images/home-paints.png)
 
+#### Your own colour
+
+If your paint isn't one of the eight, tap **Custom colour** under the swatches and type its colour code, for example
+`#2C5D8A`. The box below the code shows the colour as you type. Tap **Save**, and the 3D car and the widgets
+use that colour. BYD doesn't publish exact codes, so use the closest match you can find, and tap
+**Custom colour** again to adjust it.
+
 ### Coxnificent Black
 
 On the **Atto 3 Evo**, turn on **3D car on Home** and tap **Coxnificent Black** below the eight standard colours. Rotate the car to see the wolf on both sides, the bonnet and headlight graphics, and the tailgate lettering. Tap the plain black swatch to remove the graphics.

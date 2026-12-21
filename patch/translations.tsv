@@ -1856,3 +1856,9 @@ OverDrive on your car doesn't use this signal yet. The car's BLE probe can still
 BLE probe	Detector BLE	Sonde BLE	مسبار BLE
 Service UUID	UUID del servicio	UUID du service	معرّف الخدمة UUID
 Forget this phone	Olvidar este teléfono	Oublier ce téléphone	نسيان هذا الهاتف
+Custom colour	Color personalizado	Couleur personnalisée	لون مخصص
+Type your car's colour code, for example #2C5D8A.	Escribe el código de color de tu coche, por ejemplo #2C5D8A.	Saisissez le code couleur de votre voiture, par exemple #2C5D8A.	اكتب رمز لون سيارتك، مثل #2C5D8A.
+Use 6 digits, like #2C5D8A	Usa 6 dígitos, como #2C5D8A	Utilisez 6 chiffres, comme #2C5D8A	استخدم 6 خانات، مثل #2C5D8A
+About	Acerca de	À propos	حول
+Phone & widgets	Teléfono y widgets	Téléphone et widgets	الهاتف والودجات
+Connection & account	Conexión y cuenta	Connexion et compte	الاتصال والحساب

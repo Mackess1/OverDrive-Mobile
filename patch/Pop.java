@@ -20,6 +20,7 @@ import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.pages.AppSettingsPage;
 import com.overdrive.remote.pages.AssistantPage;
 import com.overdrive.remote.pages.ChargingPage;
+import com.overdrive.remote.pages.ClipsPage;
 import com.overdrive.remote.pages.MorePageKt;
 import com.overdrive.remote.pages.TripsPage;
 import com.overdrive.remote.ux.Page;
@@ -65,10 +66,38 @@ public final class Pop {
             // (and most are linked under Home); Home style is at the top of Theme.
             new Item("Theme & style", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
+            new Item("About", "ux_info", new Make() { public Page make(MainActivity m) { return new OdAbout(m); } }),
             new Item("Send feedback", "ux_send", null),
             new Item("Donate", "ux_heart", null),
             new Item("All features", "ux_apps", null),
         };
+    }
+
+    /** The features people open most, as a grid above the buttons, so they needn't go through All features. */
+    static Item[] quick() {
+        return new Item[]{
+            new Item("Recordings", "ic_clips", new Make() { public Page make(MainActivity m) { return new ClipsPage(m, false); } }),
+            new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
+            new Item("Trips", "ux_route", new Make() { public Page make(MainActivity m) { return new TripsPage(m); } }),
+            new Item("Battery", "ux_battery", new Make() { public Page make(MainActivity m) { return MorePageKt.BatteryPage(m); } }),
+            new Item("Notifications", "ux_bell", new Make() { public Page make(MainActivity m) { return MorePageKt.NotificationsPage(m); } }),
+        };
+    }
+
+    /** Round glass button with an icon, as used in the pop-up. */
+    static FrameLayout circle(MainActivity m, View ov, String icon, int tint) {
+        FrameLayout circle = new FrameLayout(m);
+        GradientDrawable cb = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Th.GLASS_TOP, Th.GLASS_BOTTOM});
+        cb.setShape(GradientDrawable.OVAL);
+        cb.setStroke(dp(ov, 1), (Th.ACCENT & 0x00FFFFFF) | 0x66000000);
+        circle.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf((Th.ACCENT & 0x00FFFFFF) | 0x33000000), cb, null));
+        circle.setElevation(dp(ov, 6));
+        ImageView ic = new ImageView(m);
+        int id = m.getResources().getIdentifier(icon, "drawable", m.getPackageName());
+        if (id != 0) ic.setImageResource(id);
+        ic.setImageTintList(ColorStateList.valueOf(tint));
+        circle.addView(ic, new FrameLayout.LayoutParams(dp(ov, 24), dp(ov, 24), Gravity.CENTER));
+        return circle;
     }
 
     static void toggle(MainActivity m, View anchor) {
@@ -113,7 +142,45 @@ public final class Pop {
         col.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         col.setGravity(rightSide ? Gravity.RIGHT : Gravity.LEFT);
         final Item[] its = items();
-        final View[] rows = new View[its.length];
+        final View[] rows = new View[its.length + 1];
+        // The quick grid: five to a row, each a round button with its name underneath.
+        final Item[] qs = quick();
+        LinearLayout grid = new LinearLayout(m);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        int cell = dp(ov, 66);
+        LinearLayout gl = null;
+        for (int i = 0; i < qs.length; i++) {
+            final Item it = qs[i];
+            if (i % 5 == 0) { gl = new LinearLayout(m); grid.addView(gl); }
+            LinearLayout tile = new LinearLayout(m);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(Gravity.CENTER_HORIZONTAL);
+            FrameLayout circle = circle(m, ov, it.icon, Th.ACCENT);
+            tile.addView(circle, new LinearLayout.LayoutParams(dp(ov, 48), dp(ov, 48)));
+            TextView name = new TextView(m);
+            name.setText(Tr.ts(it.label));
+            name.setTextSize(11.5f);
+            name.setTextColor(Th.TEXT);
+            name.setGravity(Gravity.CENTER);
+            name.setMaxLines(2);
+            name.setShadowLayer(dp(ov, 3), 0, 0, 0xAA000000);
+            name.setPadding(0, dp(ov, 4), 0, 0);
+            tile.addView(name, new LinearLayout.LayoutParams(-1, -2));
+            tile.setContentDescription(Tr.ts(it.label));
+            View.OnClickListener go = new View.OnClickListener() {
+                public void onClick(View v) { v.performHapticFeedback(1); dismiss(m, it); }
+            };
+            tile.setOnClickListener(go);
+            circle.setOnClickListener(go);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(cell, -2);
+            tl.topMargin = i < 5 ? 0 : dp(ov, 8);
+            gl.addView(tile, tl);
+        }
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(-2, -2);
+        gp.bottomMargin = dp(ov, 16);
+        col.addView(grid, gp);
+        rows[0] = grid; // top first, so it rises last like the rows
         for (int i = 0; i < its.length; i++) {
             final Item it = its[i];
             LinearLayout row = new LinearLayout(m);
@@ -130,17 +197,8 @@ public final class Pop {
             lb.setStroke(dp(ov, 1), Th.veil(0x26));
             label.setBackground(lb);
             label.setElevation(dp(ov, 4));
-            FrameLayout circle = new FrameLayout(m);
-            GradientDrawable cb = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Th.GLASS_TOP, Th.GLASS_BOTTOM});
-            cb.setShape(GradientDrawable.OVAL);
-            cb.setStroke(dp(ov, 1), (Th.ACCENT & 0x00FFFFFF) | 0x66000000);
-            circle.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf((Th.ACCENT & 0x00FFFFFF) | 0x33000000), cb, null));
-            circle.setElevation(dp(ov, 6));
-            ImageView ic = new ImageView(m);
-            int id = m.getResources().getIdentifier(it.icon, "drawable", m.getPackageName());
-            if (id != 0) ic.setImageResource(id);
-            ic.setImageTintList(ColorStateList.valueOf("Donate".equals(it.label) ? 0xFFFF5C7A : it.make == null && !"Live view".equals(it.label) && !"Send feedback".equals(it.label) ? Th.GOLD : Th.ACCENT));
-            circle.addView(ic, new FrameLayout.LayoutParams(dp(ov, 24), dp(ov, 24), Gravity.CENTER));
+            FrameLayout circle = circle(m, ov, it.icon, "Donate".equals(it.label) ? 0xFFFF5C7A
+                    : it.make == null && !"Live view".equals(it.label) && !"Send feedback".equals(it.label) ? Th.GOLD : Th.ACCENT);
             LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-2, -2);
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(btn, btn);
             if (rightSide) { ll.rightMargin = dp(ov, 10); row.addView(label, ll); row.addView(circle, cl); }
@@ -153,7 +211,7 @@ public final class Pop {
             LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) rl.topMargin = dp(ov, 10);
             col.addView(row, rl);
-            rows[i] = row;
+            rows[i + 1] = row;
         }
         FrameLayout.LayoutParams fl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rightSide ? Gravity.RIGHT : Gravity.LEFT));
         fl.bottomMargin = decor.getHeight() - loc[1] + dp(ov, 14);

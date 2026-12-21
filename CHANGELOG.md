@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.5 — 21 Dec 2026 · Alpha
+
+### Added
+- **Custom paint colour**: under the paint swatches, tap **Custom colour** and type your car's colour code, for
+  example `#2C5D8A`. The 3D car and the widgets use it. [Your car](docs/your-car.md#your-own-colour)
+- **Shortcuts in the More pop-up**: Recordings, Charging, Trips, Battery and Notifications are one tap away, above
+  the usual buttons. [More](docs/using-the-app.md#more)
+- **About** in the More pop-up, with Check for updates for the app and the car.
+
+### Changed
+- **App settings** is grouped under headings: Look, Car, Phone & widgets, and Connection & account. The two Widgets
+  sections are now one.
+
 ## 4.2.4 — 21 Dec 2026 · Alpha
 
 ### Added

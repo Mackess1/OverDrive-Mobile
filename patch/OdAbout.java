@@ -1,0 +1,17 @@
+package com.overdrive.remote.alive;
+
+import com.overdrive.remote.MainActivity;
+import com.overdrive.remote.pages.MorePageKt;
+import java.util.Collections;
+
+/** About, from the More pop-up: app and car updates, and the car's version details. */
+final class OdAbout extends CarPage {
+    OdAbout(MainActivity host) { super(host, "About"); }
+
+    @Override void load() {
+        getBody().removeAllViews();
+        Hooks.updatesSection(this);
+        part(Tr.ts("Details"), Collections.singletonList(row(Tr.ts("Versions and vehicle info"), null, "ux_info",
+                () -> push(MorePageKt.AboutPage(c)))));
+    }
+}

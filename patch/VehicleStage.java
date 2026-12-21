@@ -28,7 +28,7 @@ final class VehicleStage extends FrameLayout {
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener listener =
         new android.content.SharedPreferences.OnSharedPreferenceChangeListener() {
             public void onSharedPreferenceChanged(android.content.SharedPreferences p, String key) {
-                if (last != null && ("home3d".equals(key) || "paintIndex".equals(key) || "evoDecals".equals(key))) bind(photo, last, reflection);
+                if (last != null && ("home3d".equals(key) || "paintIndex".equals(key) || "paintCustom".equals(key) || "evoDecals".equals(key))) bind(photo, last, reflection);
             }
         };
 
@@ -82,7 +82,7 @@ final class VehicleStage extends FrameLayout {
     static String encode(Context c, CarSnapshot s) throws Exception {
         JSONObject out = new JSONObject();
         int paint = GarageSettings.selection(c);
-        out.put("paint", GarageSettings.COLORS[paint]);
+        out.put("paint", GarageSettings.color(c, paint));
         out.put("decals", paint == GarageSettings.EVO_BLACK);
         out.put("lock", s.getLockOverall()).put("ac", s.getAcOn())
            .put("charging", s.getCharging()).put("sentry", s.getSentryEnabled());

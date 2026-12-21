@@ -46,7 +46,7 @@ public final class Car {
     // ---- a still of the 3D car (paint and decals included), used wherever a car picture is shown when 3D is on
     static Bitmap snap; static long snapAt;
     static File snapFile(Context c) { return new File(c.getFilesDir(), "car3d.png"); }
-    static String snapKey(Context c) { return VehicleStage.modelKey(c) + ":" + GarageSettings.selection(c); }
+    static String snapKey(Context c) { return VehicleStage.modelKey(c) + ":" + GarageSettings.selection(c) + ":" + GarageSettings.color(c, GarageSettings.selection(c)); }
     static boolean snapFresh(Context c) {
         android.content.SharedPreferences p = c.getSharedPreferences("od_car", 0);
         return snapFile(c).exists() && snapKey(c).equals(p.getString("snapKey", ""))

@@ -378,6 +378,75 @@ public final class Hooks {
         alertsSection(page);
         languagePicker(page);
         updatesSection(page);
+        group(page);
+    }
+
+    /** App settings, grouped under headings. Each list is a heading, then the sections that go under it. */
+    static final String[][] GROUPS = {
+        {"Look", "Theme", "Home style", "Your car", "Language"},
+        {"Car", "Car data", "Units", "Scheduled climate", "Car notifications", "Updates"},
+        {"Phone & widgets", "Widgets", "Live view"},
+        {"Connection & account", "Connection", "Account"},
+    };
+
+    /**
+     * Puts the sections of App settings in GROUPS order under a heading per group. A section is three
+     * children of the body (caption, space, content). The two "Widgets" sections become one.
+     * Anything it doesn't recognise (the version line, a section added later) stays at the end.
+     */
+    static void group(final com.overdrive.remote.ux.ScrollPage page) {
+        final android.content.Context c = page.getHost();
+        android.widget.LinearLayout body = page.getBody();
+        java.util.Map<String, java.util.List<View>> found = new java.util.HashMap<String, java.util.List<View>>();
+        java.util.List<View> head = new java.util.ArrayList<View>(), rest = new java.util.ArrayList<View>();
+        java.util.List<View> kids = new java.util.ArrayList<View>();
+        for (int i = 0; i < body.getChildCount(); i++) kids.add(body.getChildAt(i));
+        boolean seen = false;
+        for (int i = 0; i < kids.size(); i++) {
+            String key = i + 2 < kids.size() ? sectionOf(kids.get(i)) : null;
+            if (key == null) { (seen ? rest : head).add(kids.get(i)); continue; }
+            seen = true;
+            java.util.List<View> got = found.get(key);
+            if (got == null) found.put(key, got = new java.util.ArrayList<View>(java.util.Arrays.asList(kids.get(i), kids.get(i + 1))));
+            got.add(kids.get(i + 2));
+            i += 2;
+        }
+        if (found.isEmpty()) return;
+        body.removeAllViews();
+        for (View v : head) body.addView(v);
+        for (String[] g : GROUPS) {
+            boolean any = false;
+            for (int k = 1; k < g.length; k++) any |= found.containsKey(g[k]);
+            if (!any) continue;
+            android.widget.TextView h = new android.widget.TextView(c);
+            h.setText(Tr.ts(g[0]));
+            h.setTextSize(20f);
+            h.setTextColor(Th.TEXT);
+            h.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+            h.setAccessibilityHeading(true);
+            android.widget.LinearLayout.LayoutParams hl = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            hl.topMargin = (int) dp(h, body.getChildCount() == 0 ? 4 : 30);
+            hl.bottomMargin = (int) dp(h, 2);
+            body.addView(h, hl);
+            for (int k = 1; k < g.length; k++) {
+                java.util.List<View> s = found.remove(g[k]);
+                if (s != null) for (View v : s) body.addView(v);
+            }
+        }
+        for (java.util.List<View> s : found.values()) for (View v : s) body.addView(v);
+        for (View v : rest) body.addView(v);
+    }
+
+    /** The GROUPS name of the section this caption starts, or null. Captions are upper-case and may be translated. */
+    static String sectionOf(View v) {
+        if (!(v instanceof android.widget.TextView)) return null;
+        CharSequence s = ((android.widget.TextView) v).getText();
+        if (s == null) return null;
+        String t = s.toString();
+        for (String[] g : GROUPS)
+            for (int k = 1; k < g.length; k++)
+                if (t.equalsIgnoreCase(g[k]) || t.equalsIgnoreCase(Tr.ts(g[k]))) return g[k];
+        return null;
     }
 
     static android.widget.LinearLayout choiceRow(android.app.Activity act, View ref, String label, boolean sel) {

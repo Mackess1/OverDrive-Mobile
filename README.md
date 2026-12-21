@@ -41,6 +41,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
 - **Predicted range** (4.2.3): the range learned from your own trips instead of the car's reading. [How](docs/units.md#predicted-range)
 - **Ten more widget colours** for all eight widgets. [Widgets](docs/widgets.md#customise-any-widget)
+- **Your own paint colour** (4.2.5): type your car's colour code for the 3D car. [How](docs/your-car.md#your-own-colour)
+- **Shortcuts in More** (4.2.5): the most-used screens are one tap away. [More](docs/using-the-app.md#more)
 
 ### New in 4.1 (Alpha) · Power and vent buttons, new widget settings
 
