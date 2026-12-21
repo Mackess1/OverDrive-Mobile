@@ -1,12 +1,12 @@
 {
-  "versionCode": 60,
-  "versionName": "4.2.6",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.6.apk",
-  "sha256": "d01954667ee136077fb77bd6c56d6ce00611b193262b156110657d13539e97f7",
+  "versionCode": 61,
+  "versionName": "4.2.7",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.7.apk",
+  "sha256": "f92e064954b24ccf8a8d4a1dff2886939d213edd18179e9a301cfb51766461b9",
   "notes": {
-    "en": "Fixed: notifications didn't pop up on Android 13 and newer. The app now asks for permission to show notifications when it opens. Also in 4.2.5: your own paint colour code, More shortcuts, About with update checks, and grouped App settings.",
-    "es": "Corregido: las notificaciones no aparecían en Android 13 y posteriores. La app ahora pide permiso para mostrar notificaciones al abrirse. También en 4.2.5: el código de color de tu coche, accesos directos en Más, Acerca de con búsqueda de actualizaciones y ajustes de la app agrupados.",
-    "fr": "Corrigé : les notifications n’apparaissaient pas sur Android 13 et plus récent. L’app demande maintenant l’autorisation d’afficher des notifications à l’ouverture. Aussi dans 4.2.5 : le code couleur de votre voiture, des raccourcis dans Plus, À propos avec la recherche de mises à jour et des réglages regroupés.",
-    "ar": "تم الإصلاح: لم تكن الإشعارات تظهر على Android 13 والأحدث. يطلب التطبيق الآن إذن عرض الإشعارات عند فتحه. وأيضًا في 4.2.5: رمز لون سيارتك، واختصارات في المزيد، وقسم حول مع التحقق من التحديثات، وإعدادات مجمعة."
+    "en": "Your phone now makes its own alerts for Sentry events and low battery, and charging alerts pop up. The Notifications page is new: a test that works, and it shows if Android is blocking or delaying alerts. Set Background checks to Unrestricted there.",
+    "es": "Tu móvil ahora crea sus propios avisos de eventos del centinela y batería baja, y los avisos de carga aparecen en pantalla. La página Notificaciones es nueva: una prueba que funciona, y muestra si Android bloquea o retrasa los avisos. Pon ahí Comprobaciones en segundo plano en Sin restricciones.",
+    "fr": "Votre téléphone crée maintenant ses propres alertes pour les événements de la sentinelle et la batterie faible, et les alertes de recharge s’affichent à l’écran. La page Notifications est nouvelle : un test qui fonctionne, et elle indique si Android bloque ou retarde les alertes. Réglez-y Vérifications en arrière-plan sur Sans restriction.",
+    "ar": "ينشئ هاتفك الآن تنبيهاته الخاصة لأحداث الحراسة والبطارية المنخفضة، وتظهر تنبيهات الشحن على الشاشة. صفحة الإشعارات جديدة: اختبار يعمل، وتوضح إن كان أندرويد يحظر التنبيهات أو يؤخرها. اضبط الفحص في الخلفية فيها على غير مقيّد."
   }
 }

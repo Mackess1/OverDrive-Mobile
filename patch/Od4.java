@@ -41,6 +41,7 @@ public final class Od4 {
             }
             if (p instanceof AutomationsPage) return new OdRules(m, p);
             if (p instanceof ConfigPage && ("Battery health".equals(p.getTitle()) || Tr.ts("Battery health").equals(p.getTitle()))) return new OdBattery(m, p);
+            if (p instanceof ConfigPage && ("Notifications".equals(p.getTitle()) || Tr.ts("Notifications").equals(p.getTitle()))) return new NotifPage(m);
             if (p instanceof ConfigPage && ("Remote access".equals(p.getTitle()) || Tr.ts("Remote access").equals(p.getTitle()))) return remoteAccess(m);
             if (p instanceof ChargingPage) {
                 CarSnapshot s = OdCmd.snap(m);

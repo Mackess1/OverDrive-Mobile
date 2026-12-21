@@ -1,0 +1,30 @@
+package com.overdrive.remote.alive;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** The decisions behind Notif's alerts, without Android, so they can be checked on their own. */
+final class NotifState {
+    private NotifState() {}
+
+    /** Whether the battery counts as low. Once told, it stays low until it is above 25% or charging, so 20-21% doesn't repeat. */
+    static boolean low(double soc, boolean charging, boolean told) {
+        return !charging && soc >= 0 && (soc <= Notif.LOW_SOC || told && soc <= Notif.LOW_SOC + 5);
+    }
+
+    static final class Clips { long newest; int count; JSONObject clip; }
+
+    /** Sentry clips newer than last. The first look (last < 0) only remembers where to start; clips over a day old stay quiet. */
+    static Clips clips(JSONArray list, long last, long now) {
+        Clips r = new Clips();
+        r.newest = Math.max(last, 0);
+        for (int i = 0; list != null && i < list.length(); i++) {
+            JSONObject o = list.optJSONObject(i);
+            if (o == null || !("sentry".equals(o.optString("type")) || "proximity".equals(o.optString("type")))) continue;
+            long ts = o.optLong("timestamp");
+            if (last >= 0 && ts > last && now - ts < 24 * 3600 * 1000L) r.count++;
+            if (ts > r.newest) { r.newest = ts; r.clip = o; }
+        }
+        return r;
+    }
+}

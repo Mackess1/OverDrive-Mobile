@@ -5,11 +5,23 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.7 — 21 Dec 2026 · Alpha
+
+### Added
+- **Sentry events and low battery alerts.** Your phone makes them itself from what it reads from the car, like the
+  charging, tyre and unlocked alerts. Both are on by default. [Notifications](docs/notifications.md)
+
+### Fixed
+- **The Notifications page** showed *Unavailable, HTTP 404*, and its test went to web browsers, not this app. The new
+  page has a test that works on your phone, shows whether Android blocks or delays alerts, and has every alert switch.
+- **Charging alerts now pop up.** They only went quietly into the notification shade.
+- **The 5-minute checks** while charging, or while the car is left unlocked, stopped after the first one.
+
 ## 4.2.6 — 21 Dec 2026 · Alpha
 
 ### Fixed
-- **Notifications didn't pop up** on Android 13 and newer, because the app only asked for permission after you
-  turned on charging or tyre alerts. It now asks once when it opens, also after updating.
+- **Notification permission** (Android 13 and newer): the app asks once more when it opens, also after updating, and
+  no longer skips it when charging and tyre alerts are off.
 
 ## 4.2.5 — 21 Dec 2026 · Alpha
 

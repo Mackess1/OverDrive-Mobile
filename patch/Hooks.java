@@ -712,6 +712,10 @@ public final class Hooks {
             public void set(boolean on) { Notif.setStatus(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Left unlocked or window open", "When the car is parked and stays unlocked, or a window is open, for more than 5 minutes. The unlocked reminder has a Lock button.", Notif.security(act), new Toggle() {
             public void set(boolean on) { Notif.setSecurity(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Sentry events", "When Sentry has recorded something new", Notif.sentry(act), new Toggle() {
+            public void set(boolean on) { Notif.setSentry(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Low battery", "When the battery drops to 20%", Notif.battery(act), new Toggle() {
+            public void set(boolean on) { Notif.setBattery(act, on); if (on) askNotifications(act); } }));
         // low-pressure limit
         android.widget.LinearLayout lim = new android.widget.LinearLayout(act);
         lim.setOrientation(android.widget.LinearLayout.VERTICAL);

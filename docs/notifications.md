@@ -1,7 +1,10 @@
 # Car notifications
 
-Overdrive Mobile can tell you about charging and tyre pressure, even when the app is closed, and can keep a live
-card for your car in the notification shade.
+Overdrive Mobile can tell you about Sentry events, charging, tyre pressure, a low battery, and a car left unlocked,
+even when the app is closed. It can also keep a live card for your car in the notification shade.
+
+Your phone makes these alerts itself: it reads the car's state and notifies you when something changes. It doesn't need
+push messages from the car or a Telegram bot.
 
 <p align="center"><img src="images/notifications.png" width="640" alt="Charging and tyre pressure notifications"></p>
 
@@ -34,6 +37,15 @@ When the car is **parked** and stays **unlocked** for more than 5 minutes, you g
 tap it to lock the car from the notification. A second reminder tells you if a **window is open** while parked.
 Each reminder comes once per parking and clears itself when you lock the car or close the window.
 
+## Sentry events
+
+When Sentry or the proximity alert has recorded something new, you're told what it saw and when. Several clips since
+the last check come as one notification with the number of events. Sentry has to be on in the car.
+
+## Low battery
+
+You're told once when the battery drops to 20%. It can alert again after the car has charged or gone above 25%.
+
 ## Car status card
 
 <p align="center"><img src="images/status-card.png" width="340" alt="Car status card with Unlock and Climate buttons"></p>
@@ -49,10 +61,11 @@ It updates every time the app checks the car. It makes no sound and is off until
 
 ## Settings
 
-Turn *Left unlocked or window open* on or off in **More → App settings → Alerts**.
+Open **More → Notifications**. The same switches are in **More → App settings → Car notifications**:
 
-**More → App settings → Car notifications**:
-
+- **Sentry events** on / off
+- **Low battery** on / off
+- **Left unlocked or window open** on / off
 - **Charging** on / off
 - **Tyre pressure** on / off
 - **Car in notifications** on / off
@@ -60,6 +73,16 @@ Turn *Left unlocked or window open* on or off in **More → App settings → Ale
   pressure is on the sticker inside the driver's door; a sensible limit is about 0.3 bar (4 psi) below it.
 
 On Android 13 and later the app asks for permission to show notifications the first time you open it.
+
+## Not getting notifications?
+
+Open **More → Notifications** and look at the top:
+
+1. **Notifications** should say *Allowed*. If not, tap it and allow them.
+2. **Background checks** should say *Unrestricted*. If it says *Limited*, tap it and set Overdrive Mobile to
+   *Unrestricted* or *Not optimized*. Samsung and Xiaomi phones often hold back apps you haven't opened for a while.
+3. Tap **Send test notification**. It should pop up right away.
+4. **Last checked** shows when the phone last reached the car.
 
 ## How often it checks
 

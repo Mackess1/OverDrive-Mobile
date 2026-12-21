@@ -20,13 +20,19 @@ import java.util.Locale;
 /**
  * Car alerts as phone notifications:
  *  - charging started (battery %, power) and charging stopped / complete (final %, added, time);
- *  - tyre pressure: a tyre below the low-pressure limit, or one losing pressure quickly.
+ *  - tyre pressure: a tyre below the low-pressure limit, or one losing pressure quickly;
+ *  - left unlocked or a window open, low battery, and new Sentry clips.
+ * The phone works these out itself from the car's state; it doesn't use the car's own push messages.
  * Runs on every refresh of car data (in the app and the background job, see NotifJob).
  */
 public final class Notif {
     private Notif() {}
 
-    static final String CH_CHARGE = "charging", CH_TYRES = "tyres", CH_SECURITY = "security", CH_STATUS = "status";
+    static final String CH_CHARGE = "charging_alerts", CH_TYRES = "tyres", CH_SECURITY = "security", CH_STATUS = "status",
+        CH_SENTRY = "sentry", CH_BATTERY = "battery";
+    /** Charging's first channel. It was too quiet to pop up, and Android doesn't let an app raise an existing channel. */
+    static final String CH_CHARGE_OLD = "charging";
+    static final int ORANGE = 0xFFFF8A3D;
     static final int ID_STATUS = 30;
     static final int JOB_ID = 0x0D0A7F;
     static final long QUARTER = 15L * 60 * 1000;
@@ -81,13 +87,22 @@ public final class Notif {
         try { nm.notify(ID_STATUS, b.build()); } catch (Throwable ignored) {}
     }
 
+    public static boolean sentry(Context c) { return sp(c).getBoolean("sentry", true); }
+    public static void setSentry(Context c, boolean on) {
+        // Turned back on: start from now, not from clips recorded while it was off.
+        sp(c).edit().putBoolean("sentry", on).remove("clipTs").apply();
+        schedule(c);
+    }
+    public static boolean battery(Context c) { return sp(c).getBoolean("battery", true); }
+    public static void setBattery(Context c, boolean on) { sp(c).edit().putBoolean("battery", on).apply(); schedule(c); }
+
     public static boolean security(Context c) { return sp(c).getBoolean("security", true); }
     public static void setSecurity(Context c, boolean on) {
         sp(c).edit().putBoolean("security", on).apply();
         if (!on) { cancel(c, ID_UNLOCKED); cancel(c, ID_WINDOW); }
         schedule(c);
     }
-    static final int ID_UNLOCKED = 21, ID_WINDOW = 22;
+    static final int ID_UNLOCKED = 21, ID_WINDOW = 22, ID_TYRE_DROP = 23, ID_SENTRY = 24, ID_BATTERY = 25, ID_TEST = 26;
     /** How long the car must stay parked and unlocked (or with a window open) before reminding. */
     static final long REMIND_AFTER = 5 * 60 * 1000L;
     /** Low-pressure limit in kPa (default 220 kPa = 2.2 bar = 32 psi). */
@@ -106,7 +121,7 @@ public final class Notif {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
-            if (!charging(c) && !tyres(c) && !security(c) && !status(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
+            if (!charging(c) && !tyres(c) && !security(c) && !status(c) && !sentry(c) && !battery(c) && !Wid.any(c)) { js.cancel(JOB_ID); return; }
             if (js.getPendingJob(JOB_ID) != null) return;
             js.schedule(new JobInfo.Builder(JOB_ID, new ComponentName(c, NotifJob.class))
                 .setPeriodic(QUARTER)
@@ -121,11 +136,14 @@ public final class Notif {
         if (c == null || s == null) return;
         try {
             Tr.init(c);
+            sp(c).edit().putLong("checkedAt", System.currentTimeMillis()).apply();
             parked(c, s);
             Wid.updateAll(c, s);
             if (charging(c)) checkCharging(c, s);
             if (tyres(c)) checkTyres(c, s);
             if (security(c)) checkSecurity(c, s);
+            if (battery(c)) checkBattery(c, s);
+            if (sentry(c)) sentrySoon(c);
             if (status(c)) postStatus(c, s);
             QsTile.refreshAll(c);
         } catch (Throwable ignored) {}
@@ -139,6 +157,55 @@ public final class Notif {
         if (!on && (wasOn || p.getLong("parkedAt", 0) == 0) && p.contains("accOn")) p.edit().putLong("parkedAt", System.currentTimeMillis()).apply();
         if (on) p.edit().putLong("parkedAt", 0).apply();
         p.edit().putBoolean("accOn", on).apply();
+    }
+
+    // ------------------------------------------------------------ low battery
+
+    static final int LOW_SOC = 20;
+
+    static void checkBattery(Context c, CarSnapshot s) {
+        Double soc = s.getSoc();
+        if (soc == null) return;
+        SharedPreferences p = sp(c);
+        boolean told = p.getBoolean("lowBattery", false);
+        boolean now = NotifState.low(soc, s.getCharging(), told);
+        if (now != told) p.edit().putBoolean("lowBattery", now).apply();
+        if (now && !told) post(c, CH_BATTERY, ID_BATTERY, Tr.ts("Battery is low"), join(Tr.ts("Battery") + " " + Math.round(soc) + "%", range(s)));
+        else if (!now && told) cancel(c, ID_BATTERY);
+    }
+
+    // ------------------------------------------------------------ Sentry
+
+    private static long sentryAt;
+
+    /** After a refresh: look for new clips in the background, at most once a minute. */
+    static void sentrySoon(final Context c) {
+        synchronized (Notif.class) {
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (sentryAt != 0 && now - sentryAt < 60000) return;
+            sentryAt = now;
+        }
+        new Thread(new Runnable() { public void run() {
+            try { checkSentry(c.getApplicationContext()); } catch (Throwable nextTime) { /* the car didn't answer */ }
+        } }, "od-sentry").start();
+    }
+
+    private static final Object SENTRY = new Object();
+
+    /** Compares the car's newest Sentry clips with the last one seen. Blocks: call it off the main thread. */
+    static void checkSentry(Context c) throws Exception {
+        if (!sentry(c)) return;
+        synchronized (SENTRY) {
+            org.json.JSONObject j = OdKit.api(c).get("/api/recordings?page=1&pageSize=20&group=event", 20000);
+            if (j == null || !j.optBoolean("success") || j.optBoolean("warming")) return; // the car is still reading its clips
+            SharedPreferences p = sp(c);
+            long last = p.getLong("clipTs", -1);
+            NotifState.Clips n = NotifState.clips(j.optJSONArray("recordings"), last, System.currentTimeMillis());
+            if (n.newest != last) p.edit().putLong("clipTs", n.newest).apply();
+            if (n.count == 0) return;
+            post(c, CH_SENTRY, ID_SENTRY, n.count == 1 ? Tr.ts("Sentry recorded an event") : Tr.ts("New Sentry events") + ": " + n.count,
+                join(OdSentry.line(n.clip), n.clip.optString("timeFormatted")));
+        }
     }
 
     // ------------------------------------------------------------ left unlocked / window open
@@ -284,9 +351,15 @@ public final class Notif {
 
     /** While charging, check again in about 5 minutes. */
     static void soon(Context c) {
+        if (NotifJob.soonRunning) { NotifJob.again = true; return; }
+        JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+        if (js != null && js.getPendingJob(JOB_ID + 1) == null) scheduleSoon(c);
+    }
+
+    static void scheduleSoon(Context c) {
         try {
             JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-            if (js == null || js.getPendingJob(JOB_ID + 1) != null) return;
+            if (js == null) return;
             js.schedule(new JobInfo.Builder(JOB_ID + 1, new ComponentName(c, NotifJob.class))
                 .setMinimumLatency(5 * 60 * 1000L)
                 .setOverrideDeadline(10 * 60 * 1000L)
@@ -297,9 +370,20 @@ public final class Notif {
 
     static void channel(Context c, NotificationManager nm, String channel) {
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(channel) == null) {
-            boolean tyre = CH_TYRES.equals(channel), sec = CH_SECURITY.equals(channel), st = CH_STATUS.equals(channel);
-            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(st ? "Car status" : sec ? "Security reminders" : tyre ? "Tyre pressure" : "Charging"),
-                st ? NotificationManager.IMPORTANCE_LOW : tyre || sec ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT));
+            String name = "Charging";
+            int level = NotificationManager.IMPORTANCE_HIGH; // pops up
+            switch (channel) {
+                case CH_STATUS: name = "Car status"; level = NotificationManager.IMPORTANCE_LOW; break;
+                case CH_SECURITY: name = "Security reminders"; break;
+                case CH_TYRES: name = "Tyre pressure"; break;
+                case CH_SENTRY: name = "Sentry events"; break;
+                case CH_BATTERY: name = "Low battery"; break;
+                default:
+                    NotificationChannel old = nm.getNotificationChannel(CH_CHARGE_OLD);
+                    if (old != null && old.getImportance() == NotificationManager.IMPORTANCE_NONE) level = NotificationManager.IMPORTANCE_NONE; // they turned it off
+                    nm.deleteNotificationChannel(CH_CHARGE_OLD);
+            }
+            nm.createNotificationChannel(new NotificationChannel(channel, Tr.ts(name), level));
         }
     }
 
@@ -366,7 +450,7 @@ public final class Notif {
             post(c, CH_TYRES, 20, Tr.ts("Low tyre pressure"),
                 lowText + " · " + Tr.ts("Low-pressure limit") + " " + fmt(low, psiUnit));
         if (dropText.length() > 0)
-            post(c, CH_TYRES, 21, Tr.ts("Tyre losing pressure"), dropText.toString());
+            post(c, CH_TYRES, ID_TYRE_DROP, Tr.ts("Tyre losing pressure"), dropText.toString());
     }
 
     static String fmt(double kpa, boolean psi) {
@@ -388,11 +472,11 @@ public final class Notif {
         channel(c, nm, channel);
         Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
         PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        int icon = c.getResources().getIdentifier(CH_SECURITY.equals(channel) ? "ic_unlock" : CH_TYRES.equals(channel) ? "ux_warn" : "ic_bolt", "drawable", c.getPackageName());
+        int icon = c.getResources().getIdentifier(CH_SECURITY.equals(channel) ? "ic_unlock" : CH_TYRES.equals(channel) ? "ux_warn" : CH_SENTRY.equals(channel) ? "ux_shield" : CH_BATTERY.equals(channel) ? "ux_battery" : "ic_bolt", "drawable", c.getPackageName());
         if (icon == 0) icon = c.getResources().getIdentifier("ic_stat_od", "drawable", c.getPackageName());
         Notification.Builder b = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, channel) : new Notification.Builder(c))
             .setSmallIcon(icon)
-            .setColor(CH_TYRES.equals(channel) || CH_SECURITY.equals(channel) ? 0xFFFF8A3D : Th.ACCENT)
+            .setColor(CH_CHARGE.equals(channel) ? Th.ACCENT : ORANGE)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(new Notification.BigTextStyle().bigText(text))
