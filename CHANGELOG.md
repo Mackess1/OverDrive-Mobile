@@ -5,6 +5,13 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.4 — 21 Dec 2026 · Alpha
+
+### Added
+- **Phone signal** (test): under *More → On the car*, your phone can send a Bluetooth signal so the car notices you
+  sooner for proximity lock and unlock. OverDrive on the car doesn't use it yet; its BLE probe can already see it. It
+  never unlocks the car by itself. [How it works](docs/proximity-beacon.md)
+
 ## 4.2.3 — 20 Dec 2026 · Alpha
 
 ### Added

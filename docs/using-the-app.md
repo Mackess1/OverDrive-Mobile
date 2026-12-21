@@ -157,6 +157,7 @@ At the bottom of **All features**. These need a recent OverDrive on the car.
 | **Event recordings** | The 360° and front recordings of an event together, filtered by kind, and saving them as one video. |
 | **Factory dashcam** | The original BYD recordings: play them, or save them to Downloads on your phone. |
 | **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Rules can be your own (Wi-Fi, parked, hours, place, battery level), and backups can be encrypted with a key only you have. |
+| **Phone signal** | Sends a Bluetooth signal so the car can notice you sooner for proximity lock and unlock. It never unlocks the car by itself, and OverDrive on the car doesn't use it yet. [How it works](proximity-beacon.md) |
 | **Module faults** | Warnings, tyre pressure, 12 V and charging readings. |
 | **Service mode** | Hide apps and pause features during a workshop visit. |
 | **Background services** | Status of the camera, sentry, tunnel and bot services, the car's Wi-Fi switch and your Cloudflare tunnel. |

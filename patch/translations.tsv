@@ -1838,3 +1838,21 @@ Notify telegram	Avisos por Telegram	Notifications Telegram	إشعارات تيل
 Car's reading	Lectura del coche	Valeur de la voiture	قراءة السيارة
 Predicted	Prevista	Prévue	المتوقع
 Predicted is what OverDrive has learned from your own trips. Until it has learned enough, you see the car's reading.	Prevista es lo que OverDrive ha aprendido de tus viajes. Hasta que haya aprendido lo suficiente, verás la lectura del coche.	Prévue correspond à ce qu’OverDrive a appris de vos trajets. Tant qu’il n’en sait pas assez, vous voyez la valeur de la voiture.	«المتوقع» هو ما تعلّمه OverDrive من رحلاتك. إلى أن يتعلّم ما يكفي، ستظهر لك قراءة السيارة.
+Phone signal	Señal del teléfono	Signal du téléphone	إشارة الهاتف
+Helps the car notice you sooner for proximity	Ayuda al coche a detectar antes tu proximidad	Aide la voiture à détecter votre approche plus tôt	يساعد السيارة على اكتشاف اقترابك مبكرًا
+Send phone signal	Enviar señal del teléfono	Émettre le signal du téléphone	إرسال إشارة الهاتف
+Sending	Enviando	Émission en cours	جارٍ الإرسال
+Bluetooth is off	El Bluetooth está desactivado	Le Bluetooth est désactivé	البلوتوث متوقف
+Permission needed	Se necesita permiso	Autorisation requise	يلزم منح الإذن
+This phone can't send it	Este teléfono no puede enviar la señal	Ce téléphone ne peut pas émettre ce signal	لا يمكن لهذا الهاتف إرسال الإشارة
+Helps your car notice you sooner.	Ayuda a tu coche a detectarte antes.	Aide votre voiture à vous repérer plus tôt.	يساعد سيارتك على اكتشافك مبكرًا.
+The signal only helps the car notice you sooner. It never unlocks the car by itself.	La señal solo ayuda al coche a detectarte antes. Nunca desbloquea el coche por sí sola.	Le signal aide uniquement la voiture à vous repérer plus tôt. Il ne déverrouille jamais la voiture à lui seul.	تساعد الإشارة السيارة فقط على اكتشافك مبكرًا. ولا تفتح السيارة بمفردها أبدًا.
+Which phone is this?	¿Qué teléfono es este?	De quel téléphone s'agit-il ?	أي هاتف هذا؟
+Select phone	Seleccionar teléfono	Sélectionner un téléphone	اختيار الهاتف
+No approved phones available.	No hay teléfonos autorizados disponibles.	Aucun téléphone autorisé disponible.	لا توجد هواتف معتمدة متاحة.
+Link to the car	Vincular al coche	Associer à la voiture	الربط بالسيارة
+Linked	Vinculado	Associé	مرتبط
+OverDrive on your car doesn't use this signal yet. The car's BLE probe can still see it.	OverDrive en tu coche aún no utiliza esta señal. El detector BLE del coche puede seguir detectándola.	OverDrive sur votre voiture n'utilise pas encore ce signal. La sonde BLE de la voiture peut néanmoins le détecter.	لا يستخدم OverDrive في سيارتك هذه الإشارة بعد. ولا يزال بإمكان مسبار BLE في السيارة اكتشافها.
+BLE probe	Detector BLE	Sonde BLE	مسبار BLE
+Service UUID	UUID del servicio	UUID du service	معرّف الخدمة UUID
+Forget this phone	Olvidar este teléfono	Oublier ce téléphone	نسيان هذا الهاتف

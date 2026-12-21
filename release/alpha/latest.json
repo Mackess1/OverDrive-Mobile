@@ -1,12 +1,12 @@
 {
-  "versionCode": 57,
-  "versionName": "4.2.3",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.3.apk",
-  "sha256": "1654ef411d86478aca2bce12f779e971b1390b9c4a5da9069dea7ca222cdd852",
+  "versionCode": 58,
+  "versionName": "4.2.4",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.4.apk",
+  "sha256": "75fe907f9acb41c5d1488a991fd201c1793bbb12e549353027cd40629463f2c8",
   "notes": {
-    "en": "New: predicted range. Show the range OverDrive has learned from your own trips instead of the car's reading, on Home, widgets and notifications. Turn it on in App settings → Units → Range.",
-    "es": "Nuevo: autonomía prevista. Muestra la autonomía que OverDrive ha aprendido de tus viajes en lugar de la lectura del coche, en Inicio, widgets y notificaciones. Actívala en Ajustes de la app → Unidades → Autonomía.",
-    "fr": "Nouveau : autonomie prévue. Affichez l’autonomie qu’OverDrive a apprise de vos trajets au lieu de la valeur de la voiture, sur l’accueil, les widgets et les notifications. Activez-la dans Réglages de l’app → Unités → Autonomie.",
-    "ar": "جديد: المدى المتوقع. اعرض المدى الذي تعلّمه OverDrive من رحلاتك بدلًا من قراءة السيارة، في الرئيسية والأدوات والإشعارات. فعّله من إعدادات التطبيق ← الوحدات ← المدى."
+    "en": "New (test): Phone signal, under More → On the car. Your phone sends a Bluetooth signal so the car can notice you sooner for proximity lock and unlock. OverDrive on the car doesn't use it yet, and it never unlocks the car by itself.",
+    "es": "Nuevo (prueba): Señal del teléfono, en Más → En el coche. Tu teléfono envía una señal Bluetooth para que el coche te detecte antes en el bloqueo y desbloqueo por proximidad. OverDrive en el coche aún no la utiliza, y nunca desbloquea el coche por sí sola.",
+    "fr": "Nouveau (test) : Signal du téléphone, dans Plus → Sur la voiture. Votre téléphone émet un signal Bluetooth pour que la voiture vous repère plus tôt pour le verrouillage et le déverrouillage de proximité. OverDrive sur la voiture ne l’utilise pas encore, et il ne déverrouille jamais la voiture à lui seul.",
+    "ar": "جديد (تجريبي): إشارة الهاتف، من المزيد ← في السيارة. يرسل هاتفك إشارة بلوتوث لتكتشفك السيارة مبكرًا في القفل والفتح بالقرب. لا يستخدمها OverDrive في السيارة بعد، ولا تفتح السيارة بمفردها أبدًا."
   }
 }
