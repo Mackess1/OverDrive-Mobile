@@ -1,12 +1,12 @@
 {
-  "versionCode": 59,
-  "versionName": "4.2.5",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.5.apk",
-  "sha256": "d2a770083a53997f7e4f2ee35ba99d144a3d9820436c69586a0efa0a1ffa9eb5",
+  "versionCode": 60,
+  "versionName": "4.2.6",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.6.apk",
+  "sha256": "d01954667ee136077fb77bd6c56d6ce00611b193262b156110657d13539e97f7",
   "notes": {
-    "en": "New: type your car's own paint colour code (like #2C5D8A) for the 3D car. Shortcuts for Recordings, Charging, Trips, Battery and Notifications in the More pop-up, plus About with update checks. App settings is now grouped under headings.",
-    "es": "Nuevo: escribe el código de color de tu coche (como #2C5D8A) para el coche 3D. Accesos directos a Grabaciones, Carga, Viajes, Batería y Notificaciones en el menú Más, y Acerca de con búsqueda de actualizaciones. Los ajustes de la app ahora están agrupados por apartados.",
-    "fr": "Nouveau : saisissez le code couleur de votre voiture (comme #2C5D8A) pour la voiture 3D. Raccourcis vers Enregistrements, Recharge, Trajets, Batterie et Notifications dans le menu Plus, et À propos avec la recherche de mises à jour. Les réglages de l’app sont maintenant regroupés par rubriques.",
-    "ar": "جديد: اكتب رمز لون سيارتك (مثل #2C5D8A) للسيارة ثلاثية الأبعاد. اختصارات للتسجيلات والشحن والرحلات والبطارية والإشعارات في قائمة المزيد، وقسم حول مع التحقق من التحديثات. أصبحت إعدادات التطبيق مجمعة تحت عناوين."
+    "en": "Fixed: notifications didn't pop up on Android 13 and newer. The app now asks for permission to show notifications when it opens. Also in 4.2.5: your own paint colour code, More shortcuts, About with update checks, and grouped App settings.",
+    "es": "Corregido: las notificaciones no aparecían en Android 13 y posteriores. La app ahora pide permiso para mostrar notificaciones al abrirse. También en 4.2.5: el código de color de tu coche, accesos directos en Más, Acerca de con búsqueda de actualizaciones y ajustes de la app agrupados.",
+    "fr": "Corrigé : les notifications n’apparaissaient pas sur Android 13 et plus récent. L’app demande maintenant l’autorisation d’afficher des notifications à l’ouverture. Aussi dans 4.2.5 : le code couleur de votre voiture, des raccourcis dans Plus, À propos avec la recherche de mises à jour et des réglages regroupés.",
+    "ar": "تم الإصلاح: لم تكن الإشعارات تظهر على Android 13 والأحدث. يطلب التطبيق الآن إذن عرض الإشعارات عند فتحه. وأيضًا في 4.2.5: رمز لون سيارتك، واختصارات في المزيد، وقسم حول مع التحقق من التحديثات، وإعدادات مجمعة."
   }
 }

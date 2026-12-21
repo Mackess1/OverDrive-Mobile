@@ -5,6 +5,12 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.6 — 21 Dec 2026 · Alpha
+
+### Fixed
+- **Notifications didn't pop up** on Android 13 and newer, because the app only asked for permission after you
+  turned on charging or tyre alerts. It now asks once when it opens, also after updating.
+
 ## 4.2.5 — 21 Dec 2026 · Alpha
 
 ### Added

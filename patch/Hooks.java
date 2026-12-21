@@ -77,8 +77,9 @@ public final class Hooks {
             Tr.attach(act);
             v.postDelayed(new Runnable() { public void run() {
                 android.content.SharedPreferences p = act.getSharedPreferences("od_notif", 0);
-                if (!p.getBoolean("asked", false) && (Notif.charging(act) || Notif.tyres(act))) {
-                    p.edit().putBoolean("asked", true).apply();
+                // Once per install, for everyone: alerts are silent on Android 13+ until this is allowed.
+                if (!p.getBoolean("askedOnStart", false)) {
+                    p.edit().putBoolean("askedOnStart", true).putBoolean("asked", true).apply();
                     askNotifications(act);
                 }
             } }, 2500);
