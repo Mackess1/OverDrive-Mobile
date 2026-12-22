@@ -32,6 +32,18 @@ view app. It should line up without any adjusting. If a line is slightly off whe
 Each car is measured on its own at the factory, and those exact values aren't readable without root, so the
 model's standard values are used. They're very close.
 
+## Use BYD's settings
+
+On other models, the app can use BYD's own camera settings if the car's 360 app carries them. It needs an **OverDrive
+release newer than 73.1**, and the car must be awake.
+
+1. Open **Live view → Aerial**, tap **Adjust**, scroll down and tap **Use BYD's settings**.
+2. If it asks for the **car type number**: in OverDrive on the car, open **Diagnostics → ADB Console**, run
+   `getprop persist.sys.car.type`, and enter the number it shows.
+
+They're the standard values for the model, not your own car's. Only some models have them, and this has only been
+checked against BYD's files, not on those cars. If it looks worse, tap **Adjust → Remove BYD's settings**.
+
 ## Other models: line it up once
 
 The app starts from typical positions for your model. The first time, line it up:

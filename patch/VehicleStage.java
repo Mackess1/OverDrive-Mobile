@@ -50,11 +50,7 @@ final class VehicleStage extends FrameLayout {
         stage.reflection = mirror;
         stage.last = snapshot;
         try {
-            String key = modelKey(image.getContext());
-            String selected = "";
-            for (String item : "atto2 atto3 atto3-evo destroyer dolphin han m6 seagull seal seal-u seal-u-dmi seal6-gt sealion7 tang".split(" ")) {
-                if (item.replace("-", "").equals(key)) selected = item;
-            }
+            String selected = modelId(image.getContext());
             if (!GarageSettings.enabled(image.getContext())) selected = "";
             stage.state = encode(image.getContext(), snapshot);
             if (!selected.equals(stage.model)) {
@@ -77,6 +73,14 @@ final class VehicleStage extends FrameLayout {
         String id = prefs.getVehicleModel();
         if (id == null || id.isEmpty()) id = prefs.getVehicleName();
         return id == null ? "" : id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "").replaceFirst("^byd", "");
+    }
+
+    /** The 3D model for this car, or "" when there is none. */
+    static String modelId(Context context) {
+        String key = modelKey(context);
+        for (String item : "atto2 atto3 atto3-evo destroyer dolphin han m6 seagull seal seal-u seal-u-dmi seal6-gt sealion7 tang".split(" "))
+            if (item.replace("-", "").equals(key)) return item;
+        return "";
     }
 
     static String encode(Context c, CarSnapshot s) throws Exception {

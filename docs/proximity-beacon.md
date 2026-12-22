@@ -1,7 +1,7 @@
-# Phone signal for proximity (draft)
+# Phone signal for proximity
 
-**Status:** a proposal for OverDrive on the car. Overdrive Mobile can send this signal, but the car doesn't use it
-yet. Nothing here changes how the car locks or unlocks until OverDrive supports it.
+**Status:** merged into OverDrive on 21 December 2026 ([pull request 2535](https://github.com/yash-srivastava/Overdrive-release/pull/2535)),
+after release 73.1. You need a newer OverDrive release for it to do anything. The reconnect hasn't been tried on a car yet.
 
 ## Why
 

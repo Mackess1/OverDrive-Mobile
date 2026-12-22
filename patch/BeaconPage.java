@@ -78,7 +78,7 @@ public final class BeaconPage extends CarPage {
         } else if (loaded) note(Tr.ts("No approved phones available."));
         String address = prefs.getString("address", "");
         if (!address.isEmpty() && address.equals(selected))
-            note(Tr.ts(prefs.getBoolean("linked", false) ? "Linked" : UNSUPPORTED));
+            note(Tr.ts(prefs.getBoolean("linked", false) ? "Linked" : prefs.getString("refusal", UNSUPPORTED)));
         part(Tr.ts("BLE probe"), Collections.singletonList(row(Tr.ts("Service UUID"), Beacon.UUID, null, null)));
         button(Tr.ts("Copy"), 1, null, () -> c.getSystemService(ClipboardManager.class)
                 .setPrimaryClip(ClipData.newPlainText(Tr.ts("Service UUID"), Beacon.UUID)));
@@ -126,7 +126,7 @@ public final class BeaconPage extends CarPage {
     private void link() {
         String address = selected;
         Beacon b = Beacon.load(prefs);
-        JSONObject body = o("phoneId", Integer.toUnsignedLong(b.id), "key", b.encoded(),
+        JSONObject body = o("phoneId", b.id, "key", b.encoded(),
                 "name", phones.get(address), "address", address);
         busy = true;
         draw();
@@ -134,13 +134,17 @@ public final class BeaconPage extends CarPage {
             busy = false;
             if (prefs.getInt("id", 0) == b.id) {
                 boolean ok = j != null && Boolean.TRUE.equals(j.opt("success"));
-                prefs.edit().putString("address", address).putBoolean("linked", ok).apply();
-                say(Tr.ts(ok ? "Linked" : UNSUPPORTED));
+                String why = ok ? "Linked" : refusal(j == null ? msg : why(j));
+                prefs.edit().putString("address", address).putBoolean("linked", ok).putString("refusal", why).apply();
+                say(Tr.ts(why));
             }
             draw();
             return kotlin.Unit.INSTANCE;
         });
     }
+
+    /** Only a car without this feature answers "not found"; anything else is a real reason, such as a fingerprint lock. */
+    static String refusal(String why) { return why == null || why.matches("(?is).*(\\b404\\b|not found).*") ? UNSUPPORTED : why; }
 
     private void forget() {
         String address = prefs.getString("address", selected);

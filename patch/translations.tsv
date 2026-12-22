@@ -1885,3 +1885,32 @@ Fast alerts	Avisos rápidos	Alertes rapides	تنبيهات سريعة
 Watching your car for changes	Vigilando los cambios de tu coche	Surveille les changements de votre voiture	مراقبة تغيّرات سيارتك
 Check every 30 seconds	Comprobar cada 30 segundos	Vérifier toutes les 30 secondes	الفحص كل 30 ثانية
 Sentry alerts arrive within about a minute. Keeps a notification in the shade and uses more battery and mobile data.	Los avisos del centinela llegan en un minuto aproximadamente. Mantiene una notificación en el panel y gasta más batería y datos móviles.	Les alertes de la sentinelle arrivent en une minute environ. Garde une notification dans le volet et consomme plus de batterie et de données mobiles.	تصل تنبيهات الحراسة خلال دقيقة تقريبًا. يُبقي إشعارًا في لوحة الإشعارات ويستهلك المزيد من البطارية وبيانات الهاتف.
+Around my car	Alrededor de mi coche	Autour de ma voiture	حول سيارتي
+The cars parked beside yours, in 3D	Los coches aparcados junto al tuyo, en 3D	Les voitures garées à côté de la vôtre, en 3D	السيارات المتوقفة بجانب سيارتك، بعرض ثلاثي الأبعاد
+Nothing yet. It starts the next time you park.	Todavía no hay nada. Empieza la próxima vez que aparques.	Rien pour l’instant. Cela commence la prochaine fois que vous vous garez.	لا شيء بعد. يبدأ في المرة القادمة التي توقف فيها سيارتك.
+Turn on Remember parked cars, and OverDrive remembers the cars parked beside yours from the next time you park.	Activa Recordar coches aparcados y OverDrive recordará los coches junto al tuyo desde la próxima vez que aparques.	Activez Mémoriser les voitures garées et OverDrive retiendra les voitures à côté de la vôtre dès votre prochain stationnement.	فعّل «تذكّر السيارات المتوقفة» وسيتذكر OverDrive السيارات المتوقفة بجانب سيارتك من المرة القادمة التي توقفها فيها.
+Parked now	Aparcado ahora	Garée maintenant	متوقفة الآن
+Earlier parking	Aparcamiento anterior	Stationnement précédent	توقف سابق
+From above	Desde arriba	Vue de dessus	من الأعلى
+Beside your car	Junto a tu coche	À côté de votre voiture	بجانب سيارتك
+OverDrive saw no cars parked beside yours.	OverDrive no vio coches aparcados junto al tuyo.	OverDrive n’a vu aucune voiture garée à côté de la vôtre.	لم يرصد OverDrive أي سيارات متوقفة بجانب سيارتك.
+Places are approximate and come from what the cameras saw. This isn't live, so don't use it to judge space.	Las posiciones son aproximadas y salen de lo que vieron las cámaras. No es en directo, así que no lo uses para calcular el espacio.	Les positions sont approximatives et viennent de ce que les caméras ont vu. Ce n’est pas en direct : ne vous en servez pas pour évaluer l’espace.	المواضع تقريبية ومصدرها ما رصدته الكاميرات. هذا ليس عرضًا مباشرًا، فلا تعتمد عليه لتقدير المسافة.
+Choose another time	Elegir otro momento	Choisir un autre moment	اختيار وقت آخر
+Parking history	Historial de aparcamiento	Historique de stationnement	سجل التوقف
+Remember parked cars	Recordar coches aparcados	Mémoriser les voitures garées	تذكّر السيارات المتوقفة
+OverDrive saves this while Sentry is on	OverDrive lo guarda mientras el centinela está activo	OverDrive l’enregistre quand la sentinelle est activée	يحفظ OverDrive ذلك أثناء تشغيل الحراسة
+Arrived	Llegó	Arrivée	وصلت
+Already there when you parked	Ya estaba cuando aparcaste	Déjà là quand vous vous êtes garé	كانت موجودة عندما أوقفت سيارتك
+Left, time unknown	Se fue, hora desconocida	Partie, heure inconnue	غادرت، الوقت غير معروف
+Drove off	Se fue	Partie	غادرت
+not certain	no es seguro	incertain	غير مؤكد
+Your car and the cars parked beside it	Tu coche y los coches aparcados a su lado	Votre voiture et les voitures garées à côté	سيارتك والسيارات المتوقفة بجانبها
+Use BYD's settings	Usar los ajustes de BYD	Utiliser les réglages de BYD	استخدام إعدادات BYD
+Remove BYD's settings	Quitar los ajustes de BYD	Retirer les réglages de BYD	إزالة إعدادات BYD
+Couldn't get BYD's settings. The car must be awake and have a newer OverDrive.	No se pudieron obtener los ajustes de BYD. El coche debe estar activo y tener un OverDrive más nuevo.	Impossible d’obtenir les réglages de BYD. La voiture doit être active et avoir un OverDrive plus récent.	تعذّر الحصول على إعدادات BYD. يجب أن تكون السيارة نشطة وبها إصدار أحدث من OverDrive.
+BYD's camera settings are in. If it looks worse, tap Adjust and remove them.	Ya están los ajustes de cámara de BYD. Si se ve peor, toca Ajustar y quítalos.	Les réglages de caméra de BYD sont en place. Si c’est moins bien, touchez Ajuster et retirez-les.	تم تطبيق إعدادات كاميرات BYD. إذا بدا العرض أسوأ، فاضغط على «ضبط» وأزلها.
+BYD's settings for this car can't be used here.	Los ajustes de BYD para este coche no se pueden usar aquí.	Les réglages de BYD pour cette voiture ne sont pas utilisables ici.	لا يمكن استخدام إعدادات BYD لهذه السيارة هنا.
+BYD's 360 app on this car has no settings for it.	La app 360 de BYD de este coche no tiene ajustes para él.	L’app 360 de BYD de cette voiture n’a pas de réglages pour elle.	لا يحتوي تطبيق BYD 360 في هذه السيارة على إعدادات لها.
+Car type number	Número de tipo de coche	Numéro de type de voiture	رقم طراز السيارة
+In OverDrive on the car, open Diagnostics, then ADB Console, and run this. Enter the number it shows.	En OverDrive, en el coche, abre Diagnostics, luego ADB Console, y ejecuta esto. Escribe el número que muestra.	Dans OverDrive sur la voiture, ouvrez Diagnostics, puis ADB Console, et exécutez ceci. Saisissez le numéro affiché.	في OverDrive بالسيارة، افتح Diagnostics ثم ADB Console وشغّل هذا الأمر. أدخل الرقم الذي يظهر.
+Confirm with Face ID or fingerprint.	Confirma con Face ID o la huella.	Confirmez avec Face ID ou l’empreinte.	أكّد باستخدام Face ID أو بصمة الإصبع.

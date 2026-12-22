@@ -91,6 +91,7 @@ public final class Aerial {
             active = mode == MODE || mode == MODE3D;
             view.setVisibility(active ? View.VISIBLE : View.GONE);
             view.set3d(mode == MODE3D);
+            if (active) view.auto();
         } catch (Throwable t) { view = null; active = false; }
     }
 
@@ -101,6 +102,7 @@ public final class Aerial {
             view.setVisibility(active ? View.VISIBLE : View.GONE);
             if (!active) view.closePanel();
             view.set3d(mode == MODE3D);
+            if (active) view.auto();
         }
         if (noSwap) restartStream();
         return view(mode);
@@ -178,10 +180,10 @@ public final class Aerial {
         float x, y, z, yaw, pitch, roll, hfov, fish, ox, oy; int rot; boolean mirror;
         // BYD factory calibration (kb = true): rotation (columns: right, down, axis), position, lens; the user's
         // corrections are small turns (degrees) and moves (metres) on top.
-        boolean kb; float[] R0, C0, F, K, O0; float dTilt, dTurn, dLean, dx, dy, dz;
+        boolean kb; float[] R0, C0, F, K, O0; float ar, dTilt, dTurn, dLean, dx, dy, dz;
         Cam copy() { Cam c = new Cam(); c.set(this); return c; }
         void set(Cam o) { x=o.x; y=o.y; z=o.z; yaw=o.yaw; pitch=o.pitch; roll=o.roll; hfov=o.hfov; fish=o.fish; ox=o.ox; oy=o.oy; rot=o.rot; mirror=o.mirror;
-            kb=o.kb; R0=o.R0; C0=o.C0; F=o.F; K=o.K; O0=o.O0; dTilt=o.dTilt; dTurn=o.dTurn; dLean=o.dLean; dx=o.dx; dy=o.dy; dz=o.dz; }
+            kb=o.kb; ar=o.ar; R0=o.R0; C0=o.C0; F=o.F; K=o.K; O0=o.O0; dTilt=o.dTilt; dTurn=o.dTurn; dLean=o.dLean; dx=o.dx; dy=o.dy; dz=o.dz; }
         JSONObject json() throws Exception {
             return new JSONObject().put("x",x).put("y",y).put("z",z).put("yaw",yaw).put("pitch",pitch).put("roll",roll)
                 .put("hfov",hfov).put("fish",fish).put("ox",ox).put("oy",oy).put("rot",rot).put("mirror",mirror)
@@ -232,17 +234,17 @@ public final class Aerial {
         return k.startsWith("atto3") || k.startsWith("yuanplus");
     }
 
-    static Cam factory(int i) {
-        float[] a = ATTO3[i];
+    static Cam factory(AerialCal cal, int i) {
+        float[] a = cal.cams[i];
         Cam c = new Cam();
-        c.kb = true;
+        c.kb = true; c.ar = cal.aspect;
         c.R0 = java.util.Arrays.copyOfRange(a, 0, 9); c.C0 = java.util.Arrays.copyOfRange(a, 9, 12);
         c.F = java.util.Arrays.copyOfRange(a, 12, 14); c.K = java.util.Arrays.copyOfRange(a, 14, 18); c.O0 = java.util.Arrays.copyOfRange(a, 18, 20);
         c.yaw = YAW[i];
         return c;
     }
 
-    static Cam def(int i, float L, float W, boolean kb) { return kb ? factory(i) : def(i, L, W); }
+    static Cam def(int i, float L, float W, AerialCal cal) { return cal != null ? factory(cal, i) : def(i, L, W); }
 
     static Cam def(int i, float L, float W) {
         Cam c = new Cam();
@@ -257,9 +259,10 @@ public final class Aerial {
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_aerial", 0); }
 
-    static Cam[] load(Context c, float L, float W, boolean kb) {
+    static Cam[] load(Context c, float L, float W, AerialCal cal) {
+        boolean kb = cal != null;
         Cam[] cams = new Cam[4];
-        for (int i = 0; i < 4; i++) cams[i] = def(i, L, W, kb);
+        for (int i = 0; i < 4; i++) cams[i] = def(i, L, W, cal);
         try {
             JSONArray a = new JSONArray(sp(c).getString("cams", "[]"));
             // Settings made for the other camera model (for example 3.6.0's guesses) don't carry over.
@@ -269,6 +272,18 @@ public final class Aerial {
             }
         } catch (Throwable ignored) {}
         return cams;
+    }
+
+    static final AerialCal ATTO3_CAL = new AerialCal(ATTO3_L, ATTO3_W, ATTO3_ASPECT, ATTO3, new float[]{ 30, 10 }, new float[]{ 50, 25 });
+
+    /** BYD's settings for this car: built in for the Atto 3, otherwise what the car sent before for the same model. */
+    static AerialCal cal(Context c) {
+        if (atto3(c)) return ATTO3_CAL;
+        try {
+            SharedPreferences p = sp(c);
+            if (VehicleStage.modelKey(c).equals(p.getString("calModel", null))) return AerialCal.parse(p.getString("cal", ""));
+        } catch (RuntimeException ignored) {}
+        return null;
     }
 
     static void save(Context c, Cam[] cams, float span) {
@@ -286,8 +301,11 @@ public final class Aerial {
         final ImageView car;
         final TextView adjust;
         final Gl gl;
-        final float L, W;
-        final boolean kb;
+        // null: no factory settings, so typical values the user lines up
+        volatile AerialCal cal;
+        volatile float L, W;
+        volatile boolean kb;
+        private boolean asked;
         final Cam[] cams;
         float span;
         int focus = -1;
@@ -303,9 +321,10 @@ public final class Aerial {
         AerialView(Context c) {
             super(c);
             setBackgroundColor(0xFF1C1F21);
-            kb = atto3(c);
-            float[] d = kb ? new float[]{ ATTO3_L, ATTO3_W } : dims(c); L = d[0]; W = d[1];
-            cams = load(c, L, W, kb);
+            cal = cal(c);
+            kb = cal != null;
+            float[] d = kb ? new float[]{ cal.L, cal.W } : dims(c); L = d[0]; W = d[1];
+            cams = load(c, L, W, cal);
             span = Math.max(6f, Math.min(20f, sp(c).getFloat("span", kb ? 12.18f : L + 6.5f)));
             tex = new TextureView(c);
             tex.setOpaque(true);
@@ -592,7 +611,7 @@ public final class Aerial {
             mir.setOnClickListener(new OnClickListener() { public void onClick(View v) { edit(i, new Get() { public float get(Cam k) { return 0; } public void set(Cam k, float x) { k.mirror = !k.mirror; } }, 0); } });
             TextView rst = pill(c, Tr.ts("Reset"));
             rst.setOnClickListener(new OnClickListener() { public void onClick(View v) {
-                synchronized (cams) { cams[i].set(def(i, L, W, kb)); }
+                synchronized (cams) { cams[i].set(def(i, L, W, cal)); }
                 save(getContext(), cams, span); buildPanel(); gl.redraw();
             } });
             for (TextView b : new TextView[]{ turn, mir, rst }) {
@@ -600,7 +619,87 @@ public final class Aerial {
                 row.addView(b, lp);
             }
             list.addView(row);
+            if (cal == ATTO3_CAL) return;
+            LinearLayout byd = new LinearLayout(c);
+            byd.setPadding(0, dp(4), 0, dp(8));
+            TextView b = pill(c, Tr.ts(kb ? "Remove BYD's settings" : "Use BYD's settings"));
+            b.setOnClickListener(new OnClickListener() { public void onClick(View v) {
+                if (!kb) { ask("", true); return; }
+                sp(getContext()).edit().remove("cal").remove("calModel").putBoolean("calOff", true).apply();
+                use(null);
+            } });
+            byd.addView(b);
+            list.addView(byd);
         }
+
+        /** Switches to BYD's settings, or back to typical ones, and starts the small corrections afresh. */
+        void use(AerialCal k) {
+            sp(getContext()).edit().remove("cams").apply();
+            float[] d = k != null ? new float[]{ k.L, k.W } : dims(getContext());
+            synchronized (cams) {
+                L = d[0]; W = d[1]; cal = k; kb = k != null;
+                for (int i = 0; i < 4; i++) cams[i].set(def(i, L, W, k));
+            }
+            if (panel != null) buildPanel();
+            placeCar();
+            orbitChanged();
+        }
+
+        /** Looks for BYD's settings by itself the first time, unless the cameras were already lined up by hand. */
+        void auto() {
+            if (asked || kb) return;
+            asked = true;
+            SharedPreferences p = sp(getContext());
+            if (!p.getBoolean("calOff", false) && p.getString("cams", "[]").equals("[]")) ask("", false);
+        }
+
+        /** Asks OverDrive for BYD's camera settings: for this car, or for a named project of BYD's 360 app. */
+        void ask(final String project, final boolean tell) {
+            final Context c = getContext();
+            final String model = VehicleStage.modelKey(c);
+            OdKit.get(c, "/api/cameras/calibration" + (project.isEmpty() ? "" : "?project=" + android.net.Uri.encode(project)), 30000, j -> {
+                if (!isAttachedToWindow() || kb) return;
+                if (j == null || !j.optBoolean("success")) {
+                    if (tell) say("Couldn't get BYD's settings. The car must be awake and have a newer OverDrive.");
+                    return;
+                }
+                if (!j.isNull("config")) {
+                    String yaml = j.optString("config");
+                    AerialCal k = null;
+                    try { k = AerialCal.parse(yaml); } catch (RuntimeException ignored) { /* another layout: keep typical values */ }
+                    if (k != null) {
+                        sp(c).edit().putString("cal", yaml).putString("calModel", model).putBoolean("calOff", false).apply();
+                        use(k);
+                        say("BYD's camera settings are in. If it looks worse, tap Adjust and remove them.");
+                    } else if (tell) say("BYD's settings for this car can't be used here.");
+                } else if (tell) {
+                    if (project.isEmpty() && j.optJSONArray("projects") != null && j.optJSONArray("projects").length() > 0) askType(j.optJSONArray("projects"));
+                    else say("BYD's 360 app on this car has no settings for it.");
+                }
+            });
+        }
+
+        /** OverDrive doesn't say which project the car uses, so the owner gives the car type number. */
+        private void askType(final JSONArray projects) {
+            final Context c = getContext();
+            final android.widget.EditText in = new android.widget.EditText(c);
+            in.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            in.setHint(Tr.ts("Car type number"));
+            FrameLayout box = new FrameLayout(c);
+            box.setPadding(dp(22), dp(8), dp(22), 0);
+            box.addView(in);
+            Tr.show(new android.app.AlertDialog.Builder(c, CarPage.THEME).setTitle("Car type number").setView(box)
+                .setMessage(Tr.ts("In OverDrive on the car, open Diagnostics, then ADB Console, and run this. Enter the number it shows.") + "\n\ngetprop persist.sys.car.type")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Continue", (d, w) -> {
+                    String p = AerialCal.project(in.getText().toString());
+                    for (int i = 0; p != null && i < projects.length(); i++)
+                        if (p.equalsIgnoreCase(projects.optString(i))) { ask(projects.optString(i), true); return; }
+                    say("BYD's 360 app on this car has no settings for it.");
+                }));
+        }
+
+        private void say(String s) { Tr.makeText(getContext(), s, android.widget.Toast.LENGTH_LONG).show(); }
 
         interface Get { float get(Cam k); void set(Cam k, float v); }
 
@@ -932,7 +1031,8 @@ public final class Aerial {
 
         /** Join angle from the bumper line and blend angle, in degrees: BYD's own on the Atto 3, else through the car's corners. */
         float[] seam(boolean front) {
-            if (v.kb) return front ? new float[]{ 30, 10 } : new float[]{ 50, 25 };
+            AerialCal k = v.cal;
+            if (k != null) return front ? k.front : k.rear;
             return new float[]{ (float) Math.toDegrees(Math.atan2(v.L, v.W)), 15 };
         }
 
@@ -1039,7 +1139,7 @@ public final class Aerial {
             GLES20.glUniform4f(uc[i][7], q.K[0], q.K[1], q.K[2], q.K[3]);
             GLES20.glUniform2f(uc[i][8], q.F[0], q.F[1]);
             double k = q.rot * Math.PI / 2;
-            GLES20.glUniform4f(uc[i][3], (float) Math.cos(k), (float) Math.sin(k), q.mirror ? -1 : 1, ATTO3_ASPECT);
+            GLES20.glUniform4f(uc[i][3], (float) Math.cos(k), (float) Math.sin(k), q.mirror ? -1 : 1, q.ar);
             GLES20.glUniform2f(uc[i][4], q.O0[0] + q.ox, q.O0[1] + q.oy);
             GLES20.glUniform4f(uc[i][5], tile[0], tile[1], .5f, .5f);
             GLES20.glUniform1f(uc[i][6], dim);

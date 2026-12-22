@@ -5,6 +5,18 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.10 — 22 Dec 2026 · Alpha
+
+### Added
+- **Around my car**, under *More → On the car*: the cars OverDrive saw parked beside yours, in 3D, for this parking or an
+  earlier one. It isn't live, and places are approximate. [Around my car](docs/using-the-app.md#around-my-car)
+- **BYD's own camera settings for more models** in Aerial view: *Adjust → Use BYD's settings*. It needs an OverDrive
+  release newer than 73.1. [Aerial view](docs/aerial-view.md#use-byds-settings)
+
+### Fixed
+- **Phone signal**: *Link to the car* would have been refused on about half of phones once OverDrive supports the signal.
+  When the car refuses, the app now shows the car's own reason.
+
 ## 4.2.9 — 21 Dec 2026 · Alpha
 
 ### Changed

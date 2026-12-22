@@ -1,12 +1,12 @@
 {
-  "versionCode": 63,
-  "versionName": "4.2.9",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.9.apk",
-  "sha256": "cebe0e436800b331f291fd6175aae87fdcd98a715de218ace466c7fc345607d6",
+  "versionCode": 64,
+  "versionName": "4.2.10",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.10.apk",
+  "sha256": "b52918ca15892f18ee5bfbfacd3f803cd1f564fdef8477e642995b968a85cfbf",
   "notes": {
-    "en": "Aerial view and 3D look more like the car's own 360° view: the cameras' brightness and colour are matched, so the joins are much harder to see, and there's a soft shadow under the car. On the Atto 3, the joins and starting zoom follow BYD's own settings.",
-    "es": "La vista aérea y la 3D se parecen más a la vista 360° del coche: se igualan el brillo y el color de las cámaras, así que las uniones se notan mucho menos, y hay una sombra suave bajo el coche. En el Atto 3, las uniones y el zoom inicial siguen los ajustes de BYD.",
-    "fr": "Les vues aérienne et 3D ressemblent davantage à la vue 360° de la voiture : la luminosité et les couleurs des caméras sont harmonisées, les raccords se voient donc beaucoup moins, et une ombre douce apparaît sous la voiture. Sur l’Atto 3, les raccords et le zoom de départ suivent les réglages de BYD.",
-    "ar": "أصبح العرض الجوي والعرض ثلاثي الأبعاد أقرب إلى عرض 360° في السيارة: تتم مطابقة سطوع الكاميرات وألوانها فتصبح مواضع الالتقاء أقل وضوحًا بكثير، مع ظل ناعم تحت السيارة. في Atto 3 تتبع مواضع الالتقاء والتكبير الابتدائي إعدادات BYD."
+    "en": "New: Around my car, under More → On the car, shows the cars parked beside yours in 3D. Turn on Remember parked cars there and keep Sentry on. With an OverDrive release newer than 73.1: linking your phone's Bluetooth signal works on every phone, and Aerial view can use BYD's own camera settings on more models.",
+    "es": "Nuevo: Alrededor de mi coche, en Más → En el coche, muestra en 3D los coches aparcados junto al tuyo. Activa allí Recordar coches aparcados y mantén el centinela activo. Con un OverDrive más nuevo que la 73.1: la señal Bluetooth se puede vincular en todos los teléfonos y la vista aérea puede usar los ajustes de cámara de BYD en más modelos.",
+    "fr": "Nouveau : Autour de ma voiture, dans Plus → Sur la voiture, montre en 3D les voitures garées à côté de la vôtre. Activez-y Mémoriser les voitures garées et gardez la sentinelle activée. Avec un OverDrive plus récent que la 73.1 : le signal Bluetooth peut être associé sur tous les téléphones, et la vue aérienne peut utiliser les réglages de caméra de BYD sur plus de modèles.",
+    "ar": "جديد: «حول سيارتي» ضمن المزيد ← على السيارة، يعرض السيارات المتوقفة بجانب سيارتك بشكل ثلاثي الأبعاد. فعّل هناك «تذكّر السيارات المتوقفة» وأبقِ الحراسة قيد التشغيل. مع إصدار من OverDrive أحدث من 73.1: يمكن ربط إشارة البلوتوث على جميع الهواتف، ويمكن للعرض الجوي استخدام إعدادات كاميرات BYD على طرازات أكثر."
   }
 }

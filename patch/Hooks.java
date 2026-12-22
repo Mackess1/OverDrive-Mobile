@@ -240,6 +240,7 @@ public final class Hooks {
         {"Communicate", "Talk through the car or show a message", "ux_send", "/communicate.html"},
         {"Driving score and savings", "Your score, and what driving cost next to a petrol car", "ux_spark", "savings"},
         {"Event recordings", "360° and front camera together, save as one video", "ic_clips", "/events.html"},
+        {"Around my car", "The cars parked beside yours, in 3D", "ux_parking", "around"},
         {"Factory dashcam", "Original BYD recordings", "ux_rec", "/factory-dvr.html"},
         {"SafeKeep", "Back up clips and trips", "ux_cloud", "/safekeep.html"},
         {"Phone signal", "Helps the car notice you sooner for proximity", "ux_key", "beacon"},
@@ -268,6 +269,7 @@ public final class Hooks {
             case "/factory-dvr.html": return new DvrPage(c);
             case "/safekeep.html": return new SafeKeepPage(c);
             case "beacon": return new BeaconPage(c);
+            case "around": return new AroundPage(c);
             case "/module-faults.html": return new FaultsPage(c);
             case "/service-mode.html": return new ServicePage(c);
             case "/daemons.html": return new ServicesPage(c);
