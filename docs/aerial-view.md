@@ -64,6 +64,9 @@ The app starts from typical positions for your model. The first time, line it up
    - **Picture shift**: if the lens centre isn't in the middle of the picture.
    - **Turn picture** and **Mirror**: if a camera's picture comes upside down, sideways or mirrored.
    - **Reset** puts that camera back to the starting values.
+
+   To set an exact value, tap the number above a slider and type it. That's handy if someone with the same model gives
+   you theirs.
 5. Tap **Done**. Settings are saved on your phone.
 
 ## What to expect

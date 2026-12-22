@@ -257,6 +257,14 @@ public final class Aerial {
         return c;
     }
 
+    /** A number typed for a slider, or NaN when it isn't one or doesn't fit. It may be finer than the slider's steps. */
+    static float typed(String s, float min, float max) {
+        try {
+            float v = Float.parseFloat(s.trim().replace(',', '.'));
+            return v >= min && v <= max ? v : Float.NaN;
+        } catch (NumberFormatException e) { return Float.NaN; }
+    }
+
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_aerial", 0); }
 
     static Cam[] load(Context c, float L, float W, AerialCal cal) {
@@ -563,7 +571,7 @@ public final class Aerial {
             panel.addView(top);
 
             TextView hint = new TextView(c);
-            hint.setText(Tr.ts(kb
+            hint.setText(Tr.ts("Tap a number to type it.") + " " + Tr.ts(kb
                 ? "Your car's factory camera settings are already in. If a line doesn't meet where two cameras join, nudge that camera a little. Pinch to zoom."
                 : "Park beside straight lines, like a parking bay. Adjust each camera until the lines are straight and meet where the cameras join. Pinch to zoom."));
             hint.setTextColor(0xB3FFFFFF); hint.setTextSize(12);
@@ -719,10 +727,12 @@ public final class Aerial {
             final int i = focus;
             LinearLayout head = new LinearLayout(c);
             TextView name = new TextView(c); name.setText(Tr.ts(label)); name.setTextColor(Color.WHITE); name.setTextSize(13);
-            final TextView val = new TextView(c); val.setTextColor(0xB3FFFFFF); val.setTextSize(13);
+            final TextView val = new TextView(c); val.setTextColor(Color.WHITE); val.setTextSize(13);
+            val.setPaintFlags(val.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            head.setMinimumHeight(dp(44));
             head.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
             head.addView(val);
-            head.setPadding(0, dp(6), 0, 0);
             list.addView(head);
             final SeekBar sb = new SeekBar(c);
             final int n = Math.round((max - min) / step);
@@ -743,6 +753,26 @@ public final class Aerial {
                 public void onStopTrackingTouch(SeekBar s) { save(getContext(), cams, span); }
             });
             list.addView(sb, new LinearLayout.LayoutParams(-1, -2));
+            head.setOnClickListener(x -> {
+                float now; synchronized (cams) { now = g.get(cams[i]); }
+                final android.widget.EditText in = new android.widget.EditText(c);
+                in.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL | android.text.InputType.TYPE_NUMBER_FLAG_SIGNED);
+                in.setText(String.format(Locale.US, "%.2f", now));
+                in.setSelectAllOnFocus(true);
+                FrameLayout box = new FrameLayout(c);
+                box.setPadding(dp(22), dp(8), dp(22), 0);
+                box.addView(in);
+                Tr.show(new android.app.AlertDialog.Builder(c, CarPage.THEME).setTitle(Tr.ts(NAMES[i]) + " · " + Tr.ts(label)).setView(box)
+                    .setMessage(fmt0(min, step, unit) + "  …  " + fmt0(max, step, unit))
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Save", (d, w) -> {
+                        float v = typed(in.getText().toString(), min, max);
+                        if (Float.isNaN(v)) { say("That number is out of range."); return; }
+                        edit(i, g, v);
+                        sb.setProgress(Math.round((v - min) / step));
+                        val.setText(fmt(v, step, unit));
+                    }));
+            });
         }
 
         String fmt(float v, float step, String unit) {
@@ -751,7 +781,7 @@ public final class Aerial {
         }
 
         String fmt0(float v, float step, String unit) {
-            String n = step >= 1 ? String.valueOf(Math.round(v)) : step >= 0.1f ? String.format(Locale.US, "%.1f", v) : String.format(Locale.US, "%.2f", v);
+            String n = step >= 1 && Math.abs(v - Math.round(v)) < 0.05f ? String.valueOf(Math.round(v)) : step >= 0.1f ? String.format(Locale.US, "%.1f", v) : String.format(Locale.US, "%.2f", v);
             return n + unit;
         }
     }

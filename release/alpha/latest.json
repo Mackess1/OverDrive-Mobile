@@ -1,12 +1,12 @@
 {
-  "versionCode": 66,
-  "versionName": "4.2.12",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.12.apk",
-  "sha256": "83d18e708d4dd7152e16bd28b0b1598a34a4b54fcf0f2e4f46b0d38389b9fe46",
+  "versionCode": 67,
+  "versionName": "4.2.13",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.13.apk",
+  "sha256": "70f79fd96f115e7040d59f46366315dc197aca652e1afbe352bfa90ba7aa19ba",
   "notes": {
-    "en": "New: a Download button for Sentry videos and other clips, on the clip's page and in the player. Videos go to Downloads/OverDrive on your phone. Widgets can also have a Car Wi-Fi on / off button: long-press the widget, open its settings and pick a button. If your phone reaches the car over that Wi-Fi, turning it off disconnects the app.",
-    "es": "Nuevo: un botón Descargar para los vídeos del centinela y otros clips, en la página del clip y en el reproductor. Los vídeos se guardan en Descargas/OverDrive. Los widgets también pueden tener un botón «Wi-Fi del coche sí / no»: mantén pulsado el widget, abre sus ajustes y elige un botón. Si tu teléfono accede al coche por ese Wi-Fi, al apagarlo la app se desconecta.",
-    "fr": "Nouveau : un bouton Télécharger pour les vidéos de la sentinelle et les autres clips, sur la page du clip et dans le lecteur. Les vidéos vont dans Téléchargements/OverDrive. Les widgets peuvent aussi avoir un bouton « Wi-Fi de la voiture oui / non » : appuyez longuement sur le widget, ouvrez ses réglages et choisissez un bouton. Si votre téléphone passe par ce Wi-Fi, le désactiver déconnecte l’app.",
-    "ar": "جديد: زر تنزيل لمقاطع الحراسة والمقاطع الأخرى، في صفحة المقطع وفي المشغّل. تُحفظ المقاطع في مجلد التنزيلات/OverDrive على هاتفك. ويمكن إضافة زر «تشغيل / إيقاف Wi-Fi السيارة» إلى الأدوات: اضغط مطولًا على الأداة وافتح إعداداتها واختر زرًا. إذا كان هاتفك يتصل بالسيارة عبر شبكة Wi-Fi هذه، فإيقافها يقطع اتصال التطبيق."
+    "en": "New: in Live view → Aerial → Adjust, tap the number above a slider to type an exact value. That makes it easier to use camera numbers from someone with the same model.",
+    "es": "Nuevo: en la vista aérea, dentro de los ajustes de las cámaras, toca el número encima de un control para escribir un valor exacto. Así es más fácil usar los números de alguien con el mismo modelo.",
+    "fr": "Nouveau : dans la vue aérienne, dans les réglages des caméras, touchez le nombre au-dessus d’un curseur pour saisir une valeur exacte. C’est plus simple pour reprendre les nombres de quelqu’un qui a le même modèle.",
+    "ar": "جديد: في العرض الجوي، ضمن ضبط الكاميرات، اضغط على الرقم أعلى شريط التمرير لكتابة قيمة دقيقة. هذا يسهّل استخدام أرقام شخص لديه الطراز نفسه."
   }
 }

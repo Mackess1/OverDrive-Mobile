@@ -5,6 +5,11 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.13 — 22 Dec 2026 · Alpha
+
+### Added
+- **Aerial view → Adjust**: tap a slider's number to type an exact value. [Aerial view](docs/aerial-view.md#other-models-line-it-up-once)
+
 ## 4.2.12 — 22 Dec 2026 · Alpha
 
 ### Added
