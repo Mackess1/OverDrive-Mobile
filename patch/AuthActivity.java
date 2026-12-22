@@ -23,6 +23,7 @@ public final class AuthActivity extends Activity {
         Intent i = getIntent();
         cmd = i == null ? null : i.getStringExtra("cmd");
         token = i == null ? 0 : i.getLongExtra("token", 0);
+        if ("wifi".equals(cmd)) { wifi(); return; }
         if (b != null) return; // recreated: the prompt is still showing
         String title = i == null ? null : i.getStringExtra("title");
         String sub = i == null ? null : i.getStringExtra("sub");
@@ -94,6 +95,22 @@ public final class AuthActivity extends Activity {
                 .create();
             d.show();
         } catch (Throwable t) { quit(); }
+    }
+
+    /** The widgets' Wi-Fi button: asks on or off, so it works without knowing the state, which is filled in when the car answers. */
+    void wifi() {
+        final String warn = Tr.ts("If this phone reaches the car over Wi-Fi, the app loses the connection until Wi-Fi is turned on in the car.");
+        final android.app.AlertDialog d = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(Tr.ts("The car's Wi-Fi")).setMessage(warn)
+            .setPositiveButton(Tr.ts("Turn on"), (x, w) -> { cmd = "wifion"; ok(); })
+            .setNegativeButton(Tr.ts("Turn off"), (x, w) -> { cmd = "wifioff"; ok(); })
+            .setNeutralButton(Tr.ts("Cancel"), (x, w) -> quit())
+            .setOnCancelListener(x -> quit()).create();
+        d.show();
+        OdKit.get(getApplicationContext(), "/api/network/wifi", 8000, j -> {
+            if (j == null || !(j.opt("enabled") instanceof Boolean) || !d.isShowing() || isDestroyed()) return;
+            d.setMessage(Tr.ts(j.optBoolean("enabled") ? "The car's Wi-Fi is on" : "The car's Wi-Fi is off") + ".\n\n" + warn);
+        });
     }
 
     void quit() {

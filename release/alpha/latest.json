@@ -1,12 +1,12 @@
 {
-  "versionCode": 65,
-  "versionName": "4.2.11",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.11.apk",
-  "sha256": "d01bb2e64e1fd169ac0ed4edf56547c2abe19a8d86ef7fd6f07f938b606026a2",
+  "versionCode": 66,
+  "versionName": "4.2.12",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.12.apk",
+  "sha256": "83d18e708d4dd7152e16bd28b0b1598a34a4b54fcf0f2e4f46b0d38389b9fe46",
   "notes": {
-    "en": "Around my car can now show what the car's radar sees, live, while the car is on. This needs a future OverDrive release and hasn't been tested in a car yet; until then you see the parked cars as before. Fixed: the page now says when Sentry wasn't watching, instead of saying it saw no cars.",
-    "es": "Alrededor de mi coche ya puede mostrar en directo lo que ve el radar del coche mientras está encendido. Necesita una futura versión de OverDrive y aún no se ha probado en un coche; hasta entonces verás los coches aparcados como antes. Corregido: la página avisa cuando el centinela no estaba vigilando, en lugar de decir que no vio coches.",
-    "fr": "Autour de ma voiture peut maintenant montrer en direct ce que voit le radar quand la voiture est allumée. Il faut une future version d’OverDrive, et ce n’est pas encore testé en voiture ; d’ici là, vous voyez les voitures garées comme avant. Corrigé : la page indique quand la sentinelle ne surveillait pas, au lieu de dire qu’elle n’a vu aucune voiture.",
-    "ar": "يمكن لصفحة «حول سيارتي» الآن أن تعرض مباشرةً ما يراه رادار السيارة أثناء تشغيلها. يتطلب ذلك إصدارًا قادمًا من OverDrive ولم يُختبر في سيارة بعد؛ وحتى ذلك الحين سترى السيارات المتوقفة كما في السابق. تم الإصلاح: توضح الصفحة الآن متى لم تكن الحراسة تراقب، بدلًا من القول إنها لم ترَ سيارات."
+    "en": "New: a Download button for Sentry videos and other clips, on the clip's page and in the player. Videos go to Downloads/OverDrive on your phone. Widgets can also have a Car Wi-Fi on / off button: long-press the widget, open its settings and pick a button. If your phone reaches the car over that Wi-Fi, turning it off disconnects the app.",
+    "es": "Nuevo: un botón Descargar para los vídeos del centinela y otros clips, en la página del clip y en el reproductor. Los vídeos se guardan en Descargas/OverDrive. Los widgets también pueden tener un botón «Wi-Fi del coche sí / no»: mantén pulsado el widget, abre sus ajustes y elige un botón. Si tu teléfono accede al coche por ese Wi-Fi, al apagarlo la app se desconecta.",
+    "fr": "Nouveau : un bouton Télécharger pour les vidéos de la sentinelle et les autres clips, sur la page du clip et dans le lecteur. Les vidéos vont dans Téléchargements/OverDrive. Les widgets peuvent aussi avoir un bouton « Wi-Fi de la voiture oui / non » : appuyez longuement sur le widget, ouvrez ses réglages et choisissez un bouton. Si votre téléphone passe par ce Wi-Fi, le désactiver déconnecte l’app.",
+    "ar": "جديد: زر تنزيل لمقاطع الحراسة والمقاطع الأخرى، في صفحة المقطع وفي المشغّل. تُحفظ المقاطع في مجلد التنزيلات/OverDrive على هاتفك. ويمكن إضافة زر «تشغيل / إيقاف Wi-Fi السيارة» إلى الأدوات: اضغط مطولًا على الأداة وافتح إعداداتها واختر زرًا. إذا كان هاتفك يتصل بالسيارة عبر شبكة Wi-Fi هذه، فإيقافها يقطع اتصال التطبيق."
   }
 }

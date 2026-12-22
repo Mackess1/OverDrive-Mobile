@@ -1,10 +1,7 @@
 package com.overdrive.remote.alive;
 
-import android.app.DownloadManager;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Environment;
 import android.view.View;
 
 import com.overdrive.remote.MainActivity;
@@ -14,9 +11,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-
-import kotlin.Unit;
 
 /** Factory dashcam: the recordings BYD's own camera keeps on the microSD card. */
 final class DvrPage extends CarPage {
@@ -48,15 +42,5 @@ final class DvrPage extends CarPage {
         c.startActivity(new Intent(c, PlayerActivity.class).putExtra("path", path(x)).putExtra("title", x.optString("name") + " · " + when));
     }
 
-    private void save(final JSONObject x) {
-        bg(api -> {
-            api.get("/api/communicate/status", 8000); // finds which of the car's addresses answers
-            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(api.currentBase() + path(x) + "&download=1"));
-            for (Map.Entry<String, String> e : api.authHeaders().entrySet()) r.addRequestHeader(e.getKey(), e.getValue());
-            String name = x.optString("name").replaceAll("[^A-Za-z0-9._-]", "_");
-            r.setTitle(name).setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "OverDrive/" + name);
-            return ((DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
-        }, (id, e) -> { say(e == null ? "Saving to Downloads/OverDrive" : "Couldn't start the download"); return Unit.INSTANCE; });
-    }
+    private void save(JSONObject x) { OdKit.save(c, path(x) + "&download=1", x.optString("name")); }
 }

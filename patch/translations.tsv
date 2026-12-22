@@ -1917,3 +1917,10 @@ Confirm with Face ID or fingerprint.	Confirma con Face ID o la huella.	Confirmez
 Sentry wasn't watching, so OverDrive didn't look for cars. Turn Sentry on, then park and lock the car.	El centinela no estaba vigilando, así que OverDrive no buscó coches. Activa el centinela, aparca y cierra el coche.	La sentinelle ne surveillait pas, donc OverDrive n’a pas cherché de voitures. Activez la sentinelle, puis garez et verrouillez la voiture.	لم تكن الحراسة تراقب، لذلك لم يبحث OverDrive عن سيارات. فعّل الحراسة ثم أوقف السيارة وأقفلها.
 Live: the car's radar sees nothing close by.	En directo: el radar del coche no ve nada cerca.	En direct : le radar de la voiture ne voit rien à proximité.	مباشر: رادار السيارة لا يرى شيئًا قريبًا.
 Live from the car's radar. Places are approximate, so don't use this to judge space.	En directo desde el radar del coche. Las posiciones son aproximadas, así que no lo uses para calcular el espacio.	En direct du radar de la voiture. Les positions sont approximatives : ne vous en servez pas pour évaluer l’espace.	مباشر من رادار السيارة. المواضع تقريبية، فلا تعتمد عليها لتقدير المسافة.
+Car Wi-Fi on / off	Wi-Fi del coche sí / no	Wi-Fi de la voiture oui / non	تشغيل / إيقاف Wi-Fi السيارة
+The car's Wi-Fi	El Wi-Fi del coche	Le Wi-Fi de la voiture	Wi-Fi السيارة
+Turning the car's Wi-Fi on…	Activando el Wi-Fi del coche…	Activation du Wi-Fi de la voiture…	جارٍ تشغيل Wi-Fi السيارة…
+Turning the car's Wi-Fi off…	Apagando el Wi-Fi del coche…	Désactivation du Wi-Fi de la voiture…	جارٍ إيقاف Wi-Fi السيارة…
+The car's Wi-Fi is on	El Wi-Fi del coche está activado	Le Wi-Fi de la voiture est activé	Wi-Fi السيارة قيد التشغيل
+The car's Wi-Fi is off	El Wi-Fi del coche está apagado	Le Wi-Fi de la voiture est désactivé	Wi-Fi السيارة متوقف
+The car stopped answering. Its Wi-Fi may be off now.	El coche dejó de responder. Puede que su Wi-Fi ya esté apagado.	La voiture ne répond plus. Son Wi-Fi est peut-être désactivé.	توقفت السيارة عن الرد. ربما أصبح Wi-Fi متوقفًا الآن.

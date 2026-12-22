@@ -98,6 +98,7 @@ or the ✏️ pencil (the wording depends on your phone). This opens **Customize
 | Turn car off | Only ever switches the car off. Same checks as above |
 | Vent windows 10% | Sets all four windows to 10% open to let heat out |
 | Close windows | Closes all windows |
+| Car Wi-Fi on / off | Shows if the car's Wi-Fi is on, and asks whether to turn it on or off. If your phone reaches the car over that Wi-Fi, the app loses the connection until you turn Wi-Fi back on in the car |
 | Live view | Opens the app on the live cameras |
 | Car on map | Opens the app on Find my car |
 | Refresh | Fetches the car's latest state now |

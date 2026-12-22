@@ -80,7 +80,7 @@ public final class Wid {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         }
-        if ("power".equals(cmd) || "poweron".equals(cmd) || "poweroff".equals(cmd)) {
+        if ("power".equals(cmd) || "poweron".equals(cmd) || "poweroff".equals(cmd) || "wifi".equals(cmd)) {
             Intent i = new Intent(c, AuthActivity.class).putExtra("cmd", cmd).setData(id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -155,11 +155,11 @@ public final class Wid {
         for (int i = 0; i < 4; i++) v.setInt(id(c, "action_" + i), "setBackgroundResource", drawable(c, "widget_tile_solid"));
     }
     static final String[] ACTIONS = {"none", "doors", "lock", "unlock", "climate", "find", "flash", "trunk", "sentry",
-        "power", "poweron", "poweroff", "vent", "closewin", "live", "map", "refresh"};
+        "power", "poweron", "poweroff", "vent", "closewin", "wifi", "live", "map", "refresh"};
     static final String[] ACTION_NAMES = {"None", "Lock / unlock", "Lock doors", "Unlock doors", "Climate on / off", "Find car / horn", "Flash lights", "Open trunk", "Sentry on / off",
-        "Start / stop car", "Start car", "Turn car off", "Vent windows 10%", "Close windows", "Live view", "Car on map", "Refresh"};
+        "Start / stop car", "Start car", "Turn car off", "Vent windows 10%", "Close windows", "Car Wi-Fi on / off", "Live view", "Car on map", "Refresh"};
     static final String[] ACTION_ICONS = {"", "wa_lock", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
-        "wa_power", "wa_power", "wa_power", "wa_vent", "wa_closewin", "wa_live", "wa_map", "wa_refresh"};
+        "wa_power", "wa_power", "wa_power", "wa_vent", "wa_closewin", "ux_wifi", "wa_live", "wa_map", "wa_refresh"};
     static final int[] SLOTS = {2, 4, 3, 2, 2};
     static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"doors", "climate", "find", "trunk"}, {"doors", "climate", "find"}, {"none", "none"}, {"none", "none"}};
     /** Offered in the button picker: "doors" replaces the separate Lock and Unlock (old widgets keep working). */

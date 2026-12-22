@@ -5,6 +5,14 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.12 — 22 Dec 2026 · Alpha
+
+### Added
+- **Car Wi-Fi on / off** as a button for all widgets that have buttons. It asks on or off first, because turning the
+  car's Wi-Fi off can cut the app's own connection. [Widgets](docs/widgets.md#customise-any-widget)
+- **Download** for Sentry videos and other clips: on the clip's page and at the top of the video player. Android downloads it to
+  *Downloads/OverDrive*, even with the app closed.
+
 ## 4.2.11 — 22 Dec 2026 · Alpha
 
 ### Added

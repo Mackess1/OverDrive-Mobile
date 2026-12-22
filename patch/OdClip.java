@@ -64,7 +64,8 @@ final class OdClip extends OdPage {
         add(tp, 14);
 
         keep = OdKit.tint(OdKit.button(act, "Keep", false, v -> keep()), Th.AMBER);
-        add(OdKit.pair(act, OdKit.button(act, "Share clip", true, v -> share()), keep), 14);
+        add(OdKit.pair(act, OdKit.button(act, "Download", true, v -> save()), OdKit.button(act, "Share clip", false, v -> share())), 14);
+        add(keep, 12);
         add(OdKit.cap(act, "A kept clip isn't deleted when the car makes space. This uses SafeKeep."), 8);
         if (s("id").matches("[a-fA-F0-9]{32}")) {
             one = OdKit.button(act, "Save cameras as one video", false, v -> one());
@@ -93,6 +94,13 @@ final class OdClip extends OdPage {
         ClipPlayer.note(x);
         act.startActivity(new Intent(act, com.overdrive.remote.live.PlayerActivity.class)
             .putExtra("path", x.optString("videoUrl")).putExtra("title", OdSentry.what(rec) + " · " + s("timeFormatted")));
+    }
+
+    /** The clip, and the front camera's video when the event has one. */
+    void save() {
+        if (s("videoUrl").isEmpty()) { say("This clip has no video yet"); return; }
+        OdKit.save(act, s("videoUrl"), s("filename"));
+        if (front != null && !front.optString("videoUrl").isEmpty()) OdKit.save(act, front.optString("videoUrl"), front.optString("filename"));
     }
 
     void share() {

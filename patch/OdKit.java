@@ -247,6 +247,27 @@ final class OdKit {
         }, "od-share").start();
     }
 
+    /** Saves a file from the car to Downloads/OverDrive. Android does the download, so it goes on with the app closed. */
+    static void save(Context any, final String path, String as) {
+        final Context c = any.getApplicationContext();
+        final String name = as.replaceAll("[^A-Za-z0-9._-]", "_");
+        new Thread(() -> {
+            boolean ok = false;
+            try {
+                Api api = api(c);
+                try { api.get("/api/recordings/stats", 10000); } catch (Exception ignored) { /* only finds which address answers */ }
+                android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(Uri.parse(api.currentBase() + path));
+                for (Map.Entry<String, String> e : api.authHeaders().entrySet()) r.addRequestHeader(e.getKey(), e.getValue());
+                r.setTitle(name).setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "OverDrive/" + name);
+                ((android.app.DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
+                ok = true;
+            } catch (RuntimeException ignored) { /* said below */ }
+            final String say = ok ? "Saving to Downloads/OverDrive" : "Couldn't start the download";
+            MAIN.post(() -> Tr.makeText(c, say, 1).show());
+        }, "od-save").start();
+    }
+
     /** Copies a file from the car, signed in. */
     static void download(Context c, String path, OutputStream o) throws IOException {
         Api api = api(c);

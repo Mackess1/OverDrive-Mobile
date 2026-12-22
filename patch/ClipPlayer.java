@@ -152,6 +152,19 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, -2, 1f);
         tl.setMarginStart(dp(12));
         bar.addView(title, tl);
+        ImageView save = new ImageView(a);
+        save.setImageResource(getResources().getIdentifier("ux_download", "drawable", a.getPackageName()));
+        save.setColorFilter(0xFFFFFFFF);
+        save.setPadding(dp(11), dp(11), dp(11), dp(11));
+        save.setBackground(pill(0x66000000, 0x33FFFFFF));
+        save.setContentDescription(Tr.ts("Download"));
+        save.setOnClickListener(new OnClickListener() { public void onClick(View v) {
+            boolean dvr = path.startsWith("/api/factory-dvr/"); // its address has no name in it, but the title starts with one
+            OdKit.save(act, dvr ? path + "&download=1" : path, dvr ? String.valueOf(act.getIntent().getStringExtra("title")).split(" · ")[0] : Uri.parse(path).getLastPathSegment());
+        } });
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(dp(46), dp(46));
+        sl.setMarginStart(dp(12));
+        bar.addView(save, sl);
         top = bar;
         addView(top, new LayoutParams(-1, -2, Gravity.TOP));
 

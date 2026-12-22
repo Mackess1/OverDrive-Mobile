@@ -68,8 +68,9 @@ saw in the last hour: amber for people, blue for animals, your accent colour for
 camera and the distance from OverDrive's near / far reading, so it's **roughly** where they were. The same events are
 listed below. **Open clip** opens the newest, and **Watch live** opens the cameras.
 
-Tap an event for its page: a timeline of what was seen and when, then **Play**, **Share clip**, **Keep**, **Save cameras
-as one video** and **Delete**. Keep stops the car deleting a clip when it makes space; it needs SafeKeep to be on. The
+Tap an event for its page: a timeline of what was seen and when, then **Play**, **Download**, **Share clip**, **Keep**,
+**Save cameras as one video** and **Delete**. Download saves the video to *Downloads/OverDrive* on your phone, with the front
+camera's video too if there is one. Keep stops the car deleting a clip when it makes space; it needs SafeKeep to be on. The
 car doesn't store where in the picture something was, so the video has no boxes.
 
 **Recordings** opens the full list of clips.
@@ -77,7 +78,7 @@ car doesn't store where in the picture something was, so the video has no boxes.
 ## Clips
 
 Sentry, proximity and dashcam recordings from the car, with thumbnails and what was detected (people, vehicles,
-bikes, animals). Tap a clip to play it.
+bikes, animals). Tap a clip to play it. The arrow at the top of the player downloads it to your phone.
 
 **Watch one camera.** OverDrive records all four cameras into one video. Under the video, pick **All**, **Front**,
 **Right**, **Rear** or **Left** to fill the screen with that camera. You can also double-tap a camera in the picture,
