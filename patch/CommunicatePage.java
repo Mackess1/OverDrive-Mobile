@@ -1,16 +1,9 @@
 package com.overdrive.remote.alive;
 
-import android.Manifest;
-import android.content.pm.PackageManager;
-import android.graphics.drawable.GradientDrawable;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
-import android.media.AudioRecord;
 import android.media.AudioTrack;
-import android.media.MediaRecorder;
-import android.os.SystemClock;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -27,11 +20,9 @@ import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
 
-import kotlin.Unit;
 
 /** Talk through the car, listen to the cabin, and show a message on its screen. */
 final class CommunicatePage extends CarPage {
-    static final int RATE = 16000, MAX_MS = 30000;
     static final String[][] KIND = {{"toast", "Toast"}, {"dialog", "Dialog"}};
     static final String[][] SEVERITY = {{"info", "Info"}, {"warning", "Warning"}, {"alert", "Alert"}};
     static final String[][] PLACE = {{"top", "Top"}, {"center", "Center"}, {"bottom", "Bottom"}};
@@ -39,8 +30,8 @@ final class CommunicatePage extends CarPage {
 
     private String kind = "toast", severity = "info", place = "bottom", time = "short", draft = "";
     private JSONObject state = new JSONObject();
-    private TextView talkBtn, talkText;
-    private Talk talk;
+    private TalkButton talkBtn;
+    private TextView talkText;
     private Listen listen;
 
     CommunicatePage(MainActivity h) { super(h, "Communicate"); }
@@ -54,21 +45,8 @@ final class CommunicatePage extends CarPage {
         LinearLayout card = KitKt.card(c, 18, Th.CARD);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
-        talkBtn = new TextView(c) {
-            // Leaving the app or the page ends both directions straight away.
-            @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(v); if (v != VISIBLE) stopAll(); }
-            @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); stopTalk(); }
-        };
-        talkBtn.setGravity(Gravity.CENTER);
-        talkBtn.setTextSize(16f);
-        talkBtn.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        talkBtn.setPadding(dp(14), dp(14), dp(14), dp(14));
-        talkBtn.setOnTouchListener((v, e) -> {
-            int a = e.getActionMasked();
-            if (a == MotionEvent.ACTION_DOWN) { v.getParent().requestDisallowInterceptTouchEvent(true); startTalk(); }
-            else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) stopTalk();
-            return true;
-        });
+        stopTalk();
+        talkBtn = new TalkButton(c, this::talkNote);
         card.addView(talkBtn, new LinearLayout.LayoutParams(dp(150), dp(150)));
         talkText = KitKt.text(c, "", 13.5f, Th.SUB, 0);
         talkText.setGravity(Gravity.CENTER);
@@ -76,7 +54,6 @@ final class CommunicatePage extends CarPage {
         tl.topMargin = dp(14);
         card.addView(talkText, tl);
         section("Talk", card, 10);
-        paint(talk != null);
         talkNote(state.optBoolean("audioReady") ? "Hold to talk, up to 30 seconds." : reason("audio"));
 
         List<View> rows = new ArrayList<>();
@@ -130,115 +107,13 @@ final class CommunicatePage extends CarPage {
         return s.isEmpty() ? "Not available right now" : s;
     }
 
-    private void paint(boolean on) {
-        if (talkBtn == null) return;
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor(on ? BAD : Th.ACCENT);
-        talkBtn.setBackground(g);
-        talkBtn.setTextColor(on ? 0xFF1A0A0A : Th.ON_ACCENT);
-        talkBtn.setText(Tr.ts(on ? "Release to stop" : "Hold to talk"));
-    }
     private void talkNote(String s) { if (talkText != null) talkText.setText(Tr.ts(s)); }
 
     @Override public void onHidden() { stopAll(); }
     @Override public void destroy() { stopAll(); super.destroy(); }
     private void stopAll() { stopTalk(); stopListen(); }
 
-    // ------------------------------------------------------------ talk
-
-    private void startTalk() {
-        if (talk != null) return;
-        if (c.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            c.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 71);
-            talkNote("Allow the microphone, then hold to talk again");
-            return;
-        }
-        talkBtn.performHapticFeedback(1);
-        talk = new Talk();
-        paint(true);
-        talkNote("Connecting…");
-        talk.start();
-    }
-
-    private void stopTalk() {
-        Talk t = talk;
-        if (t == null) return;
-        talk = null;
-        t.held = false;
-        paint(false);
-    }
-
-    private static String token(Api api) throws Exception {
-        String a = api.authHeaders().get("Authorization");
-        return a == null ? "" : URLEncoder.encode(a.replaceFirst("^Bearer ", ""), "UTF-8");
-    }
-
-    private final class Talk extends Thread {
-        volatile boolean held = true;
-        private volatile String end;
-        private final Ws ws = new Ws();
-        private Thread mic;
-
-        private void tell(final String s) { c.runOnUiThread(() -> { if (getAlive() && (talk == this || talk == null)) talkNote(s); }); }
-
-        @Override public void run() {
-            String msg = "Hold to talk, up to 30 seconds.";
-            try {
-                Api api = CarRepo.INSTANCE.api(c.getApplicationContext());
-                api.get("/api/communicate/status", 8000); // finds which of the car's addresses answers
-                if (!held) return;
-                ws.open(api.currentBase(), "/ws/communicate?token=" + token(api), api.authHeaders());
-                ws.send(o("type", "start", "format", "pcm_s16le", "sampleRate", RATE));
-                ws.loop(new Ws.On() {
-                    public void data(byte[] b) {}
-                    public void text(JSONObject j) throws Exception {
-                        String t = j.optString("type");
-                        if ("live".equals(t)) {
-                            if (!held) { ws.send(o("type", "stop", "reason", "Released")); return; }
-                            mic = new Thread(() -> record());
-                            mic.start();
-                        } else if ("failed".equals(t)) { end = why(j); ws.close(); }
-                        else if ("stopped".equals(t)) { String r = j.optString("reason"); if (!"Released".equals(r)) end = r; ws.close(); }
-                    }
-                });
-            } catch (Exception e) {
-                if (end == null && held) end = e.getMessage() == null ? "Car audio connection was lost" : e.getMessage();
-            } finally {
-                held = false;
-                ws.close();
-                final String say = end == null || end.isEmpty() ? msg : end;
-                c.runOnUiThread(() -> { if (talk == this) { talk = null; paint(false); } if (getAlive() && talk == null) talkNote(say); });
-            }
-        }
-
-        /** 64 ms blocks, as the car's page sends (it accepts up to 32 KB). */
-        private void record() {
-            AudioRecord r = null;
-            try {
-                int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-                r = new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, 8192));
-                if (r.getState() != AudioRecord.STATE_INITIALIZED) throw new IllegalStateException("The microphone is in use by another app");
-                r.startRecording();
-                byte[] b = new byte[2048];
-                long t0 = SystemClock.elapsedRealtime(), shown = -1;
-                while (held) {
-                    long ms = SystemClock.elapsedRealtime() - t0;
-                    if (ms >= MAX_MS) break;
-                    if (ms / 1000 != shown) { shown = ms / 1000; tell(Tr.ts("LIVE") + "  0:" + (shown < 10 ? "0" : "") + shown + " / 0:30"); }
-                    int n = r.read(b, 0, b.length) & ~1;
-                    if (n <= 0) throw new IllegalStateException("The microphone stopped");
-                    ws.send(b, n);
-                }
-                ws.send(o("type", "stop", "reason", "Released"));
-            } catch (Exception e) {
-                if (held) { end = e.getMessage(); }
-                ws.close();
-            } finally {
-                if (r != null) { try { r.stop(); } catch (IllegalStateException ignored) {} r.release(); }
-            }
-        }
-    }
+    private void stopTalk() { if (talkBtn != null) talkBtn.stop(); }
 
     // ------------------------------------------------------------ listen
 
@@ -267,7 +142,7 @@ final class CommunicatePage extends CarPage {
                 JSONObject t = api.post("/api/communicate/listen-ticket", new JSONObject(), 15000);
                 if (!t.has("ticket")) throw new IllegalStateException(why(t));
                 if (!on) return;
-                ws.open(api.currentBase(), "/ws/cabin-audio?token=" + token(api) + "&ticket=" + URLEncoder.encode(t.getString("ticket"), "UTF-8"), api.authHeaders());
+                ws.open(api.currentBase(), "/ws/cabin-audio?token=" + TalkButton.token(api) + "&ticket=" + URLEncoder.encode(t.getString("ticket"), "UTF-8"), api.authHeaders());
                 ws.loop(new Ws.On() {
                     public void text(JSONObject j) {
                         String k = j.optString("type");

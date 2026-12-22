@@ -441,7 +441,7 @@ final class OdShow extends OdLook {
                 }
                 if (!preview) {
                     s.setOnClickListener(v -> seat(k));
-                    s.setOnLongClickListener(v -> { act.selectTab(2); return true; });
+                    s.setOnLongClickListener(v -> { Od4.climate(act); return true; });
                 }
             }
         }
@@ -531,10 +531,10 @@ final class OdShow extends OdLook {
         }
         if (windowState != null) windowState.setText(known ? Tr.ts(open ? "Open" : "Closed") : "–");
         if (windows != null) windows.setText(Tr.ts(open ? "Close" : "Vent"));
-        if (power != null) power.setText(OdCmd.powerName(s));
+        if (power != null) power.setText(OdCmd.powerName(act, s));
         if (ignition != null) {
-            ignition.setContentDescription(OdCmd.powerName(s));
-            ignition.setColorFilter(s != null && s.getAccOn() ? Th.AMBER : acc());
+            ignition.setContentDescription(OdCmd.powerName(act, s));
+            ignition.setColorFilter(OdCmd.started(act, s) ? Th.AMBER : acc());
         }
         state(climateSwitch, s != null, s != null && s.getAcOn(), "Climate");
         state(ventSwitch, known, open, "Windows");

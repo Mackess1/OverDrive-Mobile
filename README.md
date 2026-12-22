@@ -38,6 +38,9 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ### New in 4.2 · Five more Home styles and widget colours
 
+<p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="Trips, Around my car and More (4.2.15)"></p>
+<p align="center"><img src="docs/images/styles-4-2.webp" width="900" alt="Studio, Cabin, Pulse, Glow and Dock"></p>
+
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
 - **Predicted range** (4.2.3): the range learned from your own trips instead of the car's reading. [How](docs/units.md#predicted-range)
 - **Ten more widget colours** for all eight widgets. [Widgets](docs/widgets.md#customise-any-widget)
@@ -47,7 +50,9 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
   **fast mode** (4.2.8). [Notifications](docs/notifications.md)
 - **A cleaner Aerial view** (4.2.9, Alpha): the four cameras' colours are matched, so the joins are much harder to see.
   [Aerial view](docs/aerial-view.md)
-- **Around my car** (4.2.10, Alpha): the cars parked beside yours, in 3D; live while the car is on from 4.2.11, once OverDrive supports it. [How](docs/using-the-app.md#around-my-car)
+- **Trips and Around my car in the bottom bar**, **hold to talk** on Home, and **Proximity unlock** in More (4.2.15, Alpha).
+  [Using the app](docs/using-the-app.md)
+- **Around my car** (4.2.10, Alpha): the cars parked beside yours, in 3D; live while the car is on, except on DiLink 5. [How](docs/using-the-app.md#around-my-car)
 
 ### New in 4.1 · Power and vent buttons, new widget settings
 
@@ -57,7 +62,11 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ### New in 4.0 · Sentry rings, reports and five Home styles
 
-- **Sentry tab**: who came near the car in the last hour, on rings around it, and a page for each recording.
+<p align="center"><img src="docs/images/styles-4-0.webp" width="900" alt="Watch, Command centre, One hand, Daylight and Map"></p>
+<p align="center"><img src="docs/images/sentry-page.webp" width="820" alt="Sentry rings, the last hour and the recordings"></p>
+<p align="center"><img src="docs/images/trip-page.webp" width="820" alt="A trip, its charts and the driving score"></p>
+
+- **Sentry page**, in More: who came near the car in the last hour, on rings around it, and a page for each recording.
   [How](docs/using-the-app.md#sentry)
 - **Battery report** you can share as a PDF, a **charging gauge**, **trips** you can drag through, and a **driving score**
   with your savings next to a petrol car. [How](docs/using-the-app.md#battery-report)
@@ -66,6 +75,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **No more web pages** under **More → On the car**. [What's there](docs/using-the-app.md#on-the-car)
 
 ### New in 3.8 · Car features as phone screens
+
+<p align="center"><img src="docs/images/car-pages.webp" width="820" alt="Communicate, Factory dashcam and SafeKeep"></p>
 
 - **More → On the car** now has real phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service
   mode, Background services, Car screen widgets, and Apps & displays. [How](docs/using-the-app.md#on-the-car)
@@ -107,7 +118,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ### New in 3.4 · Start the car, vent the windows, new icons
 
-- **Start / stop car** from a widget button, a Quick Settings tile (*Car power*) or Home → Explore. Only while parked,
+- **Start / stop car** from a widget button, a Quick Settings tile (*Car power*) or Home. Only while parked,
   and it always asks for your fingerprint, face, PIN or pattern.
 - **New widget buttons**: Vent windows, Close windows, Live view, Car on map and Refresh. [All buttons](docs/widgets.md)
 - **New icons** for every widget button, including a clearer trunk and window icons.

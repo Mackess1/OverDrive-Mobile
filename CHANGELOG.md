@@ -5,6 +5,30 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.15 — 22 Dec 2026 · Alpha
+
+### Added
+- **Proximity unlock** in **More**: set up unlocking and locking by Bluetooth as you arrive and leave. It is off until you
+  turn it on. [How](docs/using-the-app.md#proximity-unlock)
+- **Hold to talk** on Home.
+- **Pictures in the guides** for this version and for features since 3.8 that had none.
+
+### Changed
+- **Bottom bar**: **Trips** and **Around my car** replace Climate and Sentry. Hold a climate button to open Climate;
+  Sentry is in **More**.
+- **Home**: Live view, Battery health and Charging are small tiles side by side.
+- **Around my car** draws the other cars as real car models, and says why when it isn't live.
+- **Atto 3 EVO**: **Start** turns the climate on, as this car can't be started from the phone.
+- **Each setting is in one place**: alerts under Notifications, updates under About, theme and Home style under Theme & style.
+
+### Fixed
+- **Sentry** showed as off after you turned it on, because the app read whether it was watching at that moment. It now shows
+  the setting, with its own switch on the Sentry page.
+- **Telegram, Assistant, BYD cloud and hotspot settings** didn't show their switches; now they do.
+- **App settings**: since 4.2.5 some headings were separated from their settings. Each is back under its own.
+- **Recording** settings go to the cameras straight away.
+- Sentry, ABRP, trip and charging settings no longer offer values the car answers "saved" to without saving.
+
 ## 4.2.14 — 22 Dec 2026 · Alpha
 
 ### Added

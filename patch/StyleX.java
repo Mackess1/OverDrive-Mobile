@@ -14,7 +14,6 @@ import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.SweepGradient;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -39,7 +38,6 @@ import com.overdrive.remote.api.Api;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.pages.MorePageKt;
-import com.overdrive.remote.pages.TripsPage;
 
 import org.json.JSONObject;
 
@@ -175,7 +173,7 @@ final class StyleX {
 
     String cabin(CarSnapshot s) { Double c = s.getInsideTempC(); return Units.temp(c); }
 
-    String sentry(CarSnapshot s) { return ts(s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "Armed" : "Off"); }
+    String sentry(CarSnapshot s) { return ts(s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "On" : "Off"); }
 
     /** Fades in coloured story text and similar one-shot reveals. */
     void reveal(View v) {
@@ -689,8 +687,6 @@ final class StyleX {
         cmds.setPadding(dp(14), dp(10), dp(14), dp(10));
         cmds.setBackground(h.round(Th.light() ? 0xFF10161A : 0xE6050A0C, 16, Th.veil(0x1C)));
         cmds.addView(cmd("charging", chargeR()));
-        cmds.addView(cmd("trips", new Runnable() { public void run() { h.push(new TripsPage(act)); } }));
-        cmds.addView(cmd("sentry", new Runnable() { public void run() { h.push(MorePageKt.SentryPage(act)); } }));
         cmds.addView(cmd("battery-health", new Runnable() { public void run() { h.push(MorePageKt.BatteryPage(act)); } }));
         cmds.addView(cmd("find-my-car", findR()));
         col.addView(cmds, h.lp(-1, -2, 14, 0, 0, 0, 0));
@@ -890,7 +886,7 @@ final class StyleX {
         boxC.removeAllViews();
         String ty = tyreSummary(s, null, null);
         boolean open = anyOpen(s);
-        boxC.addView(mini("ic_shield", "Sentry", sentry(s), s.getSentryRecording() ? Th.AMBER : Th.ACCENT, new Runnable() { public void run() { h.push(MorePageKt.SentryPage(act)); } }), h.lp(0, -1, 0, 0, 0, 0, 1f));
+        boxC.addView(mini("ic_shield", "Sentry", sentry(s), s.getSentryRecording() ? Th.AMBER : Th.ACCENT, new Runnable() { public void run() { h.push(new OdSentry(act)); } }), h.lp(0, -1, 0, 0, 0, 0, 1f));
         boxC.addView(mini("ic_tyre", "Tyres", ty != null ? ty : "--", Th.ACCENT, null), h.lp(0, -1, 0, 0, 10, 0, 1f));
         boxC.addView(mini("ic_window", "Windows", ts(open ? "Open" : "Closed"), open ? Th.AMBER : Th.ACCENT, winR()), h.lp(0, -1, 0, 0, 10, 0, 1f));
     }

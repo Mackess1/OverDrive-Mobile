@@ -2,6 +2,7 @@ package com.overdrive.remote.alive;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.widget.Toast;
 
@@ -75,11 +76,27 @@ final class OdCmd {
         return r;
     }
 
-    static String powerName(CarSnapshot s) { return Tr.ts(s != null && s.getAccOn() ? "Turn car off" : "Start car"); }
+    /** The Atto 3 EVO doesn't start from the phone. There Start turns the climate on instead, which wakes the car. */
+    static boolean startsClimate(Context c) { return "atto3evo".equals(VehicleStage.modelKey(c)); }
+
+    /** What Start does now: "poweroff", "poweron", or on an Atto 3 EVO that is off "climateon" and "climateoff". */
+    static String startCmd(Context c, CarSnapshot s) {
+        if (s != null && s.getAccOn()) return "poweroff";
+        return !startsClimate(c) ? "poweron" : s != null && s.getAcOn() ? "climateoff" : "climateon";
+    }
+
+    /** Whether Start has been pressed: the car is on, or on an Atto 3 EVO its climate is. */
+    static boolean started(Context c, CarSnapshot s) { return s != null && startCmd(c, s).endsWith("off"); }
+
+    static String powerName(Context c, CarSnapshot s) {
+        String cmd = startCmd(c, s);
+        return Tr.ts("poweroff".equals(cmd) ? "Turn car off" : "climateoff".equals(cmd) ? "Climate off" : "Start car");
+    }
 
     /** Start or turn off the car (parked only). Always asks for fingerprint, face, PIN or pattern. */
     static void power(final Activity a) {
         CarSnapshot s = snap(a);
+        if (startCmd(a, s).startsWith("climate")) { climate(a); return; } // no fingerprint, like the climate button
         final boolean on = s != null && s.getAccOn();
         Auth.confirm(a, on ? "Turn your car off" : "Start your car", on ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on", new Runnable() { public void run() {
             send(a, Tr.ts(on ? "Turning off" : "Starting"), new Cmd() { public JSONObject run(Api x) { return x.post(on ? "/api/vehicle/power-off" : "/api/vehicle/power-on", new JSONObject(), 60000); } }); } });

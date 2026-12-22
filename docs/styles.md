@@ -88,6 +88,9 @@ arrows shimmer.
 | **Daylight** | Always light, for reading in bright sun: range, your car, controls and today's driving. It keeps your theme's accent if that can be read on white. |
 | **Map** | Today's drives and the car on a full-screen map, with range, climate and Find my car in a card. Swipe between tabs from the card, not the map. |
 
+<p align="center"><img src="images/styles-4-0.webp" width="900" alt="Watch, Command centre, One hand, Daylight and Map"></p>
+<p align="center"><sub>The pictures use a made-up car. Map © OpenStreetMap contributors.</sub></p>
+
 ## New in 4.2
 
 | Style | What it looks like |
@@ -98,8 +101,10 @@ arrows shimmer.
 | **Glow** | A greeting, your car in a soft light, a wide map with the address, battery, climate and lock, and the distance you drove each day this week. |
 | **Dock** | Your car with its reflection on near black, small tiles, a **slide up to unlock, down to lock** tile, today's route, and a floating row with the power button in the middle. |
 
+<p align="center"><img src="images/styles-4-2.webp" width="900" alt="Studio, Cabin, Pulse, Glow and Dock"></p>
+
 For the colours in the pictures these are based on, try the **Ice Cyan**, **Emerald Night** or **Deep Lagoon** theme.
 
-Below the main part, most styles show links to Battery health, Charging, Trips and Sentry.
+Below the main part, most styles show power, vent and **Hold to talk**, then Live view, Battery health and Charging.
 
 Address lines come from your phone's map service. If it isn't available, the car's coordinates are shown instead.

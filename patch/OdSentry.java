@@ -5,8 +5,10 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
+import com.overdrive.remote.CarRepo;
 import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.ClipsPage;
@@ -18,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Sentry tab: rings around the parked car with what the cameras saw in the last hour, the same
+ * Sentry: its switch, then rings around the parked car with what the cameras saw in the last hour, the same
  * events as a list, and Open clip / Watch live. The side comes from the camera and the distance from
  * OverDrive's own near/far reading, so a dot is roughly where it was.
  */
@@ -26,6 +28,8 @@ final class OdSentry extends OdPage {
     static final long WINDOW = 3600 * 1000;
     Radar radar;
     TextView status, open;
+    Switch toggle;
+    boolean sending;
     LinearLayout list;
     final List<JSONObject> recent = new ArrayList<>();
 
@@ -33,11 +37,21 @@ final class OdSentry extends OdPage {
 
     @Override public String getTitle() { return Tr.ts("Sentry"); }
 
-    @Override public boolean isRoot() { return true; }
-
     @Override void fill(LinearLayout c) {
-        status = OdKit.cap(act, "");
-        c.addView(status);
+        LinearLayout top = OdKit.panel(act, 14);
+        LinearLayout line = OdKit.row(act);
+        status = OdKit.body(act, "", 15, Th.SUB);
+        line.addView(status, new LinearLayout.LayoutParams(0, -2, 1f));
+        toggle = new Switch(act);
+        toggle.setThumbTintList(android.content.res.ColorStateList.valueOf(Th.ACCENT));
+        toggle.setMinimumHeight(dp(48));
+        toggle.setOnClickListener(v -> turn(toggle.isChecked()));
+        toggle.setContentDescription(Tr.ts("Sentry"));
+        line.addView(toggle);
+        top.addView(line);
+        top.addView(OdKit.cap(act, "Sentry starts when you park and switch the car off."), OdKit.lpTop(act, -1, -2, 4));
+        top.addView(OdKit.button(act, "Sentry settings", false, v -> act.push(CarSettings.sentry(act))), OdKit.lpTop(act, -1, -2, 10));
+        c.addView(top);
         TextView around = OdKit.button(act, "Around the car", true, null);
         around.setClickable(false);
         add(OdKit.pair(act, around, OdKit.button(act, "Recordings", false, v -> pushRaw(new ClipsPage(act, false)))), 10);
@@ -84,8 +98,22 @@ final class OdSentry extends OdPage {
     void state(CarSnapshot s) {
         if (s == null || status == null) return;
         boolean rec = s.getSentryRecording(), on = s.getSentryActive() || s.getSentryEnabled();
-        status.setText(Tr.ts(rec ? "Recording now" : on ? "Sentry is on" : "Sentry is off"));
+        status.setText(Tr.ts(rec ? "Recording now" : s.getSentryActive() ? "Sentry is watching" : on ? "Sentry is on" : "Sentry is off"));
+        if (!sending) toggle.setChecked(s.getSentryEnabled());
         status.setTextColor(rec ? OdKit.red() : on ? Th.ACCENT : Th.SUB);
+    }
+
+    /** Turning it off may need a yes on the car's screen; until the car agrees the switch goes back. */
+    void turn(boolean on) {
+        sending = true;
+        toggle.setEnabled(false); // one command at a time
+        CarRepo.INSTANCE.command(act, Tr.ts("Sentry"), a -> on ? a.sentryEnable() : a.sentryDisable(), (ok, msg) -> {
+            sending = false;
+            toggle.setEnabled(true);
+            if (!ok) toggle.setChecked(!on);
+            if (msg != null) say(msg);
+            return kotlin.Unit.INSTANCE;
+        });
     }
 
     @Override public void onSnapshot(CarSnapshot s) { state(s); }

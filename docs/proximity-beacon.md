@@ -81,6 +81,6 @@ on that network can read it, so HTTPS should be used here as it is for the rest 
 
 ## Trying it today
 
-1. In Overdrive Mobile, open *More → On the car → Phone signal* and turn on **Send phone signal**.
+1. In Overdrive Mobile, open *More → Proximity unlock → Phone signal* and turn on **Send phone signal**.
 2. On the car's screen, open Remote access and turn proximity monitoring off (the probe needs that).
 3. Enter the UUID above in the **BLE probe** and scan. It should report the phone's signal strength.

@@ -43,7 +43,6 @@ import com.overdrive.remote.api.Api;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.pages.MorePageKt;
-import com.overdrive.remote.pages.TripsPage;
 import com.overdrive.remote.ux.Page;
 
 import org.json.JSONObject;
@@ -400,12 +399,12 @@ public final class Dash1 extends Page {
         tPower = new Tile(this, "wa_power", "Start car", new View.OnClickListener() {
             public void onClick(View v) { OdCmd.power(act); }
         });
-        Tile tTrips = new Tile(this, "ux_route", "Trips", new View.OnClickListener() {
-            public void onClick(View v) { push(new TripsPage(act)); }
+        Tile tCharge = new Tile(this, "ic_bolt", "Charging", new View.OnClickListener() {
+            public void onClick(View v) { push(new ChargingPage(act)); }
         });
         List<View> qa = new ArrayList<View>();
         qa.add(tClimate); qa.add(tSentry); qa.add(tLive); qa.add(trunk[0]); qa.add(close[0]); qa.add(vent[0]);
-        qa.add(tPower); qa.add(tTrips); qa.add(tMap);
+        qa.add(tPower); qa.add(tCharge); qa.add(tMap);
         LinearLayout temp = hbox();
         acTemp = text(Units.temp(new Prefs(act).getClimateTemp()), 20, TEXT, true);
         acTemp.setGravity(Gravity.CENTER);
@@ -415,24 +414,14 @@ public final class Dash1 extends Page {
         StyleHome.hold(act, temp, "ic_climate");
         col.addView(temp, lp(-1, -2, 0, 10, 0, 0, 0));
         col.addView(grid(3, qa));
+        col.addView(OdKit.pair(act, OdKit.button(act, "Battery health", false, new View.OnClickListener() {
+            public void onClick(View v) { push(MorePageKt.BatteryPage(act)); } }), new TalkButton(act, null)), full(12));
 
         LinearLayout st = card(18);
         st.addView(label("Status"), lp(-1, -2, 0, 8, 0, 0, 0));
         statusBox = vbox(0);
         st.addView(statusBox);
         col.addView(st, full(22));
-
-        LinearLayout ex = card(18);
-        ex.addView(label("Explore"), lp(-1, -2, 0, 4, 0, 0, 0));
-        ex.addView(row("ux_battery", "Battery health", "State of health and cell data", 0xFFB9A4FF, new Runnable() {
-            public void run() { push(MorePageKt.BatteryPage(act)); } }));
-        ex.addView(row("ux_shield", "Sentry & surveillance", "Arm, configure and review", RED, new Runnable() {
-            public void run() { push(MorePageKt.SentryPage(act)); } }));
-        ex.addView(row("ic_bolt", "Charging", "Sessions, costs and charge limit", ACCENT, new Runnable() {
-            public void run() { push(new ChargingPage(act)); } }));
-        ex.addView(row("ux_route", "Trips", "Drives, efficiency and driving scores", CYAN, new Runnable() {
-            public void run() { push(new TripsPage(act)); } }));
-        col.addView(ex, full(12));
 
         LinearLayout loc = card(18);
         loc.addView(label("Location"), lp(-1, -2, 0, 8, 0, 0, 0));
@@ -618,8 +607,8 @@ public final class Dash1 extends Page {
         tClimate.setActive(s.getAcOn(), CYAN);
         tClimate.caption.setText(s.getAcOn() ? "Climate on" : "Climate");
         tSentry.setActive(s.getSentryEnabled(), ACCENT);
-        tPower.setActive(s.getAccOn(), ACCENT);
-        tPower.caption.setText(OdCmd.powerName(s));
+        tPower.setActive(OdCmd.started(act, s), ACCENT);
+        tPower.caption.setText(OdCmd.powerName(act, s));
         tSentry.caption.setText(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Sentry on" : "Sentry");
 
         acTemp.setText(Units.temp(new Prefs(act).getClimateTemp()));
@@ -642,7 +631,7 @@ public final class Dash1 extends Page {
         }
         statusBox.addView(statusRow("ic_window", "Windows", w == null || w.isEmpty() ? "--" : open.length() == 0 ? "Closed" : open.toString(),
             open.length() == 0 ? TEXT : AMBER));
-        String sentry = s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "Armed" : "Off";
+        String sentry = s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "On" : "Off";
         statusBox.addView(statusRow("ic_shield", "Sentry", sentry, s.getSentryEnabled() ? ACCENT : TEXT));
         statusBox.addView(statusRow("ic_power", "Car", s.getAccOn() ? "On" : "Off / parked", TEXT));
 

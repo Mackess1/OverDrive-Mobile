@@ -26,12 +26,29 @@ final class AroundPage extends CarPage {
     private static final String ROOT = "/api/parking/";
     private String chosen = "";
 
-    AroundPage(MainActivity h) { super(h, "Around my car"); }
+    private final boolean tab;
+
+    AroundPage(MainActivity h) { this(h, false); }
+    AroundPage(MainActivity h, boolean tab) { super(h, "Around my car"); this.tab = tab; }
+
+    @Override public boolean isRoot() { return tab; }
+
+    // As a tab the page is kept, so it asks again each time it comes back.
+    private boolean left;
+    @Override public void onHidden() { super.onHidden(); left = true; }
+    @Override public void onShown() { super.onShown(); if (left) { left = false; load(); } }
 
     @Override void load() {
         fetch(a -> {
             final JSONObject status = a[0];
             final List<JSONObject> past = a[1] == null ? new ArrayList<>() : list(a[1].optJSONArray("sessions"));
+            if (status == null) { // the live picture doesn't need it
+                Stage stage = stage(new JSONArray());
+                int from = getBody().getChildCount();
+                note("Couldn't read the parked cars from OverDrive.");
+                stage.parkedOnly(from);
+                return;
+            }
             JSONObject s = status.optJSONObject("current");
             if (s == null) s = status.optJSONObject("latest");
             final String id = !chosen.isEmpty() ? chosen : s == null ? "" : s.optString("sessionId");
@@ -39,12 +56,13 @@ final class AroundPage extends CarPage {
                 Stage stage = stage(new JSONArray());
                 int from = getBody().getChildCount();
                 note(status.optBoolean("enabled") ? "Nothing yet. It starts the next time you park." : "Turn on Remember parked cars, and OverDrive remembers the cars parked beside yours from the next time you park.");
+                sentry();
                 stage.parkedOnly(from);
                 history(status);
                 return;
             }
             fetch(ROOT + "sessions/" + android.net.Uri.encode(id), d -> show(status, past, id, d));
-        }, ROOT + "status", "~" + ROOT + "sessions?limit=20");
+        }, "~" + ROOT + "status", "~" + ROOT + "sessions?limit=20");
     }
 
     private void show(JSONObject status, final List<JSONObject> past, final String id, JSONObject d) throws JSONException {
@@ -60,6 +78,7 @@ final class AroundPage extends CarPage {
         for (JSONObject n : near) rows.add(row(Tr.ts(Around.SIDES[Around.side(n)]) + " · " + Tr.ts("BIKE".equals(n.optString("classGroup")) ? "Bike" : "Car"), story(n), "ic_car", null));
         part("Beside your car", rows);
         if (rows.isEmpty()) note(Around.watched(s) ? "OverDrive saw no cars parked beside yours." : "Sentry wasn't watching, so OverDrive didn't look for cars. Turn Sentry on, then park and lock the car.");
+        if (rows.isEmpty()) sentry();
         note("Places are approximate and come from what the cameras saw. This isn't live, so don't use it to judge space.");
         stage.parkedOnly(from);
 
@@ -85,6 +104,14 @@ final class AroundPage extends CarPage {
         getBody().addView(stage.now, np);
         button("From above", 1, "ux_eye", () -> stage.run("window.fromAbove&&window.fromAbove()"));
         return stage;
+    }
+
+    /** OverDrive sees parked cars only through Sentry. */
+    private void sentry() {
+        com.overdrive.remote.api.CarSnapshot s = OdCmd.snap(c);
+        if (s == null || s.getSentryEnabled()) return;
+        note("Sentry is off");
+        button("Open Sentry", 1, "ux_shield", () -> c.push(new OdSentry(c)));
     }
 
     private void history(JSONObject status) {
@@ -117,6 +144,7 @@ final class AroundPage extends CarPage {
         private JSONArray live;
         private WebView web;
         private boolean ready;
+        private int quiet; // answers in a row without live objects
         private final Runnable ask = this::ask, stale = () -> live(null);
 
         Stage(JSONArray cars) {
@@ -136,15 +164,25 @@ final class AroundPage extends CarPage {
             if (!isShown() || getWindowVisibility() != VISIBLE) { again(1000); return; }
             get("/api/adas/objects", (j, e) -> {
                 if (!isAttachedToWindow()) return Unit.INSTANCE;
-                if (j != null && j.optBoolean("success") && !j.optBoolean("supported")) return Unit.INSTANCE; // not on this car
+                if (j != null && j.optBoolean("success") && !j.optBoolean("supported")) {
+                    why("OverDrive can't read this car's radar yet, so there is no live view. Below are the cars Sentry saw while parked.");
+                    return Unit.INSTANCE;
+                }
                 try {
                     JSONArray l = Around.live(j);
                     if (l != null || j != null) live(l);
+                    quiet = l != null ? 0 : quiet + 1;
+                    // The first answers after a pause can be empty although the car is on.
+                    if (l == null && j == null) why(e != null && e.contains("404") ? "The live view needs OverDrive 73.2 or newer." : "No live answer from the car.");
+                    else if (quiet > 2) why("The live view starts when the car is on.");
                     again(l != null ? 1000 : j != null ? 3000 : 10000);
                 } catch (JSONException x) { again(10000); }
                 return Unit.INSTANCE;
             });
         }
+
+        /** Says why nothing is live, unless something still is. */
+        private void why(String s) { if (live == null) { now.setText(Tr.ts(s)); now.setVisibility(VISIBLE); } }
 
         private void again(long ms) { removeCallbacks(ask); postDelayed(ask, ms); }
 

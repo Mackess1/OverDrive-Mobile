@@ -10,7 +10,7 @@ import com.overdrive.remote.MainActivity;
 
 /**
  * Swipe left or right anywhere on a tab's main page to move to the next or previous tab
- * (Home, Controls, Climate, Clips). Called from MainActivity.dispatchTouchEvent before the views see
+ * (Home, Controls, Trips, Around my car). Called from MainActivity.dispatchTouchEvent before the views see
  * the event. Sideways scrollers, sliders and maps keep their own swipes.
  */
 public final class Swipe {

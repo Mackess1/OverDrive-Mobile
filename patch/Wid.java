@@ -405,7 +405,7 @@ public final class Wid {
             if (draft == null) v.setOnClickPendingIntent(bid, cmd(c, a, base + 1 + i, wid, i));
             boolean on = s != null && (("lock".equals(a) && lock == 2) || ("unlock".equals(a) && lock == 2)
                 || ("climate".equals(a) && s.getAcOn()) || ("sentry".equals(a) && s.getSentryEnabled())
-                || ("power".equals(a) && s.getAccOn()));
+                || ("power".equals(a) && OdCmd.started(c, s)));
             int onCol = "unlock".equals(a) || "lock".equals(a) ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : "climate".equals(a) ? (lk.dark ? 0xFF5EB8FF : 0xFF0A84FF) : lk.accent;
             v.setInt(bid, "setColorFilter", on ? onCol : lk.icon);
             if (kind != 1) v.setInt(bid, "setBackgroundResource", drawable(c, lk.dark ? "w2_pill" : "w2_pill_light"));

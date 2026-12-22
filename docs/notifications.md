@@ -50,7 +50,7 @@ You're told once when the battery drops to 20%. It can alert again after the car
 
 <p align="center"><img src="images/status-card.png" width="340" alt="Car status card with Unlock and Climate buttons"></p>
 
-Turn on **Car in notifications** (More → App settings → Car notifications) for a quiet card that stays in the
+Turn on **Car in notifications** (More → Notifications) for a quiet card that stays in the
 notification shade. It shows locked or unlocked, battery, range, whether the car is parked or charging, and the
 cabin temperature, with two buttons:
 
@@ -61,7 +61,9 @@ It updates every time the app checks the car. It makes no sound and is off until
 
 ## Settings
 
-Open **More → Notifications**. The same switches are in **More → App settings → Car notifications**:
+Open **More → Notifications**:
+
+<p align="center"><img src="images/notifications-page.webp" width="300" alt="The Notifications page"></p>
 
 - **Sentry events** on / off
 - **Low battery** on / off

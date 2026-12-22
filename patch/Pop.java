@@ -1,6 +1,5 @@
 package com.overdrive.remote.alive;
 
-import android.animation.ValueAnimator;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -18,17 +17,15 @@ import android.widget.TextView;
 
 import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.pages.AppSettingsPage;
-import com.overdrive.remote.pages.AssistantPage;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.pages.ClipsPage;
 import com.overdrive.remote.pages.MorePageKt;
-import com.overdrive.remote.pages.TripsPage;
 import com.overdrive.remote.ux.Page;
 
 /**
  * The More button's pop-up, like the Mobile Monitor dashboard's navbar: the screen dims and
  * blurs, and a column of round glass shortcuts rises above the button, each with a label.
- * Tap outside (or Back) to close. "All features" opens the full More page.
+ * Tap outside (or Back) to close. "More features" opens the rest.
  */
 public final class Pop {
     /** Supports the developer through PayPal. */
@@ -62,23 +59,23 @@ public final class Pop {
     static Item[] items() {
         return new Item[]{
             // Only what isn't on Home already. Live view and Find my car are on Home in every style;
-            // Charging, Trips, Sentry, Battery health and the Assistant are in "All features"
-            // (and most are linked under Home); Home style is at the top of Theme.
+            // Trips and Around my car are in the bottom bar; Home style is at the top of Theme.
+            new Item("Proximity unlock", "ux_key", new Make() { public Page make(MainActivity m) { return new ProximityPage(m); } }),
             new Item("Theme & style", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
             new Item("About", "ux_info", new Make() { public Page make(MainActivity m) { return new OdAbout(m); } }),
             new Item("Send feedback", "ux_send", null),
             new Item("Donate", "ux_heart", null),
-            new Item("All features", "ux_apps", null),
+            new Item("More features", "ux_apps", null),
         };
     }
 
-    /** The features people open most, as a grid above the buttons, so they needn't go through All features. */
+    /** The features people open most, as a grid above the buttons, so they needn't go through More features. */
     static Item[] quick() {
         return new Item[]{
             new Item("Recordings", "ic_clips", new Make() { public Page make(MainActivity m) { return new ClipsPage(m, false); } }),
             new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
-            new Item("Trips", "ux_route", new Make() { public Page make(MainActivity m) { return new TripsPage(m); } }),
+            new Item("Sentry", "ux_shield", new Make() { public Page make(MainActivity m) { return new OdSentry(m); } }),
             new Item("Battery", "ux_battery", new Make() { public Page make(MainActivity m) { return MorePageKt.BatteryPage(m); } }),
             new Item("Notifications", "ux_bell", new Make() { public Page make(MainActivity m) { return MorePageKt.NotificationsPage(m); } }),
         };
@@ -209,7 +206,7 @@ public final class Pop {
             row.setOnClickListener(go);
             circle.setOnClickListener(go);
             LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-2, -2);
-            if (i > 0) rl.topMargin = dp(ov, 10);
+            if (i > 0) rl.topMargin = dp(ov, 8);
             col.addView(row, rl);
             rows[i + 1] = row;
         }

@@ -15,7 +15,6 @@ import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.Prefs;
 import com.overdrive.remote.VehicleProfile;
 import com.overdrive.remote.api.CarSnapshot;
-import com.overdrive.remote.pages.TripsPage;
 import com.overdrive.remote.ux.Page;
 import com.overdrive.remote.ux.ViewsKt;
 
@@ -111,6 +110,7 @@ class OdLook extends Page {
             col.setPadding(dp(18), dp(10), dp(18), dp(24));
             s.addView(col, new ScrollView.LayoutParams(-1, -2));
             layout();
+            if (!preview) add(new TalkButton(act, null).ink(text()), 12);
             v = s;
         }
         update(snap);
@@ -180,7 +180,7 @@ class OdLook extends Page {
     void wire(View v, final int id) {
         if (preview) return;
         v.setOnClickListener(x -> { x.performHapticFeedback(1); press(id); });
-        v.setOnLongClickListener(x -> { act.selectTab(id == CLIMATE ? 2 : 1); return true; });
+        v.setOnLongClickListener(x -> { if (id == CLIMATE) Od4.climate(act); else act.selectTab(1); return true; });
     }
 
     /** − 22 °C +, one degree a tap; sent straight away while the climate runs. */
@@ -206,7 +206,7 @@ class OdLook extends Page {
                 target.setText(Units.tempU((double) n));
                 if (snap != null && snap.getAcOn()) OdCmd.send(act, Tr.ts("Climate") + " " + Units.temp(n), a -> a.climateTemp(n));
             });
-            t.setOnLongClickListener(v -> { act.selectTab(2); return true; });
+            t.setOnLongClickListener(v -> { Od4.climate(act); return true; });
         }
         return t;
     }
@@ -272,7 +272,7 @@ class OdLook extends Page {
         col.addView(timer);
         FrameLayout f = new FrameLayout(act);
         radar = new OdSentry.Radar(act, dp(300));
-        if (!preview) radar.setOnClickListener(v -> act.selectTab(3));
+        if (!preview) radar.setOnClickListener(v -> act.push(new OdSentry(act)));
         f.addView(radar);
         for (int i = 0; i < 4; i++) {
             boolean start = i % 2 == 0;
@@ -430,9 +430,10 @@ class OdLook extends Page {
         battery(c, 32);
         c.addView(temp(), OdKit.lpTop(act, -1, -2, 8));
         c.addView(OdKit.pair(act, OdKit.button(act, "Find my car", true, preview ? null : v -> act.push(new FindCarPage(act))),
-            OdKit.button(act, "All trips", false, preview ? null : v -> act.push(new TripsPage(act)))), OdKit.lpTop(act, -1, -2, 12));
-        mapPower = OdKit.button(act, OdCmd.powerName(snap), false, preview ? null : v -> OdCmd.power(act));
+            OdKit.button(act, "All trips", false, preview ? null : v -> act.selectTab(2))), OdKit.lpTop(act, -1, -2, 12));
+        mapPower = OdKit.button(act, OdCmd.powerName(act, snap), false, preview ? null : v -> OdCmd.power(act));
         c.addView(OdKit.pair(act, mapPower, OdKit.button(act, Tr.ts("Vent"), false, preview ? null : v -> OdCmd.vent(act))), OdKit.lpTop(act, -1, -2, 10));
+        if (!preview) c.addView(new TalkButton(act, null), OdKit.lpTop(act, -1, -2, 10));
         FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         cl.setMargins(dp(14), 0, dp(14), dp(14));
         f.addView(c, cl);
@@ -474,12 +475,12 @@ class OdLook extends Page {
         if (fuel != null) fuel.update(s);
         if (inside != null) inside.setText(in == null ? "–" : Units.tempU(in));
         if (target != null) target.setText(Units.tempU((double) set));
-        if (mapPower != null) mapPower.setText(OdCmd.powerName(s));
+        if (mapPower != null) mapPower.setText(OdCmd.powerName(act, s));
         for (Ctl c : ctls) {
-            boolean on = c.id == LOCK ? !locked : c.id == CLIMATE ? s.getAcOn() : c.id == POWER ? s.getAccOn() : c.id == WINDOWS && open;
-            String name = c.id == LOCK ? locked ? "Unlock" : "Lock" : c.id == CLIMATE ? s.getAcOn() ? "Climate off" : "Climate on" : c.id == WINDOWS ? open ? "Close windows" : "Vent windows" : c.id == POWER && s.getAccOn() ? "Turn car off" : NAMES[c.id];
+            boolean on = c.id == LOCK ? !locked : c.id == CLIMATE ? s.getAcOn() : c.id == POWER ? OdCmd.started(act, s) : c.id == WINDOWS && open;
+            String name = c.id == LOCK ? locked ? "Unlock" : "Lock" : c.id == CLIMATE ? s.getAcOn() ? "Climate off" : "Climate on" : c.id == WINDOWS ? open ? "Close windows" : "Vent windows" : c.id == POWER ? OdCmd.powerName(act, s) : NAMES[c.id];
             c.label.setText(Tr.ts(name));
-            if (c.state != null) c.state.setText(c.id == LOCK ? Tr.ts(locked ? "Locked" : "Unlocked") : c.id == CLIMATE ? Tr.ts(s.getAcOn() ? "On" : "Off") : c.id == WINDOWS ? Tr.ts(open ? "Open" : "Closed") : c.id == POWER ? Tr.ts(s.getAccOn() ? "On" : "Off") : Tr.ts("Asks before it opens"));
+            if (c.state != null) c.state.setText(c.id == LOCK ? Tr.ts(locked ? "Locked" : "Unlocked") : c.id == CLIMATE ? Tr.ts(s.getAcOn() ? "On" : "Off") : c.id == WINDOWS ? Tr.ts(open ? "Open" : "Closed") : c.id == POWER ? Tr.ts(OdCmd.started(act, s) ? "On" : "Off") : Tr.ts("Asks before it opens"));
             int amber = c.id == LOCK || c.id == WINDOWS ? day() ? 0xFFB35C00 : Th.AMBER : acc();
             if (c.state == null) {
                 c.box.setBackground(on ? OdKit.box(act, amber, 99) : card(99));

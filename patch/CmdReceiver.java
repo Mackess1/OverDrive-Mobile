@@ -19,7 +19,7 @@ public final class CmdReceiver extends BroadcastReceiver {
     static final String ACTION = "com.overdrive.remote.ALIVE_CMD";
     static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    public static boolean handles(String cmd) { return "vent".equals(cmd) || "closewin".equals(cmd) || (cmd != null && (cmd.startsWith("power") || cmd.startsWith("wifi"))); }
+    public static boolean handles(String cmd) { return "vent".equals(cmd) || "closewin".equals(cmd) || "climateon".equals(cmd) || "climateoff".equals(cmd) || (cmd != null && (cmd.startsWith("power") || cmd.startsWith("wifi"))); }
 
     // ---- the three original widgets (smali calls these): icons, names and taps for the newer buttons
     public static int widgetIcon(Context c, String cmd, int res) {
@@ -58,6 +58,10 @@ public final class CmdReceiver extends BroadcastReceiver {
             } else if ("closewin".equals(cmd)) {
                 path = "/api/vehicle/window"; body.put("area", 0).put("command", 2);
                 doing = "Closing windows…"; ok = "Windows closing";
+            } else if (cmd.startsWith("climate")) {
+                boolean on = "climateon".equals(cmd);
+                path = null;
+                doing = on ? "Climate on" : "Climate off"; ok = on ? "Climate is on" : "Climate is off";
             } else if ("wifi".equals(cmd)) {
                 return; // the question comes first, in AuthActivity
             } else if (cmd.startsWith("wifi")) {
@@ -78,7 +82,8 @@ public final class CmdReceiver extends BroadcastReceiver {
         String msg;
         try {
             Api api = new Api(new Prefs(c));
-            JSONObject r = path == null ? OdCmd.vent(api) : api.post(path, body, 60000);
+            JSONObject r = "climateon".equals(cmd) ? api.climateOn(new Prefs(c).getClimateTemp()) : "climateoff".equals(cmd) ? api.climateOff()
+                : path == null ? OdCmd.vent(api) : api.post(path, body, 60000);
             boolean good = r != null && r.optBoolean("success", false);
             msg = good ? Tr.ts(ok) : (r == null ? Tr.ts("No answer from the car.") : r.optString("error", r.optString("message", Tr.ts("The car didn't do it."))));
         } catch (Throwable t) {

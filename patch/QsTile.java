@@ -61,7 +61,7 @@ public abstract class QsTile extends TileService {
             state = s == null ? Tile.STATE_UNAVAILABLE : on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE;
             icon = res("ic_climate");
         } else if (k == 3) {
-            boolean on = s != null && s.getAccOn();
+            boolean on = OdCmd.started(this, s);
             label = Tr.ts("Car power");
             sub = s == null ? Tr.ts("Not synced") : Tr.ts(on ? "On" : "Off");
             state = s == null ? Tile.STATE_UNAVAILABLE : on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE;

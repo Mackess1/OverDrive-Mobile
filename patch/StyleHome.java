@@ -37,7 +37,6 @@ import com.overdrive.remote.api.Api;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.pages.MorePageKt;
-import com.overdrive.remote.pages.TripsPage;
 import com.overdrive.remote.ux.Page;
 
 import org.json.JSONObject;
@@ -341,7 +340,7 @@ public final class StyleHome extends Page {
             else if (style == Sty.BYD) buildByd(col);
             else buildSport(col);
             quickButtons(col);
-            if (style != Sty.TESLA) buildBelow(col);
+            buildBelow(col);
         }
         fuel = new Fuel(act);
         col.addView(fuel, 0, lp(-1, -2, 4, 4, 0, 0, 0));
@@ -513,7 +512,7 @@ public final class StyleHome extends Page {
         seats.addView(grid);
         seatSub = text("", 12, Th.MUTED, false);
         seats.addView(seatSub, lp(-1, -2, 8, 0, 0, 0, 0));
-        seats.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { act.selectTab(2); } });
+        seats.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Od4.climate(act); } });
         two.addView(seats, lp(0, -1, 0, 0, 6, 0, 1f));
         col.addView(two, lp(-1, -2, 12, 0, 0, 0, 0));
     }
@@ -559,7 +558,7 @@ public final class StyleHome extends Page {
             : java.util.Arrays.asList("ic_lock", "ic_unlock", "ux_trunk", "ic_up", "ic_down", "ic_window", "ux_horn", "ic_light", "ic_flame").contains(ic) ? 1 : -1;
         if (!sentry && tab < 0) return; // a tap already opens the page
         v.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) {
-            if (sentry) act.push(MorePageKt.SentryPage(act)); else act.selectTab(tab);
+            if (sentry) act.push(new OdSentry(act)); else if (tab == 2) Od4.climate(act); else act.selectTab(tab);
             return true;
         } });
     }
@@ -616,21 +615,39 @@ public final class StyleHome extends Page {
         buildExplore(col);
     }
 
+    /** Links side by side. Trips is in the bottom bar and Sentry in More, so neither is here. */
     void buildExplore(LinearLayout col) {
-        LinearLayout ex = card(12, 22);
-        ex.addView(row("ic_camera", "Live view", Th.AMBER, new Runnable() { public void run() { act.openLive(0); } }));
-        ex.addView(row("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
-        ex.addView(row("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
-        ex.addView(row("ux_route", "Trips", Th.BLUE, new Runnable() { public void run() { push(new TripsPage(act)); } }));
-        ex.addView(row("ux_shield", "Sentry & surveillance", 0xFFFF8A80, new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
-        col.addView(ex, lp(-1, -2, 12, 0, 0, 0, 0));
+        LinearLayout r = new LinearLayout(act);
+        r.setBaselineAligned(false);
+        r.addView(link("ic_camera", "Live view", Th.AMBER, new Runnable() { public void run() { act.openLive(0); } }), lp(0, -1, 0, 0, 0, 0, 1f));
+        r.addView(link("ux_battery", "Battery health", 0xFFB9A4FF, new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }), lp(0, -1, 0, 0, 8, 0, 1f));
+        r.addView(link("ic_bolt", "Charging", Th.ACCENT, new Runnable() { public void run() { push(new ChargingPage(act)); } }), lp(0, -1, 0, 0, 8, 0, 1f));
+        col.addView(r, lp(-1, -2, 10, 0, 0, 0, 0));
     }
 
-    /** Power and vent, above Explore in every style. */
+    /** A small tile: icon above its name. */
+    View link(String ic, String t, int color, final Runnable click) {
+        LinearLayout b = card(10, 16);
+        b.setGravity(Gravity.CENTER);
+        ImageView iv = new ImageView(act);
+        iv.setImageResource(icon(ic));
+        iv.setImageTintList(ColorStateList.valueOf(color));
+        b.addView(iv, new LinearLayout.LayoutParams(dp(22), dp(22)));
+        TextView n = text(Tr.ts(t), 12, Th.TEXT, true);
+        n.setGravity(Gravity.CENTER);
+        n.setMaxLines(2);
+        b.addView(n, lp(-1, -2, 5, 0, 0, 0, 0));
+        b.setForeground(press(round(0, 16, 0)));
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { click.run(); } });
+        return b;
+    }
+
+    /** Power and vent, then hold to talk, above the links in every style. */
     void quickButtons(LinearLayout col) {
-        powerBtn = OdKit.button(act, OdCmd.powerName(snap), false, new View.OnClickListener() { public void onClick(View v) { OdCmd.power(act); } });
+        powerBtn = OdKit.button(act, OdCmd.powerName(act, snap), false, new View.OnClickListener() { public void onClick(View v) { OdCmd.power(act); } });
         View vent = OdKit.button(act, Tr.ts("Vent"), false, new View.OnClickListener() { public void onClick(View v) { OdCmd.vent(act); } });
         col.addView(OdKit.pair(act, powerBtn, vent), lp(-1, -2, 14, 0, 0, 0, 0));
+        if (!preview) col.addView(new TalkButton(act, null), lp(-1, -2, 8, 0, 0, 0, 0));
     }
 
     View row(String ic, String t, int color, final Runnable click) {
@@ -802,28 +819,16 @@ public final class StyleHome extends Page {
         sideRow.addView(outline(locked ? "ic_lock" : "ic_unlock", locked ? "Unlock" : "Lock", !locked, Th.AMBER, new Runnable() { public void run() { toggleLock(); } }), lp(dp(52), dp(52), 0, 0, 22, 0, 0));
         rowsBox.removeAllViews();
         Double cab = s.getInsideTempC();
-        rowsBox.addView(listRow("ic_climate", "Climate", Notif.join(s.getAcOn() ? Tr.ts("On") : Tr.ts("Off"), cab != null ? Tr.ts("Cabin") + " " + Units.tempU(cab) : ""), new Runnable() { public void run() { act.selectTab(2); } }));
+        rowsBox.addView(listRow("ic_climate", "Climate", Notif.join(s.getAcOn() ? Tr.ts("On") : Tr.ts("Off"), cab != null ? Tr.ts("Cabin") + " " + Units.tempU(cab) : ""), new Runnable() { public void run() { Od4.climate(act); } }));
         rowsBox.addView(divider());
         boolean wOpen = false;
         Map wm = s.getWindowsPercent();
         if (wm != null) for (Object v : wm.values()) if (v instanceof Number && ((Number) v).intValue() > 0) wOpen = true;
         rowsBox.addView(listRow("ic_tune", "Controls", Tr.ts("Windows") + " " + Tr.ts(wOpen ? "Open" : "Closed").toLowerCase(Locale.getDefault()), new Runnable() { public void run() { act.selectTab(1); } }));
         rowsBox.addView(divider());
-        String ch = charging && s.getChargingKw() > 0.05 ? String.format(Locale.getDefault(), "%.1f kW", s.getChargingKw()) : charging ? Tr.ts("Charging") : Tr.ts("Not charging");
-        rowsBox.addView(listRow("ic_bolt", "Charging", ch, new Runnable() { public void run() { push(new ChargingPage(act)); } }));
-        rowsBox.addView(divider());
         final View locRow = listRow("ic_pin", "Location", "", new Runnable() { public void run() { findCar(); } });
         rowsBox.addView(locRow);
         teslaLoc = (LinearLayout) ((LinearLayout) locRow).getChildAt(1);
-        rowsBox.addView(divider());
-        rowsBox.addView(listRow("ic_camera", "Live view", "", new Runnable() { public void run() { act.openLive(0); } }));
-        rowsBox.addView(divider());
-        String sen = s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Armed" : "Off";
-        rowsBox.addView(listRow("ic_shield", "Sentry", Tr.ts(sen), new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
-        rowsBox.addView(divider());
-        rowsBox.addView(listRow("ux_route", "Trips", "", new Runnable() { public void run() { push(new TripsPage(act)); } }));
-        rowsBox.addView(divider());
-        rowsBox.addView(listRow("ux_battery", "Battery health", "", new Runnable() { public void run() { push(MorePageKt.BatteryPage(act)); } }));
         teslaAddress(s);
     }
 
@@ -983,12 +988,12 @@ public final class StyleHome extends Page {
         boolean ht = false, cl = false;
         if (heat != null) for (Integer x : heat) if (x != null && x > 0) ht = true;
         if (cool != null) for (Integer x : cool) if (x != null && x > 0) cl = true;
-        rowsBox.addView(bydRow("ux_seat", "Seat", ht ? Tr.ts("Heating on") : cl ? Tr.ts("Ventilation on") : Tr.ts("Off"), new Runnable() { public void run() { act.selectTab(2); } }));
+        rowsBox.addView(bydRow("ux_seat", "Seat", ht ? Tr.ts("Heating on") : cl ? Tr.ts("Ventilation on") : Tr.ts("Off"), new Runnable() { public void run() { Od4.climate(act); } }));
         boolean tyreLow = false;
         for (String x : al) if (x.startsWith(Tr.ts("Low tyre pressure"))) tyreLow = true;
         final List<String> alf = al;
         rowsBox.addView(bydRow("ic_tyre", "Tyre pressure", tyreLow ? Tr.ts("Low tyre pressure") : Tr.ts("Normal"), new Runnable() { public void run() { showAlerts(alf); } }));
-        rowsBox.addView(bydRow("ic_shield", "Sentry", Tr.ts(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "Armed" : "Off"), new Runnable() { public void run() { push(MorePageKt.SentryPage(act)); } }));
+        rowsBox.addView(bydRow("ic_shield", "Sentry", Tr.ts(s.getSentryRecording() ? "Recording" : s.getSentryEnabled() ? "On" : "Off"), new Runnable() { public void run() { push(new OdSentry(act)); } }));
     }
 
     View bydRow(String ic, String t, String sub, Runnable click) {
@@ -1188,7 +1193,7 @@ public final class StyleHome extends Page {
         else if (style == Sty.BYD) applyByd(s, soc, range, charging, lk);
         else applySport(s, soc, range, charging, lk);
         showTemp();
-        powerBtn.setText(OdCmd.powerName(s));
+        powerBtn.setText(OdCmd.powerName(act, s));
         fuel.update(s);
         if (addressText != null) address(s);
         if (alertBox != null) alerts(s);
@@ -1398,7 +1403,7 @@ public final class StyleHome extends Page {
         Map w = s.getWindowsPercent();
         if (w != null) for (Object v : w.values()) if (v instanceof Number && ((Number) v).intValue() > 0) anyOpen = true;
         statusBox.addView(statusRow("ic_window", "Windows", w == null || w.isEmpty() ? "--" : anyOpen ? Tr.ts("Open") : Tr.ts("Closed"), anyOpen ? Th.AMBER : Th.TEXT));
-        String sentry = s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "Armed" : "Off";
+        String sentry = s.getSentryRecording() ? "Recording" : s.getSentryActive() ? "Watching" : s.getSentryEnabled() ? "On" : "Off";
         statusBox.addView(statusRow("ic_shield", "Sentry", Tr.ts(sentry), s.getSentryEnabled() ? Th.ACCENT : Th.TEXT));
         StringBuilder tyres = new StringBuilder();
         try {

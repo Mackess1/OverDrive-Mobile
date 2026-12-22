@@ -1926,3 +1926,86 @@ The car's Wi-Fi is off	El Wi-Fi del coche está apagado	Le Wi-Fi de la voiture e
 The car stopped answering. Its Wi-Fi may be off now.	El coche dejó de responder. Puede que su Wi-Fi ya esté apagado.	La voiture ne répond plus. Son Wi-Fi est peut-être désactivé.	توقفت السيارة عن الرد. ربما أصبح Wi-Fi متوقفًا الآن.
 Tap a number to type it.	Toca un número para escribirlo.	Touchez un nombre pour le saisir.	اضغط على رقم لكتابته.
 All four cameras are set. Tap Done to see it.	Las cuatro cámaras están ajustadas. Toca Hecho para verlo.	Les quatre caméras sont réglées. Touchez Terminé pour voir le résultat.	تم ضبط الكاميرات الأربع. اضغط على تم لرؤية النتيجة.
+Around	Alrededor	Autour	المحيط
+Couldn't read the parked cars from OverDrive.	No se pudieron leer los coches aparcados de OverDrive.	Impossible de lire les voitures garées depuis OverDrive.	تعذّرت قراءة السيارات المتوقفة من OverDrive.
+No live answer from the car.	El coche no da datos en directo.	Pas de réponse en direct de la voiture.	لا توجد إجابة مباشرة من السيارة.
+Open Sentry	Abrir Centinela	Ouvrir Sentinelle	فتح الحراسة
+OverDrive can't read this car's radar yet, so there is no live view. Below are the cars Sentry saw while parked.	OverDrive aún no puede leer el radar de este coche, así que no hay vista en directo. Abajo están los coches que Centinela vio al aparcar.	OverDrive ne peut pas encore lire le radar de cette voiture, donc pas de vue en direct. Ci-dessous, les voitures vues par Sentinelle en stationnement.	لا يستطيع OverDrive قراءة رادار هذه السيارة بعد، لذلك لا يوجد عرض مباشر. في الأسفل السيارات التي رأتها الحراسة أثناء التوقف.
+The live view needs OverDrive 73.2 or newer.	La vista en directo necesita OverDrive 73.2 o posterior.	La vue en direct nécessite OverDrive 73.2 ou plus récent.	يحتاج العرض المباشر إلى OverDrive 73.2 أو أحدث.
+The live view starts when the car is on.	La vista en directo empieza cuando el coche está encendido.	La vue en direct démarre quand la voiture est allumée.	يبدأ العرض المباشر عندما تكون السيارة قيد التشغيل.
+Adds what BYD's servers know to what the car reports itself	Añade lo que saben los servidores de BYD a lo que informa el coche	Ajoute ce que savent les serveurs de BYD à ce que la voiture indique	يضيف ما تعرفه خوادم BYD إلى ما ترسله السيارة
+Another device, such as the BYD app, signed OverDrive out.	Otro dispositivo, como la app de BYD, cerró la sesión de OverDrive.	Un autre appareil, comme l'app BYD, a déconnecté OverDrive.	جهاز آخر، مثل تطبيق BYD، سجّل خروج OverDrive.
+BYD account	Cuenta de BYD	Compte BYD	حساب BYD
+Checked	Comprobado	Vérifié	تم التحقق
+Fill in missing data from BYD	Completar datos que faltan desde BYD	Compléter les données manquantes depuis BYD	إكمال البيانات الناقصة من BYD
+Not set up	Sin configurar	Non configuré	غير مُعدّ
+Sign in to your BYD account on OverDrive's page in the car first.	Inicia sesión primero en tu cuenta de BYD en la página de OverDrive en el coche.	Connectez-vous d'abord à votre compte BYD sur la page d'OverDrive dans la voiture.	سجّل الدخول أولًا إلى حساب BYD في صفحة OverDrive داخل السيارة.
+The connection works.	La conexión funciona.	La connexion fonctionne.	الاتصال يعمل.
+Connected devices	Dispositivos conectados	Appareils connectés	الأجهزة المتصلة
+Data limit	Límite de datos	Limite de données	حد البيانات
+Data used	Datos usados	Données utilisées	البيانات المستخدمة
+Keep it on	Mantener encendido	Le garder activé	إبقاؤها مفعّلة
+Network name	Nombre de la red	Nom du réseau	اسم الشبكة
+Send connected devices through the tunnel	Enviar los dispositivos conectados por el túnel	Faire passer les appareils connectés par le tunnel	تمرير الأجهزة المتصلة عبر النفق
+Set	Definida	Défini	معيّنة
+Start with the car	Encender con el coche	Démarrer avec la voiture	التشغيل مع السيارة
+The password needs 8 to 63 characters.	La contraseña necesita entre 8 y 63 caracteres.	Le mot de passe doit comporter de 8 à 63 caractères.	يجب أن تتكون كلمة المرور من 8 إلى 63 حرفًا.
+Turning the hotspot off…	Apagando el punto de acceso…	Désactivation du point d'accès…	جارٍ إيقاف نقطة الاتصال…
+Turning the hotspot on…	Encendiendo el punto de acceso…	Activation du point d'accès…	جارٍ تشغيل نقطة الاتصال…
+Turns it back on when the car switches it off	Lo vuelve a encender cuando el coche lo apaga	Le réactive quand la voiture le coupe	يعيد تشغيلها عندما توقفها السيارة
+Use OverDrive's proxy for connected devices	Usar el proxy de OverDrive en los dispositivos conectados	Utiliser le proxy d'OverDrive pour les appareils connectés	استخدام وكيل OverDrive للأجهزة المتصلة
+Use OverDrive's proxy for the car	Usar el proxy de OverDrive en el coche	Utiliser le proxy d'OverDrive pour la voiture	استخدام وكيل OverDrive للسيارة
+Sentry is watching	Centinela está vigilando	Sentinelle surveille	الحراسة تراقب
+Sentry starts when you park and switch the car off.	Centinela empieza cuando aparcas y apagas el coche.	Sentinelle démarre quand vous vous garez et coupez la voiture.	تبدأ الحراسة عندما تركن السيارة وتطفئها.
+Sentry is on. It starts when you park and switch the car off.	Centinela está activado. Empieza cuando aparcas y apagas el coche.	Sentinelle est activée. Elle démarre quand vous vous garez et coupez la voiture.	الحراسة مفعّلة. تبدأ عندما تركن السيارة وتطفئها.
+More features	Más funciones	Plus de fonctions	ميزات أخرى
+Proximity unlock is unavailable. Check your connection or update OverDrive.	El desbloqueo por proximidad no está disponible. Comprueba la conexión o actualiza OverDrive.	Le déverrouillage de proximité est indisponible. Vérifiez la connexion ou mettez OverDrive à jour.	فتح القفل بالاقتراب غير متاح. تحقق من الاتصال أو حدّث OverDrive.
+Always	Siempre	Toujours	دائمًا
+Economy	Económica	Économique	اقتصادية
+Four cameras in a grid	Cuatro cámaras en cuadrícula	Quatre caméras en grille	أربع كاميرات في شبكة
+Frames per second	Imágenes por segundo	Images par seconde	الإطارات في الثانية
+Front camera	Cámara delantera	Caméra avant	الكاميرا الأمامية
+Front view on top	Vista delantera arriba	Vue avant en haut	المنظر الأمامي في الأعلى
+Maximum	Máxima	Maximale	القصوى
+Picture layout	Disposición de la imagen	Disposition de l'image	تخطيط الصورة
+Premium	Superior	Supérieure	ممتازة
+Quality	Calidad	Qualité	الجودة
+Record	Grabar	Enregistrer	التسجيل
+Record sound	Grabar sonido	Enregistrer le son	تسجيل الصوت
+Sentry clips	Clips de Centinela	Clips Sentinelle	مقاطع الحراسة
+Speed, gear and time in the picture	Velocidad, marcha y hora en la imagen	Vitesse, rapport et heure dans l'image	السرعة والغيار والوقت في الصورة
+Standard	Estándar	Standard	قياسية
+Use the windscreen camera on top	Usar arriba la cámara del parabrisas	Utiliser la caméra du pare-brise en haut	استخدام كاميرا الزجاج الأمامي في الأعلى
+Video format	Formato de vídeo	Format vidéo	تنسيق الفيديو
+When something comes close	Cuando algo se acerca	Quand quelque chose s'approche	عند اقتراب شيء
+While driving	Al conducir	En conduite	أثناء القيادة
+While parked	Aparcado	En stationnement	أثناء التوقف
+With the 360° cameras	Con las cámaras 360°	Avec les caméras 360°	مع كاميرات 360°
+Proximity unlock	Desbloqueo por proximidad	Déverrouillage de proximité	فتح القفل بالاقتراب
+Test mode. Nothing locks or unlocks.	Modo de prueba. No se bloquea ni desbloquea el coche.	Mode test. Le véhicule ne se verrouille ni ne se déverrouille.	وضع الاختبار. لن تُقفل السيارة أو يُفتح قفلها.
+Selected phone	Teléfono seleccionado	Téléphone sélectionné	الهاتف المحدد
+Near	Cerca	Proche	قريب
+Away	Lejos	Éloigné	بعيد
+RSSI	RSSI	RSSI	RSSI
+Proximity on	Activar proximidad	Activer la proximité	تفعيل الاستشعار بالاقتراب
+Unlock when I arrive	Desbloquear al llegar	Déverrouiller à mon arrivée	فتح القفل عند وصولي
+Lock when I leave	Bloquear al alejarme	Verrouiller à mon départ	القفل عند مغادرتي
+Test mode	Modo de prueba	Mode test	وضع الاختبار
+Keep Bluetooth on	Mantener Bluetooth activado	Garder le Bluetooth activé	إبقاء البلوتوث مفعّلًا
+Required for phone detection while parked	Necesario para detectar el teléfono al estacionar	Nécessaire pour détecter le téléphone en stationnement	مطلوب لاكتشاف الهاتف أثناء الوقوف
+Push notifications	Notificaciones push	Notifications push	الإشعارات الفورية
+Telegram	Telegram	Telegram	تيليجرام
+Approved phones	Teléfonos autorizados	Téléphones autorisés	الهواتف المعتمدة
+Add phone	Añadir teléfono	Ajouter un téléphone	إضافة هاتف
+No other paired phones.	No hay otros teléfonos vinculados.	Aucun autre téléphone associé.	لا توجد هواتف مقترنة أخرى.
+Advanced mode	Modo avanzado	Mode avancé	الوضع المتقدم
+Applies custom thresholds and other saved advanced rules	Aplica los umbrales personalizados y otras reglas avanzadas guardadas	Applique les seuils personnalisés et les autres règles avancées enregistrées	يطبّق الحدود المخصصة والقواعد المتقدمة الأخرى المحفوظة
+Sensitivity	Sensibilidad	Sensibilité	الحساسية
+Helps the car notice you sooner	Ayuda al coche a detectarte antes	Aide le véhicule à vous détecter plus tôt	يساعد السيارة على اكتشافك مبكرًا
+All settings	Todos los ajustes	Tous les réglages	جميع الإعدادات
+Key fob and safe zones	Mando y zonas seguras	Télécommande et zones sûres	مفتاح السيارة والمناطق الآمنة
+The car will unlock by itself when your phone is near. Anyone holding your phone can unlock it.	El coche se desbloqueará automáticamente cuando tu teléfono esté cerca. Cualquiera que tenga tu teléfono podrá desbloquearlo.	Le véhicule se déverrouillera automatiquement lorsque votre téléphone sera proche. Toute personne ayant votre téléphone pourra le déverrouiller.	سيفتح قفل السيارة تلقائيًا عندما يكون هاتفك قريبًا. يمكن لأي شخص يحمل هاتفك فتح قفلها.
+Enable	Activar	Activer	تفعيل
+Settings changed. Try again.	Los ajustes han cambiado. Inténtalo de nuevo.	Les réglages ont changé. Réessayez.	تغيّرت الإعدادات. حاول مرة أخرى.
+360° cameras	Cámaras 360°	Caméras 360°	كاميرات 360°
+8 to 63 characters.	De 8 a 63 caracteres.	De 8 à 63 caractères.	من 8 إلى 63 حرفًا.

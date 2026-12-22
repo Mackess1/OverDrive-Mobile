@@ -1,12 +1,12 @@
 {
-  "versionCode": 68,
-  "versionName": "4.2.14",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.14.apk",
-  "sha256": "b30f4c789004eed61985789d144e8efc568cc372a0d4a1baab91ddba3b0d2de4",
+  "versionCode": 69,
+  "versionName": "4.2.15",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.15.apk",
+  "sha256": "7a7effc3ed78cf327b00e92ef4cd1aebb7df127b8dc23688a31848f65c460836",
   "notes": {
-    "en": "New for the BYD Sealion 7: in Live view → Aerial → Adjust, one button sets all four cameras for the aerial view. The values come from one car (Performance, 2025), so yours may need a small nudge.",
-    "es": "Nuevo para el BYD Sealion 7: en la vista aérea, dentro de los ajustes de las cámaras, un botón ajusta las cuatro cámaras a la vez. Los valores vienen de un solo coche (Performance, 2025), así que el tuyo puede necesitar un pequeño retoque.",
-    "fr": "Nouveau pour la BYD Sealion 7 : dans la vue aérienne, dans les réglages des caméras, un bouton règle les quatre caméras d’un coup. Les valeurs viennent d’une seule voiture (Performance, 2025) ; la vôtre peut demander une petite retouche.",
-    "ar": "جديد لسيارة BYD Sealion 7: في العرض الجوي، ضمن ضبط الكاميرات، زر واحد يضبط الكاميرات الأربع معًا. القيم مأخوذة من سيارة واحدة (Performance، 2025)، لذا قد تحتاج سيارتك إلى تعديل بسيط."
+    "en": "Trips and Around my car are now in the bottom bar. Sentry is in More, with its own switch that shows the real setting. New: Proximity unlock in More (off until you turn it on) and Hold to talk on Home. Hold a climate button to open Climate. Also fixes missing switches and mixed-up headings in settings.",
+    "es": "Viajes y Alrededor de mi coche están ahora en la barra inferior. Sentry está en Más, con su propio interruptor que muestra el ajuste real. Nuevo: desbloqueo por proximidad en Más (desactivado hasta que lo actives) y mantener pulsado para hablar en Inicio. Mantén pulsado un botón del clima para abrir Clima. También corrige interruptores que faltaban y títulos desordenados en los ajustes.",
+    "fr": "Trajets et Autour de ma voiture sont maintenant dans la barre du bas. Sentry est dans Plus, avec son propre interrupteur qui montre le vrai réglage. Nouveau : déverrouillage de proximité dans Plus (désactivé tant que vous ne l’activez pas) et maintenir pour parler sur l’accueil. Maintenez un bouton de climatisation pour ouvrir Climatisation. Corrige aussi des interrupteurs manquants et des titres mélangés dans les réglages.",
+    "ar": "أصبحت الرحلات وما حول سيارتي في الشريط السفلي. وأصبح Sentry في المزيد مع مفتاح خاص يعرض الإعداد الفعلي. الجديد: الفتح عند الاقتراب في المزيد (متوقف حتى تشغّله)، والضغط المطوّل للتحدث في الشاشة الرئيسية. اضغط مطوّلًا على زر المكيف لفتح صفحة المكيف. كما أُصلحت مفاتيح ناقصة وعناوين غير مرتبة في الإعدادات."
   }
 }

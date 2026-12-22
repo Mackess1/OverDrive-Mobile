@@ -240,10 +240,8 @@ public final class Hooks {
         {"Communicate", "Talk through the car or show a message", "ux_send", "/communicate.html"},
         {"Driving score and savings", "Your score, and what driving cost next to a petrol car", "ux_spark", "savings"},
         {"Event recordings", "360° and front camera together, save as one video", "ic_clips", "/events.html"},
-        {"Around my car", "The cars parked beside yours, in 3D", "ux_parking", "around"},
         {"Factory dashcam", "Original BYD recordings", "ux_rec", "/factory-dvr.html"},
         {"SafeKeep", "Back up clips and trips", "ux_cloud", "/safekeep.html"},
-        {"Phone signal", "Helps the car notice you sooner for proximity", "ux_key", "beacon"},
         {"Module faults", "Warnings, tyres, 12 V and charging", "ux_warn", "/module-faults.html"},
         {"Service mode", "Hide apps and pause features for a workshop visit", "ux_settings", "/service-mode.html"},
         {"Background services", "Cameras, sentry, tunnels and bots", "ux_list", "/daemons.html"},
@@ -268,8 +266,6 @@ public final class Hooks {
             case "/communicate.html": return new CommunicatePage(c);
             case "/factory-dvr.html": return new DvrPage(c);
             case "/safekeep.html": return new SafeKeepPage(c);
-            case "beacon": return new BeaconPage(c);
-            case "around": return new AroundPage(c);
             case "/module-faults.html": return new FaultsPage(c);
             case "/service-mode.html": return new ServicePage(c);
             case "/daemons.html": return new ServicesPage(c);
@@ -322,6 +318,7 @@ public final class Hooks {
     /** More: the "On the car" section. */
     public static void moreExtras(com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity c = page.getHost();
+        dropRows(page.getBody());
         View[] rows = new View[CAR_PAGES.length];
         for (int i = 0; i < rows.length; i++) {
             final String[] p = CAR_PAGES[i];
@@ -334,11 +331,41 @@ public final class Hooks {
         page.section("On the car", com.overdrive.remote.ux.KitKt.group(c, rows), 22);
     }
 
+    /** Rows of the original page for what already has its place in the bottom bar or the More pop-up. */
+    static final java.util.List<String> ELSEWHERE = java.util.Arrays.asList("Charging", "Trips", "Battery health", "Sentry & surveillance", "Events",
+        "Notifications", "Remote access", "App settings", "About & updates");
+
+    /** Takes them out with their dividers, and a section (caption, group) that is left empty. */
+    private static void dropRows(android.widget.LinearLayout body) {
+        for (int i = body.getChildCount() - 1; i >= 0; i--) {
+            if (!(body.getChildAt(i) instanceof android.widget.LinearLayout)) continue;
+            android.widget.LinearLayout group = (android.widget.LinearLayout) body.getChildAt(i);
+            int was = group.getChildCount();
+            for (int k = was - 1; k >= 0; k--) {
+                if (k >= group.getChildCount()) continue;
+                String name = firstText(group.getChildAt(k));
+                boolean drop = false;
+                for (String s : ELSEWHERE) drop |= s.equals(name) || Tr.ts(s).equals(name);
+                if (!drop) continue;
+                group.removeViewAt(k);
+                if (group.getChildCount() > 0) group.removeViewAt(Math.max(0, k - 1)); // its divider
+            }
+            if (was > 0 && group.getChildCount() == 0 && i >= 1) body.removeViews(--i, 2);
+        }
+    }
+
+    private static String firstText(View v) {
+        if (v instanceof android.widget.TextView) return String.valueOf(((android.widget.TextView) v).getText());
+        if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) {
+            String s = firstText(((android.view.ViewGroup) v).getChildAt(i));
+            if (s != null) return s;
+        }
+        return null;
+    }
+
     public static void settingsExtras(final com.overdrive.remote.ux.ScrollPage page) {
         final android.content.Context c = page.getHost();
         carSection(page);
-        themeRow(page);
-        styleRow(page);
         widgetsSection(page);
         android.widget.LinearLayout box = new android.widget.LinearLayout(c);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
@@ -378,23 +405,21 @@ public final class Hooks {
         com.overdrive.remote.ux.ScrollPage.section$default(page, "Car data", box, 0, 4, null);
         unitsSection(page);
         climateSection(page);
-        alertsSection(page);
         languagePicker(page);
-        updatesSection(page);
         group(page);
     }
 
     /** App settings, grouped under headings. Each list is a heading, then the sections that go under it. */
     static final String[][] GROUPS = {
-        {"Look", "Theme", "Home style", "Your car", "Language"},
-        {"Car", "Car data", "Units", "Scheduled climate", "Car notifications", "Updates"},
+        {"Look", "Your car", "Language"},
+        {"Car", "Car data", "Units", "Scheduled climate"},
         {"Phone & widgets", "Widgets", "Live view"},
         {"Connection & account", "Connection", "Account"},
     };
 
     /**
-     * Puts the sections of App settings in GROUPS order under a heading per group. A section is three
-     * children of the body (caption, space, content). The two "Widgets" sections become one.
+     * Puts the sections of App settings in GROUPS order under a heading per group. A section is two
+     * children of the body (caption, content). The two "Widgets" sections become one.
      * Anything it doesn't recognise (the version line, a section added later) stays at the end.
      */
     static void group(final com.overdrive.remote.ux.ScrollPage page) {
@@ -406,13 +431,12 @@ public final class Hooks {
         for (int i = 0; i < body.getChildCount(); i++) kids.add(body.getChildAt(i));
         boolean seen = false;
         for (int i = 0; i < kids.size(); i++) {
-            String key = i + 2 < kids.size() ? sectionOf(kids.get(i)) : null;
+            String key = i + 1 < kids.size() ? sectionOf(kids.get(i)) : null;
             if (key == null) { (seen ? rest : head).add(kids.get(i)); continue; }
             seen = true;
             java.util.List<View> got = found.get(key);
-            if (got == null) found.put(key, got = new java.util.ArrayList<View>(java.util.Arrays.asList(kids.get(i), kids.get(i + 1))));
-            got.add(kids.get(i + 2));
-            i += 2;
+            if (got == null) found.put(key, got = new java.util.ArrayList<View>(java.util.Collections.singletonList(kids.get(i))));
+            got.add(kids.get(++i));
         }
         if (found.isEmpty()) return;
         body.removeAllViews();
@@ -905,18 +929,6 @@ public final class Hooks {
     /** The Controls page's Vent button. */
     public static void vent(com.overdrive.remote.ux.Page page) { OdCmd.vent(page.getHost()); }
 
-    /** Settings section: Home style, with a preview; tap to open the Style page. */
-    static void styleRow(final com.overdrive.remote.ux.ScrollPage page) {
-        final com.overdrive.remote.MainActivity act = page.getHost();
-        android.widget.LinearLayout row = navRow(act, new Sty.Prev(act, Sty.get(act)), Tr.ts(Sty.NAMES[Sty.get(act)]),
-            Tr.ts("21 Home layouts, with a swipe-through preview"));
-        row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { page.push(new StylePage(act)); } });
-        android.widget.LinearLayout box = new android.widget.LinearLayout(act);
-        box.setOrientation(android.widget.LinearLayout.VERTICAL);
-        box.addView(row);
-        com.overdrive.remote.ux.ScrollPage.section$default(page, "Home style", box, 0, 4, null);
-    }
-
     /** Settings section: every widget on the home screen, tap one to change its colour, opacity and buttons. */
     static void widgetsSection(final com.overdrive.remote.ux.ScrollPage page) {
         final com.overdrive.remote.MainActivity act = page.getHost();
@@ -1136,48 +1148,6 @@ public final class Hooks {
         if (!filled) g.setStroke((int) d, (Th.ACCENT & 0x00FFFFFF) | 0x88000000);
         t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), g, null));
         return t;
-    }
-
-    /** Settings section: the current theme with a preview; tap to open the Theme page. */
-    static void themeRow(final com.overdrive.remote.ux.ScrollPage page) {
-        final com.overdrive.remote.MainActivity act = page.getHost();
-        android.widget.LinearLayout row = new android.widget.LinearLayout(act);
-        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        int pad = (int) dp(row, 8);
-        row.setPadding(pad, pad, (int) dp(row, 14), pad);
-        android.graphics.drawable.GradientDrawable rb = new android.graphics.drawable.GradientDrawable();
-        rb.setCornerRadius(dp(row, 18));
-        rb.setColor(Th.veil(0x0A));
-        rb.setStroke((int) dp(row, 1), Th.veil(0x1A));
-        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Th.veil(0x22)), rb, null));
-        ThemePage.Prev pv = new ThemePage.Prev(act, Th.current, true);
-        row.addView(pv, new android.widget.LinearLayout.LayoutParams((int) dp(row, 64), (int) dp(row, 84)));
-        android.widget.LinearLayout info = new android.widget.LinearLayout(act);
-        info.setOrientation(android.widget.LinearLayout.VERTICAL);
-        android.widget.TextView name = new android.widget.TextView(act);
-        name.setText(Th.nameOf(Th.current));
-        name.setTextSize(16f);
-        name.setTextColor(Th.TEXT);
-        name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-        info.addView(name);
-        android.widget.TextView sub = new android.widget.TextView(act);
-        sub.setText(Tr.ts("57 themes, patterns, animations and your own"));
-        sub.setTextSize(12.5f);
-        sub.setTextColor(Th.MUTED2);
-        info.addView(sub);
-        android.widget.LinearLayout.LayoutParams il = new android.widget.LinearLayout.LayoutParams(0, -2, 1f);
-        il.setMarginStart((int) dp(row, 14));
-        row.addView(info, il);
-        android.widget.TextView chev = new android.widget.TextView(act);
-        chev.setText("›");
-        chev.setTextSize(24f);
-        chev.setTextColor(Th.MUTED2);
-        if (Tr.rtl()) chev.setScaleX(-1f);
-        row.addView(chev);
-        row.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { page.push(new ThemePage(act)); }
-        });
-        com.overdrive.remote.ux.ScrollPage.section$default(page, "Theme", row, 0, 4, null);
     }
 
     // ------------------------------------------------------------------ nav bar

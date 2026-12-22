@@ -24,12 +24,19 @@ public final class AuthActivity extends Activity {
         cmd = i == null ? null : i.getStringExtra("cmd");
         token = i == null ? 0 : i.getLongExtra("token", 0);
         if ("wifi".equals(cmd)) { wifi(); return; }
+        if (cmd != null && cmd.startsWith("power")) {
+            com.overdrive.remote.api.CarSnapshot s = null;
+            try { s = com.overdrive.remote.CarRepo.INSTANCE.cached(getApplicationContext()); } catch (Throwable ignored) {}
+            // Keep the command that is being confirmed, whatever the car reports in the meantime.
+            if ("power".equals(cmd)) cmd = OdCmd.startCmd(this, s);
+            else if (OdCmd.startsClimate(this)) cmd = "poweron".equals(cmd) ? "climateon" : s != null && !s.getAccOn() && s.getAcOn() ? "climateoff" : cmd;
+            if (cmd.startsWith("climate")) { ok(); return; }
+        }
         if (b != null) return; // recreated: the prompt is still showing
         String title = i == null ? null : i.getStringExtra("title");
         String sub = i == null ? null : i.getStringExtra("sub");
         if (cmd != null && cmd.startsWith("power")) {
             boolean on = "poweroff".equals(cmd);
-            if ("power".equals(cmd)) try { com.overdrive.remote.api.CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(getApplicationContext()); on = s != null && s.getAccOn(); } catch (Throwable ignored) {}
             title = on ? "Turn your car off" : "Start your car";
             sub = on ? "Confirm it's you to switch the car off" : "Confirm it's you to switch the car on";
         }
