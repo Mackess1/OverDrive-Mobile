@@ -11,6 +11,7 @@ import android.provider.Settings;
 import com.overdrive.remote.MainActivity;
 
 import java.util.Arrays;
+import java.util.Collections;
 
 /** Notifications: what the phone needs to show alerts, a test, and which alerts it makes from the car's state. */
 final class NotifPage extends CarPage {
@@ -31,6 +32,9 @@ final class NotifPage extends CarPage {
                 "ux_battery", free ? Th.ACCENT : Notif.ORANGE, Tr.ts(free ? "Unrestricted" : "Limited"), this::openBattery),
             info(Tr.ts("Last checked"), at == 0 ? Tr.ts("Not yet") : date(at))));
         button(Tr.ts("Send test notification"), 1, "ux_bell", this::test);
+        part(Tr.ts(FastService.TITLE), Collections.singletonList(sw(Tr.ts("Check every 30 seconds"),
+            Tr.ts("Sentry alerts arrive within about a minute. Keeps a notification in the shade and uses more battery and mobile data."),
+            FastService.on(c), v -> { FastService.set(c, v); if (v) Hooks.askNotifications(c); })));
         Hooks.alertsSection(this);
         // Coming back from Android's settings: show what changed there.
         if (!watching) {

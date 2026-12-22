@@ -12,6 +12,9 @@ final class NotifState {
         return !charging && soc >= 0 && (soc <= Notif.LOW_SOC || told && soc <= Notif.LOW_SOC + 5);
     }
 
+    /** Fast alerts: milliseconds until the next look. 30 seconds, doubling up to 5 minutes while the car can't be reached. */
+    static long pause(int fails) { return Math.min(30000L << Math.min(fails, 4), 300000L); }
+
     static final class Clips { long newest; int count; JSONObject clip; }
 
     /** Sentry clips newer than last. The first look (last < 0) only remembers where to start; clips over a day old stay quiet. */

@@ -23,7 +23,7 @@ It talks to the OverDrive app already running on your car, so nothing changes on
 
 ## Download
 
-**[⬇ Overdrive Mobile 3.6.2 (APK)](release/OverdriveMobile-3.6.2.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
+**[⬇ Overdrive Mobile 4.2.8 (APK)](release/OverdriveMobile-4.2.8.apk)** · Android 8.0 or newer · [What's new](CHANGELOG.md)
 
 New here? Follow the **[install guide](docs/install.md)**, then **[connect to your car](docs/connecting.md)**.
 
@@ -36,21 +36,23 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
-### New in 4.2 (Alpha) · Five more Home styles and widget colours
+### New in 4.2 · Five more Home styles and widget colours
 
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
 - **Predicted range** (4.2.3): the range learned from your own trips instead of the car's reading. [How](docs/units.md#predicted-range)
 - **Ten more widget colours** for all eight widgets. [Widgets](docs/widgets.md#customise-any-widget)
 - **Your own paint colour** (4.2.5): type your car's colour code for the 3D car. [How](docs/your-car.md#your-own-colour)
 - **Shortcuts in More** (4.2.5): the most-used screens are one tap away. [More](docs/using-the-app.md#more)
+- **Alerts for Sentry events and low battery** (4.2.7), made by your phone, with an optional 30-second
+  **fast mode** (4.2.8). [Notifications](docs/notifications.md)
 
-### New in 4.1 (Alpha) · Power and vent buttons, new widget settings
+### New in 4.1 · Power and vent buttons, new widget settings
 
 - **Start car / Turn car off** and **Vent** buttons in every Home style. [How](docs/using-the-app.md#home)
 - **Vent opens the windows 10%** everywhere, not further. [How](docs/using-the-app.md#controls)
 - **New widget settings screen**, with power and vent buttons for all widgets that have buttons. [Widgets](docs/widgets.md#customise-any-widget)
 
-### New in 4.0 (Alpha) · Sentry rings, reports and five Home styles
+### New in 4.0 · Sentry rings, reports and five Home styles
 
 - **Sentry tab**: who came near the car in the last hour, on rings around it, and a page for each recording.
   [How](docs/using-the-app.md#sentry)
@@ -60,21 +62,19 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Five Home styles**: Watch, Command centre, One hand, Daylight and Map. [Styles](docs/styles.md#new-in-40)
 - **No more web pages** under **More → On the car**. [What's there](docs/using-the-app.md#on-the-car)
 
-### New in 3.8 (Alpha) · Car features as phone screens
+### New in 3.8 · Car features as phone screens
 
 - **More → On the car** now has real phone screens for Communicate, SafeKeep, Factory dashcam, Module faults, Service
   mode, Background services, Car screen widgets, and Apps & displays. [How](docs/using-the-app.md#on-the-car)
 - **Steering wheel heater** on the Climate page, when the car has one.
 - **Story** shows the charging power in kW, and **Fuel** shows only on DM-i cars.
 
-### New in 3.7 (Alpha) · Climate on every Home, fuel and more car pages
+### New in 3.7 · Climate on every Home, fuel and more car pages
 
 - **Climate − and +** in every Home style. [How](docs/styles.md#climate-in-every-style)
 - **Hold a button** on Home to open its full page.
 - **Fuel level and range** for plug-in hybrids. [How](docs/using-the-app.md#fuel-plug-in-hybrids)
 - **More → On the car**: Communicate, SafeKeep, Module faults, Service mode and more. [How](docs/using-the-app.md#on-the-car)
-
-On the [Alpha channel](docs/updates.md#stable-or-alpha) first; the download below is the Stable version.
 
 ### New in 3.6.2 · 3D view and update channels
 

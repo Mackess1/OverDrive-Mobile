@@ -143,7 +143,7 @@ public final class Notif {
             if (tyres(c)) checkTyres(c, s);
             if (security(c)) checkSecurity(c, s);
             if (battery(c)) checkBattery(c, s);
-            if (sentry(c)) sentrySoon(c);
+            if (sentry(c) && !FastService.running) sentrySoon(c);
             if (status(c)) postStatus(c, s);
             QsTile.refreshAll(c);
         } catch (Throwable ignored) {}
@@ -186,25 +186,28 @@ public final class Notif {
             sentryAt = now;
         }
         new Thread(new Runnable() { public void run() {
-            try { checkSentry(c.getApplicationContext()); } catch (Throwable nextTime) { /* the car didn't answer */ }
+            try { checkSentry(c.getApplicationContext(), 20); } catch (Throwable nextTime) { /* the car didn't answer */ }
         } }, "od-sentry").start();
     }
 
     private static final Object SENTRY = new Object();
 
-    /** Compares the car's newest Sentry clips with the last one seen. Blocks: call it off the main thread. */
-    static void checkSentry(Context c) throws Exception {
-        if (!sentry(c)) return;
+    /** Compares the car's newest Sentry clips with the last one seen. Blocks: call it off the main thread.
+     *  True when the car gave an answer; false when there was nothing to ask or it isn't ready. */
+    static boolean checkSentry(Context c, int size) throws Exception {
+        if (!sentry(c)) return false;
         synchronized (SENTRY) {
-            org.json.JSONObject j = OdKit.api(c).get("/api/recordings?page=1&pageSize=20&group=event", 20000);
-            if (j == null || !j.optBoolean("success") || j.optBoolean("warming")) return; // the car is still reading its clips
+            org.json.JSONObject j = OdKit.api(c).get("/api/recordings?page=1&pageSize=" + size + "&group=event", 20000);
+            if (j == null || !j.optBoolean("success") || j.optBoolean("warming")) return false; // the car is still reading its clips
             SharedPreferences p = sp(c);
             long last = p.getLong("clipTs", -1);
             NotifState.Clips n = NotifState.clips(j.optJSONArray("recordings"), last, System.currentTimeMillis());
+            if (n.count == size && size < 20) return checkSentry(c, 20); // more than fit: count them all
             if (n.newest != last) p.edit().putLong("clipTs", n.newest).apply();
-            if (n.count == 0) return;
+            if (n.count == 0) return true;
             post(c, CH_SENTRY, ID_SENTRY, n.count == 1 ? Tr.ts("Sentry recorded an event") : Tr.ts("New Sentry events") + ": " + n.count,
                 join(OdSentry.line(n.clip), n.clip.optString("timeFormatted")));
+            return true;
         }
     }
 

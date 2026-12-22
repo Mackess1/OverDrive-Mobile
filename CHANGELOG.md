@@ -5,6 +5,15 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.8 — 21 Dec 2026 · Stable and Alpha
+
+The first Stable version since 3.6.2, with everything from 3.7.0 on.
+
+### Added
+- **Fast alerts** (off by default), under *More → Notifications*: looks for new Sentry clips every 30 seconds and reads
+  the rest of the car's state every 2 minutes, instead of every 15. It keeps a notification in the shade and uses more
+  battery and mobile data. [Fast alerts](docs/notifications.md#fast-alerts)
+
 ## 4.2.7 — 21 Dec 2026 · Alpha
 
 ### Added

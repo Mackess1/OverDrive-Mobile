@@ -15,7 +15,7 @@ public final class NotifJob extends JobService {
         if (isSoon) { again = false; soonRunning = true; }
         new Thread(new Runnable() { public void run() {
             try { CarRepo.INSTANCE.refreshBlocking(NotifJob.this); } catch (Throwable ignored) {}
-            try { Notif.checkSentry(NotifJob.this); } catch (Throwable ignored) {}
+            try { Notif.checkSentry(NotifJob.this, 20); } catch (Throwable ignored) {}
             jobFinished(params, false);
             if (isSoon) { soonRunning = false; if (again) Notif.scheduleSoon(NotifJob.this); }
         } }).start();

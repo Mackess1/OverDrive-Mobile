@@ -1,12 +1,12 @@
 {
-  "versionCode": 46,
-  "versionName": "3.6.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-3.6.2.apk",
-  "sha256": "2f7dc7c34427723504bcad4648b57874b3d666ef61e1eef43f113a34caaf7feb",
+  "versionCode": 62,
+  "versionName": "4.2.8",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-4.2.8.apk",
+  "sha256": "55ac917a869e4f8b2d930faccb814c5d66fec6a7d256b70f4fe44d2ff755b33a",
   "notes": {
-    "en": "New: 3D (beta) in Live view: look around the car from any side. And Settings → Updates now lets you pick Stable or Alpha.",
-    "es": "Nuevo: 3D (beta) en Vista en directo: mira alrededor del coche desde cualquier lado. Y Ajustes → Actualizaciones permite elegir Estable o Alfa.",
-    "fr": "Nouveau : 3D (bêta) dans la vue en direct : regardez autour de la voiture sous tous les angles. Et Réglages → Mises à jour permet de choisir Stable ou Alpha.",
-    "ar": "جديد: عرض ثلاثي الأبعاد (تجريبي) في العرض المباشر للنظر حول السيارة من أي جهة. ويمكنك الآن اختيار المستقر أو ألفا من الإعدادات ← التحديثات."
+    "en": "A big update from 3.6.2: ten more Home styles, a Sentry tab, battery report, trips and automations, your own paint colour for the 3D car, more widget colours, shortcuts in More, and alerts for Sentry events and low battery with an optional fast mode.",
+    "es": "Una gran actualización desde 3.6.2: diez estilos de Inicio más, pestaña Centinela, informe de batería, viajes y automatizaciones, tu propio color para el coche 3D, más colores de widgets, accesos directos en Más, y avisos de eventos del centinela y batería baja con un modo rápido opcional.",
+    "fr": "Une grande mise à jour depuis 3.6.2 : dix styles d’accueil de plus, un onglet Sentinelle, un rapport de batterie, trajets et automatisations, votre propre couleur pour la voiture 3D, plus de couleurs de widgets, des raccourcis dans Plus, et des alertes sentinelle et batterie faible avec un mode rapide en option.",
+    "ar": "تحديث كبير منذ 3.6.2: عشرة أنماط إضافية للشاشة الرئيسية، وتبويب الحراسة، وتقرير البطارية، والرحلات والأتمتة، ولون سيارتك الخاص للسيارة ثلاثية الأبعاد، وألوان أكثر للودجات، واختصارات في المزيد، وتنبيهات لأحداث الحراسة والبطارية المنخفضة مع وضع سريع اختياري."
   }
 }

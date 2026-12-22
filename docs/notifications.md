@@ -90,5 +90,17 @@ The app checks your car every **15 minutes** in the background, every **5 minute
 every time it refreshes while the app is open. Android may delay background checks a little to save battery,
 especially when the phone has been idle for a long time.
 
+### Fast alerts
+
+For quicker alerts, turn on **More → Notifications → Check every 30 seconds**. While it's on, the app:
+
+- looks for new Sentry clips every **30 seconds**, and reads the rest of the car's state every **2 minutes**
+- keeps a **Fast alerts** notification in the shade, which Android requires
+- uses more phone battery and mobile data, because the phone can't fully sleep
+- slows down to every 5 minutes while the car can't be reached
+
+A Sentry alert comes after the car has finished saving the clip. It's off until you turn it on. It starts again after
+the phone restarts; if your phone stops it, open the app and set **Background checks** to *Unrestricted*.
+
 Tyre sensors usually only report after the car has been driven for a short while, so tyre alerts come from the
 most recent reading the car has.
