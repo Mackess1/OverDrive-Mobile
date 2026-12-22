@@ -1,12 +1,12 @@
 {
-  "versionCode": 67,
-  "versionName": "4.2.13",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.13.apk",
-  "sha256": "70f79fd96f115e7040d59f46366315dc197aca652e1afbe352bfa90ba7aa19ba",
+  "versionCode": 68,
+  "versionName": "4.2.14",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.14.apk",
+  "sha256": "b30f4c789004eed61985789d144e8efc568cc372a0d4a1baab91ddba3b0d2de4",
   "notes": {
-    "en": "New: in Live view → Aerial → Adjust, tap the number above a slider to type an exact value. That makes it easier to use camera numbers from someone with the same model.",
-    "es": "Nuevo: en la vista aérea, dentro de los ajustes de las cámaras, toca el número encima de un control para escribir un valor exacto. Así es más fácil usar los números de alguien con el mismo modelo.",
-    "fr": "Nouveau : dans la vue aérienne, dans les réglages des caméras, touchez le nombre au-dessus d’un curseur pour saisir une valeur exacte. C’est plus simple pour reprendre les nombres de quelqu’un qui a le même modèle.",
-    "ar": "جديد: في العرض الجوي، ضمن ضبط الكاميرات، اضغط على الرقم أعلى شريط التمرير لكتابة قيمة دقيقة. هذا يسهّل استخدام أرقام شخص لديه الطراز نفسه."
+    "en": "New for the BYD Sealion 7: in Live view → Aerial → Adjust, one button sets all four cameras for the aerial view. The values come from one car (Performance, 2025), so yours may need a small nudge.",
+    "es": "Nuevo para el BYD Sealion 7: en la vista aérea, dentro de los ajustes de las cámaras, un botón ajusta las cuatro cámaras a la vez. Los valores vienen de un solo coche (Performance, 2025), así que el tuyo puede necesitar un pequeño retoque.",
+    "fr": "Nouveau pour la BYD Sealion 7 : dans la vue aérienne, dans les réglages des caméras, un bouton règle les quatre caméras d’un coup. Les valeurs viennent d’une seule voiture (Performance, 2025) ; la vôtre peut demander une petite retouche.",
+    "ar": "جديد لسيارة BYD Sealion 7: في العرض الجوي، ضمن ضبط الكاميرات، زر واحد يضبط الكاميرات الأربع معًا. القيم مأخوذة من سيارة واحدة (Performance، 2025)، لذا قد تحتاج سيارتك إلى تعديل بسيط."
   }
 }

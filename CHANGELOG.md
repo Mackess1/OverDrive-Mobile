@@ -5,6 +5,13 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.14 — 22 Dec 2026 · Alpha
+
+### Added
+- **Aerial view on the Sealion 7**: a **BYD Sealion 7 Performance, 2025** button in **Adjust** sets all four cameras in
+  one tap. The values come from one car's pictures, so yours may need a small nudge.
+  [Aerial view](docs/aerial-view.md#sealion-7-one-tap)
+
 ## 4.2.13 — 22 Dec 2026 · Alpha
 
 ### Added

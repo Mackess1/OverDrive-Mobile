@@ -265,6 +265,20 @@ public final class Aerial {
         } catch (NumberFormatException e) { return Float.NaN; }
     }
 
+    /**
+     * Sealion 7 Performance, 2025: worked out from one car's pictures and BYD's own top view of the same spot, not
+     * factory values. Per camera: tilt, turn, lean, height, forward / back, sideways, field of view, fisheye %.
+     */
+    static final float[][] SEALION7 = {
+        { 14.5f, 0, -0.5f, 0.67f, 2.35f, 0, 194, 63 }, { 38.5f, 0, 0.5f, 1.22f, 0.69f, -1.05f, 194, 63 },
+        { 34, 0.5f, 0, 0.94f, -2.27f, 0, 194, 63 }, { 36.5f, 1, 0.5f, 1.17f, 0.67f, 1.04f, 194, 63 } };
+
+    static Cam preset(float[][] p, int i) {
+        Cam c = new Cam(); float[] a = p[i];
+        c.pitch = a[0]; c.yaw = YAW[i] + a[1]; c.roll = a[2]; c.z = a[3]; c.x = a[4]; c.y = a[5]; c.hfov = a[6]; c.fish = a[7] / 100f;
+        return c;
+    }
+
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_aerial", 0); }
 
     static Cam[] load(Context c, float L, float W, AerialCal cal) {
@@ -577,6 +591,19 @@ public final class Aerial {
             hint.setTextColor(0xB3FFFFFF); hint.setTextSize(12);
             hint.setPadding(0, dp(8), 0, dp(4));
             panel.addView(hint);
+            if (!kb && VehicleStage.modelKey(c).startsWith("sealion7")) {
+                TextView s7 = pill(c, "BYD Sealion 7 Performance, 2025");
+                ((GradientDrawable) s7.getBackground()).setColor(Th.ACCENT);
+                s7.setTextColor(Th.ON_ACCENT);
+                s7.setGravity(Gravity.CENTER);
+                s7.setMinHeight(dp(48));
+                s7.setOnClickListener(v -> {
+                    synchronized (cams) { for (int k = 0; k < 4; k++) cams[k].set(preset(SEALION7, k)); }
+                    save(getContext(), cams, span); buildPanel(); gl.redraw();
+                    say("All four cameras are set. Tap Done to see it.");
+                });
+                panel.addView(s7, new LinearLayout.LayoutParams(-1, -2));
+            }
 
             ScrollView sc = new ScrollView(c);
             LinearLayout list = new LinearLayout(c);
