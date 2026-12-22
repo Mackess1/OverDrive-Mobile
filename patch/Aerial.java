@@ -295,7 +295,7 @@ public final class Aerial {
         final ScaleGestureDetector pinch;
         // 3D (experimental): orbit camera around the car (degrees, metres) and the 3D car drawn over the bowl
         volatile boolean d3;
-        volatile float yaw = 210, pitch = 30, dist = 8.5f;
+        volatile float yaw = 210, pitch = 25, dist = 7.8f; // as in BYD's 3D view
         android.webkit.WebView car3d;
         boolean car3dReady;
         float lastX, lastY; boolean dragging;
@@ -306,7 +306,7 @@ public final class Aerial {
             kb = atto3(c);
             float[] d = kb ? new float[]{ ATTO3_L, ATTO3_W } : dims(c); L = d[0]; W = d[1];
             cams = load(c, L, W, kb);
-            span = Math.max(6f, Math.min(20f, sp(c).getFloat("span", L + 6.5f)));
+            span = Math.max(6f, Math.min(20f, sp(c).getFloat("span", kb ? 12.18f : L + 6.5f)));
             tex = new TextureView(c);
             tex.setOpaque(true);
             tex.setSurfaceTextureListener(this);
@@ -390,7 +390,7 @@ public final class Aerial {
             return new float[]{ (float) (dist * Math.cos(p) * Math.cos(y)), (float) (dist * Math.cos(p) * Math.sin(y)), (float) (0.6 + dist * Math.sin(p)) };
         }
         static final float[] TARGET = { 0, 0, 0.6f };
-        static final float FOV = 50f;
+        static final float FOV = 45f;
 
         void orbitChanged() {
             gl.redraw();
@@ -654,7 +654,7 @@ public final class Aerial {
 
     // ---------------------------------------------------------------- the renderer
 
-    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground. POSITION is the\n// point being drawn: on the ground (z = 0) for the aerial view, on the bowl around the car for 3D.\n// Per camera i: R (columns: image right, image down, optical axis, in car axes), C (position),\n// K = (f, a, maxTheta, mode). mode 0: r = f * tan(a*theta) / a (adjustable lens). mode 1: BYD's factory lens,\n// equidistant fisheye theta_d = theta * (1 + k1 t^2 + k2 t^4 + k3 t^6 + k4 t^8) with L = (k1..k4).\n// F = (fx, fy) in picture widths. I = (cos rot, sin rot, mirror, picture aspect w/h).\n// O = principal point offset plus the user's shift, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\nuniform float uBlend;\nVARYINGS\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 L, vec2 F, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z) return vec4(0.0);\n    float td;\n    if (K.w > 0.5) {\n        float t2 = th * th;\n        td = th * (1.0 + t2 * (L.x + t2 * (L.y + t2 * (L.z + t2 * L.w))));\n    } else {\n        if (K.y * th > 1.5) return vec4(0.0);\n        td = tan(K.y * th) / K.y;\n    }\n    vec2 p = rho > 1e-6 ? v.xy / rho * td * F : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvoid main() {\n    vec3 P = POSITION;\n    float u = P.x / uHalf.x, w = P.y / uHalf.y;\n    vec4 wt = vec4(u - abs(w), -w - abs(u), -u - abs(w), w - abs(u)); // front, right, rear, left\n    wt = smoothstep(-uBlend, uBlend, wt);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 s0 = cam(P, uR0, uC0, uK0, uL0, uF0, uI0, uO0, uT0); s0.rgb *= uD0; s0 *= wt.x;\n    vec4 s1 = cam(P, uR1, uC1, uK1, uL1, uF1, uI1, uO1, uT1); s1.rgb *= uD1; s1 *= wt.y;\n    vec4 s2 = cam(P, uR2, uC2, uK2, uL2, uF2, uI2, uO2, uT2); s2.rgb *= uD2; s2 *= wt.z;\n    vec4 s3 = cam(P, uR3, uC3, uK3, uL3, uF3, uI3, uO3, uT3); s3.rgb *= uD3; s3 *= wt.w;\n    vec4 a = s0 + s1 + s2 + s3;\n    gl_FragColor = a.a > 0.001 ? vec4(a.rgb / a.a, 1.0) : vec4(0.11, 0.12, 0.13, 1.0);\n}\n";
+    static final String GLSL = "// Bird's-eye stitcher. The ground (z = 0) is seen through four cameras that share one 2x2 mosaic.\n// Car frame: x forward, y left, z up, metres, origin at the car's centre on the ground. POSITION is the\n// point being drawn: on the ground (z = 0) for the aerial view, on the bowl around the car for 3D.\n// Per camera i: R (columns: image right, image down, optical axis, in car axes), C (position),\n// K = (f, a, maxTheta, mode). mode 0: r = f * tan(a*theta) / a (adjustable lens). mode 1: BYD's factory lens,\n// equidistant fisheye theta_d = theta * (1 + k1 t^2 + k2 t^4 + k3 t^6 + k4 t^8) with L = (k1..k4).\n// F = (fx, fy) in picture widths. I = (cos rot, sin rot, mirror, picture aspect w/h).\n// O = principal point offset plus the user's shift, T = tile rect in mosaic uv (x0, y0, w, h).\nuniform SAMPLER uTex;\nuniform mat4 uST;\nuniform vec2 uHalf;\n// Joins: per car end, (cos, sin) of the join line's angle from the bumper line and tan(half the blend angle).\nuniform vec3 uSeamF;\nuniform vec3 uSeamR;\n// uProbe picks one camera, untouched, to measure its colours. uLook = (fill under the car, brightness lift).\nuniform vec4 uProbe;\nuniform vec2 uLook;\nVARYINGS\n#CAMS\nvec4 cam(vec3 P, mat3 R, vec3 C, vec4 K, vec4 L, vec2 F, vec4 I, vec2 O, vec4 T) {\n    vec3 v = (P - C) * R;\n    float rho = length(v.xy);\n    float th = atan(rho, v.z);\n    if (th > K.z) return vec4(0.0);\n    float td;\n    if (K.w > 0.5) {\n        float t2 = th * th;\n        td = th * (1.0 + t2 * (L.x + t2 * (L.y + t2 * (L.z + t2 * L.w))));\n    } else {\n        if (K.y * th > 1.5) return vec4(0.0);\n        td = tan(K.y * th) / K.y;\n    }\n    vec2 p = rho > 1e-6 ? v.xy / rho * td * F : vec2(0.0);\n    p.x *= I.z;\n    p = vec2(I.x * p.x - I.y * p.y, I.y * p.x + I.x * p.y);\n    vec2 s = vec2(0.5 + p.x + O.x, 0.5 + p.y * I.w + O.y);\n    if (s.x < 0.002 || s.y < 0.002 || s.x > 0.998 || s.y > 0.998) return vec4(0.0);\n    vec2 uv = T.xy + s * T.zw;\n    vec2 tx = (uST * vec4(uv.x, 1.0 - uv.y, 0.0, 1.0)).xy;\n    return vec4(TEX(uTex, tx).rgb, 1.0);\n}\nvec4 shown(vec4 s, vec3 ga, vec3 gb, float t, float w) { return vec4(s.rgb * mix(gb, ga, t), s.a) * w; }\nvoid main() {\n    vec3 P = POSITION;\n    float probe = dot(uProbe, vec4(1.0)), shade = 1.0;\n    // Under the car no camera sees the ground: mirror what is just outside it, darker, like a shadow.\n    if (uLook.x * (1.0 - probe) > 0.5) {\n        vec2 q = abs(P.xy) - uHalf - 0.06;\n        float sd = max(q.x, q.y);\n        if (sd < 0.0) {\n            if (q.x > q.y) P.x -= 2.0 * q.x * sign(P.x); else P.y -= 2.0 * q.y * sign(P.y);\n        } else sd = length(max(q, 0.0));\n        shade = mix(0.1, 1.0, smoothstep(-0.4, 0.15, sd));\n    }\n    // Which end's joins this point is near, and how far it is on the front or rear camera's side of the join.\n    vec3 sm = P.x > 0.0 ? uSeamF : uSeamR;\n    vec2 d = abs(P.xy) - uHalf, o = max(d, 0.0);\n    float h = clamp(length(o) * sm.z, 0.05, 0.25);\n    float e = smoothstep(-h, h, d.x * sm.x - d.y * sm.y), l = smoothstep(-0.05, 0.05, P.y), f = step(0.0, P.x);\n    vec4 wt = mix(vec4(e * f, (1.0 - e) * (1.0 - l), e * (1.0 - f), (1.0 - e) * l), uProbe, probe); // front, right, rear, left\n    // Each camera's colours are matched at both of its joins, and in between by how far across it the point is.\n    float ty = 0.5 + 0.5 * clamp(P.y / (uHalf.y + o.x * sm.x / sm.y), -1.0, 1.0);\n    float tx = 0.5 + 0.5 * clamp(P.x / (uHalf.x + o.y * sm.y / sm.x), -1.0, 1.0);\n    // uD dims the cameras not being adjusted, so the one being adjusted stands out.\n    vec4 a = vec4(0.0);\n    if (wt.x > 0.0) a += shown(cam(P, uR0, uC0, uK0, uL0, uF0, uI0, uO0, uT0), uGa0 * uD0, uGb0 * uD0, ty, wt.x);\n    if (wt.y > 0.0) a += shown(cam(P, uR1, uC1, uK1, uL1, uF1, uI1, uO1, uT1), uGa1 * uD1, uGb1 * uD1, tx, wt.y);\n    if (wt.z > 0.0) a += shown(cam(P, uR2, uC2, uK2, uL2, uF2, uI2, uO2, uT2), uGa2 * uD2, uGb2 * uD2, ty, wt.z);\n    if (wt.w > 0.0) a += shown(cam(P, uR3, uC3, uK3, uL3, uF3, uI3, uO3, uT3), uGa3 * uD3, uGb3 * uD3, tx, wt.w);\n    vec3 c = a.rgb / max(a.a, 0.001) * shade;\n    c = c * uLook.y / (1.0 + (uLook.y - 1.0) * min(c, 1.0));\n    gl_FragColor = a.a > 0.001 ? vec4(c, 1.0) : vec4(0.11, 0.12, 0.13, 1.0 - probe);\n}\n";
 
     static final class Gl implements SurfaceTexture.OnFrameAvailableListener {
         final AerialView v;
@@ -670,11 +670,18 @@ public final class Aerial {
         boolean frame, dead;
         final float[] stm = new float[16];
         FloatBuffer quad;
-        int aP, uView, uST, uHalf, uBlend, uTex;
-        int[][] uc = new int[4][9];
+        int aP, uView, uST, uHalf, uTex;
+        int[][] uc = new int[4][11];
         // 3D: the bowl program's locations, and the bowl mesh
-        int aP3, uMVP3, uST3, uHalf3, uBlend3, uTex3;
-        final int[][] uc2 = new int[4][9], uc3 = new int[4][9];
+        int aP3, uMVP3, uST3, uHalf3, uTex3;
+        final int[][] uc2 = new int[4][11], uc3 = new int[4][11];
+        // Joins, colour probe and look, for each program.
+        final int[] ux2 = new int[4], ux3 = new int[4];
+        // Colour matching: log(end camera / side camera) per corner (front-left, front-right, rear-left, rear-right).
+        static final int CELL = 16;
+        final float[][] match = new float[4][3];
+        int fbo, frames; boolean matched;
+        final ByteBuffer cell = ByteBuffer.allocateDirect(CELL * CELL * 4);
         FloatBuffer bowlV; java.nio.ShortBuffer bowlI; int bowlN;
         final float[] mvp = new float[16];
 
@@ -735,7 +742,8 @@ public final class Aerial {
             StringBuilder cams = new StringBuilder();
             for (int i = 0; i < 4; i++) cams.append("uniform mat3 uR").append(i).append(";uniform vec3 uC").append(i).append(";uniform vec4 uK").append(i)
                 .append(";uniform vec4 uI").append(i).append(";uniform vec2 uO").append(i).append(";uniform vec4 uT").append(i).append(";uniform float uD").append(i)
-                .append(";uniform vec4 uL").append(i).append(";uniform vec2 uF").append(i).append(";\n");
+                .append(";uniform vec4 uL").append(i).append(";uniform vec2 uF").append(i)
+                .append(";uniform vec3 uGa").append(i).append(";uniform vec3 uGb").append(i).append(";\n");
             return cams.toString();
         }
 
@@ -757,10 +765,10 @@ public final class Aerial {
             uView = GLES20.glGetUniformLocation(prog, "uView");
             uST = GLES20.glGetUniformLocation(prog, "uST");
             uHalf = GLES20.glGetUniformLocation(prog, "uHalf");
-            uBlend = GLES20.glGetUniformLocation(prog, "uBlend");
+            extras(prog, ux2);
             uTex = GLES20.glGetUniformLocation(prog, "uTex");
-            String[] nm = { "uR", "uC", "uK", "uI", "uO", "uT", "uD", "uL", "uF" };
-            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc2[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
+            String[] nm = { "uR", "uC", "uK", "uI", "uO", "uT", "uD", "uL", "uF", "uGa", "uGb" };
+            for (int i = 0; i < 4; i++) for (int k = 0; k < 11; k++) uc2[i][k] = GLES20.glGetUniformLocation(prog, nm[k] + i);
             // 3D: the same cameras painted on a bowl around the car.
             String fs3 = head + "#define POSITION vP\n" + GLSL.replace("#CAMS", cams()).replace("VARYINGS", "varying vec3 vP;");
             String vs3 = "attribute vec3 aP3;uniform mat4 uMVP;varying vec3 vP;void main(){vP=aP3;gl_Position=uMVP*vec4(aP3,1.0);}";
@@ -769,9 +777,9 @@ public final class Aerial {
             uMVP3 = GLES20.glGetUniformLocation(prog3, "uMVP");
             uST3 = GLES20.glGetUniformLocation(prog3, "uST");
             uHalf3 = GLES20.glGetUniformLocation(prog3, "uHalf");
-            uBlend3 = GLES20.glGetUniformLocation(prog3, "uBlend");
+            extras(prog3, ux3);
             uTex3 = GLES20.glGetUniformLocation(prog3, "uTex");
-            for (int i = 0; i < 4; i++) for (int k = 0; k < 9; k++) uc3[i][k] = GLES20.glGetUniformLocation(prog3, nm[k] + i);
+            for (int i = 0; i < 4; i++) for (int k = 0; k < 11; k++) uc3[i][k] = GLES20.glGetUniformLocation(prog3, nm[k] + i);
             uc = uc2;
             bowl(5f, 12f, 4f, 48, 96);
         }
@@ -854,32 +862,43 @@ public final class Aerial {
                     return;
                 }
                 if (v.d3) { draw3d(); return; }
-                GLES20.glDisable(GLES20.GL_DEPTH_TEST);
-                uc = uc2;
-                GLES20.glUseProgram(prog);
+                flat();
+                if (due()) measure();
+                gains();
                 float hm = v.span / 2f, wm = hm * w / (float) hgt;
                 GLES20.glUniform4f(uView, 0, 0, hm, wm);
-                GLES20.glUniformMatrix4fv(uST, 1, false, stm, 0);
-                GLES20.glUniform2f(uHalf, v.L / 2f, v.W / 2f);
-                GLES20.glUniform1f(uBlend, 0.15f);
-                GLES20.glUniform1i(uTex, 0);
-                GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
-                GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oes);
-                float aspect = videoAspect();
-                float[][] tiles = { {0,0}, {.5f,0}, {0,.5f}, {.5f,.5f} };
-                for (int i = 0; i < 4; i++) {
-                    Cam q = v.snapshotCam(i);
-                    uniforms(i, q, aspect, tiles[i], v.focus < 0 || v.focus == i ? 1f : 0.45f);
-                }
-                GLES20.glEnableVertexAttribArray(aP);
-                GLES20.glVertexAttribPointer(aP, 2, GLES20.GL_FLOAT, false, 0, quad);
                 GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
                 EGL14.eglSwapBuffers(dpy, win);
             } catch (Throwable ignored) {}
         }
 
+        /** Everything the flat program needs except which part of the ground to draw. */
+        void flat() {
+            GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+            uc = uc2;
+            GLES20.glUseProgram(prog);
+            GLES20.glUniformMatrix4fv(uST, 1, false, stm, 0);
+            GLES20.glUniform2f(uHalf, v.L / 2f, v.W / 2f);
+            GLES20.glUniform1i(uTex, 0);
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
+            GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oes);
+            float aspect = videoAspect();
+            float[][] tiles = { {0,0}, {.5f,0}, {0,.5f}, {.5f,.5f} };
+            for (int i = 0; i < 4; i++) {
+                Cam q = v.snapshotCam(i);
+                uniforms(i, q, aspect, tiles[i], v.focus < 0 || v.focus == i ? 1f : 0.45f);
+            }
+            GLES20.glEnableVertexAttribArray(aP);
+            GLES20.glVertexAttribPointer(aP, 2, GLES20.GL_FLOAT, false, 0, quad);
+            look(ux2);
+        }
+
+        /** Every 15th frame, unless a camera is being adjusted. */
+        boolean due() { return v.focus < 0 && frames++ % 15 == 0; }
+
         /** 3D: the camera bowl seen from the orbit camera; the 3D car page on top lines up with it. */
         void draw3d() {
+            if (due()) { flat(); measure(); }
             uc = uc3;
             GLES20.glUseProgram(prog3);
             GLES20.glEnable(GLES20.GL_DEPTH_TEST);
@@ -892,17 +911,90 @@ public final class Aerial {
             GLES20.glUniformMatrix4fv(uMVP3, 1, false, mvp, 0);
             GLES20.glUniformMatrix4fv(uST3, 1, false, stm, 0);
             GLES20.glUniform2f(uHalf3, v.L / 2f, v.W / 2f);
-            GLES20.glUniform1f(uBlend3, 0.15f);
             GLES20.glUniform1i(uTex3, 0);
             GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
             GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oes);
             float aspect = videoAspect();
             float[][] tiles = { {0,0}, {.5f,0}, {0,.5f}, {.5f,.5f} };
             for (int i = 0; i < 4; i++) uniforms(i, v.snapshotCam(i), aspect, tiles[i], v.focus < 0 || v.focus == i ? 1f : 0.45f);
+            look(ux3);
+            gains();
             GLES20.glEnableVertexAttribArray(aP3);
             GLES20.glVertexAttribPointer(aP3, 3, GLES20.GL_FLOAT, false, 0, bowlV);
             GLES20.glDrawElements(GLES20.GL_TRIANGLES, bowlN, GLES20.GL_UNSIGNED_SHORT, bowlI);
             EGL14.eglSwapBuffers(dpy, win);
+        }
+
+        static void extras(int p, int[] u) {
+            String[] n = { "uSeamF", "uSeamR", "uProbe", "uLook" };
+            for (int i = 0; i < 4; i++) u[i] = GLES20.glGetUniformLocation(p, n[i]);
+        }
+
+        /** Join angle from the bumper line and blend angle, in degrees: BYD's own on the Atto 3, else through the car's corners. */
+        float[] seam(boolean front) {
+            if (v.kb) return front ? new float[]{ 30, 10 } : new float[]{ 50, 25 };
+            return new float[]{ (float) Math.toDegrees(Math.atan2(v.L, v.W)), 15 };
+        }
+
+        void look(int[] u) {
+            for (int e = 0; e < 2; e++) {
+                float[] s = seam(e == 0);
+                double a = Math.toRadians(s[0]);
+                GLES20.glUniform3f(u[e], (float) Math.cos(a), (float) Math.sin(a), (float) Math.tan(Math.toRadians(s[1] / 2)));
+            }
+            GLES20.glUniform4f(u[2], 0, 0, 0, 0);
+            GLES20.glUniform2f(u[3], 1, 1.23f); // 1.23: light_up_val in BYD's avm_param.yaml
+        }
+
+        /** Looks at the ground beside each corner through both cameras that see it. Call after flat(). */
+        void measure() {
+            if (fbo == 0) {
+                int[] t = new int[1];
+                GLES20.glGenTextures(1, t, 0);
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, t[0]);
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_NEAREST);
+                GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, CELL, CELL, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null);
+                int[] f = new int[1];
+                GLES20.glGenFramebuffers(1, f, 0); fbo = f[0];
+                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fbo);
+                GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, t[0], 0);
+            }
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fbo);
+            if (GLES20.glCheckFramebufferStatus(GLES20.GL_FRAMEBUFFER) == GLES20.GL_FRAMEBUFFER_COMPLETE) {
+                GLES20.glViewport(0, 0, CELL, CELL);
+                GLES20.glUniform2f(ux2[3], 0, 1);
+                byte[][] px = new byte[2][CELL * CELL * 4];
+                for (int k = 0; k < 4; k++) {
+                    int sx = k < 2 ? 1 : -1, sy = k % 2 == 0 ? 1 : -1;
+                    double a = Math.toRadians(seam(k < 2)[0]);
+                    GLES20.glUniform4f(uView, sx * (v.L / 2 + 0.9f * (float) Math.sin(a)), sy * (v.W / 2 + 0.9f * (float) Math.cos(a)), 0.45f, 0.45f);
+                    for (int s = 0; s < 2; s++) {
+                        int cam = s == 0 ? (k < 2 ? 0 : 2) : (sy > 0 ? 3 : 1);
+                        GLES20.glUniform4f(ux2[2], cam == 0 ? 1 : 0, cam == 1 ? 1 : 0, cam == 2 ? 1 : 0, cam == 3 ? 1 : 0);
+                        GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
+                        cell.position(0);
+                        GLES20.glReadPixels(0, 0, CELL, CELL, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, cell);
+                        cell.position(0); cell.get(px[s]);
+                    }
+                    float[] m = AerialMatch.corner(px[0], px[1]);
+                    // Ease towards the new match, so the picture doesn't flicker when something moves past a corner.
+                    for (int c = 0; c < 3; c++) match[k][c] += (m[c] - match[k][c]) * (matched ? 0.2f : 1f);
+                }
+                for (float[] m : match) if (m[0] != 0) matched = true;
+            }
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
+            GLES20.glViewport(0, 0, w, hgt);
+            look(ux2);
+        }
+
+        /** Both cameras at a join move halfway towards each other. */
+        void gains() {
+            int[][] at = { {0, 1}, {1, 3}, {2, 3}, {0, 2} }; // per camera: corners at its left or front, and right or rear, end
+            for (int i = 0; i < 4; i++) for (int s = 0; s < 2; s++) {
+                float[] m = match[at[i][s]];
+                float half = i % 2 == 0 ? -0.5f : 0.5f;
+                GLES20.glUniform3f(uc[i][9 + s], (float) Math.exp(half * m[0]), (float) Math.exp(half * m[1]), (float) Math.exp(half * m[2]));
+            }
         }
 
         void uniforms(int i, Cam q, float aspect, float[] tile, float dim) {

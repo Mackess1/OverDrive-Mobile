@@ -5,6 +5,15 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.9 — 21 Dec 2026 · Alpha
+
+### Changed
+- **Aerial view and 3D look more like the car's own 360° view.** The cameras' brightness and colour are matched where
+  they meet, so the joins are much harder to see, and the picture is a little brighter. The plate and dark patch under
+  the car are gone, with a soft shadow instead.
+- **On the Atto 3**, the joins and the starting zoom follow BYD's own settings. A zoom you've set yourself is kept.
+  [Aerial view](docs/aerial-view.md)
+
 ## 4.2.8 — 21 Dec 2026 · Stable and Alpha
 
 The first Stable version since 3.6.2, with everything from 3.7.0 on.

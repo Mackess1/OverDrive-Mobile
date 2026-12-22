@@ -11,7 +11,13 @@ cameras into one picture of the ground around the car and puts your car (the 3D 
 
 - The car sends its four cameras as one picture, the same as **All**. Your phone does the joining, so it costs the
   car nothing extra.
-- Each camera's picture is laid flat onto the ground and blended with its neighbour where they meet.
+- Each camera's picture is laid flat onto the ground and blended with its neighbour where they meet. On the Atto 3 the
+  joins are at the angles BYD uses.
+- The cameras don't expose or colour the picture alike, so your phone compares them on the ground both can see, beside
+  each corner of the car, and matches them. It leaves a corner mostly alone when the two see different things there,
+  such as a kerb.
+- **No camera sees under the car.** The app darkens that area like a shadow. It isn't a live picture of the ground
+  there. The car's own screen can fill it in from what the cameras saw while driving; the app can't.
 - **Pinch** to see more or less around the car.
 - If the 3D car is off (**More → App settings → Your car**), a plain car shape is shown instead.
 
@@ -50,7 +56,8 @@ The app starts from typical positions for your model. The first time, line it up
   bird's-eye view, BYD's and Tesla's included: only the ground is drawn to scale.
 - It's **softer** than the car's own view, because each camera gets a quarter of the streamed picture. **High**
   quality in **Settings → Live view quality** helps.
-- Where two cameras meet, a line may not join perfectly at first: adjust the cameras on each side.
+- Where two cameras meet, a line may not join perfectly at first: adjust the cameras on each side. A raised kerb can
+  still look broken there, because the app treats everything as flat ground.
 - If your phone's graphics can't draw it, you'll see *Aerial view doesn't work on this phone*.
 
 ## 3D (beta)
@@ -64,6 +71,7 @@ side, like the 3D view in BYD and Tesla cars.
 - **Drag** to go around the car or look from higher or lower. **Pinch** to come closer or move away.
 - The ground is flat for 5 m around the car, then the picture curves up like a bowl, so things further away
   stand up instead of being stretched across the ground.
+- It starts from the same height, distance and lens angle as BYD's own 3D view.
 - It uses the same camera settings as **Aerial**, so **Adjust** works here too.
 - It's experimental. Under the car there's no picture (no camera sees it), and things near the car that stand up
   can look bent. Tell us how it looks on your phone in [Feedback](feedback.md).

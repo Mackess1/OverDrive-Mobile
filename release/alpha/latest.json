@@ -1,12 +1,12 @@
 {
-  "versionCode": 62,
-  "versionName": "4.2.8",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.8.apk",
-  "sha256": "55ac917a869e4f8b2d930faccb814c5d66fec6a7d256b70f4fe44d2ff755b33a",
+  "versionCode": 63,
+  "versionName": "4.2.9",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.9.apk",
+  "sha256": "cebe0e436800b331f291fd6175aae87fdcd98a715de218ace466c7fc345607d6",
   "notes": {
-    "en": "New: Fast alerts, under More → Notifications. The app looks for new Sentry clips every 30 seconds instead of every 15 minutes. Off by default; it keeps a notification in the shade and uses more battery and mobile data.",
-    "es": "Nuevo: Avisos rápidos, en Más → Notificaciones. La app busca nuevos clips del centinela cada 30 segundos en vez de cada 15 minutos. Desactivado por defecto; mantiene una notificación en el panel y gasta más batería y datos móviles.",
-    "fr": "Nouveau : Alertes rapides, dans Plus → Notifications. L’app cherche de nouveaux clips de la sentinelle toutes les 30 secondes au lieu de 15 minutes. Désactivé par défaut ; garde une notification dans le volet et consomme plus de batterie et de données mobiles.",
-    "ar": "جديد: تنبيهات سريعة، من المزيد ← الإشعارات. يبحث التطبيق عن مقاطع الحراسة الجديدة كل 30 ثانية بدلًا من كل 15 دقيقة. متوقفة افتراضيًا، وتُبقي إشعارًا في لوحة الإشعارات وتستهلك المزيد من البطارية وبيانات الهاتف."
+    "en": "Aerial view and 3D look more like the car's own 360° view: the cameras' brightness and colour are matched, so the joins are much harder to see, and there's a soft shadow under the car. On the Atto 3, the joins and starting zoom follow BYD's own settings.",
+    "es": "La vista aérea y la 3D se parecen más a la vista 360° del coche: se igualan el brillo y el color de las cámaras, así que las uniones se notan mucho menos, y hay una sombra suave bajo el coche. En el Atto 3, las uniones y el zoom inicial siguen los ajustes de BYD.",
+    "fr": "Les vues aérienne et 3D ressemblent davantage à la vue 360° de la voiture : la luminosité et les couleurs des caméras sont harmonisées, les raccords se voient donc beaucoup moins, et une ombre douce apparaît sous la voiture. Sur l’Atto 3, les raccords et le zoom de départ suivent les réglages de BYD.",
+    "ar": "أصبح العرض الجوي والعرض ثلاثي الأبعاد أقرب إلى عرض 360° في السيارة: تتم مطابقة سطوع الكاميرات وألوانها فتصبح مواضع الالتقاء أقل وضوحًا بكثير، مع ظل ناعم تحت السيارة. في Atto 3 تتبع مواضع الالتقاء والتكبير الابتدائي إعدادات BYD."
   }
 }

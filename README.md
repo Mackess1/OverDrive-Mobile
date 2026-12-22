@@ -45,6 +45,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Shortcuts in More** (4.2.5): the most-used screens are one tap away. [More](docs/using-the-app.md#more)
 - **Alerts for Sentry events and low battery** (4.2.7), made by your phone, with an optional 30-second
   **fast mode** (4.2.8). [Notifications](docs/notifications.md)
+- **A cleaner Aerial view** (4.2.9, Alpha): the four cameras' colours are matched, so the joins are much harder to see.
+  [Aerial view](docs/aerial-view.md)
 
 ### New in 4.1 · Power and vent buttons, new widget settings
 
