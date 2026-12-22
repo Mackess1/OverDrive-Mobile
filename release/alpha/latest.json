@@ -1,12 +1,12 @@
 {
-  "versionCode": 64,
-  "versionName": "4.2.10",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.10.apk",
-  "sha256": "b52918ca15892f18ee5bfbfacd3f803cd1f564fdef8477e642995b968a85cfbf",
+  "versionCode": 65,
+  "versionName": "4.2.11",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.11.apk",
+  "sha256": "d01bb2e64e1fd169ac0ed4edf56547c2abe19a8d86ef7fd6f07f938b606026a2",
   "notes": {
-    "en": "New: Around my car, under More → On the car, shows the cars parked beside yours in 3D. Turn on Remember parked cars there and keep Sentry on. With an OverDrive release newer than 73.1: linking your phone's Bluetooth signal works on every phone, and Aerial view can use BYD's own camera settings on more models.",
-    "es": "Nuevo: Alrededor de mi coche, en Más → En el coche, muestra en 3D los coches aparcados junto al tuyo. Activa allí Recordar coches aparcados y mantén el centinela activo. Con un OverDrive más nuevo que la 73.1: la señal Bluetooth se puede vincular en todos los teléfonos y la vista aérea puede usar los ajustes de cámara de BYD en más modelos.",
-    "fr": "Nouveau : Autour de ma voiture, dans Plus → Sur la voiture, montre en 3D les voitures garées à côté de la vôtre. Activez-y Mémoriser les voitures garées et gardez la sentinelle activée. Avec un OverDrive plus récent que la 73.1 : le signal Bluetooth peut être associé sur tous les téléphones, et la vue aérienne peut utiliser les réglages de caméra de BYD sur plus de modèles.",
-    "ar": "جديد: «حول سيارتي» ضمن المزيد ← على السيارة، يعرض السيارات المتوقفة بجانب سيارتك بشكل ثلاثي الأبعاد. فعّل هناك «تذكّر السيارات المتوقفة» وأبقِ الحراسة قيد التشغيل. مع إصدار من OverDrive أحدث من 73.1: يمكن ربط إشارة البلوتوث على جميع الهواتف، ويمكن للعرض الجوي استخدام إعدادات كاميرات BYD على طرازات أكثر."
+    "en": "Around my car can now show what the car's radar sees, live, while the car is on. This needs a future OverDrive release and hasn't been tested in a car yet; until then you see the parked cars as before. Fixed: the page now says when Sentry wasn't watching, instead of saying it saw no cars.",
+    "es": "Alrededor de mi coche ya puede mostrar en directo lo que ve el radar del coche mientras está encendido. Necesita una futura versión de OverDrive y aún no se ha probado en un coche; hasta entonces verás los coches aparcados como antes. Corregido: la página avisa cuando el centinela no estaba vigilando, en lugar de decir que no vio coches.",
+    "fr": "Autour de ma voiture peut maintenant montrer en direct ce que voit le radar quand la voiture est allumée. Il faut une future version d’OverDrive, et ce n’est pas encore testé en voiture ; d’ici là, vous voyez les voitures garées comme avant. Corrigé : la page indique quand la sentinelle ne surveillait pas, au lieu de dire qu’elle n’a vu aucune voiture.",
+    "ar": "يمكن لصفحة «حول سيارتي» الآن أن تعرض مباشرةً ما يراه رادار السيارة أثناء تشغيلها. يتطلب ذلك إصدارًا قادمًا من OverDrive ولم يُختبر في سيارة بعد؛ وحتى ذلك الحين سترى السيارات المتوقفة كما في السابق. تم الإصلاح: توضح الصفحة الآن متى لم تكن الحراسة تراقب، بدلًا من القول إنها لم ترَ سيارات."
   }
 }

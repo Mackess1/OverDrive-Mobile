@@ -47,7 +47,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
   **fast mode** (4.2.8). [Notifications](docs/notifications.md)
 - **A cleaner Aerial view** (4.2.9, Alpha): the four cameras' colours are matched, so the joins are much harder to see.
   [Aerial view](docs/aerial-view.md)
-- **Around my car** (4.2.10, Alpha): the cars parked beside yours, in 3D. [How](docs/using-the-app.md#around-my-car)
+- **Around my car** (4.2.10, Alpha): the cars parked beside yours, in 3D; live while the car is on from 4.2.11, once OverDrive supports it. [How](docs/using-the-app.md#around-my-car)
 
 ### New in 4.1 · Power and vent buttons, new widget settings
 

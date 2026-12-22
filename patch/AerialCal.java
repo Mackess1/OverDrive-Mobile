@@ -26,6 +26,14 @@ final class AerialCal {
         return m.find() ? m.group(1) : null;
     }
 
+    /** The car type's project as BYD's 360 app on the car names it, or null when that app doesn't carry it. */
+    static String project(String carType, org.json.JSONArray projects) {
+        String p = project(carType);
+        for (int i = 0; p != null && projects != null && i < projects.length(); i++)
+            if (p.equalsIgnoreCase(projects.optString(i))) return projects.optString(i);
+        return null;
+    }
+
     /** Reads BYD's avm_config.yaml. Throws IllegalArgumentException when anything is missing or can't be right. */
     static AerialCal parse(String yaml) {
         float L = num(yaml, "veh_length_m", 3, 6.5), W = num(yaml, "veh_width_m", 1.4, 2.4), aspect = 0;

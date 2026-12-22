@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;touch-action:none;background:transparent}</style><canvas></canvas>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
-// Around my car: your parked car and the cars OverDrive saw beside it. The app calls showCars(); nothing is sent back.
+// Around my car: your car and what is around it. The app calls showCars() for parked cars and liveCars() for the radar; nothing is sent back.
 // Metres, x to the car's right, z to its rear, wheels on y = 0.
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -38,6 +38,8 @@ const shapes={
  hub:new T.CylinderGeometry(.2,.2,.23,20).rotateZ(Math.PI/2),
  bar:new T.BoxGeometry(1.5,.05,.06),
  bike:slab([[-.45,.42],[.35,.42],[.62,1.02],[.48,1.06],[.2,.86],[-.2,.8],[-.72,.92],[-.72,.78]],.3,.08),
+ van:slab([[-2.8,.42],[2.8,.42],[2.85,2.5],[-1.9,2.5],[-2.75,1.35]],2,.1),
+ person:new T.CapsuleGeometry(.22,1.1,6,16),
  grip:new T.BoxGeometry(.7,.05,.05),
  tyre:new T.TorusGeometry(.3,.06,10,28).rotateY(Math.PI/2)
 }
@@ -45,7 +47,9 @@ function mat(c,there,rough=.45){return new T.MeshStandardMaterial({color:c,rough
 function part(g,geo,m,x=0,y=0,z=0){const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o)}
 function other(o){
  const g=new T.Group(),dark=mat(0x20262b,o.there),body=mat(o.bike?0x4c565d:0x76818a,o.there)
- if(o.bike){part(g,shapes.bike,body);part(g,shapes.grip,dark,0,1.08,-.5);for(const z of [-.65,.65])part(g,shapes.tyre,dark,0,.36,z);if(o.there)shadow(g,.8,2.2,.6)}
+ if(o.kind==='pedestrian'){part(g,shapes.person,body,0,.78);shadow(g,.9,.9,.6)}
+ else if(o.kind==='truck'){part(g,shapes.van,body);for(const x of [-.9,.9])for(const z of [-1.8,1.8])part(g,shapes.wheel,dark,x,.33,z);shadow(g,3,6.6,.75)}
+ else if(o.bike||o.kind==='two_wheeler'){part(g,shapes.bike,body);part(g,shapes.grip,dark,0,1.08,-.5);for(const z of [-.65,.65])part(g,shapes.tyre,dark,0,.36,z);if(o.there)shadow(g,.8,2.2,.6)}
  else{
   part(g,shapes.low,body);part(g,shapes.top,dark)
   const hub=mat(0x8d979e,o.there)
@@ -83,8 +87,8 @@ const floor=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShaderMaterial({transpar
 floor.rotation.x=-Math.PI/2;scene.add(floor)
 
 // ---------- camera: drag to go around, pinch to zoom
-let yaw=.55,pitch=.72,dist=14,span=5,queued=false
-function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false
+let yaw=.55,pitch=.72,dist=14,span=5,queued=false,live=false
+function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;if(live)glide()
  cam.position.set(dist*Math.cos(pitch)*Math.sin(yaw),dist*Math.sin(pitch),dist*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(0,.4,0);R.render(scene,cam)})}}
 const far=()=>span*(pitch>1.4?1.08:1)/Math.tan(cam.fov*Math.PI/360)/Math.min(1,cam.aspect)
 function resize(){const w=innerWidth,h=innerHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dist=far();draw()}
@@ -100,9 +104,26 @@ cv.onpointermove=e=>{const f=fingers.get(e.pointerId);if(!f)return
 cv.onpointerup=cv.onpointercancel=e=>{fingers.delete(e.pointerId);gap=0}
 window.fromAbove=()=>{const up=pitch<1.4;yaw=up?0:.55;pitch=up?1.55:.72;dist=far();draw();return up}
 
-window.showCars=d=>{
+function remove(g){g.traverse(o=>{if(o.isMesh){o.material.dispose();if(!Object.values(shapes).includes(o.geometry))o.geometry.dispose()}});others.remove(g)}
+// Between two answers a live car glides to its new place instead of jumping.
+function glide(){for(const g of others.children){const p=g.position,t=g.userData,x=t.x-p.x,z=t.z-p.z
+ if(Math.abs(x)+Math.abs(z)<.01)p.set(t.x,0,t.z);else{p.x+=x*.1;p.z+=z*.1;draw()}}}
+window.liveCars=d=>{
  data=d
- others.traverse(o=>{if(o.isMesh){o.material.dispose();if(!Object.values(shapes).includes(o.geometry))o.geometry.dispose()}});others.clear()
+ if(!live){for(const g of [...others.children])remove(g);live=true;span=9;dist=far()} // only now, so a pinch isn't undone every second
+ const keep=new Set()
+ for(const o of d.cars){
+  let g=others.children.find(g=>g.userData.id===o.id&&g.userData.kind===o.kind)
+  if(!g){g=other(o);others.add(g)}
+  g.userData=o;keep.add(g)
+ }
+ for(const g of [...others.children])if(!keep.has(g))remove(g)
+ if(mineReady)colour()
+ draw();return others.children.length
+}
+window.showCars=d=>{
+ data=d;live=false
+ for(const g of [...others.children])remove(g)
  span=3.4
  for(const o of d.cars){others.add(other(o));span=Math.max(span,Math.abs(o.x)+1.6,Math.abs(o.z)+2.4)}
  if(mineReady)colour()

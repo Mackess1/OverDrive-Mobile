@@ -1904,7 +1904,7 @@ Already there when you parked	Ya estaba cuando aparcaste	Déjà là quand vous v
 Left, time unknown	Se fue, hora desconocida	Partie, heure inconnue	غادرت، الوقت غير معروف
 Drove off	Se fue	Partie	غادرت
 not certain	no es seguro	incertain	غير مؤكد
-Your car and the cars parked beside it	Tu coche y los coches aparcados a su lado	Votre voiture et les voitures garées à côté	سيارتك والسيارات المتوقفة بجانبها
+Your car and what is around it	Tu coche y lo que hay a su alrededor	Votre voiture et ce qui l’entoure	سيارتك وما حولها
 Use BYD's settings	Usar los ajustes de BYD	Utiliser les réglages de BYD	استخدام إعدادات BYD
 Remove BYD's settings	Quitar los ajustes de BYD	Retirer les réglages de BYD	إزالة إعدادات BYD
 Couldn't get BYD's settings. The car must be awake and have a newer OverDrive.	No se pudieron obtener los ajustes de BYD. El coche debe estar activo y tener un OverDrive más nuevo.	Impossible d’obtenir les réglages de BYD. La voiture doit être active et avoir un OverDrive plus récent.	تعذّر الحصول على إعدادات BYD. يجب أن تكون السيارة نشطة وبها إصدار أحدث من OverDrive.
@@ -1914,3 +1914,6 @@ BYD's 360 app on this car has no settings for it.	La app 360 de BYD de este coch
 Car type number	Número de tipo de coche	Numéro de type de voiture	رقم طراز السيارة
 In OverDrive on the car, open Diagnostics, then ADB Console, and run this. Enter the number it shows.	En OverDrive, en el coche, abre Diagnostics, luego ADB Console, y ejecuta esto. Escribe el número que muestra.	Dans OverDrive sur la voiture, ouvrez Diagnostics, puis ADB Console, et exécutez ceci. Saisissez le numéro affiché.	في OverDrive بالسيارة، افتح Diagnostics ثم ADB Console وشغّل هذا الأمر. أدخل الرقم الذي يظهر.
 Confirm with Face ID or fingerprint.	Confirma con Face ID o la huella.	Confirmez avec Face ID ou l’empreinte.	أكّد باستخدام Face ID أو بصمة الإصبع.
+Sentry wasn't watching, so OverDrive didn't look for cars. Turn Sentry on, then park and lock the car.	El centinela no estaba vigilando, así que OverDrive no buscó coches. Activa el centinela, aparca y cierra el coche.	La sentinelle ne surveillait pas, donc OverDrive n’a pas cherché de voitures. Activez la sentinelle, puis garez et verrouillez la voiture.	لم تكن الحراسة تراقب، لذلك لم يبحث OverDrive عن سيارات. فعّل الحراسة ثم أوقف السيارة وأقفلها.
+Live: the car's radar sees nothing close by.	En directo: el radar del coche no ve nada cerca.	En direct : le radar de la voiture ne voit rien à proximité.	مباشر: رادار السيارة لا يرى شيئًا قريبًا.
+Live from the car's radar. Places are approximate, so don't use this to judge space.	En directo desde el radar del coche. Las posiciones son aproximadas, así que no lo uses para calcular el espacio.	En direct du radar de la voiture. Les positions sont approximatives : ne vous en servez pas pour évaluer l’espace.	مباشر من رادار السيارة. المواضع تقريبية، فلا تعتمد عليها لتقدير المسافة.

@@ -161,7 +161,7 @@ At the bottom of **All features**. These need a recent OverDrive on the car.
 | **Communicate** | Hold to talk through the car, or show a message on its screen. Talking needs an HTTPS tunnel address, not plain home Wi-Fi. |
 | **Driving score and savings** | Your 30-day score with a tip, and what driving cost next to a petrol car. |
 | **Event recordings** | The 360° and front recordings of an event together, filtered by kind, and saving them as one video. |
-| **Around my car** | The cars OverDrive saw parked beside yours, in 3D. [More](#around-my-car) |
+| **Around my car** | What is around your car, in 3D: live while the car is on, otherwise the cars parked beside it. [More](#around-my-car) |
 | **Factory dashcam** | The original BYD recordings: play them, or save them to Downloads on your phone. |
 | **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Rules can be your own (Wi-Fi, parked, hours, place, battery level), and backups can be encrypted with a key only you have. |
 | **Phone signal** | Sends a Bluetooth signal so the car can notice you sooner for proximity lock and unlock. It never unlocks the car by itself, and needs an OverDrive release newer than 73.1 to have an effect. [How it works](proximity-beacon.md) |
@@ -177,14 +177,19 @@ At the bottom of **All features**. These need a recent OverDrive on the car.
 <p align="center"><img src="images/around-my-car.jpg" width="420" alt="A blue Atto 3 EVO in 3D between a parked car on its left and a see-through one on its right, with another behind"></p>
 <p align="center"><sub>The app's own 3D view with made-up cars.</sub></p>
 
-Turn on **Remember parked cars** first, and keep Sentry on. From the next time you park, OverDrive notes the cars its
+**While the car is on**, the page is live: it shows what the car's radar reports around you, about once a second. This
+needs an OverDrive release that can send it (newer than 73.1), and hasn't been tested in a car yet. The radar may not
+report a car that stands right beside yours. Places are approximate.
+
+**While the car is off**, it shows the cars parked beside yours. Turn on **Remember parked cars** first, and turn **Sentry** on. OverDrive only looks for cars while Sentry is watching
+the parked car, not while you sit in it with the car on. From the next time you park, OverDrive notes the cars its
 cameras see beside yours, and this page shows them around your 3D car.
 
 - **Solid** cars were still there the last time OverDrive looked. A **see-through** car has left.
 - Below the picture is what happened to each one: already there, arrived, or drove off, with the time if it's known.
-- **Drag** to go around, **pinch** to zoom, or tap **From above**. **Choose another time** opens an earlier parking.
+- **Drag** to go around, **pinch** to zoom, or tap **From above**. **Choose another time** opens an earlier parking; **Now** goes back.
 - It's worked out from what the cameras saw, so places are approximate, and OverDrive doesn't know the other cars' models.
-  **It isn't live. Don't use it to judge space.**
+  **The parked cars aren't live. Don't use the page to judge space, live or not.**
 
 If you turned on the Face ID / fingerprint lock in
 OverDrive, the car asks you to make some changes, such as adding storage, from its screen or your secure link.

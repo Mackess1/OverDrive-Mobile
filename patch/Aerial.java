@@ -672,14 +672,20 @@ public final class Aerial {
                         use(k);
                         say("BYD's camera settings are in. If it looks worse, tap Adjust and remove them.");
                     } else if (tell) say("BYD's settings for this car can't be used here.");
-                } else if (tell) {
-                    if (project.isEmpty() && j.optJSONArray("projects") != null && j.optJSONArray("projects").length() > 0) askType(j.optJSONArray("projects"));
+                } else {
+                    JSONArray projects = j.optJSONArray("projects");
+                    // OverDrive before pull request 2579 doesn't send the car type.
+                    boolean typed = !j.isNull("carType");
+                    String own = project.isEmpty() && typed ? AerialCal.project(j.optString("carType"), projects) : null;
+                    if (own != null) ask(own, tell);
+                    else if (!tell) return;
+                    else if (project.isEmpty() && !typed && projects != null && projects.length() > 0) askType(projects);
                     else say("BYD's 360 app on this car has no settings for it.");
                 }
             });
         }
 
-        /** OverDrive doesn't say which project the car uses, so the owner gives the car type number. */
+        /** This OverDrive doesn't send the car type number, so the owner gives it. */
         private void askType(final JSONArray projects) {
             final Context c = getContext();
             final android.widget.EditText in = new android.widget.EditText(c);
@@ -692,10 +698,9 @@ public final class Aerial {
                 .setMessage(Tr.ts("In OverDrive on the car, open Diagnostics, then ADB Console, and run this. Enter the number it shows.") + "\n\ngetprop persist.sys.car.type")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Continue", (d, w) -> {
-                    String p = AerialCal.project(in.getText().toString());
-                    for (int i = 0; p != null && i < projects.length(); i++)
-                        if (p.equalsIgnoreCase(projects.optString(i))) { ask(projects.optString(i), true); return; }
-                    say("BYD's 360 app on this car has no settings for it.");
+                    String p = AerialCal.project(in.getText().toString(), projects);
+                    if (p != null) ask(p, true);
+                    else say("BYD's 360 app on this car has no settings for it.");
                 }));
         }
 

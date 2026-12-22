@@ -39,7 +39,11 @@ release newer than 73.1**, and the car must be awake.
 
 1. Open **Live view → Aerial**, tap **Adjust**, scroll down and tap **Use BYD's settings**.
 2. If it asks for the **car type number**: in OverDrive on the car, open **Diagnostics → ADB Console**, run
-   `getprop persist.sys.car.type`, and enter the number it shows.
+   `getprop persist.sys.car.type`, and enter the number it shows. Newer OverDrive
+   releases will send it by themselves.
+
+This works only on cars whose 360 app is `com.byd.avc`. Some models use another one, `com.byd.avm`, which the app can't
+read yet. On those, [line it up yourself](#other-models-line-it-up-once).
 
 They're the standard values for the model, not your own car's. Only some models have them, and this has only been
 checked against BYD's files, not on those cars. If it looks worse, tap **Adjust → Remove BYD's settings**.

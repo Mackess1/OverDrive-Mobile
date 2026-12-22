@@ -7,8 +7,10 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import com.overdrive.remote.MainActivity;
+import com.overdrive.remote.ux.KitKt;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -17,7 +19,9 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Around my car: the cars OverDrive saw parked beside yours, in 3D, for this parking or an earlier one. */
+import kotlin.Unit;
+
+/** Around my car, in 3D: live from the car's radar while the car is on, otherwise the cars OverDrive saw parked beside it. */
 final class AroundPage extends CarPage {
     private static final String ROOT = "/api/parking/";
     private String chosen = "";
@@ -32,7 +36,10 @@ final class AroundPage extends CarPage {
             if (s == null) s = status.optJSONObject("latest");
             final String id = !chosen.isEmpty() ? chosen : s == null ? "" : s.optString("sessionId");
             if (id.isEmpty()) {
+                Stage stage = stage(new JSONArray());
+                int from = getBody().getChildCount();
                 note(status.optBoolean("enabled") ? "Nothing yet. It starts the next time you park." : "Turn on Remember parked cars, and OverDrive remembers the cars parked beside yours from the next time you park.");
+                stage.parkedOnly(from);
                 history(status);
                 return;
             }
@@ -45,27 +52,39 @@ final class AroundPage extends CarPage {
         List<JSONObject> near = new ArrayList<>();
         for (JSONObject n : list(d.optJSONArray("neighbours"))) if (Around.parked(n)) near.add(n);
 
-        final Stage stage = new Stage(Around.cars(near));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(340));
-        lp.topMargin = dp(8);
-        getBody().addView(stage, lp);
+        Stage stage = stage(Around.cars(near));
+        int from = getBody().getChildCount();
         note(Tr.ts(s.optBoolean("open") ? "Parked now" : "Earlier parking") + " · " + when(s));
-        button("From above", 1, "ux_eye", () -> stage.run("window.fromAbove&&window.fromAbove()"));
 
         List<View> rows = new ArrayList<>();
         for (JSONObject n : near) rows.add(row(Tr.ts(Around.SIDES[Around.side(n)]) + " · " + Tr.ts("BIKE".equals(n.optString("classGroup")) ? "Bike" : "Car"), story(n), "ic_car", null));
         part("Beside your car", rows);
-        if (rows.isEmpty()) note("OverDrive saw no cars parked beside yours.");
+        if (rows.isEmpty()) note(Around.watched(s) ? "OverDrive saw no cars parked beside yours." : "Sentry wasn't watching, so OverDrive didn't look for cars. Turn Sentry on, then park and lock the car.");
         note("Places are approximate and come from what the cameras saw. This isn't live, so don't use it to judge space.");
+        stage.parkedOnly(from);
 
-        if (past.size() > 1) {
-            final String[][] o = new String[past.size()][];
-            for (int i = 0; i < o.length; i++) o[i] = new String[]{ past.get(i).optString("sessionId"), when(past.get(i)) };
+        if (!past.isEmpty()) {
+            final String[][] o = new String[past.size() + 1][];
+            o[0] = new String[]{ "", "Now" };
+            for (int i = 1; i < o.length; i++) o[i] = new String[]{ past.get(i - 1).optString("sessionId"), when(past.get(i - 1)) };
             List<View> other = new ArrayList<>();
-            other.add(row("Choose another time", null, "ux_clock", () -> choose(Tr.ts("Choose another time"), o, id, x -> { chosen = x; load(); })));
+            other.add(row("Choose another time", null, "ux_clock", () -> choose(Tr.ts("Choose another time"), o, chosen, x -> { chosen = x; load(); })));
             part("Parking history", other);
         }
         history(status);
+    }
+
+    /** The picture, the line under it while it is live, and its button. */
+    private Stage stage(JSONArray cars) {
+        final Stage stage = new Stage(cars);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(340));
+        lp.topMargin = dp(8);
+        getBody().addView(stage, lp);
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2);
+        np.topMargin = dp(10);
+        getBody().addView(stage.now, np);
+        button("From above", 1, "ux_eye", () -> stage.run("window.fromAbove&&window.fromAbove()"));
+        return stage;
     }
 
     private void history(JSONObject status) {
@@ -92,25 +111,69 @@ final class AroundPage extends CarPage {
 
     /** The 3D picture. The page is made when it comes on screen and thrown away when it leaves. */
     private final class Stage extends FrameLayout {
+        final TextView now = KitKt.text(c, "", 13f, Th.MUTED2, 0);
+        private final List<View> parked = new ArrayList<>();
         private final JSONArray cars;
+        private JSONArray live;
         private WebView web;
+        private boolean ready;
+        private final Runnable ask = this::ask, stale = () -> live(null);
 
         Stage(JSONArray cars) {
             super(c);
             this.cars = cars;
+            now.setVisibility(GONE);
             setBackground(OdKit.outline(c, Th.CARD, Th.STROKE, 20));
             setClipToOutline(true);
+        }
+
+        /** The page's views from this one on are about the parking, so they hide while the picture is live. */
+        void parkedOnly(int from) { for (int i = from; i < getBody().getChildCount(); i++) parked.add(getBody().getChildAt(i)); }
+
+        /** Asks for the radar's objects, about once a second while they come. Not for an earlier parking, or with the page out of sight. */
+        private void ask() {
+            if (!chosen.isEmpty()) return;
+            if (!isShown() || getWindowVisibility() != VISIBLE) { again(1000); return; }
+            get("/api/adas/objects", (j, e) -> {
+                if (!isAttachedToWindow()) return Unit.INSTANCE;
+                if (j != null && j.optBoolean("success") && !j.optBoolean("supported")) return Unit.INSTANCE; // not on this car
+                try {
+                    JSONArray l = Around.live(j);
+                    if (l != null || j != null) live(l);
+                    again(l != null ? 1000 : j != null ? 3000 : 10000);
+                } catch (JSONException x) { again(10000); }
+                return Unit.INSTANCE;
+            });
+        }
+
+        private void again(long ms) { removeCallbacks(ask); postDelayed(ask, ms); }
+
+        /** Null goes back to the parked cars; so does an answer that is too old to call live. */
+        private void live(JSONArray l) {
+            removeCallbacks(stale);
+            if (l != null) postDelayed(stale, 5000);
+            if (l == null && live == null) return;
+            live = l;
+            now.setVisibility(l == null ? GONE : VISIBLE);
+            if (l != null) now.setText(Tr.ts(l.length() == 0 ? "Live: the car's radar sees nothing close by." : "Live from the car's radar. Places are approximate, so don't use this to judge space."));
+            for (View v : parked) v.setVisibility(l == null ? VISIBLE : GONE);
+            paint();
+        }
+
+        private void paint() {
+            if (ready) run((live == null ? "window.showCars(" : "window.liveCars(") + o("paint", GarageSettings.color(c, GarageSettings.selection(c)), "cars", live == null ? cars : live) + ")");
         }
 
         void run(String js) { if (web != null) web.evaluateJavascript(js, null); }
 
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
+            again(0);
             if (web != null) return;
             try {
                 web = new WebView(c);
                 web.setBackgroundColor(Color.TRANSPARENT);
-                web.setContentDescription(Tr.ts("Your car and the cars parked beside it"));
+                web.setContentDescription(Tr.ts("Your car and what is around it"));
                 web.getSettings().setJavaScriptEnabled(true);
                 web.getSettings().setAllowFileAccess(false);
                 web.getSettings().setAllowContentAccess(false);
@@ -119,8 +182,7 @@ final class AroundPage extends CarPage {
                     @Override public void onReceivedTitle(WebView v, String title) {
                         if (v != web) return;
                         if ("around-failed".equals(title)) { drop(); setVisibility(GONE); }
-                        else if ("around-ready".equals(title))
-                            run("window.showCars(" + o("paint", GarageSettings.color(c, GarageSettings.selection(c)), "cars", cars) + ")");
+                        else if ("around-ready".equals(title)) { ready = true; paint(); }
                     }
                 });
                 // Dragging turns the picture instead of scrolling the page.
@@ -133,12 +195,13 @@ final class AroundPage extends CarPage {
             } catch (RuntimeException e) { drop(); setVisibility(GONE); }
         }
 
-        @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); drop(); }
+        @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(ask); removeCallbacks(stale); drop(); }
 
         private void drop() {
             if (web == null) return;
             WebView w = web;
             web = null;
+            ready = false;
             removeView(w);
             w.destroy();
         }

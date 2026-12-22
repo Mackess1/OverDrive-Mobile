@@ -5,6 +5,22 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.11 — 22 Dec 2026 · Alpha
+
+### Added
+- **Around my car, live**: while the car is on, the page shows the cars, trucks, two-wheelers and people the car's radar
+  reports, updated about once a second. It needs an OverDrive release with
+  [pull request 2580](https://github.com/yash-srivastava/Overdrive-release/pull/2580), which isn't merged yet. Without it, the page
+  shows the parked cars as before. Not tested in a car yet.
+
+### Changed
+- **Aerial view** uses the car type number OverDrive sends, so owners of other models don't have to type it in. It needs
+  an OverDrive release with [pull request 2579](https://github.com/yash-srivastava/Overdrive-release/pull/2579), merged on
+  22 December 2026. With older ones, the app still asks.
+
+### Fixed
+- **Around my car** said OverDrive saw no cars when Sentry was off and it had never looked. It now says so.
+
 ## 4.2.10 — 22 Dec 2026 · Alpha
 
 ### Added

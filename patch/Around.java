@@ -23,6 +23,29 @@ final class Around {
         return n.optLong("departedMs") <= 0 && ("PRESENT_ON_ARRIVAL".equals(s) || "ARRIVED".equals(s) || "STILL_THERE".equals(s));
     }
 
+    /** OverDrive looks for neighbours only through Sentry; false when it says Sentry never got to look. */
+    static boolean watched(JSONObject session) {
+        String s = session.optString("sentryState", "unknown");
+        return "armed".equals(s) || "unknown".equals(s);
+    }
+
+    /**
+     * What the car's radar reports now, as {id, x, z, there, kind}, or null when OverDrive isn't giving live objects.
+     * shortcut: OverDrive's directions and zero point are used as sent; correct them here once seen on a car.
+     */
+    static JSONArray live(JSONObject reply) throws JSONException {
+        if (reply == null || !reply.optBoolean("success") || !reply.optBoolean("supported") || !reply.optBoolean("active")) return null;
+        JSONArray in = reply.optJSONArray("objects"), out = new JSONArray();
+        for (int i = 0; in != null && i < in.length(); i++) {
+            JSONObject t = in.optJSONObject(i);
+            if (t == null) continue;
+            double x = t.optDouble("rightM"), z = -t.optDouble("forwardM");
+            if (!(Math.abs(x) <= 8 && Math.abs(z) <= 15)) continue; // also leaves out missing numbers
+            out.put(new JSONObject().put("id", t.optString("slot")).put("x", x).put("z", z).put("there", true).put("kind", t.optString("type")));
+        }
+        return out;
+    }
+
     /** {x to the right, z to the rear, there, bike} in metres. A car that left shows only where nothing stands now. */
     static JSONArray cars(List<JSONObject> neighbours) throws JSONException {
         JSONArray out = new JSONArray();
