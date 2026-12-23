@@ -1,13 +1,13 @@
 # Using the app
 
-The bottom bar has five tabs: **Home**, **Controls**, **Trips**, **Around** (what is around your car) and **More**. The selected tab glows amber with a dot underneath.
+The bottom bar has five tabs: **Home**, **Controls**, **Trips**, **Sentry** and **More**. The selected tab glows amber with a dot underneath.
 
-<p align="center"><img src="images/bottom-bar.webp" width="900" alt="The Trips tab, the Around tab and the More pop-up"></p>
+<p align="center"><img src="images/bottom-bar.webp" width="900" alt="The Trips tab, the Sentry tab and the More pop-up"></p>
 <p align="center"><sub>The pictures use a made-up car. Map © OpenStreetMap contributors.</sub></p>
 
 ## Swipe between tabs
 
-Swipe left or right on Home, Controls, Trips or Around to move to the next or previous tab. Sliders, maps and
+Swipe left or right on Home, Controls, Trips or Sentry to move to the next or previous tab. Sliders, maps and
 sideways lists keep their own swipes, and inside a page you opened (like Charging) swiping does nothing.
 
 ## Home
@@ -65,12 +65,17 @@ marked *Not supported on this car*.
 ## Climate
 
 Set the target cabin temperature, start or stop the climate, change the fan speed, and set driver and passenger seat
-heating or ventilation. If the car has a heated steering wheel, you can turn it on here too. You'll also find quick comfort presets (Warm, Comfort, Cool), battery preheat and daytime
+heating or ventilation. If the car has a heated steering wheel, you can turn it on here too. You'll also find battery preheat and daytime
 running lights.
+
+**Cool**, **Comfort** and **Warm** set the temperature in one tap. **Hold one** to give it your own name and temperature,
+from 17° to 33°. **Reset** in the same box puts it back.
+
+<p align="center"><img src="images/climate-buttons.webp" width="600" alt="The three climate buttons, and the box to change one"></p>
 
 ## Sentry
 
-Open it from **More → Sentry**. **The switch at the top** turns Sentry on or off. Sentry starts when you park and switch the car
+Open it from the **Sentry** tab. **The switch at the top** turns Sentry on or off. Sentry starts when you park and switch the car
 off, so with the car on it says "Sentry is on", not "watching". Turning it off may ask for approval on the car's screen.
 **Sentry settings** has what it looks for and what it does then.
 
@@ -218,36 +223,26 @@ At the bottom of **More features**. These need a recent OverDrive on the car.
 
 <p align="center"><img src="images/car-pages-3.webp" width="600" alt="Car screen widgets and Widget builder"></p>
 
-#### Around my car
-
-<p align="center"><img src="images/around-my-car.jpg" width="420" alt="A blue Atto 3 EVO in 3D between a parked car on its left and a see-through one on its right, with another behind"></p>
-<p align="center"><sub>The app's own 3D view with made-up cars.</sub></p>
-
-**While the car is on**, the page is live: it shows what the car's radar reports around you, about once a second. This
-needs OverDrive 73.2 or newer. **Cars with DiLink 5, such as the Atto 3 EVO, have no live view yet**, because OverDrive
-can't read their radar; the page says so. It hasn't been tested in a car yet. The radar may not
-report a car that stands right beside yours. Places are approximate.
-
-**While the car is off**, it shows the cars parked beside yours. Turn on **Remember parked cars** first, and turn **Sentry** on. OverDrive only looks for cars while Sentry is watching
-the parked car, not while you sit in it with the car on. From the next time you park, OverDrive notes the cars its
-cameras see beside yours, and this page shows them around your 3D car.
-
-<p align="center"><img src="images/around-parked.webp" width="300" alt="Around my car: parked cars in 3D and what happened to each"></p>
-
-- **Solid** cars were still there the last time OverDrive looked. A **see-through** car has left.
-- Below the picture is what happened to each one: already there, arrived, or drove off, with the time if it's known.
-- **Drag** to go around, **pinch** to zoom, or tap **From above**. **Choose another time** opens an earlier parking; **Now** goes back.
-- It's worked out from what the cameras saw, so places are approximate, and OverDrive doesn't know the other cars' models:
-  they are all drawn as the same grey car.
-  **The parked cars aren't live. Don't use the page to judge space, live or not.**
-
 If you turned on the Face ID / fingerprint lock in
 OverDrive, the car asks you to make some changes, such as adding storage, from its screen or your secure link.
 
 ## Live cameras
 
-Open from the **Live view** link under Home in most styles, or **Quick actions → Live view** in the Classic style. Choose **All**, **Front**, **Right**, **Rear**, **Left** or **Aerial**,
-a bird's-eye view of the car and the ground around it ([Aerial view](aerial-view.md)). Video is decoded
+Open from the **Live view** link under Home in most styles, or **Quick actions → Live view** in the Classic style. At the bottom, choose:
+
+- **Cameras**: all four at once. Tap a side of the little car, or a camera's picture, to see only that camera. Tap the
+  car or the picture again to go back to all four.
+- **Aerial**: the car and the ground around it from above ([Aerial view](aerial-view.md)).
+- **3D beta**: look around the car from any side ([3D](aerial-view.md#3d-beta)).
+
+<p align="center"><img src="images/live-view.webp" width="900" alt="Live view with all four cameras, the rear camera, Aerial and 3D"></p>
+<p align="center"><sub>The camera pictures are drawn by computer, not from a real car.</sub></p>
+
+The button at the top right fills the screen. The cameras turn sideways to use all of it. **Exit full screen** goes back.
+
+<p align="center"><img src="images/live-view-full.webp" width="640" alt="All four cameras in full screen"></p>
+
+Video is decoded
 by your phone's hardware, so it's smooth and light on battery. Pick **Low** quality in Settings if you're on mobile
 data.
 

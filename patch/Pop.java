@@ -59,7 +59,7 @@ public final class Pop {
     static Item[] items() {
         return new Item[]{
             // Only what isn't on Home already. Live view and Find my car are on Home in every style;
-            // Trips and Around my car are in the bottom bar; Home style is at the top of Theme.
+            // Trips and Sentry are in the bottom bar; Home style is at the top of Theme.
             new Item("Proximity unlock", "ux_key", new Make() { public Page make(MainActivity m) { return new ProximityPage(m); } }),
             new Item("Theme & style", "ux_palette", new Make() { public Page make(MainActivity m) { return new ThemePage(m); } }),
             new Item("App settings", "ux_settings", new Make() { public Page make(MainActivity m) { return new AppSettingsPage(m); } }),
@@ -75,7 +75,6 @@ public final class Pop {
         return new Item[]{
             new Item("Recordings", "ic_clips", new Make() { public Page make(MainActivity m) { return new ClipsPage(m, false); } }),
             new Item("Charging", "ic_bolt", new Make() { public Page make(MainActivity m) { return new ChargingPage(m); } }),
-            new Item("Sentry", "ux_shield", new Make() { public Page make(MainActivity m) { return new OdSentry(m); } }),
             new Item("Battery", "ux_battery", new Make() { public Page make(MainActivity m) { return MorePageKt.BatteryPage(m); } }),
             new Item("Notifications", "ux_bell", new Make() { public Page make(MainActivity m) { return MorePageKt.NotificationsPage(m); } }),
         };

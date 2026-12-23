@@ -48,13 +48,15 @@ read yet. On those, [line it up yourself](#other-models-line-it-up-once).
 They're the standard values for the model, not your own car's. Only some models have them, and this has only been
 checked against BYD's files, not on those cars. If it looks worse, tap **Adjust → Remove BYD's settings**.
 
-## Sealion 7: one tap
+## Sealion 7: set up for you
 
-Open **Live view → Aerial → Adjust** and tap **BYD Sealion 7 Performance, 2025**. It sets all four cameras at once and
-replaces any changes you made to them. Then tap **Done**.
+If your car in the app is a **Sealion 7**, Aerial view and 3D use BYD camera settings that are built in. There is nothing to
+tap. The **BYD Sealion 7 Performance, 2025** button from 4.2.14 is gone, and the values it set are no longer used.
 
-The button shows when your car in the app is a Sealion 7. The values were worked out from one car's pictures, not taken
-from BYD, so yours may need a small nudge with the sliders.
+The Sealion 7's own 360 app doesn't carry its camera settings. These come from another BYD car app and are for a car of
+almost the same size. BYD doesn't say which model it is, but they fit the pictures one owner sent. Not tried live in a
+car yet. If a line is slightly off, nudge that camera with **Adjust**. If it looks worse than before, tap
+**Adjust → Remove BYD's settings**.
 
 ## Other models: line it up once
 

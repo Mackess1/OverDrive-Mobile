@@ -38,8 +38,9 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ### New in 4.2 · Five more Home styles and widget colours
 
-<p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="Trips, Around my car and More (4.2.15)"></p>
+<p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="Trips, Sentry and More (4.2.16)"></p>
 <p align="center"><img src="docs/images/styles-4-2.webp" width="900" alt="Studio, Cabin, Pulse, Glow and Dock"></p>
+<p align="center"><img src="docs/images/live-view.webp" width="900" alt="Live view: all four cameras, the rear camera, Aerial and 3D (computer-drawn pictures)"></p>
 
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
 - **Predicted range** (4.2.3): the range learned from your own trips instead of the car's reading. [How](docs/units.md#predicted-range)
@@ -50,9 +51,11 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
   **fast mode** (4.2.8). [Notifications](docs/notifications.md)
 - **A cleaner Aerial view** (4.2.9, Alpha): the four cameras' colours are matched, so the joins are much harder to see.
   [Aerial view](docs/aerial-view.md)
-- **Trips and Around my car in the bottom bar**, **hold to talk** on Home, and **Proximity unlock** in More (4.2.15, Alpha).
+- **Live view, easier to use** (4.2.16, Alpha): pick a camera on a little car, tap a picture to open it, and fill the screen.
+  [Live cameras](docs/using-the-app.md#live-cameras)
+- **Your own climate buttons** (4.2.16, Alpha): hold Cool, Comfort or Warm to change it. [Climate](docs/using-the-app.md#climate)
+- **Trips and Sentry in the bottom bar**, **hold to talk** on Home, and **Proximity unlock** in More (Alpha).
   [Using the app](docs/using-the-app.md)
-- **Around my car** (4.2.10, Alpha): the cars parked beside yours, in 3D; live while the car is on, except on DiLink 5. [How](docs/using-the-app.md#around-my-car)
 
 ### New in 4.1 · Power and vent buttons, new widget settings
 
@@ -66,7 +69,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 <p align="center"><img src="docs/images/sentry-page.webp" width="820" alt="Sentry rings, the last hour and the recordings"></p>
 <p align="center"><img src="docs/images/trip-page.webp" width="820" alt="A trip, its charts and the driving score"></p>
 
-- **Sentry page**, in More: who came near the car in the last hour, on rings around it, and a page for each recording.
+- **Sentry page**: who came near the car in the last hour, on rings around it, and a page for each recording.
   [How](docs/using-the-app.md#sentry)
 - **Battery report** you can share as a PDF, a **charging gauge**, **trips** you can drag through, and a **driving score**
   with your savings next to a petrol car. [How](docs/using-the-app.md#battery-report)

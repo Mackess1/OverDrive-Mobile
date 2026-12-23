@@ -53,7 +53,7 @@ import java.util.Locale;
  * each camera (a fisheye lens model, tan(a*theta)/a), blends the four where they meet, and draws the result on a
  * TextureView laid over the normal picture. A top-down still of the 3D car covers the middle.
  *
- * On the Atto 3 it starts from BYD's own factory calibration (lens, angle and position of each camera, from the
+ * On the Atto 3 and Sealion 7 it starts from BYD's own factory calibration (lens, angle and position of each camera, from the
  * car's 360 view app), and Adjust makes small corrections on top. On other models it starts from typical values,
  * and every camera's position, angle and lens can be adjusted. Settings are saved on the phone.
  *
@@ -93,6 +93,7 @@ public final class Aerial {
             view.set3d(mode == MODE3D);
             if (active) view.auto();
         } catch (Throwable t) { view = null; active = false; }
+        LiveUi.attach(a);
     }
 
     /** Called when a chip is tapped: shows or hides the aerial view, returns the view number to ask the car for. */
@@ -104,6 +105,7 @@ public final class Aerial {
             view.set3d(mode == MODE3D);
             if (active) view.auto();
         }
+        LiveUi.chosen(mode);
         if (noSwap) restartStream();
         return view(mode);
     }
@@ -234,6 +236,8 @@ public final class Aerial {
         return k.startsWith("atto3") || k.startsWith("yuanplus");
     }
 
+    static boolean sealion7(Context c) { return VehicleStage.modelKey(c).startsWith("sealion7"); }
+
     static Cam factory(AerialCal cal, int i) {
         float[] a = cal.cams[i];
         Cam c = new Cam();
@@ -265,20 +269,6 @@ public final class Aerial {
         } catch (NumberFormatException e) { return Float.NaN; }
     }
 
-    /**
-     * Sealion 7 Performance, 2025: worked out from one car's pictures and BYD's own top view of the same spot, not
-     * factory values. Per camera: tilt, turn, lean, height, forward / back, sideways, field of view, fisheye %.
-     */
-    static final float[][] SEALION7 = {
-        { 14.5f, 0, -0.5f, 0.67f, 2.35f, 0, 194, 63 }, { 38.5f, 0, 0.5f, 1.22f, 0.69f, -1.05f, 194, 63 },
-        { 34, 0.5f, 0, 0.94f, -2.27f, 0, 194, 63 }, { 36.5f, 1, 0.5f, 1.17f, 0.67f, 1.04f, 194, 63 } };
-
-    static Cam preset(float[][] p, int i) {
-        Cam c = new Cam(); float[] a = p[i];
-        c.pitch = a[0]; c.yaw = YAW[i] + a[1]; c.roll = a[2]; c.z = a[3]; c.x = a[4]; c.y = a[5]; c.hfov = a[6]; c.fish = a[7] / 100f;
-        return c;
-    }
-
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_aerial", 0); }
 
     static Cam[] load(Context c, float L, float W, AerialCal cal) {
@@ -298,11 +288,23 @@ public final class Aerial {
 
     static final AerialCal ATTO3_CAL = new AerialCal(ATTO3_L, ATTO3_W, ATTO3_ASPECT, ATTO3, new float[]{ 30, 10 }, new float[]{ 50, 25 });
 
-    /** BYD's settings for this car: built in for the Atto 3, otherwise what the car sent before for the same model. */
+    /**
+     * The Sealion 7 has no camera settings in its own 360 app. These are BYD's for project "ufejkl", from the Atto 3's app:
+     * a car of almost the same size (4.82 x 1.945 m), and they match an owner's pictures. BYD doesn't name the model.
+     */
+    static final AerialCal SEALION7_CAL = new AerialCal(4.82f, 1.945f, ATTO3_ASPECT, new float[][]{
+            { 0.000000f, -1.000000f, 0.000000f, -0.325568f, 0.000000f, -0.945519f, 0.945519f, 0.000000f, -0.325568f,  2.410192f, -0.002227f, 0.616617f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
+            { -1.000000f, 0.000000f, 0.000000f, 0.000000f, 0.608761f, -0.793353f, 0.000000f, -0.793353f, -0.608761f,  0.612758f, -1.066800f, 1.100000f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
+            { -0.004202f, 0.999991f, 0.000321f, 0.406467f, 0.002002f, -0.913663f, -0.913656f, -0.003709f, -0.406472f,  -2.394951f, 0.043741f, 0.742393f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
+            { 1.000000f, 0.000000f, 0.000000f, 0.000000f, -0.608761f, -0.793353f, 0.000000f, 0.793353f, -0.608761f,  0.627490f, 1.060000f, 1.100000f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f }
+    }, new float[]{ 30, 20 }, new float[]{ 30, 25 });
+
+    /** BYD's settings for this car: built in for the Atto 3 and Sealion 7, otherwise what the car sent before for the same model. */
     static AerialCal cal(Context c) {
         if (atto3(c)) return ATTO3_CAL;
         try {
             SharedPreferences p = sp(c);
+            if (sealion7(c)) return p.getBoolean("calOff", false) ? null : SEALION7_CAL;
             if (VehicleStage.modelKey(c).equals(p.getString("calModel", null))) return AerialCal.parse(p.getString("cal", ""));
         } catch (RuntimeException ignored) {}
         return null;
@@ -591,20 +593,6 @@ public final class Aerial {
             hint.setTextColor(0xB3FFFFFF); hint.setTextSize(12);
             hint.setPadding(0, dp(8), 0, dp(4));
             panel.addView(hint);
-            if (!kb && VehicleStage.modelKey(c).startsWith("sealion7")) {
-                TextView s7 = pill(c, "BYD Sealion 7 Performance, 2025");
-                ((GradientDrawable) s7.getBackground()).setColor(Th.ACCENT);
-                s7.setTextColor(Th.ON_ACCENT);
-                s7.setGravity(Gravity.CENTER);
-                s7.setMinHeight(dp(48));
-                s7.setOnClickListener(v -> {
-                    synchronized (cams) { for (int k = 0; k < 4; k++) cams[k].set(preset(SEALION7, k)); }
-                    save(getContext(), cams, span); buildPanel(); gl.redraw();
-                    say("All four cameras are set. Tap Done to see it.");
-                });
-                panel.addView(s7, new LinearLayout.LayoutParams(-1, -2));
-            }
-
             ScrollView sc = new ScrollView(c);
             LinearLayout list = new LinearLayout(c);
             list.setOrientation(LinearLayout.VERTICAL);
@@ -659,6 +647,7 @@ public final class Aerial {
             byd.setPadding(0, dp(4), 0, dp(8));
             TextView b = pill(c, Tr.ts(kb ? "Remove BYD's settings" : "Use BYD's settings"));
             b.setOnClickListener(new OnClickListener() { public void onClick(View v) {
+                if (!kb && sealion7(getContext())) { sp(getContext()).edit().putBoolean("calOff", false).apply(); use(SEALION7_CAL); return; }
                 if (!kb) { ask("", true); return; }
                 sp(getContext()).edit().remove("cal").remove("calModel").putBoolean("calOff", true).apply();
                 use(null);

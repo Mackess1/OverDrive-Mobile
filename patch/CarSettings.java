@@ -61,10 +61,10 @@ final class CarSettings {
             edit("Sentry settings", at, at, "config", SENTRY), show("Status", "/api/surveillance/status", "status", set("enabled")));
     }
 
-    /** What is kept about each parking. Turning it on or off is on Around my car. */
+    /** Whether each parking is remembered, and what is kept about it. */
     static Page parking(MainActivity m) {
         String at = "/api/parking/config";
-        return page(m, "Parking settings", null, "ux_parking", edit("Parking", at, at, "config", set("snapshots", "neighbours", "signage", "retentionDays", "storageCapMb", "endTrigger")));
+        return page(m, "Parking settings", null, "ux_parking", edit("Parking", at, at, "config", set("enabled", "snapshots", "neighbours", "signage", "retentionDays", "storageCapMb", "endTrigger")));
     }
 
     private static boolean is(String title, String name) { return name.equals(title) || Tr.ts(name).equals(title); }

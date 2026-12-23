@@ -7,6 +7,9 @@ import org.json.JSONObject;
 final class NotifState {
     private NotifState() {}
 
+    /** The doors in words. The car doesn't always know the lock, and then this says nothing rather than "Locked". */
+    static String lock(int overall, boolean open) { return open ? "Door open" : overall == 1 ? "Locked" : overall == 2 ? "Unlocked" : ""; }
+
     /** Whether the battery counts as low. Once told, it stays low until it is above 25% or charging, so 20-21% doesn't repeat. */
     static boolean low(double soc, boolean charging, boolean told) {
         return !charging && soc >= 0 && (soc <= Notif.LOW_SOC || told && soc <= Notif.LOW_SOC + 5);

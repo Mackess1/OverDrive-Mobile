@@ -5,6 +5,31 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.16 — 23 Dec 2026 · Alpha
+
+### Added
+- **Your own climate buttons**: hold **Cool**, **Comfort** or **Warm** on Climate to change its name and temperature.
+  [Climate](docs/using-the-app.md#climate)
+- **Live view in full screen**.
+
+### Changed
+- **Live view** has new controls: Cameras, Aerial or 3D, and a little car to pick a camera from. Tap a picture to open that
+  camera and again to go back. While it connects, or if it can't, the reason is in the middle of the screen.
+  [Live cameras](docs/using-the-app.md#live-cameras)
+- **Sentry** is in the bottom bar again, in place of Around my car.
+- **Aerial view on the Sealion 7** uses BYD camera settings by itself, with nothing to tap. They're for a car of almost the
+  same size and fit one owner's pictures, but haven't been tried live in a car.
+  [Aerial view](docs/aerial-view.md#sealion-7-set-up-for-you)
+
+### Fixed
+- **The status card** showed old readings as if they were new, and "Locked" when the car hadn't said so. It now shows how old
+  the reading is, says when the car couldn't be reached, and shows when a door is open.
+  [Notifications](docs/notifications.md#car-status-card)
+
+### Removed
+- **Around my car**: it missed most of the cars around yours. Whether OverDrive remembers parked cars is now in its
+  Parking settings.
+
 ## 4.2.15 — 22 Dec 2026 · Alpha
 
 ### Added
@@ -34,7 +59,7 @@ Download the latest from the [release folder](release).
 ### Added
 - **Aerial view on the Sealion 7**: a **BYD Sealion 7 Performance, 2025** button in **Adjust** sets all four cameras in
   one tap. The values come from one car's pictures, so yours may need a small nudge.
-  [Aerial view](docs/aerial-view.md#sealion-7-one-tap)
+  [Aerial view](docs/aerial-view.md#sealion-7-set-up-for-you)
 
 ## 4.2.13 — 22 Dec 2026 · Alpha
 
@@ -69,7 +94,7 @@ Download the latest from the [release folder](release).
 
 ### Added
 - **Around my car**, under *More → On the car*: the cars OverDrive saw parked beside yours, in 3D, for this parking or an
-  earlier one. It isn't live, and places are approximate. [Around my car](docs/using-the-app.md#around-my-car)
+  earlier one. It isn't live, and places are approximate. (Removed in 4.2.16.)
 - **BYD's own camera settings for more models** in Aerial view: *Adjust → Use BYD's settings*. It needs an OverDrive
   release newer than 73.1. [Aerial view](docs/aerial-view.md#use-byds-settings)
 

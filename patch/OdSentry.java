@@ -33,7 +33,13 @@ final class OdSentry extends OdPage {
     LinearLayout list;
     final List<JSONObject> recent = new ArrayList<>();
 
-    OdSentry(MainActivity h) { super(h); }
+    private final boolean tab;
+
+    OdSentry(MainActivity h) { this(h, false); }
+    OdSentry(MainActivity h, boolean tab) { super(h); this.tab = tab; }
+
+    /** The tab's own page has no back arrow. */
+    @Override public boolean isRoot() { return tab; }
 
     @Override public String getTitle() { return Tr.ts("Sentry"); }
 

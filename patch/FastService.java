@@ -83,7 +83,7 @@ public final class FastService extends Service {
             try { ok = Notif.checkSentry(this, 5); } catch (Throwable unreachable) { /* counted below */ }
             long now = SystemClock.elapsedRealtime();
             if (!stopped && (stateAt == 0 || now - stateAt >= STATE_EVERY)) {
-                try { CarRepo.INSTANCE.refreshBlocking(this); ok = true; stateAt = now; } catch (Throwable unreachable) { /* counted below */ }
+                try { CarRepo.INSTANCE.refreshBlocking(this); ok = true; stateAt = now; } catch (Throwable noAnswer) { Notif.unreachable(this); }
             } else if (!Notif.sentry(this)) ok = true; // nothing to ask this time
             fails = ok ? 0 : fails + 1;
             try { Thread.sleep(NotifState.pause(fails)); } catch (InterruptedException stop) { return; }

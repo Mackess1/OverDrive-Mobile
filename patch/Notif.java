@@ -48,20 +48,29 @@ public final class Notif {
         sp(c).edit().putBoolean("status", on).apply();
         schedule(c);
         if (!on) cancel(c, ID_STATUS);
-        else try { CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(c); if (s != null) postStatus(c, s); } catch (Throwable ignored) {}
+        else try { CarSnapshot s = com.overdrive.remote.CarRepo.INSTANCE.cached(c); if (s != null) postStatus(c, s, System.currentTimeMillis() - s.getUpdatedAt() < 300000); } catch (Throwable ignored) {}
+    }
+
+    /** The car didn't answer: the card says so instead of showing its last state as if it were now. */
+    static void unreachable(Context c) {
+        try {
+            CarSnapshot s = status(c) ? com.overdrive.remote.CarRepo.INSTANCE.cached(c) : null;
+            if (s != null) { Tr.init(c); postStatus(c, s, false); }
+        } catch (Throwable ignored) {}
     }
 
     @SuppressWarnings("deprecation")
-    static void postStatus(Context c, CarSnapshot s) {
+    static void postStatus(Context c, CarSnapshot s, boolean live) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         channel(c, nm, CH_STATUS);
         Double socD = s.getSoc();
         int soc = socD == null ? -1 : (int) Math.round(socD);
         boolean unlocked = s.getLockOverall() == 2;
-        String title = join(Tr.ts(unlocked ? "Unlocked" : "Locked"), soc >= 0 ? soc + "%" : "", range(s));
+        String title = join(Tr.ts(NotifState.lock(s.getLockOverall(), PanelState.doorOpen(s))), soc >= 0 ? soc + "%" : "", range(s));
         Double cab = s.getInsideTempC();
         String text = join(label(s), s.getAcOn() ? Tr.ts("Climate on") : "", cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : "");
+        if (!live) { text = Tr.ts("Last known") + ": " + title; title = Tr.ts("Couldn't reach the car"); }
         Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
         PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, 13, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         int icon = c.getResources().getIdentifier("ic_car", "drawable", c.getPackageName());
@@ -72,7 +81,8 @@ public final class Notif {
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setShowWhen(false)
+            .setWhen(s.getUpdatedAt()) // how old this is
+            .setShowWhen(s.getUpdatedAt() > 0)
             .setCategory(Notification.CATEGORY_STATUS);
         if (soc >= 0) b.setProgress(100, soc, false);
         if (pi != null) b.setContentIntent(pi);
@@ -81,7 +91,7 @@ public final class Notif {
             int ic = c.getResources().getIdentifier("ic_climate", "drawable", c.getPackageName());
             b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, il), Tr.ts(unlocked ? "Lock" : "Unlock"),
                 Wid.cmd(c, unlocked ? "lock" : "unlock", 7500, -4, 0)).build());
-            b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, ic), Tr.ts(s.getAcOn() ? "Climate off" : "Climate on"),
+            if (live) b.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, ic), Tr.ts(s.getAcOn() ? "Climate off" : "Climate on"),
                 Wid.cmd(c, "climate", 7500, -4, 1)).build());
         } catch (Throwable ignored) {}
         try { nm.notify(ID_STATUS, b.build()); } catch (Throwable ignored) {}
@@ -144,7 +154,7 @@ public final class Notif {
             if (security(c)) checkSecurity(c, s);
             if (battery(c)) checkBattery(c, s);
             if (sentry(c) && !FastService.running) sentrySoon(c);
-            if (status(c)) postStatus(c, s);
+            if (status(c)) postStatus(c, s, true);
             QsTile.refreshAll(c);
         } catch (Throwable ignored) {}
     }
@@ -394,7 +404,7 @@ public final class Notif {
         String l = s.getChargingLabel();
         if (l == null) return "";
         l = l.trim();
-        return l.equalsIgnoreCase("charging") ? "" : Tr.ts(l);
+        return l.equalsIgnoreCase("charging") || l.equalsIgnoreCase("unavailable") ? "" : Tr.ts(l);
     }
 
     static String range(CarSnapshot s) {

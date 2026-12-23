@@ -57,6 +57,12 @@ cabin temperature, with two buttons:
 - **Lock** or **Unlock** (unlocking asks for your fingerprint or PIN if *Confirm unlocking* is on)
 - **Climate on** or **Climate off**
 
+It also shows **how old the reading is**, and **Door open** instead of Locked while a door is open. If the car doesn't say
+whether it is locked, the card leaves it out. When the car doesn't answer, the card says **Couldn't reach the car** and what
+it last knew, without the climate.
+
+<p align="center"><img src="images/status-unreachable.webp" width="420" alt="The status card with a fresh reading, and when the car could not be reached"></p>
+
 It updates every time the app checks the car. It makes no sound and is off until you turn it on.
 
 ## Settings

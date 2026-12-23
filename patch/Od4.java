@@ -23,7 +23,7 @@ import java.util.Set;
 /**
  * 4.0 wiring. MainActivity.push passes every page through swap(): trips, automations, battery and
  * (while charging) charging open in their 4.0 versions, each keeping a button to the original.
- * Pages opened with OdPage.pushRaw skip this. release.py makes the third tab Trips and the fourth Around my car.
+ * Pages opened with OdPage.pushRaw skip this. release.py makes the third tab Trips and the fourth Sentry.
  */
 public final class Od4 {
     private Od4() {}
@@ -84,7 +84,7 @@ public final class Od4 {
     /** TripsPage.isRoot: the tab's own page has no back arrow. */
     public static boolean isTab(Page p) { return tripsTab != null && tripsTab.get() == p; }
 
-    public static Page aroundRoot(MainActivity m) { return new AroundPage(m, true); }
+    public static Page sentryRoot(MainActivity m) { return new OdSentry(m, true); }
 
     /** "Turn car on" on Controls. True when this car's Start is the climate and it has been sent. */
     public static boolean start(Page p) {

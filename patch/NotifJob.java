@@ -14,7 +14,7 @@ public final class NotifJob extends JobService {
         final boolean isSoon = params.getJobId() == Notif.JOB_ID + 1;
         if (isSoon) { again = false; soonRunning = true; }
         new Thread(new Runnable() { public void run() {
-            try { CarRepo.INSTANCE.refreshBlocking(NotifJob.this); } catch (Throwable ignored) {}
+            try { CarRepo.INSTANCE.refreshBlocking(NotifJob.this); } catch (Throwable noAnswer) { Notif.unreachable(NotifJob.this); }
             try { Notif.checkSentry(NotifJob.this, 20); } catch (Throwable ignored) {}
             jobFinished(params, false);
             if (isSoon) { soonRunning = false; if (again) Notif.scheduleSoon(NotifJob.this); }

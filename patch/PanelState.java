@@ -40,6 +40,11 @@ public final class PanelState {
                 open(raw.optJSONObject("trunk"),"open");
     }
 
+    static synchronized boolean doorOpen(CarSnapshot snapshot) {
+        PanelState p = states.get(snapshot);
+        return p != null && (p.doors[0] || p.doors[1] || p.doors[2] || p.doors[3]);
+    }
+
     static synchronized void encode(CarSnapshot snapshot, JSONObject target) throws Exception {
         PanelState p = states.get(snapshot);
         if (p == null) p = new PanelState(new JSONObject(), snapshot.getWindowsPercent());
