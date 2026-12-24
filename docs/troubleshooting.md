@@ -46,7 +46,7 @@ Open the app and sign in. Widgets fill in after the first successful refresh.
 
 ## Live view stays black
 
-Pick **Low** quality in Settings and try again; mobile data or slow tunnels struggle with High. Make sure the car's
+Tap **Reconnect** if it's showing. Pick **Low** quality in Settings and try again; mobile data or slow tunnels struggle with High. Make sure the car's
 cameras are running (OverDrive needs the car awake).
 
 ## Clips won't play

@@ -21,6 +21,56 @@ final class VehicleStage extends FrameLayout {
     static final String ORIGIN = "https://appassets.androidplatform.net/";
     private final ImageView photo;
     private WebView web;
+    private ImageView preview;
+    private String previewKey;
+
+    private void clearPreview() {
+        if (preview == null) return;
+        removeView(preview);
+        preview.setImageDrawable(null);
+        preview = null;
+        previewKey = null;
+    }
+
+    /** The still shows a closed car, so it must not stand in for one with a door or the boot open. */
+    private boolean closed() {
+        try {
+            JSONObject s = new JSONObject(state);
+            JSONArray doors = s.optJSONArray("doors");
+            for (int i = 0; doors != null && i < doors.length(); i++) if (doors.optBoolean(i)) return false;
+            return !s.optBoolean("trunk");
+        } catch (org.json.JSONException e) { return false; }
+    }
+
+    // Use the existing keyed, closed-door artwork. Never infer vehicle state from it.
+    private void previewWhileLoading(final WebView target) {
+        final Context app = getContext().getApplicationContext();
+        final float[] place = Car.snapPlace(app);
+        if (place == null || !closed()) return;
+        final String key = Car.snapKey(app);
+        android.os.AsyncTask.THREAD_POOL_EXECUTOR.execute(() -> {
+            if (!Car.snapFresh(app)) return;
+            android.graphics.Bitmap still = android.graphics.BitmapFactory.decodeFile(Car.snapFile(app).getPath());
+            if (still == null) return;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (web != target || ready || !isAttachedToWindow() || getWidth() == 0 || !closed() ||
+                        !key.equals(Car.snapKey(app)) || !Car.snapFresh(app)) return;
+                clearPreview();
+                previewKey = key;
+                preview = new ImageView(getContext());
+                preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                preview.setImageBitmap(still);
+                preview.setAlpha(.58f);
+                preview.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+                // Exactly where the 3D car will appear.
+                int w = getWidth(), h = getHeight();
+                LayoutParams at = new LayoutParams(Math.round((place[2] - place[0]) * w), Math.round((place[3] - place[1]) * h), android.view.Gravity.LEFT | android.view.Gravity.TOP);
+                at.leftMargin = Math.round(place[0] * w);
+                at.topMargin = Math.round(place[1] * h);
+                addView(preview, indexOfChild(target), at);
+            });
+        });
+    }
     private String model = "", state = "";
     private boolean ready, failed;
     private View reflection;
@@ -53,6 +103,7 @@ final class VehicleStage extends FrameLayout {
             String selected = modelId(image.getContext());
             if (!GarageSettings.enabled(image.getContext())) selected = "";
             stage.state = encode(image.getContext(), snapshot);
+            if (stage.preview != null && (!stage.closed() || !Car.snapKey(image.getContext()).equals(stage.previewKey))) stage.clearPreview();
             if (!selected.equals(stage.model)) {
                 stage.release();
                 stage.model = selected;
@@ -155,20 +206,23 @@ final class VehicleStage extends FrameLayout {
     private final Runnable snapshot = new Runnable() { public void run() {
         final WebView w = web;
         if (w == null || !ready || snapTries++ > 30) return;
-        final boolean top = Car.snapFresh(getContext());
+        final boolean top = Car.snapFresh(getContext()) && Car.snapPlace(getContext()) != null;
         if (top && Car.topFresh(getContext())) return;
         // First the side still for widgets, then the top-down one for the Live aerial view.
-        w.evaluateJavascript(top ? "window.carTopSnapshot?window.carTopSnapshot():''" : "window.carSnapshot?window.carSnapshot():''", new android.webkit.ValueCallback<String>() {
+        w.evaluateJavascript(top ? "window.carTopSnapshot?window.carTopSnapshot():''" : "window.carSnapshot?[window.carSnapshot(),window.carSnapshotFit||'']:''", new android.webkit.ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 try {
-                    String url = new org.json.JSONArray("[" + v + "]").getString(0);
+                    Object got = new org.json.JSONArray("[" + v + "]").get(0);
+                    JSONArray side = got instanceof JSONArray ? (JSONArray) got : null;
+                    String url = side == null ? String.valueOf(got) : side.getString(0);
+                    final String fit = side == null ? "" : side.getString(1);
                     int comma = url.indexOf(',');
                     if (!url.startsWith("data:image") || comma < 0) { postDelayed(snapshot, 30000); return; }
                     byte[] png = android.util.Base64.decode(url.substring(comma + 1), android.util.Base64.DEFAULT);
                     final android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length);
                     if (b == null) return;
                     final Context app = getContext().getApplicationContext();
-                    new Thread(new Runnable() { public void run() { if (top) Car.saveTop(app, b); else Car.saveSnapshot(app, b); } }).start();
+                    new Thread(new Runnable() { public void run() { if (top) Car.saveTop(app, b); else Car.saveSnapshot(app, b, fit); } }).start();
                     if (!top) postDelayed(snapshot, 1500);
                 } catch (Throwable ignored) {}
             }
@@ -193,6 +247,9 @@ final class VehicleStage extends FrameLayout {
                     if ("vehicle-failed".equals(title)) { failed = true; release(); return; }
                     if (!"vehicle-ready".equals(title)) return;
                     ready = true;
+                    // Fade the still out under the 3D car as it fades in.
+                    final ImageView still = preview;
+                    if (still != null) still.animate().alpha(0f).setDuration(380).withEndAction(() -> { if (preview == still) clearPreview(); }).start();
                     removeCallbacks(giveUp);
                     update();
                     snapTries = 0;
@@ -223,6 +280,7 @@ final class VehicleStage extends FrameLayout {
             setTranslationY(offset * getResources().getDisplayMetrics().density);
             postDelayed(giveUp, 12000);
             addView(web, new LayoutParams(-1,-1));
+            if (!inside && style == Sty.HERO) previewWhileLoading(web);
             web.loadUrl(ORIGIN + "index.html?style=" + Sty.get(getContext()) + (inside ? "&view=inside" : "") + "#" + model);
         } catch (RuntimeException ignored) { release(); }
     }
@@ -231,6 +289,7 @@ final class VehicleStage extends FrameLayout {
     private final Runnable giveUp = new Runnable() { public void run() { if (!ready) { failed = true; release(); } } };
 
     private void release() {
+        clearPreview();
         removeCallbacks(giveUp);
         expandHero(false);
         ready = false;

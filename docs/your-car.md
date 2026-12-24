@@ -12,6 +12,18 @@ Turn on **3D car on Home** to show the model selected by your car. Tap a colour 
 
 If you already have a custom photo, Home starts in static mode until you enable 3D. Otherwise, 3D is on by default. Widgets, Find my car and style thumbnails keep their existing artwork. Camera angle and paint only affect the dashboard.
 
+### Light that follows the clock
+
+In the **Hero** style, the 3D car is lit for the time of day on your phone: bright by day, warm around sunrise and sunset, and
+cooler and darker at night. The times are fixed (about 5:30 to 7:30 and 16:30 to 18:30), not the real sunset where you are.
+Widgets, Live view and the cabin always use daylight.
+
+<p align="center"><img src="images/hero-light.webp" width="900" alt="An Atto 3 Evo by day, in the evening and at night"></p>
+<p align="center"><sub>Drawn by the app's own 3D car page on a computer.</sub></p>
+
+While the 3D car loads, Home shows a still of it, then fades into the 3D one. There's no still the first time, after
+you change the paint, or while a door or the boot is open.
+
 ### Supported models
 
 Atto 2, Atto 3, Atto 3 Evo, Dolphin, Han, King GS / Destroyer 05, M6, Seagull, Seal, Seal 6 GT, Seal U, Seal U DM-i, Sealion 7 and Tang.

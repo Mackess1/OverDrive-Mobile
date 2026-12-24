@@ -93,13 +93,48 @@ final class LiveUi {
             says.setGravity(Gravity.CENTER);
             says.setPadding(dp(24), dp(12), dp(24), 0);
             wait.addView(says);
+            // The original activity owns the stream. Never open a parallel socket.
+            final TextView retry = key("Reconnect", false);
+            retry.setVisibility(View.GONE);
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-2, dp(48));
+            rp.topMargin = dp(12);
+            wait.addView(retry, rp);
+            final Runnable offerRetry = () -> {
+                if (wait.isAttachedToWindow() && wait.getVisibility() == View.VISIBLE)
+                    retry.setVisibility(View.VISIBLE);
+            };
+            retry.setOnClickListener(v -> {
+                if (!v.isEnabled() || !v.isAttachedToWindow() || !a.hasWindowFocus()
+                        || a.isFinishing() || a.isDestroyed() || ui != this) return;
+                v.setEnabled(false);
+                // The new screen reads its view from the intent, and would keep full screen's sideways lock.
+                a.getIntent().putExtra("mode", mode);
+                full(false);
+                a.recreate();
+            });
+            wait.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                public void onViewAttachedToWindow(View v) {
+                    if (wait.getVisibility() == View.VISIBLE) wait.postDelayed(offerRetry, 8000);
+                }
+                public void onViewDetachedFromWindow(View v) { wait.removeCallbacks(offerRetry); }
+            });
+            boolean initiallyLive = status.length() > 0 && status.getText().charAt(0) == '●';
+            wait.setVisibility(initiallyLive ? View.GONE : View.VISIBLE);
+            if (!initiallyLive && wait.isAttachedToWindow()) wait.postDelayed(offerRetry, 8000);
             box.addView(wait, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
             status.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int b, int c, int d) {}
                 @Override public void onTextChanged(CharSequence s, int b, int c, int d) {}
                 @Override public void afterTextChanged(Editable s) {
                     boolean live = s.length() > 0 && s.charAt(0) == '●';
+                    boolean wasLive = wait.getVisibility() == View.GONE;
                     wait.setVisibility(live ? View.GONE : View.VISIBLE);
+                    if (live) {
+                        wait.removeCallbacks(offerRetry);
+                        retry.setVisibility(View.GONE);
+                    } else if (wasLive && wait.isAttachedToWindow()) {
+                        wait.postDelayed(offerRetry, 8000);
+                    }
                     if (!live) says.setText(s.toString());
                 }
             });

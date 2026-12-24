@@ -95,8 +95,27 @@ public final class Car {
         } catch (Throwable ignored) {}
     }
 
-    static void saveSnapshot(Context c, Bitmap b) {
+    /** Where the still's car sits on Home (left, top, right, bottom as parts of the stage), or null for an older still. */
+    static float[] snapPlace(Context c) {
+        String[] v = c.getSharedPreferences("od_car", 0).getString("snapPlace", "").split(",");
+        if (v.length != 4) return null;
+        float[] place = new float[4];
+        try { for (int i = 0; i < 4; i++) place[i] = Float.parseFloat(v[i]); } catch (NumberFormatException e) { return null; }
+        return place;
+    }
+
+    /** fit is the page's carSnapshotFit: how far the still is zoomed out, and the crop Home adds. */
+    static String place(int[] edges, int w, int h, String fit) {
+        String[] f = fit.split(",");
+        if (edges == null || f.length != 3) return "";
+        float zoom = Float.parseFloat(f[0]), dx = Float.parseFloat(f[1]), dy = Float.parseFloat(f[2]);
+        return (((float) edges[0] / w - .5f) * zoom + .5f - dx) + "," + (((float) edges[1] / h - .5f) * zoom + .5f - dy) + ","
+            + (((float) edges[2] / w - .5f) * zoom + .5f - dx) + "," + (((float) edges[3] / h - .5f) * zoom + .5f - dy);
+    }
+
+    static void saveSnapshot(Context c, Bitmap b, String fit) {
         try {
+            String place = place(edges(b), b.getWidth(), b.getHeight(), fit);
             b = trim(b);
             if (b.getWidth() < 40 || b.getHeight() < 20) return;
             if (b.getWidth() > 900) b = Bitmap.createScaledBitmap(b, 900, Math.max(1, 900 * b.getHeight() / b.getWidth()), true);
@@ -105,7 +124,7 @@ public final class Car {
             b.compress(Bitmap.CompressFormat.PNG, 100, o);
             o.close();
             if (!tmp.renameTo(snapFile(c))) return;
-            c.getSharedPreferences("od_car", 0).edit().putString("snapKey", snapKey(c)).putLong("snapTime", System.currentTimeMillis()).apply();
+            c.getSharedPreferences("od_car", 0).edit().putString("snapKey", snapKey(c)).putLong("snapTime", System.currentTimeMillis()).putString("snapPlace", place).apply();
             snap = null;
             com.overdrive.remote.api.CarSnapshot s = null;
             try { s = com.overdrive.remote.CarRepo.INSTANCE.cached(c); } catch (Throwable ignored) {}
@@ -121,7 +140,13 @@ public final class Car {
 
     /** Crops away fully transparent edges so every picture sits the same way in the layouts. */
     static Bitmap trim(Bitmap b) {
-        if (!b.hasAlpha()) return b;
+        int[] e = edges(b);
+        return e == null ? b : Bitmap.createBitmap(b, e[0], e[1], e[2] - e[0], e[3] - e[1]);
+    }
+
+    /** Left, top, right and bottom of what isn't transparent, or null when nothing can be cropped. */
+    private static int[] edges(Bitmap b) {
+        if (!b.hasAlpha()) return null;
         int w = b.getWidth(), h = b.getHeight();
         int[] px = new int[w * h];
         b.getPixels(px, 0, w, 0, 0, w, h);
@@ -129,7 +154,6 @@ public final class Car {
         for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
             if ((px[y * w + x] >>> 24) > 12) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > bt) bt = y; }
         }
-        if (r < l || bt < t) return b;
-        return Bitmap.createBitmap(b, l, t, r - l + 1, bt - t + 1);
+        return r < l || bt < t ? null : new int[] {l, t, r + 1, bt + 1};
     }
 }

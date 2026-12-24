@@ -40,6 +40,7 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 <p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="Trips, Sentry and More (4.2.16)"></p>
 <p align="center"><img src="docs/images/styles-4-2.webp" width="900" alt="Studio, Cabin, Pulse, Glow and Dock"></p>
+<p align="center"><img src="docs/images/hero-light.webp" width="900" alt="The 3D car by day, in the evening and at night (4.2.17)"></p>
 <p align="center"><img src="docs/images/live-view.webp" width="900" alt="Live view: all four cameras, the rear camera, Aerial and 3D (computer-drawn pictures)"></p>
 
 - **Studio, Cabin, Pulse, Glow and Dock**, with three themes to match. [Styles](docs/styles.md#new-in-42)
@@ -54,6 +55,8 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Live view, easier to use** (4.2.16, Alpha): pick a camera on a little car, tap a picture to open it, and fill the screen.
   [Live cameras](docs/using-the-app.md#live-cameras)
 - **Your own climate buttons** (4.2.16, Alpha): hold Cool, Comfort or Warm to change it. [Climate](docs/using-the-app.md#climate)
+- **A 3D car lit for the time of day** in the Hero style (4.2.17, Alpha), and a **Reconnect** button in Live view.
+  [Your car](docs/your-car.md#light-that-follows-the-clock)
 - **Trips and Sentry in the bottom bar**, **hold to talk** on Home, and **Proximity unlock** in More (Alpha).
   [Using the app](docs/using-the-app.md)
 

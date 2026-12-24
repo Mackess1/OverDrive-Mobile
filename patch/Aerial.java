@@ -493,7 +493,7 @@ public final class Aerial {
                 });
                 w.setFocusable(false);
                 addView(w, indexOfChild(adjust), new LayoutParams(-1, -1));
-                w.loadUrl(VehicleStage.ORIGIN + "index.html?style=" + Sty.get(getContext()) + "#" + model);
+                w.loadUrl(VehicleStage.ORIGIN + "index.html?style=" + Sty.get(getContext()) + "&view=live#" + model);
             } catch (Throwable t) { car3d = null; }
         }
 

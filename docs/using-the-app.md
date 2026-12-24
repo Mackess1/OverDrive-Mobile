@@ -242,6 +242,12 @@ The button at the top right fills the screen. The cameras turn sideways to use a
 
 <p align="center"><img src="images/live-view-full.webp" width="640" alt="All four cameras in full screen"></p>
 
+If the picture hasn't come back after 8 seconds, **Reconnect** appears in the middle. It starts Live view again on the same
+view. The app also keeps trying by itself.
+
+<p align="center"><img src="images/live-reconnect.webp" width="280" alt="Live view with the Reconnect button"></p>
+<p align="center"><sub>An illustration, not a photo of a phone.</sub></p>
+
 Video is decoded
 by your phone's hardware, so it's smooth and light on battery. Pick **Low** quality in Settings if you're on mobile
 data.

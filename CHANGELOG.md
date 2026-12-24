@@ -5,6 +5,24 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 4.2.17 — 23 Dec 2026 · Alpha
+
+### Added
+- **Day and night light** on the 3D car in the Hero style: bright by day, warm in the evening, cooler and darker at night,
+  by your phone's clock. [Your car](docs/your-car.md#light-that-follows-the-clock)
+- **Reconnect** in Live view, when the picture hasn't come back after 8 seconds. It keeps the view you were on.
+  [Live cameras](docs/using-the-app.md#live-cameras)
+
+### Changed
+- **Home in the Hero style** shows a still of your car while the 3D car loads, then fades into it. The first time, the app
+  has to take that still, so you'll see it from the next start.
+- **Charging** in the Hero style has a soft glow at the charging port, and stays still if your phone has animations turned off.
+- **The 3D car in the Hero style** starts loading sooner and limits its sharpness on very high-resolution screens, to save work
+  for your phone.
+
+### Fixed
+- **If the 3D car can't load**, Home goes back to the picture of your car.
+
 ## 4.2.16 — 23 Dec 2026 · Alpha
 
 ### Added

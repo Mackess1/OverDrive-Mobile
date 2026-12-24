@@ -33,6 +33,12 @@ const profiles={
 const catalog=[{"id":"atto2","name":"BYD Atto 2","file":"atto2.glb"},{"id":"atto3","name":"BYD Atto 3","file":"atto3.glb"},{"id":"atto3-evo","name":"BYD Atto 3 Evo","file":"atto3-evo-v3.glb"},{"id":"dolphin","name":"BYD Dolphin","file":"dolphin.glb"},{"id":"han","name":"BYD Han","file":"han.glb"},{"id":"destroyer","name":"BYD King GS / Destroyer 05","file":"destroyer.glb"},{"id":"m6","name":"BYD M6","file":"m6.glb"},{"id":"seagull","name":"BYD Seagull","file":"seagull.glb"},{"id":"seal","name":"BYD Seal","file":"seal.glb"},{"id":"seal6-gt","file":"seal6-gt.glb","name":"BYD Seal 6 GT"},{"id":"seal-u","name":"BYD Seal U","file":"seal-u.glb"},{"id":"seal-u-dmi","name":"BYD Seal U DM-i","file":"seal-u-dmi.glb"},{"id":"sealion7","name":"BYD Sealion 7","file":"sealion7.glb"},{"id":"tang","name":"BYD Tang","file":"tang.glb"}]
 const current=catalog.find(item=>item.id===location.hash.slice(1))
 const profile=profiles[current.id]
+// Start local IO before shader and reflection setup. Callbacks run after module evaluation.
+const dr = new DRACOLoader(); dr.setDecoderPath('./vendor/draco/');
+const gl = new GLTFLoader(); gl.setDRACOLoader(dr);
+gl.load('./models/'+current.file, modelLoaded,
+ ev=>{if(ev.total)$('load').textContent='Loading the 3D car… '+Math.round(ev.loaded/ev.total*100)+'%'},
+ ()=>{document.title='vehicle-failed'})
 // All moving meshes are built once. Clip triangles on panel boundaries and
 // interpolate normals and UVs so adjoining faces still meet when closed.
 function cut(poly,plane,inside,outside){
@@ -242,7 +248,7 @@ const A = {win:[0,0,0,0], door:[0,0,0,0], trunk:0, ac:0, charging:0, driving:0, 
 
 // ---------- renderer
 const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio, 2));
+
 R.outputColorSpace = THREE.SRGBColorSpace;
 R.toneMapping = THREE.ACESFilmicToneMapping;
 R.toneMappingExposure = 1.05;
@@ -252,7 +258,7 @@ const isEvo=current.id==="atto3-evo"
 // The Cabin style: straight down into the car, front at the top, with the roof cut away.
 const inside=new URLSearchParams(location.search).get("view")==="inside", icam=new THREE.PerspectiveCamera(16,1,.1,60), roofCut=new THREE.Plane(new THREE.Vector3(0,-1,0),9)
 const cam = isEvo ? new THREE.PerspectiveCamera(32,1,.1,60) : new THREE.OrthographicCamera(-3,3,2,-2,.1,60);
-scene.add(new THREE.HemisphereLight(0xdffcff, 0x6b727c, 1.85));
+const sky=new THREE.HemisphereLight(0xdffcff, 0x6b727c, 1.85);scene.add(sky);
 const fill=new THREE.DirectionalLight(0xfff8ed,1.15);fill.position.set(3,3,5);scene.add(fill);
 const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 6, -3); scene.add(key);
 const rim = new THREE.DirectionalLight(0x5eead4, 1.6); rim.position.set(5, 2, 4); scene.add(rim);
@@ -266,7 +272,57 @@ const g1 = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBa
 envScene.add(g1);
 const strip = (y, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.2), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(0, y, -6); envScene.add(m); const m2 = m.clone(); m2.position.z = 6; envScene.add(m2); };
 strip(4, 0xffffff); strip(1.5, 0x5eead4);
+// Home's Hero only: the cabin and Live view's 3D ask for their own view and keep their light and sharpness.
+const studio = homeStyle===1 && !new URLSearchParams(location.search).get('view')
+// BEGIN policy
+function renderScale(id,w,h,dpr,limited) {
+  const pixels=limited?520000:id==='sealion7'||id==='atto3-evo'?1150000:1400000
+  return Math.min(2,dpr,Math.sqrt(pixels/Math.max(1,w*h)))
+}
+function sunlight(minutes) {
+  const x=Math.max(0,Math.min(1,(Math.min(minutes,1440-minutes)-330)/120))
+  return x*x*(3-2*x)
+}
+function chargePhase(time,i,count,still) {
+  return ((still?0:time*.45)+(i+.5)/count)%1
+}
+// END policy
+let lastLight=-1
+function light(day) {
+  const dusk=4*day*(1-day)
+  sky.color.setHex(0x91afff).lerp(new THREE.Color(0xe5f5ff),day)
+  sky.intensity=1.12+.73*day
+  key.color.setHex(0xc3d8ff).lerp(new THREE.Color(0xfff9ef),day).lerp(new THREE.Color(0xffbd87),dusk)
+  key.intensity=1.55+1.05*day
+  fill.intensity=.68+.47*day
+  rim.intensity=1.85-.55*day
+  // Adjust the reflection strength without rebuilding the environment each minute.
+  if('environmentIntensity' in scene)scene.environmentIntensity=.63+.37*day
+}
+function illuminate(date) {
+  if(!studio)return false
+  const day=sunlight(date.getHours()*60+date.getMinutes())
+  if(day===lastLight)return false
+  light(lastLight=day)
+  return true
+}
+// Saved pictures are kept for days, so they are always taken in daylight.
+function inDaylight(shoot) {
+  if(!studio)return shoot()
+  light(1)
+  try{return shoot()}finally{light(lastLight)}
+}
+if(studio){
+  const softbox=new THREE.Mesh(new THREE.PlaneGeometry(6,3),
+    new THREE.MeshBasicMaterial({color:0xe1edff,side:THREE.DoubleSide}))
+  softbox.position.set(-4,6,1);softbox.lookAt(0,0,0);envScene.add(softbox)
+  illuminate(new Date())
+}
 scene.environment = pm.fromScene(envScene, 0.04).texture;
+pm.dispose()
+const resources=new Set()
+envScene.traverse(o=>{if(o.isMesh){resources.add(o.geometry);resources.add(o.material)}})
+resources.forEach(r=>r.dispose())
 
 // ground: glow disc + ring
 const car = new THREE.Group(); scene.add(car);
@@ -320,6 +376,10 @@ for (const x of [-0.62, 0.62]) {
 const portPos = new THREE.Vector3(profile?(profile[1][6]+3)/100:.95, 0.12, 1.42);
 const port = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 12), new THREE.MeshBasicMaterial({color:0x7CFFB2, transparent:true, opacity:0}));
 port.position.copy(portPos); car.add(port);
+// Reuse the existing port anchor. Parent visibility also hides the halo in snapshots.
+const halo=new THREE.Mesh(new THREE.SphereGeometry(.112,12,8),
+ new THREE.MeshBasicMaterial({color:0x59ffc2,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}))
+port.add(halo)
 const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(2.4, groundY + 0.02, 2.4), new THREE.Vector3(1.7, groundY + 0.05, 1.9), new THREE.Vector3(1.25, 0.0, 1.55), portPos.clone()]);
 const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.025, 8), new THREE.MeshStandardMaterial({color:0x111518, roughness:.6, transparent:true, opacity:0}));
 car.add(cable);
@@ -593,13 +653,8 @@ function bodyMat(m,tailgate=false) {
 }
 
 // ---------- load the model
-const dr = new DRACOLoader(); dr.setDecoderPath('./vendor/draco/');
-const gl = new GLTFLoader(); gl.setDRACOLoader(dr);
 let model, bodyMats = [], lightMats = [], tailMats = [], wheels = [];
-function loadModel(onLoad, onProgress, onError) {
-  gl.load('./models/'+current.file,onLoad,onProgress,onError)
-}
-loadModel(g => {
+function modelLoaded(g) {
   if(profile){
     makeFleet(g);paint(1);$('load').remove();resize();return
   }
@@ -638,9 +693,7 @@ loadModel(g => {
   rig(); paint(1);
   $('load').remove();
   resize();
-}, ev => { if (ev.total) $('load').textContent = 'Loading the 3D car… ' + Math.round(ev.loaded / ev.total * 100) + '%'; },
-() => { $('load').textContent = "The 3D car couldn't load."; });
-
+}
 // ---------- paint
 const paints = [['Cosmos black', 0x15161a], ['Snow white', 0xe9ecef], ['Harbour grey', 0x5c6066], ['Surf blue', 0x2c5d8a], ['Boulder grey', 0x8e9397]];
 function paint(){
@@ -775,6 +828,9 @@ function fitHero(){
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   if(!w||!h)return
+  const ratio=studio?renderScale(current.id,w,h,devicePixelRatio,
+    navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4):Math.min(devicePixelRatio,2)
+  if(Math.abs(R.getPixelRatio()-ratio)>.001)R.setPixelRatio(ratio)
   R.setSize(w,h,false)
   if(inside){
     if(model&&!R.clippingPlanes.length){ // once, while everything is closed
@@ -819,7 +875,7 @@ function resize() {
   cam.updateProjectionMatrix();wake();
 }
 // A still of the car for the phone's widgets: closed, parked, no glow rings or effects.
-window.carSnapshot=()=>{try{
+window.carSnapshot=()=>inDaylight(()=>{try{
  if(!model||dragging)return ''
  if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01))return ''
  const keep=[],hide=o=>{if(o&&o.visible){keep.push(o);o.visible=false}}
@@ -829,8 +885,9 @@ window.carSnapshot=()=>{try{
  if(cam.clearViewOffset)cam.clearViewOffset()
  const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height
  const x2=c2.getContext('2d',{willReadFrequently:true})
- let url=''
+ let url='',zoomed=1
  for(const k of [.92,.8,.7,.6,.5]){
+  zoomed=k
   cam.zoom=z0*k;cam.updateProjectionMatrix();R.render(scene,cam)
   x2.clearRect(0,0,c2.width,c2.height);x2.drawImage(cv,0,0)
   url=cv.toDataURL('image/png')
@@ -843,11 +900,13 @@ window.carSnapshot=()=>{try{
  cam.zoom=z0
  if(v0)cam.setViewOffset(v0.fullWidth,v0.fullHeight,v0.offsetX,v0.offsetY,v0.width,v0.height)
  cam.updateProjectionMatrix()
+ // Where a point of the still sits on Home: 1/zoom about the middle, then the crop's shift (fractions of the stage).
+ window.carSnapshotFit=[1/zoomed,v0?v0.offsetX/v0.fullWidth:0,v0?v0.offsetY/v0.fullHeight:0].join()
  keep.forEach(o=>o.visible=true);wake()
  return url
-}catch(e){return ''}}
+}catch(e){return ''}})
 // Straight-down picture of the car for the Live aerial view: front at the top, cropped to the car, transparent around it.
-window.carTopSnapshot=()=>{try{
+window.carTopSnapshot=()=>inDaylight(()=>{try{
  if(!model||dragging)return ''
  if(A.trunk>0.01||A.door.some(v=>v>0.01)||A.win.some(v=>v>0.01))return ''
  const keep=[],hide=o=>{if(o&&o.visible){keep.push(o);o.visible=false}}
@@ -871,7 +930,7 @@ window.carTopSnapshot=()=>{try{
  R.setPixelRatio(pr);car.rotation.y=y0;car.updateMatrixWorld(true);if(model)U.uInv.value.copy(car.matrixWorld).invert()
  keep.forEach(o=>o.visible=true);resize();wake()
  return url
-}catch(e){return ''}}
+}catch(e){return ''}})
 // Live view 3D (experimental): the app draws the camera bowl and puts this page over it, see-through; it calls
 // setOrbit({eye,target,fov,aspect,L}) with its camera in the car's frame (metres, x forward, y left, z up,
 // origin at the car's centre on the ground) so the car lines up with the bowl. setOrbit(null) goes back.
@@ -893,6 +952,11 @@ function applyOrbit(){
 }
 var frames=0,queued=false,ready=false
 function wake(){frames=90;if(!queued){queued=true;requestAnimationFrame(loop)}}
+if(studio){
+  const refreshLight=()=>{if(!document.hidden&&illuminate(new Date()))wake()}
+  setInterval(refreshLight,60000)
+  document.addEventListener('visibilitychange',refreshLight)
+}
 new ResizeObserver(resize).observe(stage)
 stage.addEventListener('pointerdown',wake)
 stage.addEventListener('pointermove',()=>{if(dragging)wake()})
@@ -938,10 +1002,13 @@ function loop() {
   }
   airGeo.attributes.position.needsUpdate = true;
   // charging
-  port.material.opacity = A.charging * (0.6 + 0.4 * Math.sin(t * 4));
+  const energy=reduce?1:.6+.4*Math.sin(t*4)
+  port.material.opacity=A.charging*energy
+  halo.material.opacity=A.charging*.24*energy
+  halo.scale.setScalar(.96+.24*energy)
   cable.material.opacity = A.charging;
-  flow.forEach((d, i) => { const p = ((t * 0.45 + i / flow.length) % 1); d.position.copy(curve.getPointAt(p)); d.material.opacity = A.charging * Math.sin(p * Math.PI); });
-  if (A.charging > 0.5 && Math.floor(t / 1.8) !== A._cp) { A._cp = Math.floor(t / 1.8); pulse(0x7CFFB2, 2.6, 1.7); }
+  flow.forEach((d, i) => { const p = chargePhase(t,i,flow.length,reduce); d.position.copy(curve.getPointAt(p)); d.material.opacity = A.charging * Math.sin(p * Math.PI); });
+  if (!reduce && A.charging > 0.5 && Math.floor(t / 1.8) !== A._cp) { A._cp = Math.floor(t / 1.8); pulse(0x7CFFB2, 2.6, 1.7); }
   ringMat.uniforms.uC.value.setHex(A.sentry > 0.5 ? 0xff4d5a : A.charging > 0.5 ? 0x7cffb2 : A.ac > 0.5 ? 0x5eb8ff : 0x5eead4);
   ringMat.uniforms.uP.value = 0.75 + 0.25 * Math.sin(t * 1.6);
   // driving
@@ -972,7 +1039,7 @@ function loop() {
   placeTyres()
   }
   if(!ready){ready=true;document.title='vehicle-ready'}
-  if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||S.charging){queued=true;requestAnimationFrame(loop)}
+  if(--frames>0||A.trunk!==S.trunk||A.door.some((v,i)=>v!==S.door[i])||A.win.some((v,i)=>v!==S.win[i])||S.ac||S.sentry||(!reduce&&S.charging)||A.charging!==S.charging){queued=true;requestAnimationFrame(loop)}
 }
 }
 </script>

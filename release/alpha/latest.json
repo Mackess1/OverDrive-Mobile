@@ -1,12 +1,12 @@
 {
-  "versionCode": 70,
-  "versionName": "4.2.16",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.16.apk",
-  "sha256": "0273d82000081626c299d851f087b5b207f0fec7b5bd7aad276e5285bf43b63f",
+  "versionCode": 71,
+  "versionName": "4.2.17",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.17.apk",
+  "sha256": "ad9a49982d089b1d6c086eb54dd943d1d0d007ec15e430630fb0303770b90e80",
   "notes": {
-    "en": "Live view has new controls: pick a camera on a little car, tap a picture to open it, and fill the screen. Hold Cool, Comfort or Warm to set your own name and temperature. Sentry is back in the bottom bar and Around my car is removed. Aerial view on the Sealion 7 now sets itself up. The status notification shows how old the reading is and says when the car can't be reached.",
-    "es": "La vista en directo tiene controles nuevos: elige una cámara en un pequeño coche, toca una imagen para abrirla y usa la pantalla completa. Mantén pulsado Fresco, Confort o Cálido para poner tu propio nombre y temperatura. Centinela vuelve a la barra inferior y se ha quitado Alrededor de mi coche. La vista aérea del Sealion 7 se configura sola. La notificación de estado muestra la antigüedad del dato y avisa cuando no se puede contactar con el coche.",
-    "fr": "La vue en direct a de nouvelles commandes : choisissez une caméra sur une petite voiture, touchez une image pour l’ouvrir et passez en plein écran. Maintenez Frais, Confort ou Chaud pour choisir votre nom et votre température. Sentinelle revient dans la barre du bas et Autour de ma voiture est supprimé. La vue aérienne du Sealion 7 se règle toute seule. La notification d’état indique l’âge des données et signale quand la voiture est injoignable.",
-    "ar": "للعرض المباشر أزرار جديدة: اختر الكاميرا من رسم سيارة صغيرة، واضغط على الصورة لفتحها، واستخدم ملء الشاشة. اضغط مطوّلًا على تبريد أو راحة أو دافئ لتحديد الاسم ودرجة الحرارة. عادت الحراسة إلى الشريط السفلي وأُزيلت صفحة حول سيارتي. أصبح العرض العلوي في Sealion 7 يُضبط تلقائيًا. يعرض إشعار الحالة عمر القراءة وينبّه عند تعذّر الوصول إلى السيارة."
+    "en": "In the Hero style, the 3D car is now lit for the time of day: bright by day, warm in the evening and darker at night. Home shows a picture of your car while the 3D one loads. Live view has a Reconnect button when the picture doesn't come back, and it keeps the view you were on.",
+    "es": "En el estilo Hero, el coche 3D se ilumina según la hora: claro de día, cálido al atardecer y más oscuro de noche. Inicio muestra una imagen de tu coche mientras se carga el 3D. La vista en directo tiene un botón Reconectar cuando la imagen no vuelve, y mantiene la vista que tenías.",
+    "fr": "Dans le style Hero, la voiture 3D est éclairée selon l’heure : claire le jour, chaude le soir et plus sombre la nuit. L’accueil montre une image de votre voiture pendant le chargement de la 3D. La vue en direct a un bouton Reconnecter quand l’image ne revient pas, et elle garde la vue choisie.",
+    "ar": "في نمط Hero تتغير إضاءة السيارة ثلاثية الأبعاد حسب الوقت: ساطعة نهارًا ودافئة مساءً وأغمق ليلًا. تعرض الشاشة الرئيسية صورة لسيارتك أثناء تحميل السيارة ثلاثية الأبعاد. وللعرض المباشر زر إعادة الاتصال عندما لا تعود الصورة، مع الاحتفاظ بالعرض الذي اخترته."
   }
 }
