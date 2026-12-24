@@ -3,8 +3,33 @@
 **Themes** change the app's colours. **Styles** change the layout of the Home tab. Every style works with every theme.
 
 Choose one in **More → App settings → Home style**, from the More pop-up (**Home style**), or from the top of the
-Theme page. There are **26 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
+Theme page. There are **35 styles**. Each one is shown as a preview in your current theme; tap one to switch, and the app
 takes you straight to **Home** so you see the change.
+
+## Custom: build your own
+
+<p align="center"><img src="images/custom-home.webp" width="900" alt="Custom Home pages: Everyday, Puzzle, Cameras and Big buttons"></p>
+
+Choose **Custom**, the first style in the list. Then tap **Edit this page** at the bottom of Home, or hold an empty space.
+
+- **Add**: buttons, temperature and fan, seats, windows, live cameras, a map, your car, battery, range, tyres, text and more.
+- **Move**: hold a block and drag it. The others make room.
+- **Resize**: tap a block, then pull the round handle in its corner.
+- **Shape**: pick a circle, triangle, diamond, pentagon, hexagon, octagon, star or heart, or a puzzle piece: L, T, U, plus or
+  steps. You can also switch single squares on and off to make your own.
+- **Colour, Look and Corners**: any colour; solid, tinted, outline or none; square, soft, round or circle.
+- **Text**: your own name on a block, or no name.
+- **Start from**: four ready pages, or an empty one.
+- **Undo** takes back the last changes. Everything is saved as you go.
+
+<p align="center"><img src="images/custom-edit.webp" width="900" alt="Editing Home: moving a block, changing its shape and picking a colour"></p>
+
+<p align="center"><img src="images/custom-shapes.webp" width="640" alt="Circle, hexagon, diamond, heart, octagon, triangle, star and pentagon blocks, and the Shape menu"></p>
+
+Unlocking, opening the trunk and starting the car still ask first, as everywhere in the app.
+
+**Live cameras** start when you tap them, one at a time, and stop when you leave Home or after five minutes. Watching keeps the
+car's cameras on, which uses its battery.
 
 ### No repeats
 
@@ -23,7 +48,7 @@ trunk, horn or light button opens **Controls**. Buttons that already open a page
 
 <p align="center"><img src="images/style-preview.png" width="300" alt="Preview styles: swipe through live previews"></p>
 
-Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 26 styles, drawn live
+Tap **Preview all styles** at the top of the Home style page. Swipe left and right through all 35 styles, drawn live
 with your car's data, nickname, picture and theme, then tap **Use this style**.
 
 ### Alive
@@ -90,6 +115,21 @@ arrows shimmer.
 
 <p align="center"><img src="images/styles-4-0.webp" width="900" alt="Watch, Command centre, One hand, Daylight and Map"></p>
 <p align="center"><sub>The pictures use a made-up car. Map © OpenStreetMap contributors.</sub></p>
+
+## New in 5.0
+
+| Style | What it looks like |
+|---|---|
+| **Callouts** | Your car from above with six round controls joined to it by dotted lines, and a card that says what needs a look. |
+| **Horizon** | Your car on a drawn landscape with the range in the sky, then location, charge and climate cards. |
+| **Dials** | Battery, inside temperature and tyres as gauges, with a large half dial for range. |
+| **Ignition** | A large glowing Start button between Lock and Unlock, then a list of everything else. |
+| **Porcelain** | Soft raised cards, a battery that fills like a tank, and a floating row of controls. |
+| **Garage** | Your car in a garage, with charging numbers, the charge limit and what you saved on petrol. |
+| **Shortcuts** | A grid of shortcuts above your car, then your last drive and the battery. |
+| **Spark** | Big range, a row of round buttons that light up when something is on, and a battery card with the charge limit. |
+
+<p align="center"><img src="images/styles-5-0.webp" width="900" alt="Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark"></p>
 
 ## New in 4.2
 

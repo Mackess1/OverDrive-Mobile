@@ -5,6 +5,24 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.0.0 — 24 Dec 2026 · Alpha
+
+### Added
+- **Build your own Home page**: the **Custom** style. Drag blocks where you want them, stretch them, and give each one its own
+  colour, look, corners and shape: circles, triangles, diamonds, stars, hearts, L-shapes and more. There are buttons, sliders, live cameras, a map, your car and readings.
+  [Custom Home](docs/styles.md#custom-build-your-own)
+- **Eight more Home styles**: Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark.
+  [Styles](docs/styles.md#new-in-50)
+- **Charging card widget**: battery, range, your car, and when charging will be done.
+  [Widgets](docs/widgets.md#charging-card)
+
+### Changed
+- **The bottom bar** is a dark floating pill with round buttons, and the open page's button is filled in your theme's colour.
+  Hold a button to see its name.
+
+### Fixed
+- **A crash when the app opened** in Spanish, French or Arabic. It happened now and then, while the translations were loading.
+
 ## 4.2.17 — 23 Dec 2026 · Alpha
 
 ### Added

@@ -79,6 +79,12 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/w2_battery_info"/>
         </receiver>
+        <receiver android:exported="false" android:label="@string/w2_charge" android:name="com.overdrive.remote.alive.W2Charge">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w2_charge_info"/>
+        </receiver>
         <receiver android:exported="false" android:label="@string/w2_status" android:name="com.overdrive.remote.alive.W2Status">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>

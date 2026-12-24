@@ -54,7 +54,7 @@ public final class StylePreviewPage extends Page {
     int gap() { return dp(14); }
 
     @Override public View build() {
-        int n = Sty.NAMES.length;
+        int n = Sty.ORDER.length;
         holders = new FrameLayout[n];
         LinearLayout col = new LinearLayout(act);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -134,8 +134,10 @@ public final class StylePreviewPage extends Page {
         use.setElevation(dp(3));
         use.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             v.performHapticFeedback(1);
-            if (index == Sty.get(act)) { act.selectTab(0); return; }
-            StylePage.choose(act, index);
+            int style = Sty.ORDER[index];
+            if (style != Sty.get(act)) StylePage.choose(act, style);
+            else if (style == Sty.CUSTOM) { editing = true; push(new MyHomeEdit(act)); }
+            else act.selectTab(0);
         } });
         LinearLayout.LayoutParams ul = new LinearLayout.LayoutParams(-1, -2);
         ul.setMargins(dp(32), dp(18), dp(32), 0);
@@ -149,7 +151,7 @@ public final class StylePreviewPage extends Page {
         android.widget.ScrollView sv = new android.widget.ScrollView(act);
         sv.setVerticalScrollBarEnabled(false);
         sv.addView(col, new ViewGroup.LayoutParams(-1, -2));
-        index = Math.max(0, Math.min(n - 1, start));
+        index = Sty.position(start);
         select(index);
         pager.post(new Runnable() { public void run() { pager.scrollTo(index * (pageW() + gap()), 0); goLive(index); } });
         return sv;
@@ -170,7 +172,7 @@ public final class StylePreviewPage extends Page {
         if (vx > 300 || (vx == 0 && moved > 0.18f)) to = downIndex + 1;
         else if (vx < -300 || (vx == 0 && moved < -0.18f)) to = downIndex - 1;
         else if (vx != 0) to = Math.round(pager.getScrollX() / (float) pw);
-        to = Math.max(0, Math.min(Sty.NAMES.length - 1, to));
+        to = Math.max(0, Math.min(Sty.ORDER.length - 1, to));
         final int target = to * pw;
         // eased glide to the card, instead of HorizontalScrollView's fixed snap
         if (glide != null) glide.cancel();
@@ -192,12 +194,25 @@ public final class StylePreviewPage extends Page {
     final android.util.SparseArray<android.graphics.Bitmap> shots = new android.util.SparseArray<android.graphics.Bitmap>();
 
     /** Updates the name, description, button and dots; prepares still images around the card. */
+    boolean editing;
+    @Override public void onShown() {
+        if (!editing) return;
+        editing = false;
+        int pos = Sty.position(Sty.CUSTOM);
+        shots.remove(pos);
+        live = -1;
+        goLive(index);
+        queue(pos);
+    }
+
     void select(int i) {
         index = i;
-        name.setText(Tr.ts(Sty.NAMES[i]));
-        desc.setText(Tr.ts(Sty.DESCS[i]));
-        boolean cur = i == Sty.get(act);
-        use.setText(cur ? "✓  " + Tr.ts("Current style") + " · " + Tr.ts("Go to Home") : Tr.ts("Use this style"));
+        int style = Sty.ORDER[i];
+        name.setText(Tr.ts(Sty.NAMES[style]));
+        desc.setText(Tr.ts(Sty.DESCS[style]));
+        boolean cur = style == Sty.get(act);
+        use.setText(cur && style == Sty.CUSTOM ? Tr.ts("Edit") : cur ? "✓  " + Tr.ts("Current style") + " · " + Tr.ts("Go to Home") : Tr.ts("Use this style"));
+        use.setContentDescription(use.getText());
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(100));
         g.setColor(cur ? Th.veil(0x14) : Th.ACCENT);
@@ -248,9 +263,10 @@ public final class StylePreviewPage extends Page {
     }
 
     /** The page for style i: a live StyleHome view (or the schematic for Classic, or before any car data has arrived). */
-    View makeContent(int i) {
+    View makeContent(int position) {
+        int i = Sty.ORDER[position];
         View content = null;
-        try { if (i != Sty.CLASSIC && hasData()) content = Sty.previewView(act, i); } catch (Throwable t) { content = null; }
+        try { if (i == Sty.CUSTOM || i != Sty.CLASSIC && hasData()) content = Sty.previewView(act, i); } catch (Throwable t) { content = null; }
         if (content == null) return new Sty.Prev(act, i);
         LinearLayout inner = new LinearLayout(act);
         inner.setOrientation(LinearLayout.VERTICAL);

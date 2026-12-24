@@ -57,7 +57,12 @@ class OdLook extends Page {
 
     OdLook(MainActivity host, int style) { super(host); act = host; this.style = style; Th.load(host); }
 
-    static OdLook forPreview(MainActivity host, int style) { OdLook l = style >= Sty.STUDIO ? new OdShow(host, style) : new OdLook(host, style); l.preview = true; return l; }
+    static OdLook forPreview(MainActivity host, int style) {
+        OdLook l = style >= Sty.CALLOUTS && style <= Sty.SPARK ? new OdMore(host, style) : style == Sty.CUSTOM ? new MyHome(host) :
+            style >= Sty.STUDIO && style <= Sty.DOCK ? new OdShow(host, style) : new OdLook(host, style);
+        l.preview = true;
+        return l;
+    }
 
     @Override public String getTitle() { return Tr.ts("Home"); }
 
@@ -110,7 +115,7 @@ class OdLook extends Page {
             col.setPadding(dp(18), dp(10), dp(18), dp(24));
             s.addView(col, new ScrollView.LayoutParams(-1, -2));
             layout();
-            if (!preview) add(new TalkButton(act, null).ink(text()), 12);
+            if (!preview && style != Sty.CUSTOM) add(new TalkButton(act, null).ink(text()), 12);
             v = s;
         }
         update(snap);
@@ -508,14 +513,19 @@ class OdLook extends Page {
     }
 
     void tyreTexts(CarSnapshot s) {
-        List<CarSnapshot.Tyre> l = s.getTyres();
         for (int i = 0; i < 4; i++) {
-            Double k = l == null || i >= l.size() ? null : l.get(i).getKPa();
-            if (k == null && l != null && i < l.size() && l.get(i).getPsi() != null) k = l.get(i).getPsi() * 6.89476;
-            tyres[i].setText(k != null && k > 20 ? Units.pValue(k) : "–");
+            tyres[i].setText(pressure(s, i));
             Object name = tyres[i].getTag();
             if (name != null) tyres[i].setContentDescription(Tr.ts((String) name) + " " + tyres[i].getText());
         }
+    }
+
+    static String pressure(CarSnapshot s, int i) {
+        List<CarSnapshot.Tyre> l = s.getTyres();
+        if (l == null || i >= l.size() || l.get(i) == null) return "–";
+        Double k = l.get(i).getKPa();
+        if (k == null && l.get(i).getPsi() != null) k = l.get(i).getPsi() * 6.89476;
+        return k != null && k > 20 ? Units.pValue(k) : "–";
     }
 
     void extras() {
@@ -543,10 +553,14 @@ class OdLook extends Page {
         } else if (map != null) OdKit.get(act, "/api/trips?days=1", 15000, this::drives);
     }
 
-    void drives(JSONObject j) {
+    void drives(JSONObject j) { drives(j, java.util.Collections.singletonList(map)); }
+
+    void drives(JSONObject j, List<OdMap> targets) {
         if (j == null) return;
-        map.clear();
-        if (snap != null && snap.getLat() != null && snap.getLng() != null) map.car(snap.getLat(), snap.getLng());
+        for (OdMap target : targets) {
+            target.clear();
+            if (snap != null && snap.getLat() != null && snap.getLng() != null) target.car(snap.getLat(), snap.getLng());
+        }
         List<JSONObject> l = CarPage.list(j.optJSONArray("trips"));
         double sum = 0;
         for (JSONObject t : l) sum += t.optDouble("distanceKm", 0);
@@ -559,7 +573,7 @@ class OdLook extends Page {
                 List<double[]> ll = new ArrayList<>();
                 List<Integer> cs = new ArrayList<>();
                 for (int k = 0; k < pts.length(); k++) { JSONArray q = pts.optJSONArray(k); if (q != null && q.length() >= 2) { ll.add(new double[]{q.optDouble(0), q.optDouble(1)}); cs.add(color); } }
-                if (!ll.isEmpty()) map.track(ll, cs);
+                if (!ll.isEmpty()) for (OdMap target : targets) target.track(ll, cs);
             });
         }
     }

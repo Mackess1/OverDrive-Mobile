@@ -12,6 +12,7 @@ import com.overdrive.remote.MainActivity;
 import com.overdrive.remote.api.CarSnapshot;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.ux.ViewsKt;
+import com.overdrive.remote.ux.Page;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -120,7 +121,7 @@ final class OdCharge extends OdPage {
         peak.setText(top > 0 ? Tr.ts("Peak") + " " + OdKit.fmt0(top) + " kW" : "");
         int target = cap > 0 ? cap : 100;
         // shortcut: assumes the power stays as it is, so it reads short on DC above 80%; use the car's own time left once the app gets it
-        int min = soc != null && s.getCharging() && kw > 0.5 && packKwh > 0 && soc < target ? (int) Math.round((target - soc) / 100 * packKwh / kw * 60) : -1;
+        int min = minutes(s, packKwh, target);
         eta.setText(min < 0 ? "–" : min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.MINUTE, Math.max(0, min));
@@ -131,29 +132,46 @@ final class OdCharge extends OdPage {
         curve.invalidate();
     }
 
-    void loadCap() {
+    static int minutes(CarSnapshot s, double packKwh, int target) {
+        Double soc = s.getSoc();
+        double kw = Math.abs(s.getChargingKw());
+        return soc != null && s.getCharging() && kw > .5 && packKwh > 0 && soc < target ? (int)Math.round((target - soc) * .6 * packKwh / kw) : -1;
+    }
+
+    static void readCap(MainActivity act, CarPage.N done) {
         OdKit.get(act, "/api/vehicle/charge-cap", 15000, j -> {
-            limit.removeAllViews();
-            cap = j == null || j.isNull("percent") || !j.optBoolean("supported", true) ? -1 : j.optInt("percent", -1);
-            gauge.limit = cap;
-            update(OdCmd.snap(act));
-            if (cap <= 0) { limit.addView(OdKit.body(act, "The car didn't report a charge limit.", 14, Th.SUB)); return; }
-            final String label = Tr.ts("Charge limit");
-            final TextView t = OdKit.num(act, label + "  ·  " + cap + "%", 15, Th.TEXT);
-            limit.addView(t);
-            View sb = ViewsKt.slider(act, 50, 100, cap, Th.AMBER,
-                x -> { t.setText(label + "  ·  " + Math.round(x / 5f) * 5 + "%"); return Unit.INSTANCE; },
-                x -> { setCap(Math.round(x / 5f) * 5); return Unit.INSTANCE; });
-            sb.setContentDescription(label);
-            limit.addView(sb, OdKit.lpTop(act, -1, -2, 10));
+            int n = j == null || !j.optBoolean("supported", true) ? -1 : j.optInt("percent", -1);
+            done.on(n >= 50 && n <= 100 ? n : -1);
         });
     }
 
-    void setCap(final int v) {
-        post("/api/vehicle/charge-cap", CarPage.o("percent", v, "enabled", true), 30000, (ok, m, j) -> {
-            say(ok ? Tr.ts("Charge limit") + " " + v + "%" : j == null ? m : CarPage.why(j));
-            loadCap();
+    static void slider(MainActivity act, LinearLayout limit, int cap, CarPage.N save) {
+        String label = Tr.ts("Charge limit");
+        TextView t = OdKit.num(act, label + "  ·  " + cap + "%", 15, Th.TEXT);
+        limit.addView(t);
+        View sb = ViewsKt.slider(act, 50, 100, cap, Th.AMBER,
+            x -> { t.setText(label + "  ·  " + Math.round(x / 5f) * 5 + "%"); return Unit.INSTANCE; },
+            x -> { save.on(Math.round(x / 5f) * 5); return Unit.INSTANCE; });
+        sb.setContentDescription(label);
+        sb.setMinimumHeight(OdKit.dp(act, 48));
+        limit.addView(sb, OdKit.lpTop(act, -1, -2, 10));
+    }
+
+    static void writeCap(Page page, int v, Runnable reload) {
+        page.post("/api/vehicle/charge-cap", CarPage.o("percent", v, "enabled", true), 30000, (ok, m, j) -> {
+            Tr.makeText(page.getHost(), ok ? Tr.ts("Charge limit") + " " + v + "%" : j == null ? m : CarPage.why(j), 1).show();
+            reload.run();
             return Unit.INSTANCE;
+        });
+    }
+
+    void loadCap() {
+        readCap(act, n -> {
+            limit.removeAllViews();
+            gauge.limit = cap = n;
+            update(OdCmd.snap(act));
+            if (cap <= 0) { limit.addView(OdKit.body(act, "The car didn't report a charge limit.", 14, Th.SUB)); return; }
+            slider(act, limit, cap, v -> writeCap(this, v, this::loadCap));
         });
     }
 

@@ -368,7 +368,7 @@ public final class Dash1 extends Page {
             public void onClick(View v) {
                 final boolean on = snap != null && snap.getSentryEnabled();
                 send(tSentry, on ? "Disarm sentry" : "Arm sentry", new Cmd() {
-                    public JSONObject run(Api a) { return on ? a.sentryDisable() : a.sentryEnable(); } });
+                    public JSONObject run(Api a) { return OdCmd.sentry(a, on); } });
             }
         });
         Tile tLive = new Tile(this, "ic_camera", "Live view", new View.OnClickListener() {

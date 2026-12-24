@@ -36,9 +36,24 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 5.0 · Build your own Home page
+
+<p align="center"><img src="docs/images/custom-home.webp" width="900" alt="Custom Home pages: Everyday, Puzzle, Cameras and Big buttons"></p>
+<p align="center"><img src="docs/images/custom-shapes.webp" width="640" alt="Circle, hexagon, diamond, heart, octagon, triangle, star and pentagon blocks, and the Shape menu"></p>
+<p align="center"><img src="docs/images/custom-edit.webp" width="900" alt="Editing Home: moving a block, changing its shape and picking a colour"></p>
+<p align="center"><img src="docs/images/styles-5-0.webp" width="900" alt="The eight new Home styles"></p>
+
+- **Custom** (Alpha): design Home yourself, like a puzzle. Circles, triangles, stars, hearts and
+  L-shapes, any size, your own colours, live cameras too.
+  [How](docs/styles.md#custom-build-your-own)
+- **Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark** (Alpha). [Styles](docs/styles.md#new-in-50)
+- **Charging card** widget (Alpha). [Widgets](docs/widgets.md#charging-card)
+- **A new bottom bar** (Alpha): a floating pill with round buttons.
+
+<p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="The new bottom bar on Trips, on Sentry and with More open"></p>
+
 ### New in 4.2 · Five more Home styles and widget colours
 
-<p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="Trips, Sentry and More (4.2.16)"></p>
 <p align="center"><img src="docs/images/styles-4-2.webp" width="900" alt="Studio, Cabin, Pulse, Glow and Dock"></p>
 <p align="center"><img src="docs/images/hero-light.webp" width="900" alt="The 3D car by day, in the evening and at night (4.2.17)"></p>
 <p align="center"><img src="docs/images/live-view.webp" width="900" alt="Live view: all four cameras, the rear camera, Aerial and 3D (computer-drawn pictures)"></p>
@@ -195,10 +210,10 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Clips** | Sentry, proximity and dashcam recordings with thumbnails, played in the app: all four cameras, or front, right, rear or left on their own. [See it](docs/using-the-app.md#clips) |
 | **Charging & trips** | Charging sessions and costs, drives, efficiency and driving scores, battery health |
 | **More** | Tap for a short pop-up (Theme & style, App settings, Donate), or open everything: Sentry and recording settings, automations, the in-car assistant, notifications, MQTT / Home Assistant, remote access, network, storage and system pages |
-| **Widgets** | Eight home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
+| **Widgets** | Nine home-screen widgets, each with its own colour, background opacity and buttons. [Widget guide](docs/widgets.md) |
 | **Quick access** | Quick Settings tiles (Car lock, Climate, Find car) and app icon shortcuts (Lock car, Climate, Live view, Find my car). [Guide](docs/quick-access.md) |
 | **Notifications** | Live charging progress, then complete / stopped; tyre pressure alerts; reminders when parked unlocked (with a Lock button) or with a window open. [Notifications guide](docs/notifications.md) |
-| **Home styles** | 26 Home layouts: Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD, Story, Watch, Command centre, One hand, Daylight, Map, Studio, Cabin, Pulse, Glow and Dock. [Styles guide](docs/styles.md) |
+| **Home styles** | 35 Home layouts: **Custom** (build your own), Classic, Hero, Cards, Tesla, BYD, Sport, Gauge, Zen, Blueprint, Terminal, Bento, Glance, Key fob, Rings, HUD, Story, Watch, Command centre, One hand, Daylight, Map, Studio, Cabin, Pulse, Glow, Dock, Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark. [Styles guide](docs/styles.md) |
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
 | **Themes** | 60 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
@@ -220,7 +235,7 @@ Three widgets put your car on your home screen. Pick the buttons, colour and opa
 
 <p align="center"><img src="docs/images/styles-more.png" width="900" alt="Ten more Home styles"></p>
 
-26 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
+35 styles in all, with a swipe-through **Preview all styles**. Themes change the colours; styles change the layout of Home. **[Styles →](docs/styles.md)**
 
 ## Find my car
 

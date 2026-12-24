@@ -1,6 +1,7 @@
 # Using the app
 
-The bottom bar has five tabs: **Home**, **Controls**, **Trips**, **Sentry** and **More**. The selected tab glows amber with a dot underneath.
+The bottom bar is a floating pill with five round buttons: **Home**, **Controls**, **Trips**, **Sentry** and **More**. The open page's button is
+filled in your theme's colour. Hold a button to see its name.
 
 <p align="center"><img src="images/bottom-bar.webp" width="900" alt="The Trips tab, the Sentry tab and the More pop-up"></p>
 <p align="center"><sub>The pictures use a made-up car. Map © OpenStreetMap contributors.</sub></p>

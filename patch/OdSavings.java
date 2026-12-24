@@ -26,7 +26,7 @@ final class OdSavings extends CarPage {
 
     OdSavings(MainActivity h, OdTrip trip) { super(h, "Driving score and savings"); this.trip = trip; }
 
-    SharedPreferences sp() { return c.getSharedPreferences("od_savings", 0); }
+    static SharedPreferences sp(MainActivity act) { return act.getSharedPreferences("od_savings", 0); }
 
     @Override void load() {
         fetch(a -> {
@@ -73,6 +73,23 @@ final class OdSavings extends CarPage {
         top(OdKit.cap(c, "Times come from the recorded trip, so they're approximate. A dash means the trip had no such run."), 8);
     }
 
+    static final class Comparison {
+        final float price, use;
+        final String cur;
+        final double km, ev, petrol;
+        Comparison(MainActivity act, JSONObject p) {
+            SharedPreferences prefs = sp(act);
+            price = prefs.getFloat("price", -1f);
+            use = prefs.getFloat("use", 7.2f);
+            cur = prefs.getString("cur", "$");
+            km = p.optDouble("totalDistanceKm", Double.NaN);
+            ev = p.optDouble("totalCost", Double.NaN) + p.optDouble("totalFuelCost", Fuel.dmi ? Double.NaN : 0);
+            petrol = price > 0 ? km * use / 100 * price : Double.NaN;
+        }
+        boolean more() { return petrol < ev; }
+        String amount() { return OdKit.finite(petrol - ev) ? cur + OdKit.fmt1(Math.abs(petrol - ev)) : "–"; }
+    }
+
     private void money(JSONObject p) {
         top(OdKit.num(c, "Energy and savings", 16, Th.TEXT), 22);
         LinearLayout pills = OdKit.row(c);
@@ -82,22 +99,22 @@ final class OdSavings extends CarPage {
         }
         top(pills, 10);
         if (p == null) { note("No trips in this period."); return; }
-        double km = p.optDouble("totalDistanceKm", 0), kwh = p.optDouble("totalEnergyKwh", 0), ev = p.optDouble("totalCost", 0) + p.optDouble("totalFuelCost", 0);
-        final float price = sp().getFloat("price", -1f), use = sp().getFloat("use", 7.2f);
-        final String cur = sp().getString("cur", "$");
-        double petrol = price > 0 ? km * use / 100 * price : Double.NaN;
+        Comparison sum = new Comparison(c, p);
+        double km = sum.km, kwh = p.optDouble("totalEnergyKwh", 0), ev = sum.ev, petrol = sum.petrol;
+        final float price = sum.price, use = sum.use;
+        final String cur = sum.cur;
         LinearLayout r1 = OdKit.row(c), r2 = OdKit.row(c);
-        OdKit.tile(c, r1, "Distance", Units.dist(c, km), 0);
+        OdKit.tile(c, r1, "Distance", OdKit.finite(km) ? Units.dist(c, km) : "–", 0);
         OdKit.tile(c, r1, "Energy", OdKit.fmt0(kwh) + " kWh", 10);
-        OdKit.tile(c, r2, "Cost", cur + OdKit.fmt1(ev), 0);
+        OdKit.tile(c, r2, "Cost", OdKit.finite(ev) ? cur + OdKit.fmt1(ev) : "–", 0);
         OdKit.tile(c, r2, "Petrol car", OdKit.finite(petrol) ? cur + OdKit.fmt1(petrol) : "–", 10);
         top(r1, 12);
         top(r2, 10);
-        boolean more = OdKit.finite(petrol) && petrol < ev;
+        boolean more = sum.more();
         LinearLayout s = OdKit.panel(c, 16);
         s.setBackground(OdKit.outline(c, OdKit.alpha(Th.ACCENT, 0x1E), OdKit.alpha(Th.ACCENT, 0x55), 20));
         s.addView(OdKit.cap(c, more ? "Cost more than petrol" : "You saved"));
-        s.addView(OdKit.num(c, OdKit.finite(petrol) ? cur + OdKit.fmt1(Math.abs(petrol - ev)) : "–", 30, more ? Th.AMBER : Th.ACCENT), OdKit.lpTop(c, -2, -2, 5));
+        s.addView(OdKit.num(c, sum.amount(), 30, more ? Th.AMBER : Th.ACCENT), OdKit.lpTop(c, -2, -2, 5));
         s.addView(OdKit.cap(c, price > 0 ? Tr.ts("Petrol car") + ": " + OdKit.fmt1(use) + " L/100 km · " + cur + String.format(java.util.Locale.getDefault(), "%.2f", price) + "/L" : "Set a petrol price to compare."), OdKit.lpTop(c, -2, -2, 6));
         top(s, 10);
         button("Petrol price and use", 1, "ic_tune", () -> form("Petrol price and use", null, new String[][]{
@@ -106,7 +123,7 @@ final class OdSavings extends CarPage {
                 try { a = Float.parseFloat(v[0].trim().replace(',', '.')); b = Float.parseFloat(v[1].trim().replace(',', '.')); } catch (NumberFormatException e) { a = b = -1; }
                 if (!(a > 0 && a < 100000 && b > 1 && b < 40)) { say("That number is out of range."); return; }
                 String sym = v[2].trim();
-                sp().edit().putFloat("price", a).putFloat("use", b).putString("cur", sym.isEmpty() || sym.length() > 4 ? cur : sym).apply();
+                sp(c).edit().putFloat("price", a).putFloat("use", b).putString("cur", sym.isEmpty() || sym.length() > 4 ? cur : sym).apply();
                 load();
             }));
         note("The cost of your car comes from OverDrive, at the rates you set for charging.");

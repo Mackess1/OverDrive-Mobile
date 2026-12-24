@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
@@ -1152,132 +1151,75 @@ public final class Hooks {
 
     // ------------------------------------------------------------------ nav bar
 
-    /** Frosted glass nav bar (Mobile Monitor) with a slow light sheen sweeping across. */
-    public static void navBar(View v) {
-        final GlassDrawable d = new GlassDrawable(v);
-        v.setBackground(d);
+    /** Dark in every theme, so the round buttons stand out on light and dark pages alike. */
+    static final int BAR = 0xFF14181B, KEY = 0xFF262C31;
+
+    /** The bottom bar: a dark floating pill, just wide enough for its round buttons. */
+    public static void navBar(final View v) {
+        v.setBackground(new PillDrawable((android.view.ViewGroup) v));
+        if (v instanceof android.widget.LinearLayout) ((android.widget.LinearLayout) v).setGravity(android.view.Gravity.CENTER_HORIZONTAL);
         // the More button opens the shortcut pop-up (once the buttons exist)
-        final View bar = v;
-        v.post(new Runnable() { public void run() { Pop.install(bar); } });
+        v.post(new Runnable() { public void run() { Pop.install(v); } });
         v.setElevation(0f);
-        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
-        a.setDuration(8000);
-        a.setRepeatCount(ValueAnimator.INFINITE);
-        a.setInterpolator(new LinearInterpolator());
-        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            public void onAnimationUpdate(ValueAnimator x) { d.s = (Float) x.getAnimatedValue(); d.invalidateSelf(); }
-        });
-        animate(v, a);
     }
 
-    /**
-     * 1.2.1-style floating glass pill: inset from the screen edges, fully rounded, frosted
-     * gradient, a light sheen sweeping across, and a fine bright edge. It sits above the
-     * gesture area (the bar's bottom padding carries the system inset).
-     */
-    static final class GlassDrawable extends Drawable {
-        float s;
-        final View v;
+    /** Drawn around the buttons, above the gesture area (the bar's bottom padding carries the system inset). */
+    static final class PillDrawable extends Drawable {
+        final android.view.ViewGroup v;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        final Path path = new Path();
         final RectF r = new RectF();
-        GlassDrawable(View v) { this.v = v; }
+        PillDrawable(android.view.ViewGroup v) { this.v = v; }
         public void draw(Canvas c) {
-            Rect b = getBounds();
-            float side = dp(v, 12), rad = dp(v, 28);
-            float bottom = b.height() - v.getPaddingBottom() + dp(v, 8);
-            r.set(side, dp(v, 2), b.width() - side, Math.max(bottom, dp(v, 40)));
-            path.reset();
-            path.addRoundRect(r, rad, rad, Path.Direction.CW);
-            // soft shadow under the pill
+            int n = v.getChildCount();
+            if (n == 0) return;
+            View one = v.getChildAt(0), last = v.getChildAt(n - 1);
+            float gap = dp(v, 6);
+            r.set(Math.min(one.getLeft(), last.getLeft()) - gap / 2, one.getTop() - gap, Math.max(one.getRight(), last.getRight()) + gap / 2, one.getBottom() + gap);
+            float rad = r.height() / 2;
             p.setStyle(Paint.Style.FILL);
-            p.setShader(null);
-            p.setColor(0x55000810);
-            c.save();
-            c.translate(0, dp(v, 4));
-            c.drawPath(path, p);
-            c.restore();
-            c.save();
-            c.clipPath(path);
-            p.setShader(new LinearGradient(r.left, r.top, r.left + r.width() * 0.4f, r.bottom, Th.GLASS_TOP, Th.GLASS_BOTTOM, Shader.TileMode.CLAMP));
-            c.drawRect(r, p);
-            float k = Math.min(s * 2f, 1f);
-            float x = r.left - r.width() * 0.6f + k * r.width() * 2.2f;
-            p.setShader(new LinearGradient(x, 0, x + r.width() * 0.35f, r.bottom,
-                new int[]{Color.TRANSPARENT, a(Th.BLUE, 0x24), Color.TRANSPARENT}, null, Shader.TileMode.CLAMP));
-            c.drawRect(r, p);
-            c.restore();
-            p.setShader(null);
+            p.setColor(0x40000810);
+            c.drawRoundRect(r.left, r.top + dp(v, 3), r.right, r.bottom + dp(v, 3), rad, rad, p);
+            p.setColor(BAR);
+            c.drawRoundRect(r, rad, rad, p);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(dp(v, 1));
-            p.setColor(a(Th.SUB, 0x47));
-            c.drawPath(path, p);
+            p.setColor(0x24FFFFFF);
+            c.drawRoundRect(r, rad, rad, p);
         }
         public void setAlpha(int a) {}
         public void setColorFilter(ColorFilter f) {}
         public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    /** Active tab: amber radial glow that breathes, as in the Mobile Monitor navbar. */
+    /** One round button; the open page's is filled with the theme's accent. Its name is read aloud, and shown when it's held. */
     public static void navPill(View pill, boolean active) {
-        Object old = pill.getTag(0x7f0f0f0f);
-        if (old instanceof ValueAnimator) ((ValueAnimator) old).cancel();
-        navExtras(pill, active);
-        if (!active) { pill.setBackground(null); return; }
-        final HaloDrawable d = new HaloDrawable();
-        pill.setBackground(d);
-        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
-        a.setDuration(2600);
-        a.setRepeatCount(ValueAnimator.INFINITE);
-        a.setRepeatMode(ValueAnimator.REVERSE);
-        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            public void onAnimationUpdate(ValueAnimator x) { d.f = (Float) x.getAnimatedValue(); d.invalidateSelf(); }
-        });
-        pill.setTag(0x7f0f0f0f, a);
-        a.start();
-    }
-
-    /** Icon pops to 1.12x and a small gold dot appears under the active tab's label. */
-    static void navExtras(View pill, boolean active) {
-        if (pill instanceof android.view.ViewGroup && ((android.view.ViewGroup) pill).getChildCount() > 0) {
-            View icon = ((android.view.ViewGroup) pill).getChildAt(0);
-            float sc = active ? 1.12f : 1f;
-            icon.animate().scaleX(sc).scaleY(sc).setDuration(300)
-                .setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
+        android.view.ViewGroup item = (android.view.ViewGroup) pill.getParent();
+        if (item.getChildAt(1) instanceof android.widget.TextView) {
+            android.widget.TextView label = (android.widget.TextView) item.getChildAt(1);
+            CharSequence name = Tr.ts(label.getText().toString());
+            label.setVisibility(View.GONE);
+            item.setContentDescription(name);
+            item.setTooltipText(name);
         }
-        if (!(pill.getParent() instanceof android.widget.LinearLayout)) return;
-        android.widget.LinearLayout item = (android.widget.LinearLayout) pill.getParent();
-        View dot = item.findViewWithTag("od_dot");
-        if (dot == null) {
-            dot = new View(pill.getContext());
-            dot.setTag("od_dot");
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-            g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-            g.setColor(Th.GOLD);
-            dot.setBackground(g);
-            int s4 = (int) dp(pill, 4);
-            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(s4, s4);
-            lp.topMargin = (int) dp(pill, 3);
-            lp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-            item.addView(dot, lp);
+        item.setSelected(active);
+        int size = (int) dp(pill, 48);
+        if (pill.getLayoutParams().height != size) {
+            pill.setLayoutParams(new android.widget.LinearLayout.LayoutParams(size, size));
+            item.setLayoutParams(new android.widget.LinearLayout.LayoutParams((int) dp(pill, 58), -2));
         }
-        dot.setVisibility(active ? View.VISIBLE : View.INVISIBLE);
-    }
-
-    static final class HaloDrawable extends Drawable {
-        float f;
-        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        public void draw(Canvas c) {
-            Rect b = getBounds();
-            float cx = b.exactCenterX(), cy = b.exactCenterY();
-            float r = Math.min(b.width(), b.height()) * (0.62f + 0.22f * f);
-            p.setShader(new RadialGradient(cx, cy, r, new int[]{a(Th.GOLD, 0x8C), a(Th.AMBER, 0x2E), a(Th.AMBER, 0)},
-                new float[]{0f, 0.6f, 1f}, Shader.TileMode.CLAMP));
-            c.drawCircle(cx, cy, r, p);
+        // A theme's accent can be nearly as dark as the bar.
+        int fill = Th.contrast(Th.ACCENT, BAR) >= 3 ? Th.ACCENT : 0xFFFFFFFF;
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        g.setColor(active ? fill : KEY);
+        pill.setBackground(g);
+        android.widget.ImageView icon = (android.widget.ImageView) ((android.view.ViewGroup) pill).getChildAt(0);
+        icon.setColorFilter(!active ? 0xFFD5DBE0 : Th.contrast(0xFF111111, fill) >= 4.5f ? 0xFF111111 : 0xFFFFFFFF);
+        if (active && ValueAnimator.areAnimatorsEnabled()) {
+            pill.setScaleX(0.86f);
+            pill.setScaleY(0.86f);
         }
-        public void setAlpha(int a) {}
-        public void setColorFilter(ColorFilter f) {}
-        public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+        pill.animate().scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
     }
 
     // ------------------------------------------------------------------ tunnels

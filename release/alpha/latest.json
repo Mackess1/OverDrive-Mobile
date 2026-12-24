@@ -1,12 +1,12 @@
 {
-  "versionCode": 71,
-  "versionName": "4.2.17",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-4.2.17.apk",
-  "sha256": "ad9a49982d089b1d6c086eb54dd943d1d0d007ec15e430630fb0303770b90e80",
+  "versionCode": 72,
+  "versionName": "5.0.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.0.0.apk",
+  "sha256": "edb1ad5c18a19f214e873a223854abc087c678bba1e48012f6f2b272f6c161a9",
   "notes": {
-    "en": "In the Hero style, the 3D car is now lit for the time of day: bright by day, warm in the evening and darker at night. Home shows a picture of your car while the 3D one loads. Live view has a Reconnect button when the picture doesn't come back, and it keeps the view you were on.",
-    "es": "En el estilo Hero, el coche 3D se ilumina según la hora: claro de día, cálido al atardecer y más oscuro de noche. Inicio muestra una imagen de tu coche mientras se carga el 3D. La vista en directo tiene un botón Reconectar cuando la imagen no vuelve, y mantiene la vista que tenías.",
-    "fr": "Dans le style Hero, la voiture 3D est éclairée selon l’heure : claire le jour, chaude le soir et plus sombre la nuit. L’accueil montre une image de votre voiture pendant le chargement de la 3D. La vue en direct a un bouton Reconnecter quand l’image ne revient pas, et elle garde la vue choisie.",
-    "ar": "في نمط Hero تتغير إضاءة السيارة ثلاثية الأبعاد حسب الوقت: ساطعة نهارًا ودافئة مساءً وأغمق ليلًا. تعرض الشاشة الرئيسية صورة لسيارتك أثناء تحميل السيارة ثلاثية الأبعاد. وللعرض المباشر زر إعادة الاتصال عندما لا تعود الصورة، مع الاحتفاظ بالعرض الذي اخترته."
+    "en": "Build your own Home page: choose Custom in Home style, then drag blocks where you want them, stretch them, and give each one its own colour and shape: circles, stars, L-shapes and more. Add live cameras, a map, sliders and readings. There are eight more Home styles, a new bottom bar with round buttons, and a Charging card widget. Also fixed: a crash now and then when opening the app in Spanish, French or Arabic.",
+    "es": "Crea tu propia página de Inicio: elige Personalizado en Estilo de inicio, arrastra los bloques donde quieras, estíralos y dale a cada uno su color y su forma: círculos, estrellas, formas en L y más. Añade cámaras en directo, un mapa, controles deslizantes y datos. Hay ocho estilos de Inicio más, una nueva barra inferior con botones redondos y un widget de tarjeta de carga. También se corrigió un cierre ocasional al abrir la aplicación en español, francés o árabe.",
+    "fr": "Créez votre propre page d’accueil : choisissez Personnalisé dans Style de l’accueil, déplacez les blocs où vous voulez, étirez-les et donnez à chacun sa couleur et sa forme : cercles, étoiles, formes en L et plus. Ajoutez des caméras en direct, une carte, des curseurs et des données. Il y a aussi huit styles d’accueil de plus, une nouvelle barre du bas à boutons ronds et un widget Carte de charge. Corrigé aussi : un plantage occasionnel à l’ouverture en espagnol, français ou arabe.",
+    "ar": "صمّم شاشتك الرئيسية: اختر مخصص في نمط الرئيسية، ثم اسحب الكتل إلى أي مكان ومدّها واختر لكل منها لونًا وشكلًا: دوائر ونجوم وأشكال L وغيرها. أضف كاميرات مباشرة وخريطة ومنزلقات وقراءات. وهناك ثمانية أنماط جديدة للشاشة الرئيسية وشريط سفلي جديد بأزرار دائرية وأداة بطاقة الشحن. كما أُصلح توقف التطبيق أحيانًا عند فتحه بالإسبانية أو الفرنسية أو العربية."
   }
 }

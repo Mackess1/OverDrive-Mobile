@@ -41,9 +41,10 @@ public final class Tr {
 
     static Context app;
     static String lang = "";
-    static final Map<String, String> map = new HashMap<String, String>();
-    static final List<String> frags = new ArrayList<String>();
-    static final Map<String, String> cache = new HashMap<String, String>();
+    // Filled off to the side and swapped in whole: screens, widgets and services read them while a language loads.
+    static volatile Map<String, String> map = new HashMap<String, String>();
+    static volatile List<String> frags = new ArrayList<String>();
+    static volatile Map<String, String> cache = new java.util.concurrent.ConcurrentHashMap<String, String>();
     static boolean loaded;
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_lang", Context.MODE_PRIVATE); }
@@ -73,9 +74,11 @@ public final class Tr {
     }
 
     static synchronized void load() {
-        map.clear(); frags.clear(); cache.clear(); loaded = true;
+        loaded = true;
         String l = effective();
-        if ("en".equals(l) || app == null) return;
+        Map<String, String> map = new HashMap<String, String>();
+        List<String> frags = new ArrayList<String>();
+        if ("en".equals(l) || app == null) { use(map, frags); return; }
         try {
             InputStream in = app.getAssets().open("i18n.json");
             byte[] buf = new byte[in.available()];
@@ -99,12 +102,20 @@ public final class Tr {
                 public int compare(String x, String y) { return y.length() - x.length(); }
             });
         } catch (Throwable ignored) {}
+        use(map, frags);
+    }
+
+    private static void use(Map<String, String> words, List<String> pieces) {
+        frags = pieces;
+        cache = new java.util.concurrent.ConcurrentHashMap<String, String>();
+        map = words;
     }
 
     static boolean letter(char c) { return Character.isLetter(c); }
 
     /** Translates English UI text; anything unknown is returned unchanged. */
     public static CharSequence t(CharSequence cs) {
+        Map<String, String> map = Tr.map, cache = Tr.cache;
         if (cs == null || map.isEmpty()) return cs;
         String s = cs.toString();
         if (s.isEmpty()) return cs;
@@ -114,7 +125,7 @@ public final class Tr {
         if (c != null) return c.equals(s) ? cs : c;
         String out = s;
         for (String k : frags) {
-            int i = out.indexOf(k);
+            int i = map.containsKey(k) ? out.indexOf(k) : -1;
             while (i >= 0) {
                 boolean okL = i == 0 || !letter(out.charAt(i - 1)) || !letter(k.charAt(0));
                 int e = i + k.length();

@@ -440,29 +440,12 @@ final class OdShow extends OdLook {
                     f.addView(label(i < 2 ? "Driver" : "Passenger", 11), who);
                 }
                 if (!preview) {
-                    s.setOnClickListener(v -> seat(k));
+                    s.setOnClickListener(v -> OdCmd.seat(act, snap, k));
                     s.setOnLongClickListener(v -> { Od4.climate(act); return true; });
                 }
             }
         }
         return f;
-    }
-
-    int level(int i) {
-        List<Integer> l = snap == null ? null : i % 2 == 0 ? snap.getSeatHeat() : snap.getSeatCool();
-        return l == null || l.size() <= i / 2 || l.get(i / 2) == null ? -1 : l.get(i / 2);
-    }
-
-    void seat(int i) {
-        if (level(i) < 0) return;
-        int[] values = new int[4];
-        for (int j = 0; j < 4; j++) values[j] = Math.max(0, level(j));
-        // Off, Low, High, as on the Climate page.
-        int next = values[i] = (values[i] + 1) % 3;
-        if (next > 0) values[i ^ 1] = 0;
-        OdCmd.send(act, Tr.ts(i % 2 == 0 ? "Heat" : "Ventilation"),
-            a -> a.seat(i % 2 == 0 ? "heating" : "ventilation", 1 + i / 2, next,
-                values[0], values[1], values[2], values[3]));
     }
 
     void comfort(CarSnapshot s) {
@@ -471,7 +454,7 @@ final class OdShow extends OdLook {
         if (speed != null && !fan.isPressed()) fan.setProgress(speed - 1);
         for (int i = 0; i < 4; i++) {
             TextView t = seats[i];
-            int n = level(i);
+            int n = OdCmd.level(snap, i);
             boolean heat = i % 2 == 0;
             t.setVisibility(!heat && n < 0 ? GONE : VISIBLE);
             t.setEnabled(n >= 0);

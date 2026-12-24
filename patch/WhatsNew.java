@@ -15,7 +15,7 @@ import android.widget.TextView;
 /** Shown once after updating to a new major version. */
 public final class WhatsNew {
     private WhatsNew() {}
-    static final int CODE = 32;
+    static final int CODE = 72;
 
     public static void maybeShow(final Activity a) {
         try {
@@ -27,11 +27,11 @@ public final class WhatsNew {
     }
 
     static final String[][] ITEMS = {
-        {"ic_temp", "Units", "Choose bar, psi or kPa, °C or °F, and km or miles in Settings → Units."},
-        {"ic_climate", "Scheduled climate", "Pick days and a time, and the car warms or cools itself before you leave."},
-        {"ic_car", "Car in your notifications", "An optional live card with battery, range and lock state, with Lock and Climate buttons."},
-        {"ic_lock", "Quick Settings tiles and shortcuts", "Lock, Climate and Find from the pull-down panel or by long-pressing the app icon."},
-        {"ux_warn", "Left unlocked or window open", "A reminder with a Lock button when the parked car stays open."},
+        {"ux_palette", "Build your own Home page", "Drag, stretch and colour every block: circles, stars, L-shapes and more. Choose Custom in Home style."},
+        {"ic_camera", "Live cameras on Home", "Add a camera to your own page and tap it to watch."},
+        {"ic_car", "Eight more Home styles", "Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark."},
+        {"ux_apps", "A new bottom bar", "Round buttons in a floating bar. Hold one to see its name."},
+        {"ic_bolt", "Charging card widget", "Battery, range and when charging will be done."},
     };
 
     public static void show(final Activity a) {
@@ -48,7 +48,7 @@ public final class WhatsNew {
         col.setBackground(bg);
 
         TextView badge = new TextView(a);
-        badge.setText("3.0");
+        badge.setText("5.0");
         badge.setTextSize(13f);
         badge.setTextColor(Th.ON_ACCENT);
         badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);

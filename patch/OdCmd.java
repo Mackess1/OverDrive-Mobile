@@ -13,6 +13,8 @@ import com.overdrive.remote.api.CarSnapshot;
 
 import org.json.JSONObject;
 
+import java.util.List;
+
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
@@ -108,6 +110,25 @@ final class OdCmd {
     }
 
     static void closeWindows(Activity a) { send(a, Tr.ts("Close windows"), new Cmd() { public JSONObject run(Api x) { return x.windows(0, 2); } }); }
+
+    static int level(CarSnapshot snap, int i) {
+        List<Integer> l = snap == null ? null : i % 2 == 0 ? snap.getSeatHeat() : snap.getSeatCool();
+        return l == null || l.size() <= i / 2 || l.get(i / 2) == null ? -1 : l.get(i / 2);
+    }
+
+    static void seat(Activity act, CarSnapshot snap, int i) {
+        if (level(snap, i) < 0) return;
+        int[] values = new int[4];
+        for (int j = 0; j < 4; j++) values[j] = Math.max(0, level(snap, j));
+        // Off, Low, High, as on the Climate page.
+        int next = values[i] = (values[i] + 1) % 3;
+        if (next > 0) values[i ^ 1] = 0;
+        OdCmd.send(act, Tr.ts(i % 2 == 0 ? "Heat" : "Ventilation"),
+            a -> a.seat(i % 2 == 0 ? "heating" : "ventilation", 1 + i / 2, next,
+                values[0], values[1], values[2], values[3]));
+    }
+
+    static JSONObject sentry(Api a, boolean on) { return on ? a.sentryDisable() : a.sentryEnable(); }
 
     static void flash(Activity a) { send(a, Tr.ts("Find car"), new Cmd() { public JSONObject run(Api x) { return x.findCar(); } }); }
 }

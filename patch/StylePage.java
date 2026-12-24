@@ -19,6 +19,9 @@ public final class StylePage extends Page {
     final MainActivity act;
     final int startScroll;
     ScrollView scroll;
+    Sty.Prev custom;
+
+    @Override public void onShown() { if (custom != null) custom.invalidate(); }
 
     public StylePage(MainActivity host) { this(host, 0); }
     public StylePage(MainActivity host, int y) { super(host); act = host; startScroll = y; }
@@ -58,11 +61,11 @@ public final class StylePage extends Page {
         pl.topMargin = dp(14);
         col.addView(pv, pl);
         int cur = Sty.get(act);
-        for (int i = 0; i < Sty.NAMES.length; i += 2) {
+        for (int i = 0; i < Sty.ORDER.length; i += 2) {
             LinearLayout line = new LinearLayout(act);
             line.setBaselineAligned(false);
             for (int k = 0; k < 2; k++) {
-                View cell = i + k < Sty.NAMES.length ? card(i + k, cur) : new View(act);
+                View cell = i + k < Sty.ORDER.length ? card(Sty.ORDER[i + k], cur) : new View(act);
                 LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -2, 1f);
                 if (k == 1) cl.setMarginStart(dp(12));
                 line.addView(cell, cl);
@@ -94,7 +97,9 @@ public final class StylePage extends Page {
         g.setColor(sel ? ((Th.ACCENT & 0x00FFFFFF) | 0x1C000000) : Th.veil(0x0A));
         g.setStroke(dp(sel ? 2 : 1), sel ? Th.ACCENT : Th.veil(0x1A));
         c.setBackground(new RippleDrawable(ColorStateList.valueOf(Th.veil(0x22)), g, null));
-        c.addView(new Sty.Prev(act, idx), new LinearLayout.LayoutParams(-1, dp(250)));
+        Sty.Prev preview = new Sty.Prev(act, idx);
+        if (idx == Sty.CUSTOM) custom = preview;
+        c.addView(preview, new LinearLayout.LayoutParams(-1, dp(250)));
         LinearLayout row = new LinearLayout(act);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(text(Tr.ts(Sty.NAMES[idx]), 15, sel ? Th.ACCENT : Th.TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
@@ -103,13 +108,15 @@ public final class StylePage extends Page {
         rl.topMargin = dp(10);
         rl.setMarginStart(dp(4)); rl.setMarginEnd(dp(4));
         c.addView(row, rl);
-        TextView d = text(Tr.ts(Sty.DESCS[idx]), 12, Th.MUTED, false);
+        TextView d = text(Tr.ts(sel && idx == Sty.CUSTOM ? "Tap to edit" : Sty.DESCS[idx]), 12, Th.MUTED, false);
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, -2);
         dl.topMargin = dp(4);
         dl.setMarginStart(dp(4)); dl.setMarginEnd(dp(4));
         c.addView(d, dl);
+        c.setContentDescription(Tr.ts(Sty.NAMES[idx]) + ", " + d.getText());
+        c.setSelected(sel);
         c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (idx == Sty.get(act)) return;
+            if (idx == Sty.get(act)) { if (idx == Sty.CUSTOM) push(new MyHomeEdit(act)); return; }
             v.performHapticFeedback(1);
             choose(act, idx);
         } });

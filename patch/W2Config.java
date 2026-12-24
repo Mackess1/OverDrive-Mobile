@@ -35,7 +35,7 @@ import static com.overdrive.remote.alive.OdKit.*;
 
 /** One draft per screen. Only Save writes widget settings. */
 public final class W2Config extends Activity {
-    static final String[] KIND_NAMES = {"Range card", "Range & controls", "Quick pills", "Big battery", "Status card"};
+    static final String[] KIND_NAMES = {"Range card", "Range & controls", "Quick pills", "Big battery", "Status card", "Charging card"};
     int wid, kind, color, opacity, layout;
     WidgetStyle style;
     String[] buttons, colors;
@@ -297,7 +297,7 @@ public final class W2Config extends Activity {
     }
 
     int percent() { return style == null ? Math.round(opacity * 100 / 255f) : opacity; }
-    boolean wide() { return kind == 1 || kind == 2 || (style != null && buttons.length > 0); }
+    boolean wide() { return kind == 1 || kind == 2 || kind == 5 || (style != null && buttons.length > 0); }
 
     // WidgetStyle reads widgetStyles directly. Give the original renderer a read-only
     // draft and a private request-code range so its PendingIntents cannot replace live ones.

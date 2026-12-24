@@ -17,7 +17,7 @@ import com.overdrive.remote.ux.Page;
  * Home styles: the layout of the Home tab, separate from the colour theme.
  * 0 Classic (the 1.2.1-style dashboard), 1 Hero (big status, car on a glowing ring),
  * 2 Cards, 3–5 Tesla through Sport, 6–15 Gauge through Story, 16–20 Watch through Map,
- * 21 Studio, 22 Cabin, 23 Pulse, 24 Glow, 25 Dock.
+ * 21 Studio, 22 Cabin, 23 Pulse, 24 Glow, 25 Dock, 26 Custom, 27–34 Callouts through Spark.
  */
 public final class Sty {
     private Sty() {}
@@ -25,11 +25,13 @@ public final class Sty {
     public static final int CLASSIC = 0, HERO = 1, CARDS = 2, TESLA = 3, BYD = 4, SPORT = 5,
         GAUGE = 6, ZEN = 7, BLUEPRINT = 8, TERMINAL = 9, BENTO = 10, GLANCE = 11, FOB = 12, RINGS = 13, HUD = 14, STORY = 15,
         SENTINEL = 16, PITWALL = 17, THUMB = 18, DAYLIGHT = 19, ROUTE = 20,
-        STUDIO = 21, CABIN = 22, PULSE = 23, GLOW = 24, DOCK = 25;
+        STUDIO = 21, CABIN = 22, PULSE = 23, GLOW = 24, DOCK = 25, CUSTOM = 26,
+        CALLOUTS = 27, HORIZON = 28, DIALS = 29, IGNITION = 30, PORCELAIN = 31, GARAGE = 32, SHORTCUTS = 33, SPARK = 34;
     public static final String[] NAMES = {"Classic", "Hero", "Cards", "Tesla", "BYD", "Sport",
         "Gauge", "Zen", "Blueprint", "Terminal", "Bento", "Glance", "Key fob", "Rings", "HUD", "Story",
         "Watch", "Command centre", "One hand", "Daylight", "Map",
-        "Studio", "Cabin", "Pulse", "Glow", "Dock"};
+        "Studio", "Cabin", "Pulse", "Glow", "Dock", "Custom",
+        "Callouts", "Horizon", "Dials", "Ignition", "Porcelain", "Garage", "Shortcuts", "Spark"};
     public static final String[] DESCS = {
         "Range and battery up top, the car, and a grid of actions",
         "Big status, your car on a glowing ring, battery and round controls",
@@ -57,7 +59,28 @@ public final class Sty {
         "Glowing car with a charging scan",
         "Map, charge level and weekly driving",
         "Slide to unlock and see today's route",
+        "Build your own: any block, any size, shape and colour",
+        "Six controls around your car and a vehicle status check",
+        "Range above the hills, with location and climate below",
+        "Three small gauges and a large range dial",
+        "A glowing start button and a list of controls",
+        "Raised cards with a battery that fills like a tank",
+        "Your car in the garage, charge limit and savings",
+        "Six shortcuts above your car and your last drive",
+        "Range, quick controls and a battery card with a charge slider",
     };
+
+    static final int[] ORDER = new int[NAMES.length];
+    static {
+        ORDER[0] = CUSTOM;
+        int pos = 1;
+        for (int id = 0; id < NAMES.length; id++) if (id != CUSTOM) ORDER[pos++] = id;
+    }
+
+    static int position(int style) {
+        for (int i = 0; i < ORDER.length; i++) if (ORDER[i] == style) return i;
+        return 0;
+    }
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_style", Context.MODE_PRIVATE); }
 
@@ -72,8 +95,10 @@ public final class Sty {
     public static Page home(MainActivity m) {
         try {
             int s = get(m);
-            if (s >= STUDIO) return new OdShow(m, s);
-            if (s >= SENTINEL && s < NAMES.length) return new OdLook(m, s);
+            if (s == CUSTOM) return new MyHome(m);
+            if (s >= CALLOUTS && s <= SPARK) return new OdMore(m, s);
+            if (s >= STUDIO && s <= DOCK) return new OdShow(m, s);
+            if (s >= SENTINEL && s < STUDIO) return new OdLook(m, s);
             if (s >= HERO && s < NAMES.length) return new StyleHome(m, s);
         } catch (Throwable ignored) {}
         return new Dash1(m);
@@ -107,6 +132,70 @@ public final class Sty {
             r.set(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
             p.setShader(null); p.setAlpha(255);
             c.drawBitmap(car, null, r, p);
+        }
+
+        void morePrev(Canvas c, float w, float h, float d, int card, int acc) {
+            float mid = w / 2, gap = 4 * d, pad = 9 * d, end = w - pad;
+            int ink = Th.veil(0x80);
+            if (style == CALLOUTS) {
+                OdKit.carTop(c, p, mid, h * .25f, w * .28f, h * .39f, Th.MUTED);
+                for (int i = 0; i < 3; i++) for (float x : new float[]{w * .17f, w * .83f}) {
+                    p.setColor(i == 1 ? acc : ink);
+                    c.drawCircle(x, h * (.1f + i * .15f), w * .065f, p);
+                }
+                rr(c, pad, h * .5f, end, h * .73f, gap, card);
+                for (int i = 0; i < 3; i++) rr(c, pad * 2, h * (.54f + i * .065f), mid, h * (.56f + i * .065f), d, ink);
+                p.setColor(acc); c.drawCircle(w * .75f, h * .61f, w * .09f, p);
+            } else if (style == DIALS) {
+                carAt(c, mid, h * .17f, w * .62f);
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * d);
+                for (int i = 0; i < 3; i++) {
+                    float x = w * (i + .5f) / 3, y = h * .39f, a = w * .115f;
+                    p.setColor(i == 1 ? Th.BLUE : acc); c.drawArc(x-a, y-a, x+a, y+a, 135, 225, false, p);
+                }
+                p.setColor(acc); c.drawArc(w * .13f, h * .53f, w * .87f, h * .99f, 180, 180, false, p);
+                c.drawLine(mid, h * .76f, w * .67f, h * .62f, p);
+            } else if (style == IGNITION) {
+                carAt(c, mid, h * .16f, w * .81f);
+                rr(c, pad, h * .3f, end, h * .4f, gap, card);
+                rr(c, mid, h * .33f, end-gap, h * .37f, gap, acc);
+                p.setColor(Th.AMBER); c.drawCircle(mid, h * .55f, w * .16f, p);
+                p.setColor(ink); c.drawCircle(w * .19f, h * .55f, w * .07f, p); c.drawCircle(w * .81f, h * .55f, w * .07f, p);
+            } else if (style == PORCELAIN) {
+                for (int i = 0; i < 2; i++) rr(c, pad + i*mid, pad, mid - gap + i*mid, h * .16f, gap, card);
+                carAt(c, mid, h * .31f, w * .83f);
+                p.setColor(acc); c.drawCircle(mid, h * .44f, w * .09f, p);
+                rr(c, pad, h * .53f, mid-gap, h * .79f, gap, card);
+                rr(c, pad, h * .64f, mid-gap, h * .79f, gap, acc);
+                rr(c, mid+gap, h * .53f, end, h * .79f, gap, card);
+            } else {
+                if (style == GARAGE) {
+                    rr(c, gap, gap, w-gap, h * .41f, pad, Th.BG_BOTTOM);
+                    rr(c, pad, h * .11f, pad * 2, h * .21f, d, acc);
+                    p.setStrokeWidth(2*d); c.drawLine(pad * 1.5f, h * .21f, mid, h * .32f, p);
+                } else {
+                    if (style == HORIZON) {
+                        rr(c, gap, gap, w-gap, h * .47f, pad, Th.blend(Th.BG, Th.BLUE, .28f));
+                        p.setColor(Th.veil(0x20)); c.drawOval(-mid, h*.21f, w, h*.45f, p);
+                    }
+                    rr(c, mid-w*.16f, pad, mid+w*.16f, pad+gap*2, gap, ink);
+                }
+                if (style == SHORTCUTS) for (int i = 0; i < 6; i++) {
+                    p.setColor(acc); c.drawCircle(w * (.23f + .27f * (i % 3)), h * (.17f + .1f * (i / 3)), w * .04f, p);
+                }
+                carAt(c, mid, h * (style == SHORTCUTS ? .46f : style == GARAGE ? .23f : .3f), w * .8f);
+                if (style != SHORTCUTS) {
+                    int n = style == SPARK ? 6 : 4;
+                    for (int i = 0; i < n; i++) {
+                        p.setColor(i == 1 ? acc : ink); c.drawCircle(pad + (w-2*pad)*(i+.5f)/n, h*.53f, w*.047f, p);
+                    }
+                }
+                rr(c, pad, h*.62f, end, h*.78f, gap, card);
+                rr(c, pad*2, h*.69f, w*.65f, h*.71f, gap, acc);
+                if (style == SPARK || style == GARAGE) { p.setColor(acc); c.drawCircle(w*.65f, h*.7f, gap, p); }
+            }
+            if (style == PORCELAIN) rr(c, pad, h*.84f, end, h*.95f, pad, ink);
+            else for (int i = 0; i < 2; i++) rr(c, pad, h*(.82f+i*.08f), end, h*(.88f+i*.08f), gap, card);
         }
 
         void showPrev(Canvas c, float w, float h, float pad, float d, int card, int acc) {
@@ -201,9 +290,26 @@ public final class Sty {
             try { Bg.paintTheme(c, w, h, Th.current, d * 0.5f, 0, true, true); } catch (Throwable e) { c.drawColor(Th.BG); }
             float pad = 10 * d;
             int text = Th.TEXT, muted = Th.veil(0x66), acc = Th.ACCENT, card = Th.light() ? 0xF2FFFFFF : Th.veil(0x16);
-            if (style >= STUDIO) {
+            if (style == CUSTOM) {
+                Blocks design = Blocks.load(getContext());
+                if (design == null) design = MyHome.template(0);
+                float cell = Math.min((w - 2 * pad) / 8, (h - 2 * pad) / Math.max(1, design.rows()));
+                for (Blocks.Block b : design.list) {
+                    c.save();
+                    c.translate((w - 8 * cell) / 2 + b.x * cell, pad + b.y * cell);
+                    p.setColor(b.color == 0 ? card : b.color);
+                    p.setStyle(b.fill >= 2 ? Paint.Style.STROKE : Paint.Style.FILL);
+                    p.setStrokeWidth(cell * .06f);
+                    if (b.fill == 1) p.setAlpha(100);
+                    c.drawPath(MyHome.outline(b, cell, cell * .07f, cell * MyHome.radius(b) / 44), p);
+                    c.restore();
+                }
+                p.setStyle(Paint.Style.FILL);
+            } else if (style >= CALLOUTS && style <= SPARK) {
+                morePrev(c, w, h, d, card, acc);
+            } else if (style >= STUDIO && style <= DOCK) {
                 showPrev(c, w, h, pad, d, card, acc);
-            } else if (style >= SENTINEL) {
+            } else if (style >= SENTINEL && style < STUDIO) {
                 odPrev(c, w, h, d, pad, text, muted, acc, card);
             } else if (style >= GAUGE) {
                 StyleX.prev(this, c, style, w, h, d);

@@ -20,15 +20,15 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * The second set of home-screen widgets: Range card, Range & controls, Quick pills, Big battery
- * and Status card. Filled from the latest car data on every refresh (Notif.onSnapshot) and when
+ * The second set of home-screen widgets: Range card, Range & controls, Quick pills, Big battery,
+ * Status card and Charging card. Filled from the latest car data on every refresh (Notif.onSnapshot) and when
  * Android asks; buttons reuse the original widgets' commands (and unlock confirmation).
  */
 public final class Wid {
     private Wid() {}
 
-    static final Class<?>[] ALL = {W2Range.class, W2RangeCtl.class, W2Pills.class, W2Battery.class, W2Status.class};
-    static final String[] LAYOUT = {"w2_range", "w2_rangectl", "w2_pills", "w2_battery", "w2_status"};
+    static final Class<?>[] ALL = {W2Range.class, W2RangeCtl.class, W2Pills.class, W2Battery.class, W2Status.class, W2Charge.class};
+    static final String[] LAYOUT = {"w2_range", "w2_rangectl", "w2_pills", "w2_battery", "w2_status", "w2_charge"};
 
     static int id(Context c, String name) { return c.getResources().getIdentifier(name, "id", c.getPackageName()); }
     static int layout(Context c, String name) { return c.getResources().getIdentifier(name, "layout", c.getPackageName()); }
@@ -131,7 +131,7 @@ public final class Wid {
         {0xFF33383C, 0xFF16191B, 0}, {0xFF050505, 0xFF000000, 0}, {0xFF14233D, 0xFF0A1222, 0},
         {0xFF104848, 0xFF062427, 0}, {0xFF08553E, 0xFF03251E, 0}, {0xFF2C4A30, 0xFF0C2014, 0}, {0xFF11547A, 0xFF092238, 0}, {0xFF07333F, 0xFF020810, 0},
         {0xFF393279, 0xFF131331, 0}, {0xFF552C60, 0xFF24102F, 0}, {0xFF712541, 0xFF300F20, 0}, {0xFF952136, 0xFF450A18, 0}, {0xFF814629, 0xFF341D15, 0}};
-    static final int[] ORIGINAL = {2, 2, 6, 7, 6};
+    static final int[] ORIGINAL = {2, 2, 6, 7, 6, 7};
 
     // ---- the three original widgets: their four light colours, then the ten dark ones above
     static final int FIRST_DARK = 9, ORIGINAL_LIGHT = 4;
@@ -160,8 +160,8 @@ public final class Wid {
         "Start / stop car", "Start car", "Turn car off", "Vent windows 10%", "Close windows", "Car Wi-Fi on / off", "Live view", "Car on map", "Refresh"};
     static final String[] ACTION_ICONS = {"", "wa_lock", "wa_lock", "wa_unlock", "wa_climate", "wa_find", "wa_flash", "wa_trunk", "wa_sentry",
         "wa_power", "wa_power", "wa_power", "wa_vent", "wa_closewin", "ux_wifi", "wa_live", "wa_map", "wa_refresh"};
-    static final int[] SLOTS = {2, 4, 3, 2, 2};
-    static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"doors", "climate", "find", "trunk"}, {"doors", "climate", "find"}, {"none", "none"}, {"none", "none"}};
+    static final int[] SLOTS = {2, 4, 3, 2, 2, 2};
+    static final String[][] DEFAULT_BUTTONS = {{"none", "none"}, {"doors", "climate", "find", "trunk"}, {"doors", "climate", "find"}, {"none", "none"}, {"none", "none"}, {"none", "none"}};
     /** Offered in the button picker: "doors" replaces the separate Lock and Unlock (old widgets keep working). */
     static boolean offered(String a) { return !"lock".equals(a) && !"unlock".equals(a); }
 
@@ -287,6 +287,19 @@ public final class Wid {
         return render(c, kind, wid, s, color(c, wid), opacity(c, wid), null);
     }
 
+    /** Minutes until the battery is full, from how fast this charge has gone so far; 0 when that isn't known yet. */
+    static long left(Context c, CarSnapshot s) {
+        if (s == null || !s.getCharging() || s.getSoc() == null) return 0;
+        android.content.SharedPreferences p = c.getSharedPreferences("od_notif", 0);
+        int soc = (int) Math.round(s.getSoc()), start = p.getInt("startSoc", -1);
+        long mins = (System.currentTimeMillis() - p.getLong("startAt", 0)) / 60000;
+        if (start < 0 || soc <= start || soc >= 100 || mins < 5) return 0;
+        long left = Math.round((100 - soc) / ((soc - start) / (double) mins));
+        return left < 48 * 60 ? left : 0;
+    }
+
+    private static String time(Context c, long at) { return android.text.format.DateFormat.getTimeFormat(c).format(new Date(at)); }
+
     // A non-null draft renders a preview without migrations or live button intents.
     static RemoteViews render(Context c, int kind, int wid, CarSnapshot s, int color, int opacity, String[] draft) {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout(c, LAYOUT[kind]));
@@ -327,16 +340,8 @@ public final class Wid {
                 v.setProgressBar(id(c, "w2_bar"), 100, Math.max(0, soc), false);
                 v.setTextViewText(id(c, "w2_pct"), (charging ? "⚡ " : "") + (soc >= 0 ? soc + "%" : "--"));
                 if (kind == 1) {
-                    String eta = "";
-                    if (charging && s != null) {
-                        android.content.SharedPreferences p = c.getSharedPreferences("od_notif", 0);
-                        int start = p.getInt("startSoc", -1);
-                        long mins = (System.currentTimeMillis() - p.getLong("startAt", 0)) / 60000;
-                        if (soc > start && start >= 0 && mins >= 5 && soc < 100) {
-                            long left = Math.round((100 - soc) / ((soc - start) / (double) mins));
-                            if (left > 0 && left < 48 * 60) eta = Tr.ts("Full in about") + " " + Notif.duration(left * 60000L);
-                        }
-                    }
+                    long left = left(c, s);
+                    String eta = left > 0 ? Tr.ts("Full in about") + " " + Notif.duration(left * 60000L) : "";
                     v.setTextViewText(id(c, "w2_eta"), eta);
                 }
                 break;
@@ -358,6 +363,24 @@ public final class Wid {
                 v.setTextViewText(id(c, "w2_pct"), soc >= 0 ? soc + "%" : "--");
                 v.setTextColor(id(c, "w2_pct"), soc >= 0 && soc < 20 ? 0xFFFF6B6B : charging ? (lk.dark ? 0xFFFFC857 : 0xFFE08A00) : (lk.dark ? 0xFF3DDC84 : 0xFF1FA34F));
                 v.setTextViewText(id(c, "w2_range"), range >= 0 ? range + " " + unit : "");
+                break;
+            }
+            case 5: {
+                // Charging: when it will be full, or the power until that can be worked out. Otherwise the temperature inside, so the space is never empty.
+                long left = left(c, s);
+                Double in = s == null ? null : s.getInsideTempC();
+                int lit = lk.dark ? 0xFF4FC3F7 : 0xFF0277BD;
+                v.setTextViewText(id(c, "w2_name"), nm);
+                v.setTextViewText(id(c, "w2_updated"), time(s));
+                v.setTextViewText(id(c, "w2_pct"), soc >= 0 ? soc + "%" : "--");
+                v.setTextViewText(id(c, "w2_unit"), s == null ? Tr.ts("Not synced") : Tr.ts(charging ? "Charging" : s.getAccOn() ? "Car on" : "Parked"));
+                v.setTextViewText(id(c, "w2_range"), rng + " " + unit);
+                v.setTextViewText(id(c, "w2_title"), left > 0 ? time(c, System.currentTimeMillis() + left * 60000L) : charging ? OdKit.fmt1(s.getChargingKw()) + " kW" : in == null ? "--" : Units.tempU(in));
+                v.setTextViewText(id(c, "w2_eta"), Tr.ts(left > 0 ? "Full at about" : charging ? "Charging power" : "Inside"));
+                v.setProgressBar(id(c, "w2_bar"), 100, Math.max(0, soc), false);
+                for (String n : new String[]{"w2_name", "w2_range", "w2_title"}) v.setTextColor(id(c, n), lk.text);
+                for (String n : new String[]{"w2_updated", "w2_unit", "w2_eta"}) v.setTextColor(id(c, n), lk.sub);
+                v.setTextColor(id(c, "w2_pct"), soc >= 0 && soc < 20 ? lk.dark ? 0xFFFF6B6B : 0xFFC62828 : lit);
                 break;
             }
             default: {

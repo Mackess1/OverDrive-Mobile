@@ -31,6 +31,13 @@ They use your car's nickname and picture ([Your car](your-car.md)), update whene
 background every 15 minutes. Unlock and trunk ask first, like the other widgets.
 
 
+## Charging card
+
+<p align="center"><img src="images/widget-charging-card.webp" width="420" alt="The Charging card widget"></p>
+
+A 4 × 2 widget (5.0.0, Alpha) with the battery %, a bar, your car and its range. While the car charges, it shows the time it should
+be full; for the first few minutes, until that can be worked out, the charging power.
+
 ## Your car's picture
 
 <p align="center"><img src="images/widget-3d-car.png" width="560" alt="A widget showing the 3D car with its Coxnificent Black paint and decals"></p>
@@ -46,7 +53,7 @@ then, and if you use your own photo, widgets keep that photo.
 <p align="center"><img src="images/widgets-custom.png" width="760" alt="The new widgets in different colours with their own buttons">
 <img src="images/widget-settings.png" width="260" alt="Widget settings: colour, opacity and buttons with a live preview"></p>
 
-All eight widgets can be customised, each one on its own:
+All nine widgets can be customised, each one on its own:
 
 - **Colour**: the five newer widgets offer *Original* (their own look), *App theme* (matches your colour theme),
   White, Ice blue, Warm yellow, Wisteria purple, Graphite, Black, Midnight blue, Deep teal, Emerald, Forest, Ocean,
