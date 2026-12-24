@@ -260,6 +260,11 @@ final class Dlg {
         lv.setSelector(new RippleDrawable(ColorStateList.valueOf(Th.veil(0x22)), null, new ColorDrawable(0xFFFFFFFF)));
         lv.setPadding(dp(lv, 8), dp(lv, 4), dp(lv, 8), dp(lv, 8));
         lv.setClipToPadding(false);
+        // Rows made while scrolling don't cause a layout pass, so style each one as it's added.
+        lv.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+            public void onChildViewAdded(View p, View c) { recolorTree(c); }
+            public void onChildViewRemoved(View p, View c) {}
+        });
     }
 
     /** Gives default (white-on-dark) text, checkmarks and fields the theme's colours. */
@@ -279,7 +284,11 @@ final class Dlg {
             TextView t = (TextView) v;
             if (t instanceof CheckedTextView) {
                 ((CheckedTextView) t).setCheckMarkTintList(ColorStateList.valueOf(Th.ACCENT));
-                if (t.getTag(TAG) == null) { t.setTextSize(16f); t.setTag(TAG, Boolean.TRUE); }
+                if (t.getTag(TAG) == null) {
+                    t.setTextSize(16f); t.setTag(TAG, Boolean.TRUE);
+                    // The circles in choice lists are white by default, so they'd vanish on light themes.
+                    t.setCompoundDrawableTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{Th.ACCENT, Th.MUTED2}));
+                }
                 if (t.getCurrentTextColor() != Th.TEXT) t.setTextColor(Th.TEXT);
                 return;
             }

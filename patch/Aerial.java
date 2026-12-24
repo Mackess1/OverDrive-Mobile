@@ -290,20 +290,39 @@ public final class Aerial {
 
     /**
      * The Sealion 7 has no camera settings in its own 360 app. These are BYD's for project "ufejkl", from the Atto 3's app:
-     * a car of almost the same size (4.82 x 1.945 m), and they match an owner's pictures. BYD doesn't name the model.
+     * a car of almost the same size (4.82 x 1.945 m), and roughly fit an owner's pictures. BYD doesn't name the model.
      */
-    static final AerialCal SEALION7_CAL = new AerialCal(4.82f, 1.945f, ATTO3_ASPECT, new float[][]{
-            { 0.000000f, -1.000000f, 0.000000f, -0.325568f, 0.000000f, -0.945519f, 0.945519f, 0.000000f, -0.325568f,  2.410192f, -0.002227f, 0.616617f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
-            { -1.000000f, 0.000000f, 0.000000f, 0.000000f, 0.608761f, -0.793353f, 0.000000f, -0.793353f, -0.608761f,  0.612758f, -1.066800f, 1.100000f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
-            { -0.004202f, 0.999991f, 0.000321f, 0.406467f, 0.002002f, -0.913663f, -0.913656f, -0.003709f, -0.406472f,  -2.394951f, 0.043741f, 0.742393f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f },
-            { 1.000000f, 0.000000f, 0.000000f, 0.000000f, -0.608761f, -0.793353f, 0.000000f, 0.793353f, -0.608761f,  0.627490f, 1.060000f, 1.100000f,  0.231462f, 0.231604f,  0.152233f, -0.069085f, 0.019577f, -0.002130f,  0.000082f, 0.000382f }
-    }, new float[]{ 30, 20 }, new float[]{ 30, 25 });
+    static final AerialCal SEALION7_CAL = AerialSets.find("ufejkl").cal;
+
+    /**
+     * Sealion 7 Performance, 2025: worked out from one car's pictures and BYD's own top view of the same spot, not
+     * factory values. Per camera: tilt, turn, lean, height, forward / back, sideways, field of view, fisheye %.
+     */
+    static final float[][] SEALION7 = {
+        { 14.5f, 0, -0.5f, 0.67f, 2.35f, 0, 194, 63 }, { 38.5f, 0, 0.5f, 1.22f, 0.69f, -1.05f, 194, 63 },
+        { 34, 0.5f, 0, 0.94f, -2.27f, 0, 194, 63 }, { 36.5f, 1, 0.5f, 1.17f, 0.67f, 1.04f, 194, 63 } };
+    static final String OWNER = "owner";
+
+    static Cam preset(float[][] p, int i) {
+        Cam c = new Cam(); float[] a = p[i];
+        c.pitch = a[0]; c.yaw = YAW[i] + a[1]; c.roll = a[2]; c.z = a[3]; c.x = a[4]; c.y = a[5]; c.hfov = a[6]; c.fish = a[7] / 100f;
+        return c;
+    }
+
+    /** The camera set the owner picked for this model: a BYD project code, OWNER, or "" when none was picked. */
+    static String picked(Context c) {
+        SharedPreferences p = sp(c);
+        return VehicleStage.modelKey(c).equals(p.getString("setModel", null)) ? p.getString("set", "") : "";
+    }
 
     /** BYD's settings for this car: built in for the Atto 3 and Sealion 7, otherwise what the car sent before for the same model. */
     static AerialCal cal(Context c) {
         if (atto3(c)) return ATTO3_CAL;
         try {
             SharedPreferences p = sp(c);
+            if (picked(c).equals(OWNER)) return null;
+            AerialSets.Set set = AerialSets.find(picked(c));
+            if (set != null) return set.cal;
             if (sealion7(c)) return p.getBoolean("calOff", false) ? null : SEALION7_CAL;
             if (VehicleStage.modelKey(c).equals(p.getString("calModel", null))) return AerialCal.parse(p.getString("cal", ""));
         } catch (RuntimeException ignored) {}
@@ -587,12 +606,22 @@ public final class Aerial {
             panel.addView(top);
 
             TextView hint = new TextView(c);
-            hint.setText(Tr.ts("Tap a number to type it.") + " " + Tr.ts(kb
+            boolean guess = !picked(c).isEmpty() || kb && sealion7(c);
+            hint.setText(Tr.ts("Tap a number to type it.") + " " + Tr.ts(guess
+                ? "This camera set is a guess for your car. If the lines on the ground don't meet, try another set. Pinch to zoom." : kb
                 ? "Your car's factory camera settings are already in. If a line doesn't meet where two cameras join, nudge that camera a little. Pinch to zoom."
                 : "Park beside straight lines, like a parking bay. Adjust each camera until the lines are straight and meet where the cameras join. Pinch to zoom."));
             hint.setTextColor(0xB3FFFFFF); hint.setTextSize(12);
             hint.setPadding(0, dp(8), 0, dp(4));
             panel.addView(hint);
+            if (cal != ATTO3_CAL) {
+                String now = picked(c).isEmpty() && kb && sealion7(c) ? "ufejkl" : picked(c);
+                TextView set = pill(c, Tr.ts("Camera set") + (now.isEmpty() ? "" : " · " + (now.equals(OWNER) ? Tr.ts("Owner's pictures") : now)));
+                set.setGravity(Gravity.CENTER);
+                set.setMinHeight(dp(48));
+                set.setOnClickListener(v -> sets(now));
+                panel.addView(set, new LinearLayout.LayoutParams(-1, -2));
+            }
             ScrollView sc = new ScrollView(c);
             LinearLayout list = new LinearLayout(c);
             list.setOrientation(LinearLayout.VERTICAL);
@@ -656,9 +685,43 @@ public final class Aerial {
             list.addView(byd);
         }
 
+        /** Every camera set to try, the ones for a car nearest this one's size first. */
+        void sets(String now) {
+            final Context c = getContext();
+            float[] d = dims(c);
+            java.util.List<AerialSets.Set> all = new java.util.ArrayList<>(java.util.Arrays.asList(AerialSets.all()));
+            java.util.Collections.sort(all, (a, b) -> Float.compare(Math.abs(a.cal.L - d[0]) + Math.abs(a.cal.W - d[1]), Math.abs(b.cal.L - d[0]) + Math.abs(b.cal.W - d[1])));
+            int own = sealion7(c) ? 1 : 0, at = own == 1 && now.equals(OWNER) ? 0 : -1;
+            String[] names = new String[all.size() + own];
+            if (own == 1) names[0] = Tr.ts("Owner's pictures") + " (Sealion 7)";
+            for (int i = 0; i < all.size(); i++) {
+                AerialSets.Set s = all.get(i);
+                // Codes, sizes and car names read left to right in Arabic too.
+                names[i + own] = "\u2066" + s.codes + " (" + (s.car.isEmpty() ? "?" : s.car) + ")\u2069\n"
+                    + "\u2066" + s.cal.L + " × " + s.cal.W + " m" + "\u2069";
+                if (java.util.Arrays.asList(s.codes.split(" / ")).contains(now)) at = i + own;
+            }
+            android.app.AlertDialog list = Tr.show(new android.app.AlertDialog.Builder(c, CarPage.THEME).setTitle("Camera set")
+                .setSingleChoiceItems(names, at, (dialog, i) -> {
+                    dialog.dismiss();
+                    boolean owner = own == 1 && i == 0;
+                    use(owner ? null : all.get(i - own).cal);
+                    if (owner) {
+                        synchronized (cams) { for (int k = 0; k < 4; k++) cams[k].set(preset(SEALION7, k)); }
+                        save(c, cams, span);
+                    }
+                    sp(c).edit().putString("set", owner ? OWNER : all.get(i - own).codes.split(" / ")[0]).putString("setModel", VehicleStage.modelKey(c)).apply();
+                    if (panel != null) buildPanel();
+                    gl.redraw();
+                })
+                .setNegativeButton("Cancel", null));
+            // Not scrolled right to the one in use: the best matches sit above it.
+            list.getListView().setSelection(Math.max(0, at - 3));
+        }
+
         /** Switches to BYD's settings, or back to typical ones, and starts the small corrections afresh. */
         void use(AerialCal k) {
-            sp(getContext()).edit().remove("cams").apply();
+            sp(getContext()).edit().remove("cams").remove("set").remove("setModel").apply();
             float[] d = k != null ? new float[]{ k.L, k.W } : dims(getContext());
             synchronized (cams) {
                 L = d[0]; W = d[1]; cal = k; kb = k != null;

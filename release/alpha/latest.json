@@ -1,12 +1,12 @@
 {
-  "versionCode": 72,
-  "versionName": "5.0.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.0.0.apk",
-  "sha256": "edb1ad5c18a19f214e873a223854abc087c678bba1e48012f6f2b272f6c161a9",
+  "versionCode": 73,
+  "versionName": "5.0.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.0.1.apk",
+  "sha256": "b9cb2ad1ef9164a16abeaccc903f63e99b84c7ee4a7a8ca9c797e73afaa2c4c7",
   "notes": {
-    "en": "Build your own Home page: choose Custom in Home style, then drag blocks where you want them, stretch them, and give each one its own colour and shape: circles, stars, L-shapes and more. Add live cameras, a map, sliders and readings. There are eight more Home styles, a new bottom bar with round buttons, and a Charging card widget. Also fixed: a crash now and then when opening the app in Spanish, French or Arabic.",
-    "es": "Crea tu propia página de Inicio: elige Personalizado en Estilo de inicio, arrastra los bloques donde quieras, estíralos y dale a cada uno su color y su forma: círculos, estrellas, formas en L y más. Añade cámaras en directo, un mapa, controles deslizantes y datos. Hay ocho estilos de Inicio más, una nueva barra inferior con botones redondos y un widget de tarjeta de carga. También se corrigió un cierre ocasional al abrir la aplicación en español, francés o árabe.",
-    "fr": "Créez votre propre page d’accueil : choisissez Personnalisé dans Style de l’accueil, déplacez les blocs où vous voulez, étirez-les et donnez à chacun sa couleur et sa forme : cercles, étoiles, formes en L et plus. Ajoutez des caméras en direct, une carte, des curseurs et des données. Il y a aussi huit styles d’accueil de plus, une nouvelle barre du bas à boutons ronds et un widget Carte de charge. Corrigé aussi : un plantage occasionnel à l’ouverture en espagnol, français ou arabe.",
-    "ar": "صمّم شاشتك الرئيسية: اختر مخصص في نمط الرئيسية، ثم اسحب الكتل إلى أي مكان ومدّها واختر لكل منها لونًا وشكلًا: دوائر ونجوم وأشكال L وغيرها. أضف كاميرات مباشرة وخريطة ومنزلقات وقراءات. وهناك ثمانية أنماط جديدة للشاشة الرئيسية وشريط سفلي جديد بأزرار دائرية وأداة بطاقة الشحن. كما أُصلح توقف التطبيق أحيانًا عند فتحه بالإسبانية أو الفرنسية أو العربية."
+    "en": "If Aerial view or 3D doesn't line up on your car, try another Camera set: open Live view, Aerial, Adjust. There are all 29 of BYD's camera settings from the Atto 3's app, each with the car it's probably for. Also fixed: a crash now and then when opening the app in Spanish, French or Arabic. The notes for 5.0.0 said this was fixed, but it wasn't.",
+    "es": "Si la vista aérea o 3D no queda alineada en tu coche, prueba otro Juego de cámaras: abre Vista en directo, Aérea, Ajustar. Están los 29 ajustes de cámara de BYD de la app del Atto 3, cada uno con el coche al que probablemente corresponde. También se corrigió un cierre ocasional al abrir la aplicación en español, francés o árabe. Las notas de la 5.0.0 decían que ya estaba corregido, pero no era así.",
+    "fr": "Si la vue aérienne ou 3D n’est pas alignée sur votre voiture, essayez un autre Réglage des caméras : ouvrez Vue en direct, Aérienne, Ajuster. Vous y trouverez les 29 réglages de caméra BYD de l’app de l’Atto 3, chacun avec la voiture probable. Corrigé aussi : un plantage occasionnel à l’ouverture en espagnol, français ou arabe. Les notes de la 5.0.0 l’annonçaient corrigé, à tort.",
+    "ar": "إذا لم تكن الصورة الجوية أو ثلاثية الأبعاد مضبوطة على سيارتك، فجرّب إعداد كاميرات آخر من «البث المباشر» ثم «علوية» ثم «ضبط». ستجد كل إعدادات كاميرات BYD وعددها 29 من تطبيق Atto 3، ومع كل منها السيارة المحتملة. كما أُصلح توقف التطبيق أحيانًا عند فتحه بالإسبانية أو الفرنسية أو العربية. ذكرت ملاحظات 5.0.0 أن ذلك أُصلح، لكنه لم يكن كذلك."
   }
 }

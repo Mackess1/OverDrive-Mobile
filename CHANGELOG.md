@@ -5,6 +5,20 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.0.1 — 24 Dec 2026 · Alpha
+
+### Added
+- **Camera set** in Aerial view and 3D: if the picture doesn't line up on your car, try all 29 of BYD's camera settings from
+  the Atto 3's 360 app. Each shows the car it's probably for, and the ones closest to your car's size come first. On the
+  Sealion 7 you can also pick the numbers worked out from an owner's pictures.
+  [Aerial view](docs/aerial-view.md#try-another-camera-set)
+
+### Fixed
+- **A crash when the app opened** in Spanish, French or Arabic. It happened now and then, while the translations were loading.
+  The notes for 5.0.0 said this was fixed, but the fix was left out of that build by mistake.
+- **Long lists in pop-ups**: rows that appeared while scrolling could have bigger text than the rest, and on light themes the
+  empty circles were almost invisible.
+
 ## 5.0.0 — 24 Dec 2026 · Alpha
 
 ### Added
@@ -19,9 +33,6 @@ Download the latest from the [release folder](release).
 ### Changed
 - **The bottom bar** is a dark floating pill with round buttons, and the open page's button is filled in your theme's colour.
   Hold a button to see its name.
-
-### Fixed
-- **A crash when the app opened** in Spanish, French or Arabic. It happened now and then, while the translations were loading.
 
 ## 4.2.17 — 23 Dec 2026 · Alpha
 

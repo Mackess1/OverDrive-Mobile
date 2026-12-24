@@ -54,9 +54,25 @@ If your car in the app is a **Sealion 7**, Aerial view and 3D use BYD camera set
 tap. The **BYD Sealion 7 Performance, 2025** button from 4.2.14 is gone, and the values it set are no longer used.
 
 The Sealion 7's own 360 app doesn't carry its camera settings. These come from another BYD car app and are for a car of
-almost the same size. BYD doesn't say which model it is, but they fit the pictures one owner sent. Not tried live in a
-car yet. If a line is slightly off, nudge that camera with **Adjust**. If it looks worse than before, tap
-**Adjust → Remove BYD's settings**.
+almost the same size. BYD doesn't say which model it is, so this is a guess, and it hasn't been confirmed live in a car. If a
+line is slightly off, nudge that camera with **Adjust**. If the picture doesn't line up at all, try another camera set.
+
+## Try another camera set
+
+<p align="center"><img src="images/camera-sets.webp" width="640" alt="Adjust with the Camera set button, and the list of camera sets with the car each is probably for"></p>
+
+For the Sealion 7, and any other model except the Atto 3, which has its own:
+
+1. Park on flat ground with straight lines, for example in a parking bay.
+2. Open **Live view → Aerial → Adjust** and tap **Camera set**.
+3. Pick one, tap **Done**, and see whether the lines are straight and meet where the cameras join.
+4. If not, go back and try the next. The sets for a car nearest yours in size are at the top.
+
+Each set shows BYD's project code, the car it's probably for in brackets, and that car's size. **A question mark means it's a
+guess from the size**: BYD doesn't name the cars. Codes joined with a slash are the same settings. The view only draws the
+picture, so trying them can't change anything on the car. Picking a set clears your own small corrections.
+
+Found one that lines up? Send your model, year and the code with **Send feedback**, so it can be set up for everyone.
 
 ## Other models: line it up once
 

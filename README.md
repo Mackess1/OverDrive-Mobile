@@ -49,6 +49,10 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 - **Callouts, Horizon, Dials, Ignition, Porcelain, Garage, Shortcuts and Spark** (Alpha). [Styles](docs/styles.md#new-in-50)
 - **Charging card** widget (Alpha). [Widgets](docs/widgets.md#charging-card)
 - **A new bottom bar** (Alpha): a floating pill with round buttons.
+- **Camera set** (5.0.1, Alpha): if Aerial view doesn't line up on your car, try BYD's camera settings for other models.
+  [How](docs/aerial-view.md#try-another-camera-set)
+
+<p align="center"><img src="docs/images/camera-sets.webp" width="640" alt="Adjust with the Camera set button, and the list of camera sets with the car each is probably for"></p>
 
 <p align="center"><img src="docs/images/bottom-bar.webp" width="820" alt="The new bottom bar on Trips, on Sentry and with More open"></p>
 
