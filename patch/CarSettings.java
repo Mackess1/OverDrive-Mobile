@@ -81,9 +81,9 @@ final class CarSettings {
     }
     private static Set<String> set(String... keys) { return new HashSet<>(Arrays.asList(keys)); }
 
-    // What each save route of OverDrive 73.2 reads. Lists and drawn zones are left to OverDrive's own page.
-    static final Set<String> TELEGRAM = set("videoUploads", "autoStartAccOff", "criticalAlerts", "connectivityUpdates", "motionText", "tyreAlerts", "loginAlerts", "parkingMessages");
-    static final Set<String> ASSISTANT = set("enabled", "provider", "baseUrl", "model", "maxOutputTokens", "realtimeModel", "realtimeFallbackModel", "realtimeVoice", "routineLearningEnabled");
+    // What each save route of OverDrive 74.0 reads. Lists and drawn zones are left to OverDrive's own page.
+    static final Set<String> TELEGRAM = set("videoUploads", "autoStartAccOff", "criticalAlerts", "connectivityUpdates", "motionText", "tyreAlerts", "loginAlerts", "parkingMessages", "splitLargeVideos");
+    static final Set<String> ASSISTANT = set("enabled", "provider", "baseUrl", "model", "maxOutputTokens", "realtimeModel", "realtimeFallbackModel", "realtimeVoice", "routineLearningEnabled", "geminiTextGroundingEnabled");
     static final Set<String> INSIGHTS = set("insightSchedule", "insightHour", "insightMinute", "insightDay", "insightMode", "insightDashboard", "insightNotifications");
     static final Set<String> ABRP = set("token", "enabled", "car_model", "change_only", "min_interval_seconds", "max_interval_seconds", "gate_on_app", "app_package", "app_active_mode", "app_grace_seconds");
     static final Set<String> TRIPS = set("enabled", "currency", "electricityRate", "tankCapacityL", "fuelPricePerL", "fuelUnit", "distanceUnit");

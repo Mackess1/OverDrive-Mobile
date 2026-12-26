@@ -126,6 +126,7 @@ final class OdSavings extends CarPage {
                 sp(c).edit().putFloat("price", a).putFloat("use", b).putString("cur", sym.isEmpty() || sym.length() > 4 ? cur : sym).apply();
                 load();
             }));
+        button("Export trips as a spreadsheet", 1, "ux_download", () -> OdKit.csv(c, "Trips", "/api/safekeep/export/trips.csv?days="));
         note("The cost of your car comes from OverDrive, at the rates you set for charging.");
     }
 }

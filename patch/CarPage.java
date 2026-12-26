@@ -157,7 +157,8 @@ abstract class CarPage extends ScrollPage {
         return row(t, sub, null, Th.ACCENT, Tr.ts(nameOf(opts, cur)), () -> choose(t, opts, cur, s));
     }
 
-    void choose(String t, final String[][] opts, String cur, final S s) {
+    void choose(String t, final String[][] opts, String cur, final S s) { choose(c, t, opts, cur, s); }
+    static void choose(MainActivity c, String t, final String[][] opts, String cur, final S s) {
         String[] names = new String[opts.length];
         int at = -1;
         for (int i = 0; i < opts.length; i++) { names[i] = Tr.ts(opts[i][1]); if (opts[i][0].equals(cur)) at = i; }

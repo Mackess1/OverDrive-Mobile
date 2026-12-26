@@ -86,7 +86,8 @@ camera and the distance from OverDrive's near / far reading, so it's **roughly**
 listed below. **Open clip** opens the newest, and **Watch live** opens the cameras.
 
 Tap an event for its page: a timeline of what was seen and when, then **Play**, **Download**, **Share clip**, **Keep**,
-**Save cameras as one video** and **Delete**. Download saves the video to *Downloads/OverDrive* on your phone, with the front
+**Make a video to share** and **Delete**. Make a video to share asks which cameras: all of them in one video, or just one
+(one camera needs OverDrive 73.1). The car builds it, only while parked. Download saves the video to *Downloads/OverDrive* on your phone, with the front
 camera's video too if there is one. Keep stops the car deleting a clip when it makes space; it needs SafeKeep to be on. The
 car doesn't store where in the picture something was, so the video has no boxes.
 
@@ -106,6 +107,13 @@ camera.
 
 <p align="center"><img src="images/clip-cameras.png" width="640" alt="Illustration of the clip player showing all four cameras, then only the rear camera"></p>
 
+**Only the marked moments** appears under the controls when the car marked something in the clip: a person, a vehicle, a bike,
+an animal or movement. Turn it on and the player skips the rest and stops after the last moment. It stays on for the next clip.
+
+<p align="center"><img src="images/new-5-1-clips.png" width="900" alt="Drawing of the clip player on marked moments only, the choice of cameras for a video, and the spreadsheet export"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone.</sub></p>
+
 Drag the bar to move through the clip, or skip 10 seconds back or forward. Turn the phone sideways for a bigger
 picture. Clips from the car's own DVR have a single camera, so they don't show the camera buttons.
 
@@ -113,7 +121,8 @@ picture. Clips from the car's own DVR have a single camera, so they don't show t
 
 **More → Battery**, or the link under Home. Battery health, cell voltage and the gap between the
 highest and lowest cell, cell temperature, the 12 V battery, average use over 30 days, how much it loses a day while
-parked, and your last five charges. A dash means the car gave no reading. **Share as PDF** makes a one-page report.
+parked, and your last five charges. A dash means the car gave no reading. **Share as PDF** makes a one-page report,
+and **Export charges as a spreadsheet** saves your charges as a CSV file (OverDrive 74.0).
 
 <p align="center"><img src="images/battery-report.webp" width="600" alt="Battery report with health, cells, 12 V battery and last charges"></p>
 
@@ -131,7 +140,9 @@ OverDrive has no command to stop a charge.
 A trip opens on its map, coloured by speed. Drag along the speed, pedal, brake and battery charts and the marker on the
 map follows. **Driving score and savings** shows that trip's score with a tip, 0–100 and 40–80 km/h times, hard starts
 and stops, and what your driving cost next to a petrol car. Set the petrol price and use there. Times come from the
-recorded trip, so they're approximate.
+recorded trip, so they're approximate. **Export trips as a spreadsheet** saves your trips as a CSV file for a period you pick
+(OverDrive 74.0). It goes to *Downloads/OverDrive* and the share sheet opens. The file has places and times in it, so think
+before you share it.
 
 <p align="center"><img src="images/trip-page.webp" width="900" alt="A trip on the map with its charts, and the driving score with savings"></p>
 
@@ -140,6 +151,9 @@ recorded trip, so they're approximate.
 **More → More features → Automations** counts what's on, run by hand and off, and says in words what each one does, with a
 switch. **Ready-made** adds one that sends a notification: battery at 20%, charging started, charging stopped, or a window
 left open. To build one from scratch, use OverDrive on the car.
+
+**Run history** under each one lists its last 20 runs: what started it, how each step went, and why it failed. It turns amber and
+says **Last run failed. See why** when the newest run went wrong. It needs OverDrive 73.1.
 
 <p align="center"><img src="images/automations.webp" width="600" alt="Your automations and the ready-made ones"></p>
 
@@ -210,17 +224,22 @@ At the bottom of **More features**. These need a recent OverDrive on the car.
 | **Driving score and savings** | Your 30-day score with a tip, and what driving cost next to a petrol car. |
 | **Event recordings** | The 360° and front recordings of an event together, filtered by kind, and saving them as one video. |
 | **Factory dashcam** | The original BYD recordings: play them, or save them to Downloads on your phone. |
-| **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Rules can be your own (Wi-Fi, parked, hours, place, battery level), and backups can be encrypted with a key only you have. |
+| **SafeKeep** | Back up clips, trips and settings to your own storage: where to, when, data limits, the upload list, restore and webhooks. Rules can be your own (Wi-Fi, parked, hours, place, battery level), and backups can be encrypted with a key only you have. Tap a storage to send only the videos or change the folder layout (OverDrive 73.5). |
+| **Muse** | Let the Muse AI agent connect to the car. Two switches (connect, and control), a token for each agent that you can limit, change or revoke, and the last things it did. It can never unlock or open the car. Needs OverDrive 73.0 and a permanent HTTPS address. |
 | **Module faults** | Warnings, tyre pressure, 12 V and charging readings. |
 | **Service mode** | Hide apps and pause features during a workshop visit. |
 | **Background services** | Status of the camera, sentry, tunnel and bot services, the car's Wi-Fi switch and your Cloudflare tunnel. |
-| **Car screen widgets** | Choose, order, place and style the glass widgets on the car's screen, and the floating shortcuts button. |
+| **Car screen widgets** | Choose, order, place and style the glass widgets on the car's screen, and the floating shortcuts button. Also **Rear view in reverse** (OverDrive 73.5, on cars that can show it) and **Screenshot privacy**. |
 | **Apps & displays** | Open an app on the car, full or split screen. Show or stop a layout saved for the instrument display. |
 | **Widget builder** | Make a widget for the car's screen from a gauge and up to four readings, with a live preview, or add a ready-made one. Widgets made on the car can be shown, hidden or deleted here, but not edited. |
 
 <p align="center"><img src="images/car-pages.webp" width="900" alt="Communicate, Factory dashcam and SafeKeep"></p>
 
 <p align="center"><img src="images/car-pages-2.webp" width="900" alt="Module faults, Service mode and Background services"></p>
+
+<p align="center"><img src="images/new-5-1-pages.png" width="900" alt="Drawing of the new pages: an automation's run history, Muse, and the rear view settings under Car screen widgets"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone.</sub></p>
 
 <p align="center"><img src="images/car-pages-3.webp" width="600" alt="Car screen widgets and Widget builder"></p>
 

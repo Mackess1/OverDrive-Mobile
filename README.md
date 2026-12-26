@@ -36,6 +36,18 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 5.1 · Caught up with OverDrive 74
+
+<p align="center"><img src="docs/images/new-5-1-pages.png" width="900" alt="Drawing of the new pages: an automation's run history, Muse, and the rear view settings under Car screen widgets"></p>
+<p align="center"><img src="docs/images/new-5-1-clips.png" width="900" alt="Drawing of the clip player on marked moments only, the choice of cameras for a video, and the spreadsheet export"></p>
+
+These pictures are drawings of the new screens, not photos of a phone. All of this is in Alpha.
+
+- **Run history** for automations, with the reason when one failed. [Automations](docs/using-the-app.md#automations)
+- **Only the marked moments** when you play a clip, and a video of just one camera. [Clips](docs/using-the-app.md#clips)
+- **Trips and charges as a spreadsheet**. [Trips](docs/using-the-app.md#trips)
+- **Muse**, **Rear view in reverse** and **Screenshot privacy**. [On the car](docs/using-the-app.md#on-the-car)
+
 ### New in 5.0 · Build your own Home page
 
 <p align="center"><img src="docs/images/custom-home.webp" width="900" alt="Custom Home pages: Everyday, Puzzle, Cameras and Big buttons"></p>

@@ -86,6 +86,11 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
     private float[] region = ClipRegion.of(false, ClipRegion.ALL);
     private ValueAnimator zoom;
     private boolean chrome = true;
+    private TextView markedChip;
+    private JSONObject events;
+    private int[][] marks = {};
+    private int jumped = -1;
+    private boolean markedOnly;
 
     private ClipPlayer(Activity a, Api api, String path) {
         super(a);
@@ -206,6 +211,20 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
         keys.addView(key(Glyph.FORWARD, "Forward 10 seconds", 48, new OnClickListener() { public void onClick(View v) { skip(10000); } }));
         bottom.addView(keys, new LinearLayout.LayoutParams(-1, -2));
 
+        markedOnly = a.getSharedPreferences("od_clips", 0).getBoolean("marked", false);
+        markedChip = chip("Only the marked moments", new OnClickListener() { public void onClick(View v) {
+            markedOnly = !markedOnly;
+            jumped = -1;
+            act.getSharedPreferences("od_clips", 0).edit().putBoolean("marked", markedOnly).apply();
+            paint(markedChip, markedOnly);
+            wake();
+        } });
+        markedChip.setVisibility(GONE); // until the clip turns out to have some
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-2, -2);
+        ml.gravity = Gravity.CENTER_HORIZONTAL;
+        ml.topMargin = dp(8);
+        bottom.addView(markedChip, ml);
+
         chips = new LinearLayout(a);
         chips.setGravity(Gravity.CENTER);
         chips.setPadding(dp(12), dp(10), dp(12), dp(6));
@@ -229,8 +248,12 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
     private static int tint() { return Th.light() ? 0xFFFFFFFF : Th.ACCENT; }
 
     private TextView chip(final int c) {
+        return chip(ClipRegion.NAMES[c], new OnClickListener() { public void onClick(View v) { pick(c); wake(); } });
+    }
+
+    private TextView chip(String name, OnClickListener l) {
         TextView t = new TextView(act);
-        t.setText(Tr.ts(ClipRegion.NAMES[c]));
+        t.setText(Tr.ts(name));
         t.setTextSize(14f);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setGravity(Gravity.CENTER);
@@ -240,18 +263,43 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.setMargins(dp(4), 0, dp(4), 0);
         t.setLayoutParams(lp);
-        t.setOnClickListener(new OnClickListener() { public void onClick(View v) { pick(c); wake(); } });
+        t.setOnClickListener(l);
         return t;
     }
 
     private void paintChips() {
-        for (int i = 0; i < chips.getChildCount(); i++) {
-            TextView t = (TextView) chips.getChildAt(i);
-            boolean on = i == cam;
-            t.setSelected(on);
-            t.setTextColor(on ? (Th.light() ? 0xFF000000 : Th.ON_ACCENT) : 0xFFFFFFFF);
-            t.setBackground(on ? pill(tint(), 0) : pill(0x66202428, 0x40FFFFFF));
+        for (int i = 0; i < chips.getChildCount(); i++) paint((TextView) chips.getChildAt(i), i == cam);
+    }
+
+    private void paint(TextView t, boolean on) {
+        t.setSelected(on);
+        t.setTextColor(on ? (Th.light() ? 0xFF000000 : Th.ON_ACCENT) : 0xFFFFFFFF);
+        t.setBackground(on ? pill(tint(), 0) : pill(0x66202428, 0x40FFFFFF));
+    }
+
+    /** Once both the length and the event file are known. */
+    private void readMarks() {
+        if (events == null || !prepared) return;
+        marks = ClipMarks.of(events, seek.getMax());
+        markedChip.setVisibility(marks.length == 0 ? GONE : VISIBLE);
+        paint(markedChip, markedOnly);
+    }
+
+    /** Skips to the next marked moment, and stops after the last one. True when it did either. */
+    private boolean skipUnmarked(int at) {
+        if (!markedOnly || marks.length == 0) return false;
+        int i = ClipMarks.next(marks, at);
+        if (i < 0) {
+            wantPlay = false;
+            mp.pause();
+            state();
+            chrome(true);
+            return true;
         }
+        if (at >= marks[i][0] - 100 || jumped == i) return false; // once per moment, as a jump can land a little early
+        jumped = i;
+        mp.seekTo(marks[i][0], MediaPlayer.SEEK_CLOSEST);
+        return true;
     }
 
     private void pick(int c) {
@@ -265,14 +313,14 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
     /** The clip's event file on the car says how its cameras are arranged. No file means the 2x2 grid. */
     private void readLayout() {
         new Thread(new Runnable() { public void run() {
-            boolean dash = false;
-            try {
-                if (path.contains("/video/"))
-                    dash = "dashcam".equals(api.get(path.replaceFirst("/video/", "/api/events/"), 8000).optString("layout"));
-            } catch (Throwable ignored) {}
-            final boolean result = dash;
+            JSONObject j = null;
+            try { if (path.contains("/video/")) j = api.get(path.replaceFirst("/video/", "/api/events/"), 8000); } catch (Throwable ignored) {}
+            final JSONObject ev = j;
+            final boolean result = j != null && "dashcam".equals(j.optString("layout"));
             act.runOnUiThread(new Runnable() { public void run() {
                 dashcam = result;
+                events = ev;
+                readMarks();
                 layoutKnown = true;
                 zoomTo(ClipRegion.of(dashcam, cam), frameSeen);
             } });
@@ -329,6 +377,7 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
                 seek.setMax(len);
                 seek.setEnabled(len > 0);
                 total.setText(clock(len));
+                readMarks();
                 if (resumeAt > 0) x.seekTo(resumeAt);
                 if (wantPlay && !gone) x.start();
                 state();
@@ -384,6 +433,7 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
     private void toggle() {
         if (failed) { failed = false; wantPlay = true; prepare(); state(); return; }
         wantPlay = !wantPlay;
+        if (wantPlay && prepared && markedOnly && marks.length > 0 && ClipMarks.next(marks, mp.getCurrentPosition()) < 0) { jumped = 0; mp.seekTo(marks[0][0], MediaPlayer.SEEK_CLOSEST); }
         if (prepared) { if (wantPlay) mp.start(); else mp.pause(); }
         state();
         wake();
@@ -398,6 +448,7 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
     private void seekTo(int ms) {
         if (!prepared) return;
         ms = Math.max(0, Math.min(seek.getMax(), ms));
+        jumped = -1;
         mp.seekTo(ms);
         seek.setProgress(ms);
         now.setText(clock(ms));
@@ -418,6 +469,7 @@ public final class ClipPlayer extends FrameLayout implements TextureView.Surface
             int at = mp.getCurrentPosition();
             seek.setProgress(at);
             now.setText(clock(at));
+            if (skipUnmarked(at) && !wantPlay) return;
         }
         postDelayed(this, 250);
     } };

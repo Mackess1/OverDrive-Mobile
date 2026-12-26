@@ -2117,3 +2117,78 @@ Heart	Corazón	Cœur	قلب
 Camera set	Juego de cámaras	Réglage des caméras	إعداد الكاميرات
 Owner's pictures	Fotos de un propietario	Photos d’un propriétaire	صور أحد المالكين
 This camera set is a guess for your car. If the lines on the ground don't meet, try another set. Pinch to zoom.	Este juego de cámaras es una suposición para tu coche. Si las líneas del suelo no coinciden, prueba otro. Pellizca para ampliar.	Ce réglage est une supposition pour votre voiture. Si les lignes au sol ne se rejoignent pas, essayez-en un autre. Pincez pour zoomer.	هذا الإعداد تخمين لسيارتك. إذا لم تلتقِ الخطوط على الأرض، فجرّب إعدادًا آخر. قرّب بإصبعين للتكبير.
+Read only	Solo lectura	Lecture seule	قراءة فقط
+Read and control	Lectura y control	Lecture et contrôle	قراءة وتحكم
+Allow Muse to connect	Permitir que Muse se conecte	Autoriser Muse à se connecter	السماح لـ Muse بالاتصال
+Off turns Muse away at once. Your tokens are kept.	Al apagarlo, Muse deja de tener acceso al momento. Tus tokens se conservan.	Désactivé, Muse perd l'accès aussitôt. Vos jetons sont conservés.	عند الإيقاف يفقد Muse الوصول فورًا. تبقى رموزك محفوظة.
+Allow vehicle control	Permitir el control del vehículo	Autoriser le contrôle du véhicule	السماح بالتحكم في السيارة
+Climate, Sentry, locking and more. Muse can never unlock or open the car.	Clima, Sentry, cierre y más. Muse nunca puede desbloquear ni abrir el coche.	Climatisation, Sentry, verrouillage et plus. Muse ne peut jamais déverrouiller ni ouvrir la voiture.	المكيف وSentry والقفل وغيرها. لا يستطيع Muse أبدًا فتح قفل السيارة أو أبوابها.
+Car link	Enlace del coche	Lien de la voiture	رابط السيارة
+Muse needs a permanent HTTPS address: a reserved zrok share, a named Cloudflare tunnel or Tailscale.	Muse necesita una dirección HTTPS permanente: un zrok reservado, un túnel de Cloudflare con nombre o Tailscale.	Muse a besoin d'une adresse HTTPS permanente : un partage zrok réservé, un tunnel Cloudflare nommé ou Tailscale.	يحتاج Muse إلى عنوان HTTPS دائم: مشاركة zrok محجوزة أو نفق Cloudflare مسمّى أو Tailscale.
+Tap the link to copy the setup text for Muse.	Toca el enlace para copiar el texto de configuración para Muse.	Touchez le lien pour copier le texte de configuration pour Muse.	اضغط على الرابط لنسخ نص الإعداد الخاص بـ Muse.
+Your Face ID / fingerprint lock is on. Turning these on or making a token needs it, so do that on the car's web page.	Tu bloqueo con Face ID o huella está activado. Hace falta para activar esto o crear un token, así que hazlo en la página web del coche.	Votre verrou Face ID / empreinte est activé. Il est demandé pour activer ces options ou créer un jeton : faites-le sur la page web de la voiture.	قفل Face ID / البصمة مفعّل. تشغيل هذه الخيارات أو إنشاء رمز يحتاج إليه، لذا افعل ذلك من صفحة الويب الخاصة بالسيارة.
+Never expires	No caduca	N'expire jamais	لا تنتهي صلاحيته
+Expires	Caduca	Expire	تنتهي الصلاحية
+Not used yet	Aún sin usar	Pas encore utilisé	لم يُستخدم بعد
+Last used	Último uso	Dernière utilisation	آخر استخدام
+New token	Token nuevo	Nouveau jeton	رمز جديد
+Tokens	Tokens	Jetons	الرموز
+Refused or failed	Rechazado o fallido	Refusé ou échoué	رُفض أو فشل
+What it did	Qué ha hecho	Ce qu'il a fait	ما الذي فعله
+Make it read only	Dejarlo solo en lectura	Passer en lecture seule	جعله للقراءة فقط
+Let it control the car	Dejar que controle el coche	L'autoriser à contrôler la voiture	السماح له بالتحكم في السيارة
+Revoke this token?	¿Revocar este token?	Révoquer ce jeton ?	هل تريد إلغاء هذا الرمز؟
+Whatever uses it is signed out at once.	Lo que lo use pierde el acceso al momento.	Ce qui l'utilise est déconnecté aussitôt.	يُسجَّل خروج كل ما يستخدمه فورًا.
+What may it do?	¿Qué puede hacer?	Que peut-il faire ?	ما المسموح له به؟
+Copy the token now	Copia el token ahora	Copiez le jeton maintenant	انسخ الرمز الآن
+It is shown only once. Paste it in Muse's secure entry page, never in a chat.	Solo se muestra una vez. Pégalo en la página de entrada segura de Muse, nunca en un chat.	Il n'est affiché qu'une fois. Collez-le dans la page de saisie sécurisée de Muse, jamais dans une discussion.	يظهر مرة واحدة فقط. الصقه في صفحة الإدخال الآمنة في Muse، وليس في محادثة أبدًا.
+Let an AI agent read or control the car	Deja que un agente de IA lea o controle el coche	Laisser un agent IA lire ou contrôler la voiture	السماح لوكيل ذكاء اصطناعي بقراءة بيانات السيارة أو التحكم بها
+Worked	Funcionó	Réussi	نجح
+Interrupted	Interrumpida	Interrompue	انقطع
+Conditions not met	No se cumplían las condiciones	Conditions non remplies	لم تتحقق الشروط
+Skipped	Omitida	Ignorée	تم التخطي
+By itself	Por sí sola	D'elle-même	تلقائيًا
+Steering wheel key	Botón del volante	Touche du volant	زر المقود
+AI agent	Agente de IA	Agent IA	وكيل ذكاء اصطناعي
+The action did not succeed.	La acción no se completó.	L'action n'a pas réussi.	لم ينجح الإجراء.
+This control isn't available on this car right now.	Este control no está disponible en este coche ahora mismo.	Cette commande n'est pas disponible sur cette voiture pour le moment.	عنصر التحكم هذا غير متاح في هذه السيارة الآن.
+Another command was still in progress.	Aún había otra orden en curso.	Une autre commande était encore en cours.	كان هناك أمر آخر قيد التنفيذ.
+This needs a connected BYD account.	Esto necesita una cuenta BYD conectada.	Il faut un compte BYD connecté.	يحتاج هذا إلى حساب BYD متصل.
+Not allowed while the car is moving.	No se permite con el coche en movimiento.	Interdit pendant que la voiture roule.	غير مسموح أثناء تحرك السيارة.
+The car did not confirm the action.	El coche no confirmó la acción.	La voiture n'a pas confirmé l'action.	لم تؤكد السيارة الإجراء.
+The car rejected the command.	El coche rechazó la orden.	La voiture a rejeté la commande.	رفضت السيارة الأمر.
+The request was refused.	La petición fue rechazada.	La demande a été refusée.	رُفض الطلب.
+The action could not be started.	No se pudo iniciar la acción.	L'action n'a pas pu démarrer.	تعذّر بدء الإجراء.
+The action stopped with an internal error.	La acción se detuvo por un error interno.	L'action s'est arrêtée sur une erreur interne.	توقف الإجراء بسبب خطأ داخلي.
+The wait timed out, so the remaining actions were skipped.	La espera se agotó y se omitieron las acciones restantes.	L'attente a expiré, les actions restantes ont été ignorées.	انتهت مهلة الانتظار، فتم تخطي الإجراءات المتبقية.
+The automation was changed or switched off while it ran.	La automatización se cambió o se apagó mientras se ejecutaba.	L'automatisation a été modifiée ou désactivée pendant son exécution.	تغيّرت الأتمتة أو أُوقفت أثناء تشغيلها.
+Automations are paused in Service Mode.	Las automatizaciones están en pausa en el modo taller.	Les automatisations sont en pause en mode atelier.	الأتمتة متوقفة مؤقتًا في وضع الصيانة.
+The automation is disabled.	La automatización está desactivada.	L'automatisation est désactivée.	الأتمتة معطلة.
+OverDrive restarted before the run finished.	OverDrive se reinició antes de terminar.	OverDrive a redémarré avant la fin.	أُعيد تشغيل OverDrive قبل انتهاء التنفيذ.
+Run history	Historial de ejecuciones	Historique des exécutions	سجل التشغيل
+No runs recorded yet.	Aún no hay ejecuciones registradas.	Aucune exécution enregistrée.	لا توجد عمليات تشغيل مسجلة بعد.
+Screenshot privacy	Privacidad en capturas	Confidentialité des captures	خصوصية لقطات الشاشة
+Covers private details on the car's screen and web pages. Still check a picture before you share it.	Tapa los datos privados en la pantalla y las páginas web del coche. Aun así, revisa la imagen antes de compartirla.	Masque les détails privés sur l'écran et les pages web de la voiture. Vérifiez quand même l'image avant de la partager.	يغطي التفاصيل الخاصة على شاشة السيارة وصفحات الويب. راجع الصورة مع ذلك قبل مشاركتها.
+Show the whole rear camera	Mostrar toda la cámara trasera	Afficher toute la caméra arrière	عرض الكاميرا الخلفية كاملة
+A small picture over the car's own reverse view, while OverDrive records or Blind Spot is on	Una imagen pequeña sobre la vista de marcha atrás del coche, mientras OverDrive graba o Ángulo muerto está activado	Une petite image par-dessus la vue de recul, pendant qu'OverDrive enregistre ou que l'angle mort est activé	صورة صغيرة فوق عرض الرجوع للخلف، أثناء تسجيل OverDrive أو تشغيل النقطة العمياء
+Pick the corner where it covers none of your car's guidelines or warnings	Elige la esquina donde no tape las guías ni los avisos del coche	Choisissez le coin où elle ne cache ni les lignes ni les alertes de la voiture	اختر الزاوية التي لا تغطي خطوط الإرشاد أو التحذيرات في سيارتك
+Rear view in reverse	Vista trasera al dar marcha atrás	Vue arrière en marche arrière	العرض الخلفي عند الرجوع
+Folders by date	Carpetas por fecha	Dossiers par date	مجلدات حسب التاريخ
+Three folders, no dates (OverDrive 73.5 or newer)	Tres carpetas, sin fechas (OverDrive 73.5 o posterior)	Trois dossiers, sans dates (OverDrive 73.5 ou plus récent)	ثلاثة مجلدات بلا تواريخ (OverDrive 73.5 أو أحدث)
+Compact, for storage rules	Compacta, para reglas de almacenamiento	Compacte, pour les règles de stockage	مضغوط، لقواعد التخزين
+Send photos and event details too	Enviar también fotos y detalles de los eventos	Envoyer aussi les photos et les détails des événements	إرسال الصور وتفاصيل الأحداث أيضًا
+Send only the videos	Enviar solo los vídeos	Envoyer seulement les vidéos	إرسال مقاطع الفيديو فقط
+Folder layout	Organización de carpetas	Organisation des dossiers	تنظيم المجلدات
+Update OverDrive in the car to use this	Actualiza OverDrive en el coche para usar esto	Mettez à jour OverDrive dans la voiture pour utiliser ceci	حدّث OverDrive في السيارة لاستخدام هذا
+New uploads include photos and event details	Las subidas nuevas incluyen fotos y detalles de los eventos	Les nouveaux envois incluent les photos et les détails des événements	تتضمن عمليات الرفع الجديدة الصور وتفاصيل الأحداث
+New uploads send only the videos	Las subidas nuevas envían solo los vídeos	Les nouveaux envois ne contiennent que les vidéos	ترسل عمليات الرفع الجديدة مقاطع الفيديو فقط
+All cameras in one video	Todas las cámaras en un vídeo	Toutes les caméras en une vidéo	كل الكاميرات في فيديو واحد
+Make a video to share	Crear un vídeo para compartir	Créer une vidéo à partager	إنشاء فيديو للمشاركة
+Which cameras?	¿Qué cámaras?	Quelles caméras ?	أي الكاميرات؟
+Last 90 days	Últimos 90 días	90 derniers jours	آخر 90 يومًا
+Last year	Último año	Dernière année	السنة الأخيرة
+Export as a spreadsheet	Exportar como hoja de cálculo	Exporter en tableur	تصدير كجدول بيانات
+Export charges as a spreadsheet	Exportar cargas como hoja de cálculo	Exporter les recharges en tableur	تصدير عمليات الشحن كجدول بيانات
+Export trips as a spreadsheet	Exportar viajes como hoja de cálculo	Exporter les trajets en tableur	تصدير الرحلات كجدول بيانات
+Only the marked moments	Solo los momentos marcados	Seulement les moments marqués	اللحظات المعلَّمة فقط
+Last run failed. See why	La última ejecución falló. Ver por qué	La dernière exécution a échoué. Voir pourquoi	فشل آخر تشغيل. اعرف السبب

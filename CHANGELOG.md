@@ -5,6 +5,24 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.1.0 — 25 Dec 2026 · Alpha
+
+Catches up with OverDrive 74.0. Older versions of OverDrive don't have all of this; the number says which one each needs.
+
+### Added
+- **Run history** for automations: the last 20 runs, what started each, how every step went, and why one failed (73.1).
+  [Automations](docs/using-the-app.md#automations)
+- **Only the marked moments** in the clip player: skips the parts of a recording where nothing was seen.
+  [Clips](docs/using-the-app.md#clips)
+- **A video of one camera**: **Make a video to share** can now save only the front, right, rear or left camera (73.1).
+- **Trips and charges as a spreadsheet** (CSV) for the last 30 or 90 days, a year, or everything (74.0).
+- **Muse**: let the Muse AI agent read or control the car, with its own tokens and a list of what it did (73.0).
+  [On the car](docs/using-the-app.md#on-the-car)
+- **Rear view in reverse**: switch it on and choose its size and corner, on cars that can show it (73.5).
+- **Screenshot privacy** for the car's screen and web pages (needs the version after 74.0).
+- **SafeKeep**: send only the videos, and choose how folders are laid out (73.5).
+- **Telegram**: send clips over 50 MB in parts (73.5). **Assistant**: Google Search in Gemini text chat (73.4).
+
 ## 5.0.1 — 24 Dec 2026 · Alpha
 
 ### Added

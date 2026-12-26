@@ -62,6 +62,7 @@ final class OdBattery extends OdPage {
 
         TextView all = OdKit.button(act, "All charges", false, v -> pushRaw(new ChargingPage(act)));
         add(original == null ? all : OdKit.pair(act, all, OdKit.button(act, "Battery settings", false, v -> pushRaw(original))), 14);
+        add(OdKit.button(act, "Export charges as a spreadsheet", false, v -> OdKit.csv(act, "Charges", "/api/charging/export/sessions.csv?days=")), 10);
         load();
     }
 

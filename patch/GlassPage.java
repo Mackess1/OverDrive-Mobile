@@ -25,6 +25,8 @@ final class GlassPage extends CarPage {
     static final String[][] LOOK = {{"auto", "Auto"}, {"night", "Always night"}, {"day", "Always day"}};
     static final String[][] MOTORS = {{"auto", "Auto"}, {"fwd", "Front motor"}, {"rwd", "Rear motor"}, {"awd", "Dual motor"}};
 
+    static final String[][] REAR_SIZE = {{"20", "Small"}, {"25", "Medium"}, {"35", "Large"}}, REAR_AT = {{"tl", "Top left"}, {"tr", "Top right"}};
+
     GlassPage(MainActivity h) { super(h, "Car screen widgets"); }
 
     static JSONObject saved(JSONObject d) {
@@ -38,13 +40,15 @@ final class GlassPage extends CarPage {
     }
 
     @Override void load() {
-        fetch("/api/settings/unified", d -> {
-            final JSONObject g = saved(d);
+        fetch(a -> {
+            final JSONObject d = a[0], g = saved(d);
             final boolean on = g.optBoolean("enabled");
             List<View> rows = new ArrayList<>();
             rows.add(sw("Show widgets on screen", null, on, x -> set("enabled", x)));
             rows.add(pick("Where", null, MODE, g.optString("mode", "home"), x -> set("mode", x)));
             rows.add(sw("Floating shortcuts button", "Your automation shortcuts, over any app", g.optBoolean("floatingShortcuts"), x -> set("floatingShortcuts", x)));
+            if (a[1] != null && a[1].optBoolean("writable")) rows.add(sw("Screenshot privacy", "Covers private details on the car's screen and web pages. Still check a picture before you share it.", a[1].optBoolean("enabled"),
+                x -> send("/api/settings/screenshot-privacy", o("enabled", x), null)));
             part("On the car's screen", rows);
 
             final List<String> sel = chosen(g);
@@ -74,7 +78,19 @@ final class GlassPage extends CarPage {
             rows.add(sw("Show blind-spot detections", null, g.optBoolean("showBlindSpot", true), x -> set("showBlindSpot", x)));
             rows.add(sw("Altitude and slope on RoadSense", null, g.optBoolean("terrain", true), x -> set("terrain", x)));
             part("Look", rows);
-        });
+
+            if (!d.optBoolean("rearViewSupported")) return;
+            JSONObject r = d.getJSONObject("config").optJSONObject("reverseView");
+            if (r == null) r = new JSONObject();
+            rows = new ArrayList<>();
+            rows.add(sw("Show the whole rear camera", "A small picture over the car's own reverse view, while OverDrive records or Blind Spot is on", r.optBoolean("enabled"), x -> rear("enabled", x)));
+            if (r.optBoolean("enabled")) {
+                int s = r.optInt("sizePct", 25);
+                rows.add(pick("Size", null, REAR_SIZE, s < 23 ? "20" : s < 30 ? "25" : "35", x -> rear("sizePct", Integer.parseInt(x))));
+                rows.add(pick("Position", "Pick the corner where it covers none of your car's guidelines or warnings", REAR_AT, r.optString("corner", "tr"), x -> rear("corner", x)));
+            }
+            part("Rear view in reverse", rows);
+        }, "/api/settings/unified", "~/api/settings/screenshot-privacy");
     }
 
     private View widget(final String[] w, boolean on) { return sw(w[1], w[2], on, x -> relist(x ? 2 : 0, w[0])); }
@@ -96,6 +112,8 @@ final class GlassPage extends CarPage {
         }, (l, e) -> { if (l == null) { say("Couldn't reach the car"); load(); } else set("widgets", new JSONArray(l)); return Unit(); });
     }
     private static kotlin.Unit Unit() { return kotlin.Unit.INSTANCE; }
+
+    private void rear(String key, Object v) { send("/api/settings/unified", o("section", "reverseView", "data", o(key, v)), j -> load()); }
 
     /** Saves one key (the car keeps the others), then has the car redraw. */
     private void save(String key, Object v) {

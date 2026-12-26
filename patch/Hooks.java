@@ -241,6 +241,7 @@ public final class Hooks {
         {"Event recordings", "360° and front camera together, save as one video", "ic_clips", "/events.html"},
         {"Factory dashcam", "Original BYD recordings", "ux_rec", "/factory-dvr.html"},
         {"SafeKeep", "Back up clips and trips", "ux_cloud", "/safekeep.html"},
+        {"Muse", "Let an AI agent read or control the car", "ux_spark", "/muse.html"},
         {"Module faults", "Warnings, tyres, 12 V and charging", "ux_warn", "/module-faults.html"},
         {"Service mode", "Hide apps and pause features for a workshop visit", "ux_settings", "/service-mode.html"},
         {"Background services", "Cameras, sentry, tunnels and bots", "ux_list", "/daemons.html"},
@@ -265,6 +266,7 @@ public final class Hooks {
             case "/communicate.html": return new CommunicatePage(c);
             case "/factory-dvr.html": return new DvrPage(c);
             case "/safekeep.html": return new SafeKeepPage(c);
+            case "/muse.html": return new MusePage(c);
             case "/module-faults.html": return new FaultsPage(c);
             case "/service-mode.html": return new ServicePage(c);
             case "/daemons.html": return new ServicesPage(c);

@@ -143,6 +143,17 @@ final class SafeKeepPage extends CarPage {
         if (!on) note("Turn SafeKeep on to connect storage.");
     }
 
+    static final String[][] LAYOUT = {{"human", "Folders by date"}, {"flat", "Three folders, no dates (OverDrive 73.5 or newer)"}, {"machine", "Compact, for storage rules"}};
+
+    /** Copies a secret without Android showing it in the clipboard preview. */
+    static void copySecret(android.content.Context c, String secret) {
+        android.content.ClipData d = android.content.ClipData.newPlainText("key", secret);
+        android.os.PersistableBundle x = new android.os.PersistableBundle();
+        x.putBoolean("android.content.extra.IS_SENSITIVE", true);
+        d.getDescription().setExtras(x);
+        c.getSystemService(android.content.ClipboardManager.class).setPrimaryClip(d);
+    }
+
     private static boolean oauth(String t) { return "gdrive".equals(t) || "onedrive".equals(t) || "dropbox".equals(t); }
 
     private void dest(final JSONObject d) {
@@ -157,6 +168,9 @@ final class SafeKeepPage extends CarPage {
         JSONObject en0 = d.optJSONObject("encryption");
         final boolean locked = en0 != null && "age".equals(en0.optString("mode")) && en0.optJSONArray("recipients") != null && en0.optJSONArray("recipients").length() > 0;
         l.add(new String[]{"encrypt", locked ? "Encryption is on" : "Encrypt backups"});
+        final boolean only = d.optBoolean("videosOnly");
+        l.add(new String[]{"videos", only ? "Send photos and event details too" : "Send only the videos"});
+        l.add(new String[]{"layout", "Folder layout"});
         l.add(new String[]{"on", en ? "Turn off" : "Turn on"});
         l.add(new String[]{"remove", "Remove"});
         choose(d.optString("name", id), l.toArray(new String[0][]), "", w -> {
@@ -167,6 +181,14 @@ final class SafeKeepPage extends CarPage {
                 case "name": form("Rename", null, new String[][]{{"Name", d.optString("name"), ""}}, "Save", v -> {
                     if (!v[0].trim().isEmpty()) send("/api/safekeep/dest/update", o("id", id, "name", v[0].trim()), j -> load()); }); break;
                 case "encrypt": encrypt(id, locked); break;
+                case "videos": send("/api/safekeep/dest/update", o("id", id, "videosOnly", !only), j -> get("/api/safekeep/config", (cf, e) -> {
+                    // an older OverDrive answers "success" without keeping it
+                    for (JSONObject x : list(cf == null ? null : (cf.has("config") ? cf.optJSONObject("config") : cf).optJSONArray("destinations")))
+                        if (id.equals(x.optString("id"))) say(x.optBoolean("videosOnly") == only ? "Update OverDrive in the car to use this" : only ? "New uploads include photos and event details" : "New uploads send only the videos");
+                    load();
+                    return Unit.INSTANCE;
+                })); break;
+                case "layout": choose("Folder layout", LAYOUT, d.optString("layout", "s3".equals(type) ? "machine" : "human"), x -> send("/api/safekeep/dest/update", o("id", id, "layout", x), j -> load())); break;
                 case "on": send("/api/safekeep/dest/update", o("id", id, "enabled", !en), j -> load()); break;
                 default: ask("Remove this storage?", "Uploads to it stop. Files already there stay where they are.", "Remove", true, () -> send("/api/safekeep/dest/remove", o("id", id), j -> load()));
             }
@@ -200,13 +222,7 @@ final class SafeKeepPage extends CarPage {
         t.setTypeface(android.graphics.Typeface.MONOSPACE);
         t.setPadding(0, dp(14), 0, dp(14));
         box.addView(t);
-        box.addView(OdKit.pair(c, OdKit.button(c, "Copy", false, v -> {
-            android.content.ClipData d = android.content.ClipData.newPlainText("key", secret);
-            android.os.PersistableBundle x = new android.os.PersistableBundle();
-            x.putBoolean("android.content.extra.IS_SENSITIVE", true);
-            d.getDescription().setExtras(x);
-            ((android.content.ClipboardManager) c.getSystemService(android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(d);
-        }), OdKit.button(c, "Save as a file", false, v -> OdKit.share(c, "overdrive-safekeep-key.txt", "text/plain", s ->
+        box.addView(OdKit.pair(c, OdKit.button(c, "Copy", false, v -> copySecret(c, secret)), OdKit.button(c, "Save as a file", false, v -> OdKit.share(c, "overdrive-safekeep-key.txt", "text/plain", s ->
             s.write(("# OverDrive SafeKeep recovery key. Keep this private.\n# public key: " + key + "\n" + secret + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8))))));
         final android.widget.CheckBox saved = new android.widget.CheckBox(c);
         saved.setText(Tr.ts("I have saved my secret key"));

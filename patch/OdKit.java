@@ -247,6 +247,18 @@ final class OdKit {
         }, "od-share").start();
     }
 
+    static final String[][] PERIOD = {{"30", "Last 30 days"}, {"90", "Last 90 days"}, {"365", "Last year"}, {"36500", "Everything"}};
+
+    /** Asks for a period, then shares the car's own CSV of it. path ends with "days=". */
+    static void csv(final MainActivity a, final String name, final String path) {
+        CarPage.choose(a, "Export as a spreadsheet", PERIOD, "", days -> share(a, name + ".csv", "text/csv", o -> {
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+            download(a, path + days, b);
+            if (b.size() == 0 || b.toByteArray()[0] == '{') throw new IOException("not a CSV"); // an older OverDrive answers with JSON
+            b.writeTo(o);
+        }));
+    }
+
     /** Saves a file from the car to Downloads/OverDrive. Android does the download, so it goes on with the app closed. */
     static void save(Context any, final String path, String as) {
         final Context c = any.getApplicationContext();

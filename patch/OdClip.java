@@ -24,6 +24,7 @@ import kotlin.Unit;
  * OverDrive doesn't store where in the picture something was, so nothing is drawn on the video.
  */
 final class OdClip extends OdPage {
+    static final String[][] CAMS = {{"", "All cameras in one video"}, {"front", "Front"}, {"right", "Right"}, {"rear", "Rear"}, {"left", "Left"}};
     final JSONObject rec;
     final JSONObject front;
     Tape tape;
@@ -68,7 +69,7 @@ final class OdClip extends OdPage {
         add(keep, 12);
         add(OdKit.cap(act, "A kept clip isn't deleted when the car makes space. This uses SafeKeep."), 8);
         if (s("id").matches("[a-fA-F0-9]{32}")) {
-            one = OdKit.button(act, "Save cameras as one video", false, v -> one());
+            one = OdKit.button(act, "Make a video to share", false, v -> CarPage.choose(act, "Which cameras?", CAMS, "", this::one));
             add(one, 12);
             get("/api/recordings/dashcam-view/export", (j, e) -> { job(j == null ? null : j.optJSONObject("job")); return Unit.INSTANCE; });
         }
@@ -117,8 +118,10 @@ final class OdClip extends OdPage {
     }
 
     /** The car builds the video itself; this follows its progress while the page is open. */
-    void one() {
-        send("/api/recordings/dashcam-view/export", CarPage.o("id", s("id"), "layout", front == null ? "grid" : "dashcam", "audio", true), j -> { say("The car is making the video"); poll(); });
+    void one(String cam) {
+        JSONObject b = CarPage.o("id", s("id"), "layout", !cam.isEmpty() ? "camera" : front == null ? "grid" : "dashcam", "audio", true);
+        try { if (!cam.isEmpty()) b.put("camera", cam); } catch (org.json.JSONException never) { /* the name isn't null */ }
+        send("/api/recordings/dashcam-view/export", b, j -> { say("The car is making the video"); poll(); });
     }
 
     void poll() {
@@ -131,7 +134,7 @@ final class OdClip extends OdPage {
         final String url = j.optString("videoUrl");
         boolean run = "running".equals(st);
         one.setEnabled(!run);
-        one.setText(run ? Tr.ts("Making the video") + " · " + (int) (j.optDouble("progress", 0) * 100) + "%" : Tr.ts("done".equals(st) ? "Share the one video" : "Save cameras as one video"));
+        one.setText(run ? Tr.ts("Making the video") + " · " + (int) (j.optDouble("progress", 0) * 100) + "%" : Tr.ts("done".equals(st) ? "Share the one video" : "Make a video to share"));
         if (run) poll();
         else if ("done".equals(st) && !url.isEmpty()) one.setOnClickListener(v -> OdKit.share(act, "OverDrive_" + s("id") + ".mp4", "video/mp4", o -> OdKit.download(act, url, o)));
         else if ("failed".equals(st)) say("The car couldn't make that video");

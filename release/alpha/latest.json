@@ -1,12 +1,12 @@
 {
-  "versionCode": 73,
-  "versionName": "5.0.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.0.1.apk",
-  "sha256": "b9cb2ad1ef9164a16abeaccc903f63e99b84c7ee4a7a8ca9c797e73afaa2c4c7",
+  "versionCode": 74,
+  "versionName": "5.1.0",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.0.apk",
+  "sha256": "6508d0b126ebaca16e06d1ee3d9fc977660ac9a70c873a3379d1aa6aef09985d",
   "notes": {
-    "en": "If Aerial view or 3D doesn't line up on your car, try another Camera set: open Live view, Aerial, Adjust. There are all 29 of BYD's camera settings from the Atto 3's app, each with the car it's probably for. Also fixed: a crash now and then when opening the app in Spanish, French or Arabic. The notes for 5.0.0 said this was fixed, but it wasn't.",
-    "es": "Si la vista aérea o 3D no queda alineada en tu coche, prueba otro Juego de cámaras: abre Vista en directo, Aérea, Ajustar. Están los 29 ajustes de cámara de BYD de la app del Atto 3, cada uno con el coche al que probablemente corresponde. También se corrigió un cierre ocasional al abrir la aplicación en español, francés o árabe. Las notas de la 5.0.0 decían que ya estaba corregido, pero no era así.",
-    "fr": "Si la vue aérienne ou 3D n’est pas alignée sur votre voiture, essayez un autre Réglage des caméras : ouvrez Vue en direct, Aérienne, Ajuster. Vous y trouverez les 29 réglages de caméra BYD de l’app de l’Atto 3, chacun avec la voiture probable. Corrigé aussi : un plantage occasionnel à l’ouverture en espagnol, français ou arabe. Les notes de la 5.0.0 l’annonçaient corrigé, à tort.",
-    "ar": "إذا لم تكن الصورة الجوية أو ثلاثية الأبعاد مضبوطة على سيارتك، فجرّب إعداد كاميرات آخر من «البث المباشر» ثم «علوية» ثم «ضبط». ستجد كل إعدادات كاميرات BYD وعددها 29 من تطبيق Atto 3، ومع كل منها السيارة المحتملة. كما أُصلح توقف التطبيق أحيانًا عند فتحه بالإسبانية أو الفرنسية أو العربية. ذكرت ملاحظات 5.0.0 أن ذلك أُصلح، لكنه لم يكن كذلك."
+    "en": "Catches up with OverDrive 74. Automations now have a run history that says why one failed. The clip player can play only the marked moments, and you can save a video of just one camera. Export trips and charges as a spreadsheet. New Muse page for the AI agent, rear view in reverse and screenshot privacy under Car screen widgets, and more SafeKeep and Telegram settings. Some need the newest OverDrive in the car.",
+    "es": "Al día con OverDrive 74. Las automatizaciones tienen un historial que explica por qué falló una. El reproductor puede mostrar solo los momentos marcados, y puedes guardar un vídeo de una sola cámara. Exporta viajes y cargas como hoja de cálculo. Nueva página Muse para el agente de IA, vista trasera al dar marcha atrás y privacidad en capturas en Widgets de la pantalla, y más ajustes de SafeKeep y Telegram. Algunas cosas necesitan el OverDrive más reciente en el coche.",
+    "fr": "À jour avec OverDrive 74. Les automatisations ont un historique qui explique pourquoi l'une a échoué. Le lecteur peut ne montrer que les moments marqués, et vous pouvez enregistrer la vidéo d'une seule caméra. Exportez trajets et recharges en tableur. Nouvelle page Muse pour l'agent IA, vue arrière en marche arrière et confidentialité des captures dans les widgets de l'écran, et plus de réglages SafeKeep et Telegram. Certaines nouveautés demandent le dernier OverDrive dans la voiture.",
+    "ar": "مواكبة لإصدار OverDrive 74. أصبح للأتمتة سجل تشغيل يوضح سبب الفشل. يمكن لمشغل المقاطع عرض اللحظات المعلَّمة فقط، ويمكنك حفظ فيديو لكاميرا واحدة. صدّر الرحلات وعمليات الشحن كجدول بيانات. صفحة Muse جديدة لوكيل الذكاء الاصطناعي، والعرض الخلفي عند الرجوع وخصوصية لقطات الشاشة ضمن أدوات شاشة السيارة، وإعدادات إضافية لـ SafeKeep وTelegram. تحتاج بعض الميزات إلى أحدث إصدار من OverDrive في السيارة."
   }
 }

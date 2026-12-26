@@ -117,6 +117,7 @@ final class OdRules extends OdPage {
         words(b, "If", "OR".equals(a.optString("conditionLogic")) ? " " + Tr.ts("or") + " " : ", ", a.optJSONArray("conditions"), true);
         words(b, "Then", ", ", a.optJSONArray("actions"), false);
         long last = a.optLong("lastTriggered");
+        final JSONObject run = a.optJSONObject("lastRun"); // from OverDrive 73.1
         b.append("\n").append(last > 0 ? Tr.ts("Last ran") + " " + CarPage.date(last) : Tr.ts("Hasn't run yet"));
         if (mode == 1) b.append(" · ").append(Tr.ts("By hand"));
         p.addView(ViewsKt.switchRow(act, name(a, id), b.toString(), mode == 0, null, Th.ACCENT, on -> {
@@ -127,6 +128,8 @@ final class OdRules extends OdPage {
             });
             return Unit.INSTANCE;
         }));
+        final boolean bad = run != null && OdRuns.bad(run.optString("status"));
+        if (run != null || a.has("lastCheck")) p.addView(OdKit.tint(OdKit.button(act, bad ? "Last run failed. See why" : "Run history", false, v -> act.push(new OdRuns(act, id, name(a, id)))), bad ? Th.AMBER : Th.TEXT));
         return p;
     }
 
