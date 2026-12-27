@@ -71,12 +71,18 @@ Open **More → Notifications**:
 
 <p align="center"><img src="images/notifications-page.webp" width="300" alt="The Notifications page"></p>
 
+Each alert has its own switch, so you can keep the ones you want and turn off the rest:
+
+- **Charging progress** on / off — the card that stays up while charging
+- **Charging finished** on / off — when charging completes or stops
+- **Low tyre pressure** on / off
+- **Tyre losing pressure** on / off
+- **Car in notifications** on / off
+- **Left unlocked** on / off
+- **Window left open** on / off
 - **Sentry events** on / off
 - **Low battery** on / off
-- **Left unlocked or window open** on / off
-- **Charging** on / off
-- **Tyre pressure** on / off
-- **Car in notifications** on / off
+- **Scheduled climate** on / off — when a scheduled climate start runs
 - **Low-pressure limit**: 1.6 to 3.0 bar (23 to 44 psi). The default is 2.2 bar (32 psi). Your car's recommended
   pressure is on the sticker inside the driver's door; a sensible limit is about 0.3 bar (4 psi) below it.
 

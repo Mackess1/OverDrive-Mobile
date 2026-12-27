@@ -731,18 +731,26 @@ public final class Hooks {
         final com.overdrive.remote.MainActivity act = page.getHost();
         android.widget.LinearLayout box = new android.widget.LinearLayout(act);
         box.setOrientation(android.widget.LinearLayout.VERTICAL);
-        box.addView(switchRow(act, box, "Charging", "Live progress while charging, and when it stops", Notif.charging(act), new Toggle() {
-            public void set(boolean on) { Notif.setCharging(act, on); if (on) askNotifications(act); } }));
-        box.addView(switchRow(act, box, "Tyre pressure", "When a tyre is low or losing pressure", Notif.tyres(act), new Toggle() {
-            public void set(boolean on) { Notif.setTyres(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Charging progress", "A card that stays in the shade while charging, with battery, power and time to full", Notif.chargingLive(act), new Toggle() {
+            public void set(boolean on) { Notif.setChargingLive(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Charging finished", "When charging completes or stops, with how much was added", Notif.chargingDone(act), new Toggle() {
+            public void set(boolean on) { Notif.setChargingDone(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Low tyre pressure", "When a tyre drops below your low-pressure limit", Notif.tyreLow(act), new Toggle() {
+            public void set(boolean on) { Notif.setTyreLow(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Tyre losing pressure", "When a tyre drops quickly, even if it is still above the limit", Notif.tyreDrop(act), new Toggle() {
+            public void set(boolean on) { Notif.setTyreDrop(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Car in notifications", "A quiet card that stays in the notification shade with battery, range and lock state, plus Lock and Climate buttons", Notif.status(act), new Toggle() {
             public void set(boolean on) { Notif.setStatus(act, on); if (on) askNotifications(act); } }));
-        box.addView(switchRow(act, box, "Left unlocked or window open", "When the car is parked and stays unlocked, or a window is open, for more than 5 minutes. The unlocked reminder has a Lock button.", Notif.security(act), new Toggle() {
-            public void set(boolean on) { Notif.setSecurity(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Left unlocked", "When the car is parked and stays unlocked for more than 5 minutes. The reminder has a Lock button.", Notif.unlocked(act), new Toggle() {
+            public void set(boolean on) { Notif.setUnlocked(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Window left open", "When the car is parked with a window open for more than 5 minutes", Notif.windowOpen(act), new Toggle() {
+            public void set(boolean on) { Notif.setWindowOpen(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Sentry events", "When Sentry has recorded something new", Notif.sentry(act), new Toggle() {
             public void set(boolean on) { Notif.setSentry(act, on); if (on) askNotifications(act); } }));
         box.addView(switchRow(act, box, "Low battery", "When the battery drops to 20%", Notif.battery(act), new Toggle() {
             public void set(boolean on) { Notif.setBattery(act, on); if (on) askNotifications(act); } }));
+        box.addView(switchRow(act, box, "Scheduled climate", "When a scheduled climate start runs, so the car is comfortable when you leave", Notif.scheduledClimate(act), new Toggle() {
+            public void set(boolean on) { Notif.setScheduledClimate(act, on); if (on) askNotifications(act); } }));
         // low-pressure limit
         android.widget.LinearLayout lim = new android.widget.LinearLayout(act);
         lim.setOrientation(android.widget.LinearLayout.VERTICAL);
