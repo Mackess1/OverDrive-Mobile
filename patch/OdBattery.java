@@ -66,15 +66,7 @@ final class OdBattery extends OdPage {
         load();
     }
 
-    TextView line(LinearLayout to, String label, String value) {
-        LinearLayout r = OdKit.row(act);
-        r.setMinimumHeight(dp(38));
-        r.addView(OdKit.body(act, label, 13, Th.SUB), new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView v = OdKit.num(act, value, 14, Th.TEXT);
-        r.addView(v);
-        to.addView(r);
-        return v;
-    }
+    TextView line(LinearLayout to, String label, String value) { return OdKit.line(act, to, label, value); }
 
     void set(String k, String v) { vals.get(k).setText(v); }
 

@@ -2192,3 +2192,8 @@ Export charges as a spreadsheet	Exportar cargas como hoja de cálculo	Exporter l
 Export trips as a spreadsheet	Exportar viajes como hoja de cálculo	Exporter les trajets en tableur	تصدير الرحلات كجدول بيانات
 Only the marked moments	Solo los momentos marcados	Seulement les moments marqués	اللحظات المعلَّمة فقط
 Last run failed. See why	La última ejecución falló. Ver por qué	La dernière exécution a échoué. Voir pourquoi	فشل آخر تشغيل. اعرف السبب
+Price per kWh	Precio por kWh	Prix par kWh	السعر لكل كيلوواط ساعة
+Range added	Autonomía añadida	Autonomie ajoutée	المدى المضاف
+Edit cost	Editar coste	Modifier le coût	تعديل التكلفة
+What this charge cost in total. Leave it empty to remove the cost.	Lo que costó esta carga en total. Déjalo vacío para quitar el coste.	Ce que cette recharge a coûté en tout. Laissez vide pour retirer le coût.	التكلفة الإجمالية لهذا الشحن. اتركها فارغة لإزالة التكلفة.
+~ means the car estimated the energy.	~ significa que el coche estimó la energía.	~ signifie que la voiture a estimé l'énergie.	تعني ~ أن السيارة قدّرت الطاقة.

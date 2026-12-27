@@ -36,6 +36,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 5.1.1 · What charging cost
+
+<p align="center"><img src="docs/images/charge-costs.png" width="620" alt="Drawing of the charge history with its total cost, and one charge with its price and Edit cost"></p>
+
+A drawing, not a photo of a phone. The charge history now shows costs, places and fast charges, and you can correct what a
+charge cost. [Charging](docs/using-the-app.md#charging)
+
 ### New in 5.1 · Caught up with OverDrive 74
 
 <p align="center"><img src="docs/images/new-5-1-pages.png" width="900" alt="Drawing of the new pages: an automation's run history, Muse, and the rear view settings under Car screen widgets"></p>

@@ -6,6 +6,7 @@ import com.overdrive.remote.pages.Act;
 import com.overdrive.remote.pages.AutomationsPage;
 import com.overdrive.remote.pages.ChargingPage;
 import com.overdrive.remote.pages.ConfigPage;
+import com.overdrive.remote.pages.JsonViewPage;
 import com.overdrive.remote.pages.Save;
 import com.overdrive.remote.pages.Src;
 import com.overdrive.remote.pages.TripDetailPage;
@@ -38,6 +39,11 @@ public final class Od4 {
                 f.setAccessible(true);
                 JSONObject t = (JSONObject) f.get(p);
                 if (t != null) return new OdTrip(m, t, p);
+            }
+            if (p instanceof JsonViewPage && "Charging session".equals(p.getTitle())) {
+                java.lang.reflect.Field f = JsonViewPage.class.getDeclaredField("data");
+                f.setAccessible(true);
+                return new OdSession(m, (JSONObject) f.get(p), p);
             }
             if (p instanceof AutomationsPage) return new OdRules(m, p);
             if (p instanceof ConfigPage) {

@@ -1,12 +1,12 @@
 {
-  "versionCode": 74,
-  "versionName": "5.1.0",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.0.apk",
-  "sha256": "6508d0b126ebaca16e06d1ee3d9fc977660ac9a70c873a3379d1aa6aef09985d",
+  "versionCode": 75,
+  "versionName": "5.1.1",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.1.apk",
+  "sha256": "9ee56f87be0a4aa4a0fd1773314f7e3e413756b5ed9b1e44f43cf91d8b3e7c60",
   "notes": {
-    "en": "Catches up with OverDrive 74. Automations now have a run history that says why one failed. The clip player can play only the marked moments, and you can save a video of just one camera. Export trips and charges as a spreadsheet. New Muse page for the AI agent, rear view in reverse and screenshot privacy under Car screen widgets, and more SafeKeep and Telegram settings. Some need the newest OverDrive in the car.",
-    "es": "Al día con OverDrive 74. Las automatizaciones tienen un historial que explica por qué falló una. El reproductor puede mostrar solo los momentos marcados, y puedes guardar un vídeo de una sola cámara. Exporta viajes y cargas como hoja de cálculo. Nueva página Muse para el agente de IA, vista trasera al dar marcha atrás y privacidad en capturas en Widgets de la pantalla, y más ajustes de SafeKeep y Telegram. Algunas cosas necesitan el OverDrive más reciente en el coche.",
-    "fr": "À jour avec OverDrive 74. Les automatisations ont un historique qui explique pourquoi l'une a échoué. Le lecteur peut ne montrer que les moments marqués, et vous pouvez enregistrer la vidéo d'une seule caméra. Exportez trajets et recharges en tableur. Nouvelle page Muse pour l'agent IA, vue arrière en marche arrière et confidentialité des captures dans les widgets de l'écran, et plus de réglages SafeKeep et Telegram. Certaines nouveautés demandent le dernier OverDrive dans la voiture.",
-    "ar": "مواكبة لإصدار OverDrive 74. أصبح للأتمتة سجل تشغيل يوضح سبب الفشل. يمكن لمشغل المقاطع عرض اللحظات المعلَّمة فقط، ويمكنك حفظ فيديو لكاميرا واحدة. صدّر الرحلات وعمليات الشحن كجدول بيانات. صفحة Muse جديدة لوكيل الذكاء الاصطناعي، والعرض الخلفي عند الرجوع وخصوصية لقطات الشاشة ضمن أدوات شاشة السيارة، وإعدادات إضافية لـ SafeKeep وTelegram. تحتاج بعض الميزات إلى أحدث إصدار من OverDrive في السيارة."
+    "en": "See what charging cost: the charge history now shows the period's total cost and average price, and every charge shows its cost, its place and whether it was a fast charge. Tap a charge for its details, and correct its cost there. Export charges as a spreadsheet from the same page.",
+    "es": "Mira lo que costó cargar: el historial de cargas muestra ahora el coste total y el precio medio del período, y cada carga muestra su coste, su lugar y si fue una carga rápida. Toca una carga para ver los detalles y corregir su coste. Exporta las cargas como hoja de cálculo desde la misma página.",
+    "fr": "Voyez ce que la recharge a coûté : l'historique affiche maintenant le coût total et le prix moyen de la période, et chaque recharge affiche son coût, son lieu et s'il s'agissait d'une recharge rapide. Touchez une recharge pour ses détails et pour corriger son coût. Exportez les recharges en tableur depuis la même page.",
+    "ar": "اعرف تكلفة الشحن: يعرض سجل الشحن الآن التكلفة الإجمالية ومتوسط السعر للفترة، ويعرض كل شحن تكلفته ومكانه وما إذا كان شحنًا سريعًا. اضغط على أي شحن لرؤية تفاصيله وتصحيح تكلفته. ويمكنك تصدير عمليات الشحن كجدول بيانات من الصفحة نفسها."
   }
 }

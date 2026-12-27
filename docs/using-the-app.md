@@ -131,6 +131,15 @@ and **Export charges as a spreadsheet** saves your charges as a CSV file (OverDr
 While the car charges, **Charging** opens on a gauge with the battery, the power and your limit. Below it are the power
 since the cable went in, the time to your limit and a slider to change the limit. The time assumes the power stays as it
 is, so a fast charger takes longer than shown once it slows down. **Charge history** has every session.
+
+Above the list are the energy, the number of charges, the total cost and the average price for the period you pick. Tap a charge
+for its page. **Edit cost** changes what it cost; leave it empty to remove the cost. Costs come from the rates and tariffs you set
+in OverDrive. A **~** means the car estimated the energy. **Export charges as a spreadsheet** is under the list (OverDrive 74.0).
+
+<p align="center"><img src="images/charge-costs.png" width="620" alt="Drawing of the charge history with its total cost, and one charge with its price and Edit cost"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone.</sub></p>
+
 OverDrive has no command to stop a charge.
 
 <p align="center"><img src="images/charging-page.webp" width="900" alt="Home while charging, the charging gauge, and the charge history"></p>

@@ -140,6 +140,17 @@ final class OdKit {
         return r;
     }
 
+    /** A label with its value at the end of the line; returns the value's view. */
+    static TextView line(Context c, LinearLayout to, String label, String value) {
+        LinearLayout r = row(c);
+        r.setMinimumHeight(dp(c, 38));
+        r.addView(body(c, label, 13, Th.SUB), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView v = num(c, value, 14, Th.TEXT);
+        r.addView(v);
+        to.addView(r);
+        return v;
+    }
+
     /** A card with a label over a value; returns the value's view. */
     static TextView tile(Context c, LinearLayout row, String label, String value, float start) {
         LinearLayout p = panel(c, 14);

@@ -5,6 +5,19 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.1.1 — 26 Dec 2026 · Alpha
+
+### Added
+- **What charging cost**: the charge history shows the total cost and the average price of the period, and each charge
+  shows its cost with your currency. [Charging](docs/using-the-app.md#charging)
+  ([#2](https://github.com/Mackess1/OverDrive-Mobile/issues/2))
+- **A page for each charge**, with **Edit cost**. It used to open a list of raw values.
+- **Export charges as a spreadsheet** is now under the charge history too.
+
+### Fixed
+- The charge history never showed the period's energy, number of charges or cost.
+- Every charge said "AC charge" and none showed its place. Fast charges now say so, and the place is shown.
+
 ## 5.1.0 — 25 Dec 2026 · Alpha
 
 Catches up with OverDrive 74.0. Older versions of OverDrive don't have all of this; the number says which one each needs.

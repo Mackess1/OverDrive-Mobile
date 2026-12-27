@@ -81,7 +81,9 @@ final class OdTrip extends OdPage {
         }
     }
 
-    String money(double v) { String cur = t.optString("currency", ""); return (cur.length() == 1 ? cur : "") + String.format(java.util.Locale.getDefault(), "%.2f", v) + (cur.length() > 1 ? " " + cur : ""); }
+    String money(double v) { return money(t.optString("currency", ""), v); }
+
+    static String money(String cur, double v) { return (cur.length() == 1 ? cur : "") + String.format(java.util.Locale.getDefault(), "%.2f", v) + (cur.length() > 1 ? " " + cur : ""); }
 
     void tile(LinearLayout row, String label, String value, float start) { OdKit.tile(act, row, label, value, start); }
 
