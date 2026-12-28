@@ -5,6 +5,18 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.1.3 — 28 Dec 2026 · Alpha
+
+### Added
+- **Português**: the whole app in Brazilian Portuguese. System default follows a phone set to Portuguese.
+  [Languages](docs/languages.md)
+  Made by [centavodev](https://github.com/centavodev) in [#6](https://github.com/Mackess1/OverDrive-Mobile/pull/6).
+- **What's new** on the About page opens this list of every version and what changed.
+  ([#4](https://github.com/Mackess1/OverDrive-Mobile/issues/4))
+
+### Fixed
+- The update pop-up shows what's new again. The notes were missing from it, on Stable too.
+
 ## 5.1.2 — 27 Dec 2026 · Alpha
 
 ### Added

@@ -8,7 +8,8 @@ install it.
 Every time you open the app (at most every 10 minutes) it checks this repo. If there's a newer version, it shows
 what's new with an **Update now** button. It also checks once a day in the background and sends a notification.
 
-You can also check straight away: **More → About → Check for updates**.
+You can also check straight away: **More → About → Check for updates**. **What's new** on the same
+page opens the [list of every version and what changed](../CHANGELOG.md).
 
 ## Installing it
 

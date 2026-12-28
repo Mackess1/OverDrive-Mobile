@@ -4,9 +4,17 @@
   "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/OverdriveMobile-4.2.8.apk",
   "sha256": "55ac917a869e4f8b2d930faccb814c5d66fec6a7d256b70f4fe44d2ff755b33a",
   "notes": {
-    "en": "A big update from 3.6.2: ten more Home styles, a Sentry tab, battery report, trips and automations, your own paint colour for the 3D car, more widget colours, shortcuts in More, and alerts for Sentry events and low battery with an optional fast mode.",
-    "es": "Una gran actualización desde 3.6.2: diez estilos de Inicio más, pestaña Centinela, informe de batería, viajes y automatizaciones, tu propio color para el coche 3D, más colores de widgets, accesos directos en Más, y avisos de eventos del centinela y batería baja con un modo rápido opcional.",
-    "fr": "Une grande mise à jour depuis 3.6.2 : dix styles d’accueil de plus, un onglet Sentinelle, un rapport de batterie, trajets et automatisations, votre propre couleur pour la voiture 3D, plus de couleurs de widgets, des raccourcis dans Plus, et des alertes sentinelle et batterie faible avec un mode rapide en option.",
-    "ar": "تحديث كبير منذ 3.6.2: عشرة أنماط إضافية للشاشة الرئيسية، وتبويب الحراسة، وتقرير البطارية، والرحلات والأتمتة، ولون سيارتك الخاص للسيارة ثلاثية الأبعاد، وألوان أكثر للودجات، واختصارات في المزيد، وتنبيهات لأحداث الحراسة والبطارية المنخفضة مع وضع سريع اختياري."
+    "en": [
+      "A big update from 3.6.2: ten more Home styles, a Sentry tab, battery report, trips and automations, your own paint colour for the 3D car, more widget colours, shortcuts in More, and alerts for Sentry events and low battery with an optional fast mode."
+    ],
+    "es": [
+      "Una gran actualización desde 3.6.2: diez estilos de Inicio más, pestaña Centinela, informe de batería, viajes y automatizaciones, tu propio color para el coche 3D, más colores de widgets, accesos directos en Más, y avisos de eventos del centinela y batería baja con un modo rápido opcional."
+    ],
+    "fr": [
+      "Une grande mise à jour depuis 3.6.2 : dix styles d’accueil de plus, un onglet Sentinelle, un rapport de batterie, trajets et automatisations, votre propre couleur pour la voiture 3D, plus de couleurs de widgets, des raccourcis dans Plus, et des alertes sentinelle et batterie faible avec un mode rapide en option."
+    ],
+    "ar": [
+      "تحديث كبير منذ 3.6.2: عشرة أنماط إضافية للشاشة الرئيسية، وتبويب الحراسة، وتقرير البطارية، والرحلات والأتمتة، ولون سيارتك الخاص للسيارة ثلاثية الأبعاد، وألوان أكثر للودجات، واختصارات في المزيد، وتنبيهات لأحداث الحراسة والبطارية المنخفضة مع وضع سريع اختياري."
+    ]
   }
 }

@@ -1,12 +1,33 @@
 {
-  "versionCode": 76,
-  "versionName": "5.1.2",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.2.apk",
-  "sha256": "991b1792419a57fe421ce221b637d14ad1f4bc8ab85b130c38aba22c4f98dd2b",
+  "versionCode": 77,
+  "versionName": "5.1.3",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.3.apk",
+  "sha256": "de2fcde4a97b3306029cba36c2e48508c15cb524371bdb3c3a466f6322e480ad",
   "notes": {
-    "en": "Choose each notification by itself: charging progress, charging finished, low tyre pressure, a tyre losing pressure, left unlocked, a window left open and scheduled climate each have their own switch. Your current choices stay as they are. Made by centavodev, who is now thanked on the About page.",
-    "es": "Elige cada notificación por separado: progreso de carga, carga terminada, presión baja, neumático que pierde presión, coche abierto, ventanilla abierta y climatización programada tienen su propio interruptor. Tus opciones actuales se mantienen. Hecho por centavodev, con un agradecimiento en la página Acerca de.",
-    "fr": "Choisissez chaque notification séparément : charge en cours, charge terminée, pression basse, pneu qui perd de la pression, voiture déverrouillée, vitre ouverte et climatisation programmée ont chacun leur interrupteur. Vos choix actuels sont conservés. Une contribution de centavodev, avec un merci sur la page À propos.",
-    "ar": "اختر كل إشعار على حدة: تقدم الشحن، وانتهاء الشحن، وانخفاض ضغط الإطارات، وإطار يفقد الضغط، والسيارة غير مقفلة، ونافذة مفتوحة، والمناخ المجدول، لكل منها مفتاحه الخاص. تبقى اختياراتك الحالية كما هي. مساهمة من centavodev، مع شكر في صفحة حول التطبيق."
+    "en": [
+      "The app now speaks Brazilian Portuguese, translated by centavodev.",
+      "About has a What's new link to every version and what changed.",
+      "This pop-up shows what's new again."
+    ],
+    "es": [
+      "La app ahora habla portugués de Brasil, traducida por centavodev.",
+      "Acerca de tiene un enlace Novedades con todas las versiones y sus cambios.",
+      "Este aviso vuelve a mostrar las novedades."
+    ],
+    "fr": [
+      "L'app parle maintenant portugais du Brésil, traduite par centavodev.",
+      "À propos a un lien Nouveautés vers toutes les versions et leurs changements.",
+      "Cette fenêtre affiche à nouveau les nouveautés."
+    ],
+    "ar": [
+      "أصبح التطبيق يدعم البرتغالية البرازيلية، بترجمة centavodev.",
+      "تحتوي صفحة «حول» على رابط «ما الجديد» لكل الإصدارات وما تغيّر فيها.",
+      "تعرض هذه النافذة الجديد مرة أخرى."
+    ],
+    "pt": [
+      "O app agora fala português do Brasil, com tradução de centavodev.",
+      "A página Sobre tem um link Novidades com todas as versões e o que mudou.",
+      "Este aviso volta a mostrar as novidades."
+    ]
   }
 }

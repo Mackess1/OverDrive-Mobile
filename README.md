@@ -36,6 +36,14 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 5.1.3 · Português, and What's new
+
+<p align="center"><img src="docs/images/portuguese-whats-new.png" width="900" alt="Drawing of the language choice, the notifications in Portuguese, and What's new on the About page"></p>
+
+A drawing, not a photo of a phone. The app now speaks Brazilian Portuguese ([Languages](docs/languages.md)), and
+**More → About → What's new** opens the [list of every version](CHANGELOG.md). Translated by
+[centavodev](https://github.com/centavodev), thank you!
+
 ### New in 5.1.2 · A switch for each notification
 
 <p align="center"><img src="docs/images/notification-switches.png" width="620" alt="Drawing of the Notifications page with a switch for each alert, and the thanks on the About page"></p>
@@ -319,7 +327,8 @@ For developers: [how the app is built](docs/building.md).
 
 ## Thanks
 
-- [centavodev](https://github.com/centavodev): made the separate notification switches
+- [centavodev](https://github.com/centavodev): made the Portuguese translation
+  ([#6](https://github.com/Mackess1/OverDrive-Mobile/pull/6)) and the separate notification switches
   ([#3](https://github.com/Mackess1/OverDrive-Mobile/pull/3)), and suggested charging costs and the spreadsheet export
   ([#2](https://github.com/Mackess1/OverDrive-Mobile/issues/2)).
 

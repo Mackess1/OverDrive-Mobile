@@ -2,6 +2,10 @@
 
 Overdrive Mobile speaks **English**, **Español**, **Français**, **العربية** (Arabic) and **Português**.
 
+<p align="center"><img src="images/portuguese-whats-new.png" width="900" alt="Drawing of the language choice, the notifications in Portuguese, and What's new on the About page"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone.</sub></p>
+
 ## Change the language
 
 1. Open **More → App settings**.
