@@ -25,7 +25,8 @@ push messages from the car or a Telegram bot.
 - **Low tyre pressure**: a tyre is below your low-pressure limit. You're told once; if it goes back up and drops
   again you're told again.
 - **Tyre losing pressure**: a tyre has dropped by 0.2 bar (3 psi) or more since the last reading in the past few
-  hours, even if it's still above the limit, which can be an early sign of a puncture.
+  hours, even if it's still above the limit, which can be an early sign of a puncture. A quick drop to below the limit
+  comes as **Low tyre pressure**, or as this one if you turned that off.
 
 Pressures are shown in bar, or in psi if your car is set to miles.
 
@@ -71,12 +72,22 @@ Open **More → Notifications**:
 
 <p align="center"><img src="images/notifications-page.webp" width="300" alt="The Notifications page"></p>
 
+<p align="center"><img src="images/notification-switches.png" width="620" alt="Drawing of the Notifications page with a switch for each alert, and the thanks on the About page"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone. The picture above it is from before 5.1.2.</sub></p>
+
+Each alert has its own switch, so you can keep the ones you want and turn off the rest:
+
+- **Charging progress** on / off — the card that stays up while charging
+- **Charging finished** on / off — when charging completes or stops
+- **Low tyre pressure** on / off
+- **Tyre losing pressure** on / off
+- **Car in notifications** on / off
+- **Left unlocked** on / off
+- **Window left open** on / off
 - **Sentry events** on / off
 - **Low battery** on / off
-- **Left unlocked or window open** on / off
-- **Charging** on / off
-- **Tyre pressure** on / off
-- **Car in notifications** on / off
+- **Scheduled climate** on / off — when a scheduled climate start runs
 - **Low-pressure limit**: 1.6 to 3.0 bar (23 to 44 psi). The default is 2.2 bar (32 psi). Your car's recommended
   pressure is on the sticker inside the driver's door; a sensible limit is about 0.3 bar (4 psi) below it.
 

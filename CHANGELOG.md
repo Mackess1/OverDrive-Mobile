@@ -5,6 +5,18 @@ Download the latest from the [release folder](release).
 
 ---
 
+## 5.1.2 — 27 Dec 2026 · Alpha
+
+### Added
+- **A switch for each notification**: Charging progress, Charging finished, Low tyre pressure, Tyre losing pressure, Left
+  unlocked, Window left open and Scheduled climate. Your current choices stay as they are.
+  [Choose your alerts](docs/notifications.md)
+  Made by [centavodev](https://github.com/centavodev) in [#3](https://github.com/Mackess1/OverDrive-Mobile/pull/3).
+- **Thanks to** on the About page, for people who helped make the app.
+
+### Changed
+- With **Low tyre pressure** off, **Tyre losing pressure** also tells you about a quick drop to below your limit.
+
 ## 5.1.1 — 26 Dec 2026 · Alpha
 
 ### Added

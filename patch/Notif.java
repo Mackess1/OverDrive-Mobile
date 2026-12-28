@@ -39,9 +39,24 @@ public final class Notif {
 
     static SharedPreferences sp(Context c) { return c.getApplicationContext().getSharedPreferences("od_notif", Context.MODE_PRIVATE); }
 
-    public static boolean charging(Context c) { return sp(c).getBoolean("charging", true); }
-    public static boolean tyres(Context c) { return sp(c).getBoolean("tyres", true); }
-    /** "Left unlocked" and "Window open" reminders while parked. */
+    /** Either charging alert on: the live card while charging, or the finished/stopped one. */
+    public static boolean charging(Context c) { return chargingLive(c) || chargingDone(c); }
+    /** The card that stays up and updates while charging. Defaults to the old combined "Charging" switch. */
+    public static boolean chargingLive(Context c) { return sp(c).getBoolean("chargingLive", sp(c).getBoolean("charging", true)); }
+    /** "Charging complete" / "Charging stopped" when charging ends. */
+    public static boolean chargingDone(Context c) { return sp(c).getBoolean("chargingDone", sp(c).getBoolean("charging", true)); }
+    public static boolean tyres(Context c) { return tyreLow(c) || tyreDrop(c); }
+    /** A tyre below the low-pressure limit. Defaults to the old combined "Tyre pressure" switch. */
+    public static boolean tyreLow(Context c) { return sp(c).getBoolean("tyreLow", sp(c).getBoolean("tyres", true)); }
+    /** A tyre losing pressure quickly, even above the limit. */
+    public static boolean tyreDrop(Context c) { return sp(c).getBoolean("tyreDrop", sp(c).getBoolean("tyres", true)); }
+    /** "Left unlocked" reminder while parked. Defaults to the old combined switch. */
+    public static boolean unlocked(Context c) { return sp(c).getBoolean("unlocked", sp(c).getBoolean("security", true)); }
+    /** "Window open" reminder while parked. */
+    public static boolean windowOpen(Context c) { return sp(c).getBoolean("windowOpen", sp(c).getBoolean("security", true)); }
+    /** "Scheduled climate is starting" when a scheduled precondition runs. */
+    public static boolean scheduledClimate(Context c) { return sp(c).getBoolean("scheduledClimate", true); }
+    public static void setScheduledClimate(Context c, boolean on) { sp(c).edit().putBoolean("scheduledClimate", on).apply(); }
     /** Optional always-there card with battery, range, lock state and Lock / Climate buttons. */
     public static boolean status(Context c) { return sp(c).getBoolean("status", false); }
     public static void setStatus(Context c, boolean on) {
@@ -106,10 +121,15 @@ public final class Notif {
     public static boolean battery(Context c) { return sp(c).getBoolean("battery", true); }
     public static void setBattery(Context c, boolean on) { sp(c).edit().putBoolean("battery", on).apply(); schedule(c); }
 
-    public static boolean security(Context c) { return sp(c).getBoolean("security", true); }
-    public static void setSecurity(Context c, boolean on) {
-        sp(c).edit().putBoolean("security", on).apply();
-        if (!on) { cancel(c, ID_UNLOCKED); cancel(c, ID_WINDOW); }
+    public static boolean security(Context c) { return unlocked(c) || windowOpen(c); }
+    public static void setUnlocked(Context c, boolean on) {
+        sp(c).edit().putBoolean("unlocked", on).apply();
+        if (!on) cancel(c, ID_UNLOCKED);
+        schedule(c);
+    }
+    public static void setWindowOpen(Context c, boolean on) {
+        sp(c).edit().putBoolean("windowOpen", on).apply();
+        if (!on) cancel(c, ID_WINDOW);
         schedule(c);
     }
     static final int ID_UNLOCKED = 21, ID_WINDOW = 22, ID_TYRE_DROP = 23, ID_SENTRY = 24, ID_BATTERY = 25, ID_TEST = 26;
@@ -118,12 +138,14 @@ public final class Notif {
     /** Low-pressure limit in kPa (default 220 kPa = 2.2 bar = 32 psi). */
     public static int lowKpa(Context c) { return sp(c).getInt("lowKpa", 220); }
 
-    public static void setCharging(Context c, boolean on) {
-        sp(c).edit().putBoolean("charging", on).apply();
+    public static void setChargingLive(Context c, boolean on) {
+        sp(c).edit().putBoolean("chargingLive", on).apply();
         if (!on) cancelLive(c);
         schedule(c);
     }
-    public static void setTyres(Context c, boolean on) { sp(c).edit().putBoolean("tyres", on).apply(); schedule(c); }
+    public static void setChargingDone(Context c, boolean on) { sp(c).edit().putBoolean("chargingDone", on).apply(); schedule(c); }
+    public static void setTyreLow(Context c, boolean on) { sp(c).edit().putBoolean("tyreLow", on).apply(); schedule(c); }
+    public static void setTyreDrop(Context c, boolean on) { sp(c).edit().putBoolean("tyreDrop", on).apply(); schedule(c); }
     public static void setLowKpa(Context c, int k) { sp(c).edit().putInt("lowKpa", k).putString("tyreAlerted", "").apply(); }
 
     /** Background check every 15 minutes while any alert is on. */
@@ -227,7 +249,7 @@ public final class Notif {
         SharedPreferences p = sp(c);
         long now = System.currentTimeMillis();
         boolean parked = !s.getAccOn();
-        boolean unlocked = parked && s.getLockOverall() == 2;
+        boolean unlocked = unlocked(c) && parked && s.getLockOverall() == 2;
         if (!unlocked) {
             if (p.getLong("unlockedSince", 0) != 0 || p.getBoolean("unlockAlerted", false)) {
                 p.edit().putLong("unlockedSince", 0).putBoolean("unlockAlerted", false).apply();
@@ -252,7 +274,7 @@ public final class Notif {
         java.util.Map w = s.getWindowsPercent();
         boolean open = false;
         if (w != null) for (Object v : w.values()) if (v instanceof Number && ((Number) v).intValue() > 0) open = true;
-        open = open && parked;
+        open = open && parked && windowOpen(c);
         if (!open) {
             if (p.getLong("windowSince", 0) != 0 || p.getBoolean("windowAlerted", false)) {
                 p.edit().putLong("windowSince", 0).putBoolean("windowAlerted", false).apply();
@@ -287,10 +309,10 @@ public final class Notif {
         long t = System.currentTimeMillis();
         if (now && !was) {
             p.edit().putBoolean("wasCharging", true).putInt("startSoc", soc).putLong("startAt", t).apply();
-            live(c, s, soc, soc, t, true);
+            if (chargingLive(c)) live(c, s, soc, soc, t, true);
             soon(c);
         } else if (now) {
-            live(c, s, soc, p.getInt("startSoc", soc), p.getLong("startAt", t), false);
+            if (chargingLive(c)) live(c, s, soc, p.getInt("startSoc", soc), p.getLong("startAt", t), false);
             soon(c);
         } else if (!now && was) {
             cancelLive(c);
@@ -302,7 +324,7 @@ public final class Notif {
             String added = soc >= 0 && start >= 0 && soc > start ? "+" + (soc - start) + "%" : "";
             String took = at > 0 ? duration(t - at) : "";
             String body = join(soc >= 0 ? Tr.ts("Battery") + " " + soc + "%" : "", added, took, range(s));
-            post(c, CH_CHARGE, 11, title, body);
+            if (chargingDone(c)) post(c, CH_CHARGE, 11, title, body);
             try { ((JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE)).cancel(JOB_ID + 1); } catch (Throwable ignored) {}
         } else if (!known) {
             p.edit().putBoolean("wasCharging", now).apply();
@@ -431,6 +453,7 @@ public final class Notif {
         if (list == null || list.isEmpty()) return;
         SharedPreferences p = sp(c);
         int low = lowKpa(c);
+        boolean lowOn = tyreLow(c);
         String alerted = p.getString("tyreAlerted", "");
         StringBuilder lowNow = new StringBuilder();
         StringBuilder lowText = new StringBuilder();
@@ -452,17 +475,16 @@ public final class Notif {
                 lowNow.append(n).append(',');
                 if (!alerted.contains(n + ",")) { if (lowText.length() > 0) lowText.append(" · "); lowText.append(reading); }
             }
-            // quick loss: 20 kPa (3 psi) or more since the last reading in the past 6 hours
-            if (prev > 0 && prev - k >= 20 && System.currentTimeMillis() - prevAt < 6 * 3600 * 1000L && k >= low) {
+            if (NotifState.lostFast(prev, k, System.currentTimeMillis() - prevAt, low, lowOn)) {
                 if (dropText.length() > 0) dropText.append(" · ");
                 dropText.append(reading).append(" (−").append(fmtDelta(prev - k, psiUnit)).append(")");
             }
         }
-        e.putString("tyreAlerted", lowNow.toString()).apply();
-        if (lowText.length() > 0)
+        e.putString("tyreAlerted", lowOn ? lowNow.toString() : "").apply(); // off: nobody was told, so tell them once it is back on
+        if (lowText.length() > 0 && lowOn)
             post(c, CH_TYRES, 20, Tr.ts("Low tyre pressure"),
                 lowText + " · " + Tr.ts("Low-pressure limit") + " " + fmt(low, psiUnit));
-        if (dropText.length() > 0)
+        if (dropText.length() > 0 && tyreDrop(c))
             post(c, CH_TYRES, ID_TYRE_DROP, Tr.ts("Tyre losing pressure"), dropText.toString());
     }
 

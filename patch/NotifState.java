@@ -15,6 +15,11 @@ final class NotifState {
         return !charging && soc >= 0 && (soc <= Notif.LOW_SOC || told && soc <= Notif.LOW_SOC + 5);
     }
 
+    /** A tyre that lost 20 kPa (3 psi) or more within 6 hours. Below the limit the low-pressure alert says it, unless that one is off. */
+    static boolean lostFast(double before, double now, long ageMs, int low, boolean lowOn) {
+        return before > 0 && before - now >= 20 && ageMs < 6 * 3600 * 1000L && (now >= low || !lowOn);
+    }
+
     /** Fast alerts: milliseconds until the next look. 30 seconds, doubling up to 5 minutes while the car can't be reached. */
     static long pause(int fails) { return Math.min(30000L << Math.min(fails, 4), 300000L); }
 
