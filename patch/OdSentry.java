@@ -74,6 +74,7 @@ final class OdSentry extends OdPage {
         TextView n = OdKit.cap(act, "Roughly where they were: the side is the camera that saw them.");
         n.setGravity(android.view.Gravity.CENTER);
         p.addView(n, OdKit.lpTop(act, -1, -2, 8));
+        p.addView(OdKit.button(act, "Around me", true, v -> act.push(new OdAroundMe(act))), OdKit.lpTop(act, -1, -2, 10));
         add(p, 14);
 
         LinearLayout lp = OdKit.panel(act, 16);
