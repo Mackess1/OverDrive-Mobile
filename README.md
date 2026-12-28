@@ -317,6 +317,12 @@ For developers: [how the app is built](docs/building.md).
 - Signing out in Settings removes the session from your phone. Settings > Signed-in devices lets you revoke
   sessions on the car.
 
+## Thanks
+
+- [centavodev](https://github.com/centavodev): made the separate notification switches
+  ([#3](https://github.com/Mackess1/OverDrive-Mobile/pull/3)), and suggested charging costs and the spreadsheet export
+  ([#2](https://github.com/Mackess1/OverDrive-Mobile/issues/2)).
+
 ## Status
 
 This is a personal, community project and is provided as is. Each release is checked so that every part of the app
