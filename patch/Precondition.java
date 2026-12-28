@@ -86,7 +86,7 @@ public final class Precondition extends BroadcastReceiver {
                     Intent go = new Intent().setClassName(c, "com.overdrive.remote.widget.WidgetActionReceiver")
                         .setAction("com.overdrive.remote.WIDGET_ACTION").putExtra("cmd", "climate");
                     c.sendBroadcast(go);
-                    Notif.post(c, Notif.CH_STATUS, 31, Tr.ts("Scheduled climate"),
+                    if (Notif.scheduledClimate(c)) Notif.post(c, Notif.CH_STATUS, 31, Tr.ts("Scheduled climate"),
                         Tr.ts("Climate is starting so the car is comfortable when you leave."));
                 }
             } catch (Throwable ignored) {
