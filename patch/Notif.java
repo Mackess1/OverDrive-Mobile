@@ -453,6 +453,7 @@ public final class Notif {
         if (list == null || list.isEmpty()) return;
         SharedPreferences p = sp(c);
         int low = lowKpa(c);
+        boolean lowOn = tyreLow(c);
         String alerted = p.getString("tyreAlerted", "");
         StringBuilder lowNow = new StringBuilder();
         StringBuilder lowText = new StringBuilder();
@@ -474,14 +475,13 @@ public final class Notif {
                 lowNow.append(n).append(',');
                 if (!alerted.contains(n + ",")) { if (lowText.length() > 0) lowText.append(" · "); lowText.append(reading); }
             }
-            // quick loss: 20 kPa (3 psi) or more since the last reading in the past 6 hours
-            if (prev > 0 && prev - k >= 20 && System.currentTimeMillis() - prevAt < 6 * 3600 * 1000L && k >= low) {
+            if (NotifState.lostFast(prev, k, System.currentTimeMillis() - prevAt, low, lowOn)) {
                 if (dropText.length() > 0) dropText.append(" · ");
                 dropText.append(reading).append(" (−").append(fmtDelta(prev - k, psiUnit)).append(")");
             }
         }
-        e.putString("tyreAlerted", lowNow.toString()).apply();
-        if (lowText.length() > 0 && tyreLow(c))
+        e.putString("tyreAlerted", lowOn ? lowNow.toString() : "").apply(); // off: nobody was told, so tell them once it is back on
+        if (lowText.length() > 0 && lowOn)
             post(c, CH_TYRES, 20, Tr.ts("Low tyre pressure"),
                 lowText + " · " + Tr.ts("Low-pressure limit") + " " + fmt(low, psiUnit));
         if (dropText.length() > 0 && tyreDrop(c))

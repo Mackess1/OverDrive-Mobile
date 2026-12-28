@@ -36,6 +36,13 @@ New here? Follow the **[install guide](docs/install.md)**, then **[connect to yo
 
 ## Features
 
+### New in 5.1.2 · A switch for each notification
+
+<p align="center"><img src="docs/images/notification-switches.png" width="620" alt="Drawing of the Notifications page with a switch for each alert, and the thanks on the About page"></p>
+
+A drawing, not a photo of a phone. Choose each alert by itself, for example only when charging has finished.
+[Notifications](docs/notifications.md). Made by [centavodev](https://github.com/centavodev), thank you!
+
 ### New in 5.1.1 · What charging cost
 
 <p align="center"><img src="docs/images/charge-costs.png" width="620" alt="Drawing of the charge history with its total cost, and one charge with its price and Edit cost"></p>

@@ -25,7 +25,8 @@ push messages from the car or a Telegram bot.
 - **Low tyre pressure**: a tyre is below your low-pressure limit. You're told once; if it goes back up and drops
   again you're told again.
 - **Tyre losing pressure**: a tyre has dropped by 0.2 bar (3 psi) or more since the last reading in the past few
-  hours, even if it's still above the limit, which can be an early sign of a puncture.
+  hours, even if it's still above the limit, which can be an early sign of a puncture. A quick drop to below the limit
+  comes as **Low tyre pressure**, or as this one if you turned that off.
 
 Pressures are shown in bar, or in psi if your car is set to miles.
 
@@ -70,6 +71,10 @@ It updates every time the app checks the car. It makes no sound and is off until
 Open **More → Notifications**:
 
 <p align="center"><img src="images/notifications-page.webp" width="300" alt="The Notifications page"></p>
+
+<p align="center"><img src="images/notification-switches.png" width="620" alt="Drawing of the Notifications page with a switch for each alert, and the thanks on the About page"></p>
+
+<p align="center"><sub>A drawing, not a photo of a phone. The picture above it is from before 5.1.2.</sub></p>
 
 Each alert has its own switch, so you can keep the ones you want and turn off the rest:
 

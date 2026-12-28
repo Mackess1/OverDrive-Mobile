@@ -13,5 +13,7 @@ final class OdAbout extends CarPage {
         Hooks.updatesSection(this);
         part(Tr.ts("Details"), Collections.singletonList(row(Tr.ts("Versions and vehicle info"), null, "ux_info",
                 () -> push(MorePageKt.AboutPage(c)))));
+        part(Tr.ts("Thanks to"), Collections.singletonList(row("centavodev", Tr.ts("Made the separate notification switches, and suggested charging costs and the spreadsheet export"), "ux_spark",
+                () -> openLink("https://github.com/centavodev"))));
     }
 }

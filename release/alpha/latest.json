@@ -1,12 +1,12 @@
 {
-  "versionCode": 75,
-  "versionName": "5.1.1",
-  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.1.apk",
-  "sha256": "9ee56f87be0a4aa4a0fd1773314f7e3e413756b5ed9b1e44f43cf91d8b3e7c60",
+  "versionCode": 76,
+  "versionName": "5.1.2",
+  "apk": "https://github.com/Mackess1/Overdrive-Mobile/raw/main/release/alpha/OverdriveMobile-5.1.2.apk",
+  "sha256": "991b1792419a57fe421ce221b637d14ad1f4bc8ab85b130c38aba22c4f98dd2b",
   "notes": {
-    "en": "See what charging cost: the charge history now shows the period's total cost and average price, and every charge shows its cost, its place and whether it was a fast charge. Tap a charge for its details, and correct its cost there. Export charges as a spreadsheet from the same page.",
-    "es": "Mira lo que costó cargar: el historial de cargas muestra ahora el coste total y el precio medio del período, y cada carga muestra su coste, su lugar y si fue una carga rápida. Toca una carga para ver los detalles y corregir su coste. Exporta las cargas como hoja de cálculo desde la misma página.",
-    "fr": "Voyez ce que la recharge a coûté : l'historique affiche maintenant le coût total et le prix moyen de la période, et chaque recharge affiche son coût, son lieu et s'il s'agissait d'une recharge rapide. Touchez une recharge pour ses détails et pour corriger son coût. Exportez les recharges en tableur depuis la même page.",
-    "ar": "اعرف تكلفة الشحن: يعرض سجل الشحن الآن التكلفة الإجمالية ومتوسط السعر للفترة، ويعرض كل شحن تكلفته ومكانه وما إذا كان شحنًا سريعًا. اضغط على أي شحن لرؤية تفاصيله وتصحيح تكلفته. ويمكنك تصدير عمليات الشحن كجدول بيانات من الصفحة نفسها."
+    "en": "Choose each notification by itself: charging progress, charging finished, low tyre pressure, a tyre losing pressure, left unlocked, a window left open and scheduled climate each have their own switch. Your current choices stay as they are. Made by centavodev, who is now thanked on the About page.",
+    "es": "Elige cada notificación por separado: progreso de carga, carga terminada, presión baja, neumático que pierde presión, coche abierto, ventanilla abierta y climatización programada tienen su propio interruptor. Tus opciones actuales se mantienen. Hecho por centavodev, con un agradecimiento en la página Acerca de.",
+    "fr": "Choisissez chaque notification séparément : charge en cours, charge terminée, pression basse, pneu qui perd de la pression, voiture déverrouillée, vitre ouverte et climatisation programmée ont chacun leur interrupteur. Vos choix actuels sont conservés. Une contribution de centavodev, avec un merci sur la page À propos.",
+    "ar": "اختر كل إشعار على حدة: تقدم الشحن، وانتهاء الشحن، وانخفاض ضغط الإطارات، وإطار يفقد الضغط، والسيارة غير مقفلة، ونافذة مفتوحة، والمناخ المجدول، لكل منها مفتاحه الخاص. تبقى اختياراتك الحالية كما هي. مساهمة من centavodev، مع شكر في صفحة حول التطبيق."
   }
 }
