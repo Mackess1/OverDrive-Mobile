@@ -22,7 +22,7 @@ process.
 - [`Dlg.java`](Dlg.java): the pop-up / confirmation design
 - [`Insets.java`](Insets.java): keeps every screen clear of the status bar, navigation buttons and keyboard
 - [`Tr.java`](Tr.java) and [`TrInit.java`](TrInit.java): languages; translates screens, pop-ups and widgets
-- [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French and Arabic
+- [`translations.tsv`](translations.tsv): every phrase in English, Spanish, French, Arabic and Portuguese
 - [`Up.java`](Up.java), [`UpJob.java`](UpJob.java), [`UpReceiver.java`](UpReceiver.java): daily update check, Stable / Alpha channel and Update now (download and install)
 
 ## 3D Home artwork

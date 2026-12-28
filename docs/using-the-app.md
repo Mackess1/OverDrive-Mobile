@@ -285,7 +285,7 @@ data.
 
 Open from **More → App settings**.
 
-- **Language**: System default, English, Español, Français or العربية (see [Languages](languages.md))
+- **Language**: System default, English, Español, Français, العربية or Português (see [Languages](languages.md))
 - **Connection**: car address and backup address
 - **Live view quality**: Low, Medium or High
 - **Units**: tyre pressure (bar, psi, kPa), temperature (°C, °F) and distance (km, mi); see [Units](units.md)
