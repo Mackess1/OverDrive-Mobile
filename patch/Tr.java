@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * App translations: English (built in), Spanish, French and Arabic.
+ * App translations: English (built in), Spanish, French, Arabic and Portuguese.
  *
  * The app's text is written in English in its code, so translation happens on screen: every
  * TextView is checked as layouts change and known English text is swapped for the chosen language.
@@ -36,8 +36,8 @@ import java.util.Map;
 public final class Tr {
     private Tr() {}
 
-    public static final String[] CODES = {"", "en", "es", "fr", "ar"};
-    public static final String[] NAMES = {"System default", "English", "Español", "Français", "العربية"};
+    public static final String[] CODES = {"", "en", "es", "fr", "ar", "pt"};
+    public static final String[] NAMES = {"System default", "English", "Español", "Français", "العربية", "Português"};
 
     static Context app;
     static String lang = "";
@@ -61,7 +61,7 @@ public final class Tr {
     public static String effective() {
         if (lang != null && !lang.isEmpty()) return lang;
         String sys = Locale.getDefault().getLanguage();
-        if ("es".equals(sys) || "fr".equals(sys) || "ar".equals(sys)) return sys;
+        if ("es".equals(sys) || "fr".equals(sys) || "ar".equals(sys) || "pt".equals(sys)) return sys;
         return "en";
     }
 

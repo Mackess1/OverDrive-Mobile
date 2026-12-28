@@ -1,6 +1,6 @@
 # Languages
 
-Overdrive Mobile speaks **English**, **Español**, **Français** and **العربية** (Arabic).
+Overdrive Mobile speaks **English**, **Español**, **Français**, **العربية** (Arabic) and **Português**.
 
 ## Change the language
 
@@ -8,7 +8,7 @@ Overdrive Mobile speaks **English**, **Español**, **Français** and **العر�
 2. Scroll to **Language**.
 3. Tap a language. The app redraws straight away.
 
-**System default** follows your phone's language: Spanish, French or Arabic if your phone uses one of them,
+**System default** follows your phone's language: Spanish, French, Arabic or Portuguese if your phone uses one of them,
 otherwise English.
 
 ## Arabic
@@ -28,4 +28,4 @@ in English, and so do names you typed yourself, such as your car's name or saved
 ## Spotted a wrong or missing translation?
 
 The translations live in one file, [`patch/translations.tsv`](../patch/translations.tsv): one line per phrase, with
-English, Spanish, French and Arabic separated by tabs. Open an issue or a pull request with the fix.
+English, Spanish, French, Arabic and Portuguese separated by tabs. Open an issue or a pull request with the fix.
