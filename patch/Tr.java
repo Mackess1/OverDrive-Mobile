@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.RemoteViews;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -95,6 +96,10 @@ public final class Tr {
                 String v = all.getJSONObject(k).optString(l, "");
                 if (v.isEmpty()) continue;
                 map.put(k, v);
+                // Section headings are put in capitals before they get here ("LIGHTS & SIGNALS").
+                String caps = k.toUpperCase(Locale.ROOT);
+                if (!caps.equals(k) && !all.has(caps) && (!map.containsKey(caps) || Character.isUpperCase(k.charAt(0))))
+                    map.put(caps, v.toUpperCase(new Locale(l)));
                 // Fragments are pieces the app joins with live values ("Fan " + 3, 45 + "% open"),
                 // and multi-word phrases. Single words are only replaced when they are the whole text.
                 char a = k.charAt(0), z = k.charAt(k.length() - 1);
@@ -188,8 +193,23 @@ public final class Tr {
         }
         if (v instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) walk(g.getChildAt(i));
+            boolean row = g instanceof LinearLayout && ((LinearLayout) g).getOrientation() == LinearLayout.HORIZONTAL
+                && g.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                if (row) mirror(g.getChildAt(i));
+                walk(g.getChildAt(i));
+            }
         }
+    }
+
+    /** The app's own rows space their icons with left/right margins, which don't flip by themselves. */
+    static void mirror(View v) {
+        if (!(v.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) return;
+        ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+        if (p.isMarginRelative() || p.leftMargin == p.rightMargin) return;
+        p.setMarginStart(p.leftMargin);
+        p.setMarginEnd(p.rightMargin);
+        v.setLayoutParams(p);
     }
 
     /** Keeps everything under [root] translated as screens are built and change. */
