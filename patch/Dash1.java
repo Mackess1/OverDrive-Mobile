@@ -605,7 +605,7 @@ public final class Dash1 extends Page {
         tLock.setActive(lk == 1, ACCENT);
         tUnlock.setActive(lk == 2, AMBER);
         tClimate.setActive(s.getAcOn(), CYAN);
-        tClimate.caption.setText(s.getAcOn() ? "Climate on" : "Climate");
+        tClimate.caption.setText(s.getAcOn() ? "Climate is on" : "Climate");
         tSentry.setActive(s.getSentryEnabled(), ACCENT);
         tPower.setActive(OdCmd.started(act, s), ACCENT);
         tPower.caption.setText(OdCmd.powerName(act, s));

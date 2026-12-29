@@ -84,7 +84,7 @@ public final class Notif {
         boolean unlocked = s.getLockOverall() == 2;
         String title = join(Tr.ts(NotifState.lock(s.getLockOverall(), PanelState.doorOpen(s))), soc >= 0 ? soc + "%" : "", range(s));
         Double cab = s.getInsideTempC();
-        String text = join(label(s), s.getAcOn() ? Tr.ts("Climate on") : "", cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : "");
+        String text = join(label(s), s.getAcOn() ? Tr.ts("Climate is on") : "", cab != null ? Tr.ts("Cabin") + " " + Units.temp(cab) : "");
         if (!live) { text = Tr.ts("Last known") + ": " + title; title = Tr.ts("Couldn't reach the car"); }
         Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
         PendingIntent pi = open == null ? null : PendingIntent.getActivity(c, 13, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);

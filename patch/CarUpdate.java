@@ -197,7 +197,7 @@ public final class CarUpdate {
             d.setCancelable(false);
             LinearLayout col = card(a);
             col.addView(Donate.text(a, Tr.ts("Updating OverDrive on your car"), 20f, Th.TEXT, true));
-            col.addView(Donate.text(a, cur + "  →  " + next, 13f, Th.MUTED2, false));
+            col.addView(Donate.text(a, "\u200e" + cur + "  →  " + next, 13f, Th.MUTED2, false));
             phase = Donate.text(a, Tr.ts("Starting…"), 15f, Th.TEXT, false);
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, -2); l.topMargin = (int) (18 * dp);
             col.addView(phase, l);

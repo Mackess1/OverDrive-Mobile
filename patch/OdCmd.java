@@ -30,7 +30,7 @@ final class OdCmd {
         CarRepo.INSTANCE.command(act, label, new Function1<Api, JSONObject>() {
             public JSONObject invoke(Api a) { return cmd.run(a); }
         }, new Function2<Boolean, String, Unit>() {
-            public Unit invoke(Boolean ok, String msg) { try { if (msg != null) Toast.makeText(act, msg, Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) {} return Unit.INSTANCE; }
+            public Unit invoke(Boolean ok, String msg) { try { if (msg != null) Tr.makeText(act, msg, Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) {} return Unit.INSTANCE; }
         });
     }
 

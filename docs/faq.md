@@ -35,7 +35,7 @@ to install it over the old one. Your settings stay. See [Updates](updates.md).
 On older versions, download the newest APK from the [release folder](../release) and install it over the old one.
 
 **Can I use the app in my language?**
-English, Spanish, French and Arabic are built in: **More → App settings → Language**. See [Languages](languages.md).
+English, Spanish, French, Arabic, Portuguese and Hebrew are built in: **More → App settings → Language**. See [Languages](languages.md).
 
 **How much battery or data does it use?**
 Very little. Widgets refresh at most every 15 minutes (30 by default), and Home refreshes only while it's open. Live

@@ -462,7 +462,7 @@ final class SafeKeepPage extends CarPage {
             if (!r.optBoolean("success")) { say(err(r)); return; }
             StringBuilder b = new StringBuilder();
             for (JSONObject x : list(r.optJSONArray("routes")))
-                b.append(b.length() > 0 ? "\n\n" : "").append(Tr.ts(nameOf(LANES, x.optString("lane")))).append(" → ").append(x.optString("destName")).append("\n")
+                b.append(b.length() > 0 ? "\n\n" : "").append(Tr.ts(nameOf(LANES, x.optString("lane")))).append(Tr.rtl() ? " ← " : " → ").append(x.optString("destName")).append("\n")
                     .append(Tr.ts(x.optBoolean("mediaAllowed") ? "Uploads now" : x.optBoolean("smallAllowed") ? "Snapshots only" : nameOf(WHY, x.optString("reason"))));
             tell("Check my rules now", b.length() == 0 ? "Nothing is set to back up yet." : b.toString());
         })));

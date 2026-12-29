@@ -522,7 +522,7 @@ final class OdMore extends OdLook {
             LinearLayout words = OdKit.col(act);
             put(words, start(label(id == LIVE ? "Cameras" : title(id), 15, true)), 0);
             TextView state = start(label("", 13, false));
-            words.setPadding(dp(12), 0, dp(4), 0);
+            words.setPaddingRelative(dp(12), 0, dp(4), 0);
             put(words, state, 2);
             bindings.add(() -> {
                 String detail = id == CLIMATE ? (snap == null ? DASH : Tr.ts(active(CLIMATE) ? "Active" : "Off")) + " · \u2068" + cabin() + "\u2069" : state(id);
