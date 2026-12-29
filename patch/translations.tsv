@@ -54,17 +54,17 @@ All details	Todos los detalles	Tous les détails	كل التفاصيل	Todos os 
 All doors locked	Todas las puertas bloqueadas	Toutes les portes verrouillées	جميع الأبواب مقفلة	Todas as portas travadas	כל הדלתות נעולות
 All doors will unlock.	Se desbloquearán todas las puertas.	Toutes les portes seront déverrouillées.	سيتم فتح جميع الأبواب.	Todas as portas serão destravadas.	נעילת כל הדלתות תשתחרר.
 All windows will open slightly.	Todas las ventanas se abrirán un poco.	Toutes les vitres s’ouvriront légèrement.	ستُفتح جميع النوافذ قليلًا.	Todos os vidros vão abrir um pouco.	כל החלונות ייפתחו מעט.
-Anticipation	Anticipación	Anticipation	التوقّع	Antecipação	צפיית הנולד
+Anticipation	Anticipación	Anticipation	التوقّع	Antecipação	צפייה מראש
 App settings	Ajustes de la app	Réglages de l’app	إعدادات التطبيق	Configurações do app	הגדרות האפליקציה
 Apply	Aplicar	Appliquer	تطبيق	Aplicar	החלה
 Apply anyway	Aplicar de todos modos	Appliquer quand même	تطبيق على أي حال	Aplicar mesmo assim	להחיל בכל זאת
-Applying 	Aplicando 	Application 	جارٍ تطبيق	Aplicando 	מתבצעת החלה: 
+Applying 	Aplicando 	Application 	جارٍ تطبيق	Aplicando 	מחיל: 
 Are you sure?	¿Seguro?	Êtes-vous sûr ?	هل أنت متأكد؟	Tem certeza?	להמשיך בפעולה?
 Arm sentry	Activar centinela	Activer la sentinelle	تفعيل الحراسة	Ativar sentinela	הפעלת מצב שמירה
 Arm, configure and review	Activar, configurar y revisar	Activer, configurer et consulter	تفعيل وضبط ومراجعة	Ativar, configurar e revisar	הפעלה, הגדרה וסקירה
 Arm, sensitivity and zones	Activación, sensibilidad y zonas	Activation, sensibilité et zones	التفعيل والحساسية والمناطق	Ativação, sensibilidade e zonas	הפעלה, רגישות ואזורים
-Armed	Activado	Activée	مفعّل	Ativado	דרוך
-Arming sentry…	Activando centinela…	Activation de la sentinelle…	جارٍ تفعيل الحراسة…	Ativando sentinela…	מצב השמירה מופעל…
+Armed	Activado	Activée	مفعّل	Ativado	פועל
+Arming sentry…	Activando centinela…	Activation de la sentinelle…	جارٍ تفعيل الحراسة…	Ativando sentinela…	מפעיל מצב שמירה…
 Ask	Preguntar	Demander	اسأل	Perguntar	שאלה
 Ask about your car…	Pregunta sobre tu coche…	Posez une question sur votre voiture…	اسأل عن سيارتك…	Pergunte sobre seu carro…	שאלות על הרכב שלך…
 Ask before unlocking from a widget	Preguntar antes de desbloquear desde un widget	Demander avant de déverrouiller depuis un widget	اسأل قبل فتح القفل من الأداة	Perguntar antes de destravar pelo widget	בקשת אישור לפני ביטול נעילה מווידג׳ט
@@ -86,8 +86,8 @@ Backup address (optional)	Dirección de respaldo (opcional)	Adresse de secours (
 Battery	Batería	Batterie	البطارية	Bateria	סוללה
 Battery health	Salud de la batería	Santé de la batterie	صحة البطارية	Saúde da bateria	בריאות הסוללה
 Battery preheat	Precalentar batería	Préchauffage batterie	التسخين المسبق للبطارية	Pré-aquecimento da bateria	חימום מקדים לסוללה
-Battery preheat off	Precalentamiento apagado	Préchauffage désactivé	التسخين المسبق متوقف	Pré-aquecimento da bateria desligado	החימום המקדים לסוללה כבוי
-Battery preheat on	Precalentamiento encendido	Préchauffage activé	التسخين المسبق يعمل	Pré-aquecimento da bateria ligado	החימום המקדים לסוללה פועל
+Battery preheat off	Precalentamiento apagado	Préchauffage désactivé	التسخين المسبق متوقف	Pré-aquecimento da bateria desligado	כיבוי חימום מקדים לסוללה
+Battery preheat on	Precalentamiento encendido	Préchauffage activé	التسخين المسبق يعمل	Pré-aquecimento da bateria ligado	הפעלת חימום מקדים לסוללה
 Blind spot and cluster map	Punto ciego y mapa del cuadro	Angle mort et carte du combiné	النقطة العمياء وخريطة لوحة العدادات	Ponto cego e mapa do painel	שטח מת ומפה בלוח המחוונים
 Blind-spot views, chimes and navigation map projection.	Vistas de punto ciego, avisos sonoros y proyección del mapa.	Vues d’angle mort, carillons et projection de la carte.	مشاهد النقطة العمياء والتنبيهات الصوتية وعرض خريطة الملاحة.	Visualizações de ponto cego, alertas sonoros e projeção do mapa de navegação.	תצוגות שטח מת, צלילי התראה והקרנת מפת הניווט.
 Blink the hazards once	Parpadear las luces de emergencia una vez	Faire clignoter les warnings une fois	وميض أضواء التحذير مرة واحدة	Piscar o pisca-alerta uma vez	הבהוב יחיד של אורות החירום
@@ -98,8 +98,8 @@ Browser	Navegador	Navigateur	المتصفح	Navegador	דפדפן
 Buttons and quick controls	Botones y controles rápidos	Boutons et commandes rapides	الأزرار وعناصر التحكم السريعة	Botões e controles rápidos	כפתורים ופקדים מהירים
 Cabin	Cabina	Habitacle	المقصورة	Cabine	תא הנוסעים
 Cabin 	Cabina 	Habitacle 	المقصورة	Cabine 	תא הנוסעים 
-Cabin light off	Luz de cabina apagada	Éclairage habitacle éteint	ضوء المقصورة مطفأ	Luz da cabine desligada	תאורת הפנים כבויה
-Cabin light on	Luz de cabina encendida	Éclairage habitacle allumé	ضوء المقصورة مضاء	Luz da cabine ligada	תאורת הפנים דולקת
+Cabin light off	Luz de cabina apagada	Éclairage habitacle éteint	ضوء المقصورة مطفأ	Luz da cabine desligada	כיבוי תאורת הפנים
+Cabin light on	Luz de cabina encendida	Éclairage habitacle allumé	ضوء المقصورة مضاء	Luz da cabine ligada	הפעלת תאורת הפנים
 Cabin reading light	Luz de lectura	Liseuse	ضوء القراءة	Luz de leitura da cabine	תאורת קריאה
 Can't connect to the car	No se puede conectar con el coche	Impossible de se connecter à la voiture	تعذّر الاتصال بالسيارة	Não foi possível conectar ao carro	אין אפשרות להתחבר לרכב
 Can't connect to the car.	No se puede conectar con el coche.	Impossible de se connecter à la voiture.	تعذّر الاتصال بالسيارة.	Não foi possível conectar ao carro.	אין אפשרות להתחבר לרכב.
@@ -117,8 +117,8 @@ Car status	Estado del coche	État de la voiture	حالة السيارة	Status d
 Categories	Categorías	Catégories	الفئات	Categorias	קטגוריות
 Charge limit	Límite de carga	Limite de charge	حد الشحن	Limite de recarga	מגבלת טעינה
 Charge limit 	Límite de carga 	Limite de charge 	حد الشحن	Limite de recarga 	מגבלת טעינה 
-Charge limit off	Límite de carga desactivado	Limite de charge désactivée	حد الشحن متوقف	Limite de recarga desligado	מגבלת הטעינה כבויה
-Charge limit on	Límite de carga activado	Limite de charge activée	حد الشحن مفعّل	Limite de recarga ligado	מגבלת הטעינה פועלת
+Charge limit off	Límite de carga desactivado	Limite de charge désactivée	حد الشحن متوقف	Limite de recarga desligado	כיבוי מגבלת הטעינה
+Charge limit on	Límite de carga activado	Limite de charge activée	حد الشحن مفعّل	Limite de recarga ligado	הפעלת מגבלת הטעינה
 Charge limit unavailable	Límite de carga no disponible	Limite de charge indisponible	حد الشحن غير متاح	Limite de recarga indisponível	מגבלת הטעינה אינה זמינה
 Charging	Carga	Recharge	الشحن	Recarga	טעינה
 Charging history	Historial de carga	Historique de recharge	سجل الشحن	Histórico de recarga	היסטוריית טעינות
@@ -132,8 +132,8 @@ Climate	Clima	Climat	التكييف	Clima	בקרת אקלים
 Climate 	Clima 	Climat 	التكييف	Clima 	בקרת אקלים 
 Climate is off	La climatización está apagada	La climatisation est arrêtée	التكييف متوقف	A climatização está desligada	בקרת האקלים כבויה
 Climate is on	La climatización está encendida	La climatisation est en marche	التكييف يعمل	A climatização está ligada	בקרת האקלים פועלת
-Climate off	Clima apagado	Clim arrêtée	إيقاف التكييف	Clima desligado	בקרת האקלים כבויה
-Climate on	Clima encendido	Clim en marche	التكييف يعمل	Clima ligado	בקרת האקלים פועלת
+Climate off	Clima apagado	Clim arrêtée	إيقاف التكييف	Clima desligado	כיבוי בקרת אקלים
+Climate on	Clima encendido	Clim en marche	التكييف يعمل	Clima ligado	הפעלת בקרת אקלים
 Climate on / off	Clima encendido / apagado	Clim marche / arrêt	تشغيل / إيقاف التكييف	Clima ligado / desligado	הפעלה / כיבוי של בקרת האקלים
 Clip	Clip	Clip	مقطع	Gravação	סרטון
 Clips	Clips	Clips	المقاطع	Gravações	סרטונים
@@ -149,7 +149,7 @@ Connect	Conectar	Connecter	اتصال	Conectar	התחברות
 Connect to the OverDrive app running on your car.	Conéctate a la app OverDrive de tu coche.	Connectez-vous à l’app OverDrive de votre voiture.	اتصل بتطبيق OverDrive الذي يعمل في سيارتك.	Conecte-se ao app OverDrive em execução no seu carro.	התחברות לאפליקציית OverDrive שפועלת ברכב.
 Connected car	Coche conectado	Voiture connectée	السيارة المتصلة	Carro conectado	הרכב המחובר
 Connected, waiting for video…	Conectado, esperando vídeo…	Connecté, en attente de la vidéo…	متصل، بانتظار الفيديو…	Conectado, aguardando vídeo…	מחובר, בהמתנה לווידאו…
-Connecting…	Conectando…	Connexion…	جارٍ الاتصال…	Conectando…	מתבצעת התחברות…
+Connecting…	Conectando…	Connexion…	جارٍ الاتصال…	Conectando…	מתחבר…
 Connection	Conexión	Connexion	الاتصال	Conexão	חיבור
 Connection closed	Conexión cerrada	Connexion fermée	تم إغلاق الاتصال	Conexão encerrada	החיבור נסגר
 Connection lost	Conexión perdida	Connexion perdue	انقطع الاتصال	Conexão perdida	החיבור אבד
@@ -176,8 +176,8 @@ Create rules on the car's OverDrive app or ask the assistant to draft one.	Crea 
 Critical	Crítico	Critique	حرج	Crítico	קריטי
 Customize this widget	Personalizar este widget	Personnaliser ce widget	تخصيص هذه الأداة	Personalizar este widget	התאמה אישית של הווידג׳ט
 DC fast charge	Carga rápida DC	Recharge rapide DC	شحن سريع DC	Recarga rápida DC	טעינה מהירה DC
-DRL off	Luces diurnas apagadas	Feux de jour éteints	إيقاف أضواء النهار	Luzes diurnas desligadas	תאורת היום כבויה
-DRL on	Luces diurnas encendidas	Feux de jour allumés	تشغيل أضواء النهار	Luzes diurnas ligadas	תאורת היום דולקת
+DRL off	Luces diurnas apagadas	Feux de jour éteints	إيقاف أضواء النهار	Luzes diurnas desligadas	כיבוי תאורת יום
+DRL on	Luces diurnas encendidas	Feux de jour allumés	تشغيل أضواء النهار	Luzes diurnas ligadas	הפעלת תאורת יום
 Dashcam	Cámara de salpicadero	Dashcam	كاميرا القيادة	Dashcam	מצלמת דרך
 Dashcam quality, codec, layout and audio. Changes apply on the car right away.	Calidad, códec, diseño y audio de la cámara. Los cambios se aplican al instante.	Qualité, codec, disposition et audio de la dashcam. Les changements s’appliquent tout de suite.	جودة كاميرا القيادة والترميز والتخطيط والصوت. تُطبّق التغييرات فورًا.	Qualidade, codec, layout e áudio da dashcam. As alterações são aplicadas no carro na hora.	איכות, קידוד, פריסה ושמע של מצלמת הדרך. השינויים חלים ברכב מיד.
 Data usage	Uso de datos	Consommation de données	استخدام البيانات	Uso de dados	שימוש בנתונים
@@ -190,8 +190,8 @@ Details	Detalles	Détails	التفاصيل	Detalhes	פרטים
 Device	Dispositivo	Appareil	الجهاز	Dispositivo	מכשיר
 Device 	Dispositivo 	Appareil 	الجهاز	Dispositivo 	מכשיר 
 Devices	Dispositivos	Appareils	الأجهزة	Dispositivos	מכשירים
-Disarm	Desactivar	Désactiver	إلغاء التفعيل	Desativar	כיבוי הדריכה
-Disarming sentry…	Desactivando centinela…	Désactivation de la sentinelle…	جارٍ إلغاء الحراسة…	Desativando sentinela…	מצב השמירה נכבה…
+Disarm	Desactivar	Désactiver	إلغاء التفعيل	Desativar	כיבוי
+Disarming sentry…	Desactivando centinela…	Désactivation de la sentinelle…	جارٍ إلغاء الحراسة…	Desativando sentinela…	מכבה מצב שמירה…
 Distance	Distancia	Distance	المسافة	Distância	מרחק
 Do	Hacer	Faire	تنفيذ	Fazer	ביצוע
 Done	Hecho	Terminé	تم	Pronto	סיום
@@ -232,7 +232,7 @@ Find car / horn	Buscar coche / bocina	Localiser / klaxon	العثور على ا�
 Find my car	Buscar mi coche	Localiser ma voiture	أين سيارتي	Localizar meu carro	איפה הרכב שלי
 Flash	Destello	Appel de phares	وميض	Piscar	הבהוב
 Flash lights	Destellar luces	Faire clignoter les feux	وميض الأضواء	Piscar as luzes	הבהוב אורות
-Front	Delantera	Avant	الأمام	Dianteira	קדמי
+Front	Delantera	Avant	الأمام	Dianteira	מלפנים
 Front L	Del. izq.	Av. G	أمامي أيسر	Diant. esq.	קדמי ש׳
 Front R	Del. der.	Av. D	أمامي أيمن	Diant. dir.	קדמי י׳
 Front left	Delantera izquierda	Avant gauche	الأمامية اليسرى	Dianteira esquerda	קדמי שמאלי
@@ -255,7 +255,7 @@ Ice blue	Azul hielo	Bleu glacier	أزرق جليدي	Azul-gelo	כחול קרח
 If updates stop, review battery and background activity permissions in your phone's app settings.	Si dejan de actualizarse, revisa los permisos de batería y actividad en segundo plano del móvil.	Si les mises à jour s’arrêtent, vérifiez les autorisations de batterie et d’activité en arrière-plan.	إذا توقفت التحديثات، راجع أذونات البطارية والنشاط في الخلفية في إعدادات الهاتف.	Se as atualizações pararem, verifique as permissões de bateria e atividade em segundo plano nas configurações do app no seu celular.	אם העדכונים נפסקים, יש לבדוק את הרשאות הסוללה והפעילות ברקע בהגדרות האפליקציות בטלפון.
 Incidents	Incidentes	Incidents	الحوادث	Incidentes	אירועים
 Insights	Análisis	Analyses	رؤى	Análises	תובנות
-Invalid token	Token no válido	Jeton invalide	رمز غير صالح	Token inválido	האסימון אינו תקין
+Invalid token	Token no válido	Jeton invalide	رمز غير صالح	Token inválido	טוקן לא תקין
 Item	Elemento	Élément	عنصر	Item	פריט
 Item 	Elemento 	Élément 	عنصر	Item 	פריט 
 Its actions will run on the car immediately.	Sus acciones se ejecutarán en el coche de inmediato.	Ses actions s’exécuteront immédiatement sur la voiture.	ستُنفّذ إجراءاتها على السيارة فورًا.	Suas ações serão executadas no carro imediatamente.	הפעולות שלה יבוצעו ברכב מיד.
@@ -274,14 +274,14 @@ Live view	Vista en directo	Vue en direct	البث المباشر	Ao vivo	תצו�
 Live view quality	Calidad de la vista en directo	Qualité de la vue en direct	جودة البث المباشر	Qualidade da visualização ao vivo	איכות התצוגה החיה
 Live view refused: 	Vista en directo rechazada: 	Vue en direct refusée : 	تم رفض البث المباشر:	Visualização ao vivo recusada: 	התצוגה החיה נדחתה: 
 Load more	Cargar más	Charger plus	تحميل المزيد	Carregar mais	טעינת פריטים נוספים
-Loading car features…	Cargando funciones del coche…	Chargement des fonctions…	جارٍ تحميل ميزات السيارة…	Carregando funções do carro…	תכונות הרכב נטענות…
+Loading car features…	Cargando funciones del coche…	Chargement des fonctions…	جارٍ تحميل ميزات السيارة…	Carregando funções do carro…	טוען את תכונות הרכב…
 Location	Ubicación	Position	الموقع	Localização	מיקום
 Location unavailable	Ubicación no disponible	Position indisponible	الموقع غير متاح	Localização indisponível	המיקום אינו זמין
 Lock	Bloquear	Verrouiller	قفل	Travar	נעילה
 Lock all doors	Bloquear todas las puertas	Verrouiller toutes les portes	قفل جميع الأبواب	Travar todas as portas	נעילת כל הדלתות
 Lock doors	Bloquear puertas	Verrouiller les portes	قفل الأبواب	Travar as portas	נעילת הדלתות
 Locked	Bloqueado	Verrouillée	مقفلة	Travado	נעול
-Locking…	Bloqueando…	Verrouillage…	جارٍ القفل…	Travando…	מתבצעת נעילה…
+Locking…	Bloqueando…	Verrouillage…	جارٍ القفل…	Travando…	נועל…
 Long-press a position to rename or delete it.	Mantén pulsada una posición para renombrarla o eliminarla.	Appuyez longuement sur une position pour la renommer ou la supprimer.	اضغط مطولًا على وضعية لإعادة تسميتها أو حذفها.	Toque e segure uma posição para renomeá-la ou excluí-la.	לחיצה ארוכה על תנוחה מאפשרת לשנות את שמה או למחוק אותה.
 Low	Baja	Basse	منخفضة	Baixa	נמוך
 Low works best over the Zrok tunnel on mobile data.	Baja funciona mejor con datos móviles a través de un túnel.	Basse fonctionne mieux via un tunnel en données mobiles.	المنخفضة أفضل عبر النفق على بيانات الجوال.	Baixa funciona melhor pelo túnel Zrok nos dados móveis.	האיכות הנמוכה מתאימה ביותר למנהרת Zrok בנתונים סלולריים.
@@ -362,14 +362,14 @@ Quick actions	Acciones rápidas	Actions rapides	إجراءات سريعة	Açõe
 Quick controls	Controles rápidos	Commandes rapides	تحكم سريع	Controles rápidos	פקדים מהירים
 Ran 	Ejecutado 	Exécuté 	تم تشغيل	Executado 	הופעל: 
 Raw trip data	Datos brutos del viaje	Données brutes du trajet	بيانات الرحلة الخام	Dados brutos da viagem	נתוני נסיעה גולמיים
-Rear	Trasera	Arrière	الخلف	Traseira	אחורי
+Rear	Trasera	Arrière	الخلف	Traseira	מאחור
 Rear L	Tras. izq.	Arr. G	خلفي أيسر	Tras. esq.	אחורי ש׳
 Rear R	Tras. der.	Arr. D	خلفي أيمن	Tras. dir.	אחורי י׳
 Rear left	Trasera izquierda	Arrière gauche	الخلفية اليسرى	Traseira esquerda	אחורי שמאלי
 Rear right	Trasera derecha	Arrière droite	الخلفية اليمنى	Traseira direita	אחורי ימני
 Recall and save driver presets	Recuperar y guardar perfiles del conductor	Rappeler et enregistrer les préréglages	استدعاء وحفظ إعدادات السائق	Recuperar e salvar predefinições do motorista	שחזור ושמירה של תנוחות נהג
 Reconnect	Reconectar	Reconnecter	إعادة الاتصال	Reconectar	התחברות מחדש
-Reconnecting…	Reconectando…	Reconnexion…	جارٍ إعادة الاتصال…	Reconectando…	מתבצעת התחברות מחדש…
+Reconnecting…	Reconectando…	Reconnexion…	جارٍ إعادة الاتصال…	Reconectando…	מתחבר מחדש…
 Recording	Grabando	Enregistrement	تسجيل	Gravando	הקלטה
 Recording settings	Ajustes de grabación	Réglages d’enregistrement	إعدادات التسجيل	Configurações de gravação	הגדרות הקלטה
 Recording space and cleanup	Espacio de grabación y limpieza	Espace d’enregistrement et nettoyage	مساحة التسجيل والتنظيف	Espaço de gravação e limpeza	שטח הקלטה וניקוי
@@ -379,7 +379,7 @@ Recordings	Grabaciones	Enregistrements	التسجيلات	Gravações	הקלטו
 Recordings from sentry and dashcam will show up here.	Aquí aparecerán las grabaciones del centinela y la cámara.	Les enregistrements de la sentinelle et de la dashcam apparaîtront ici.	ستظهر هنا تسجيلات الحراسة وكاميرا القيادة.	As gravações da Sentinela e da dashcam aparecerão aqui.	הקלטות ממצב השמירה וממצלמת הדרך יופיעו כאן.
 Refresh failed	Error al actualizar	Échec de l’actualisation	فشل التحديث	Falha ao atualizar	הרענון נכשל
 Refresh widgets now	Actualizar widgets ahora	Actualiser les widgets	تحديث الأدوات الآن	Atualizar widgets agora	רענון הווידג׳טים עכשיו
-Refreshing…	Actualizando…	Actualisation…	جارٍ التحديث…	Atualizando…	מתבצע רענון…
+Refreshing…	Actualizando…	Actualisation…	جارٍ التحديث…	Atualizando…	מרענן…
 Reload	Recargar	Recharger	إعادة التحميل	Recarregar	טעינה מחדש
 Remote access	Acceso remoto	Accès à distance	الوصول عن بُعد	Acesso remoto	גישה מרחוק
 Rename	Renombrar	Renommer	إعادة تسمية	Renomear	שינוי שם
@@ -388,7 +388,7 @@ Reset usage counter	Reiniciar contador de uso	Réinitialiser le compteur	إعا�
 Response	Respuesta	Réponse	الاستجابة	Resposta	תגובה
 Revoke	Revocar	Révoquer	إلغاء	Revogar	ביטול הרשאה
 Right	Derecha	Droite	يمين	Direita	ימין
-Road sense	Lectura de la vía	Sens de la route	الوعي بالطريق	Leitura da via	חיישת כביש
+Road sense	Lectura de la vía	Sens de la route	الوعي بالطريق	Leitura da via	זיהוי מפגעים בדרך
 Route planner telemetry	Telemetría del planificador de rutas	Télémétrie du planificateur	بيانات مخطط المسار	Telemetria do planejador de rotas	טלמטריה לתכנון מסלול
 Routines	Rutinas	Routines	الإجراءات الروتينية	Rotinas	שגרות
 Routing	Rutas	Itinéraires	التوجيه	Rotas	ניתוב
@@ -415,23 +415,23 @@ See and revoke sessions on the car	Ver y revocar sesiones en el coche	Voir et r�
 Send test push	Enviar notificación de prueba	Envoyer une notification test	إرسال إشعار تجريبي	Enviar push de teste	שליחת התראת ניסיון
 Sentry	Centinela	Sentinelle	الحراسة	Sentinela	מצב שמירה
 Sentry & surveillance	Centinela y vigilancia	Sentinelle et surveillance	الحراسة والمراقبة	Sentinela e vigilância	מצב שמירה ומעקב
-Sentry armed	Centinela activado	Sentinelle activée	الحراسة مفعّلة	Sentinela ativada	מצב השמירה דרוך
-Sentry off	Centinela apagado	Sentinelle désactivée	الحراسة متوقفة	Sentinela desligada	מצב השמירה כבוי
+Sentry armed	Centinela activado	Sentinelle activée	الحراسة مفعّلة	Sentinela ativada	מצב השמירה פועל
+Sentry off	Centinela apagado	Sentinelle désactivée	الحراسة متوقفة	Sentinela desligada	כיבוי מצב שמירה
 Sentry on	Centinela activo	Sentinelle active	الحراسة تعمل	Sentinela ligada	מצב השמירה פועל
 Sentry on / off	Centinela on / off	Sentinelle marche / arrêt	تشغيل / إيقاف الحراسة	Sentinela ligada / desligada	הפעלה / כיבוי של מצב שמירה
-Sentry recording	Centinela grabando	Sentinelle en enregistrement	الحراسة تسجّل	Sentinela gravando	הקלטה במצב שמירה
+Sentry recording	Centinela grabando	Sentinelle en enregistrement	الحراسة تسجّل	Sentinela gravando	מצב השמירה מקליט
 Sentry settings	Ajustes del centinela	Réglages de la sentinelle	إعدادات الحراسة	Configurações da Sentinela	הגדרות מצב שמירה
 Sentry watches the cameras while parked and records anything that comes close.	El centinela vigila las cámaras con el coche aparcado y graba lo que se acerque.	La sentinelle surveille les caméras à l’arrêt et enregistre tout ce qui s’approche.	تراقب الحراسة الكاميرات أثناء الوقوف وتسجّل أي شيء يقترب.	A Sentinela monitora as câmeras com o carro estacionado e grava qualquer coisa que se aproxime.	מצב השמירה עוקב דרך המצלמות בזמן חניה ומקליט כל דבר שמתקרב.
 Session expired - sign in again	Sesión caducada: vuelve a iniciar sesión	Session expirée, reconnectez-vous	انتهت الجلسة - سجّل الدخول مجددًا	Sessão expirada - faça login novamente	פג תוקף החיבור - יש להתחבר שוב
 Session expired — sign in again from App settings	Sesión caducada: inicia sesión desde Ajustes de la app	Session expirée : reconnectez-vous depuis Réglages	انتهت الجلسة — سجّل الدخول من إعدادات التطبيق	Sessão expirada — faça login novamente nas Configurações do app	פג תוקף החיבור — יש להתחבר שוב דרך הגדרות האפליקציה
 Session not accepted. Sign in here or reconnect in the app.	Sesión no aceptada. Inicia sesión aquí o vuelve a conectar en la app.	Session refusée. Connectez-vous ici ou reconnectez l’app.	لم تُقبل الجلسة. سجّل الدخول هنا أو أعد الاتصال في التطبيق.	Sessão não aceita. Faça login aqui ou reconecte no app.	החיבור לא התקבל. יש להתחבר כאן או להתחבר מחדש באפליקציה.
 Session revoked	Sesión revocada	Session révoquée	تم إلغاء الجلسة	Sessão revogada	החיבור בוטל
-Sessions	Sesiones	Sessions	الجلسات	Sessões	חיבורים
+Sessions	Sesiones	Sessions	الجلسات	Sessões	טעינות
 Sessions and settings	Sesiones y ajustes	Sessions et réglages	الجلسات والإعدادات	Sessões e configurações	פעילות והגדרות
 Sessions on the car	Sesiones en el coche	Sessions sur la voiture	الجلسات في السيارة	Sessões no carro	חיבורים פעילים לרכב
 Sessions, costs and charge limit	Sesiones, costes y límite de carga	Sessions, coûts et limite de charge	الجلسات والتكاليف وحد الشحن	Sessões, custos e limite de carga	טעינות, עלויות ומגבלת טעינה
 Sessions, energy and cost	Sesiones, energía y coste	Sessions, énergie et coût	الجلسات والطاقة والتكلفة	Sessões, energia e custo	טעינות, אנרגיה ועלות
-Set 	Fijar 	Régler 	ضبط	Definir 	הגדרה: 
+Set 	Fijar 	Régler 	ضبط	Definir 	כוונון ל־
 Settings	Ajustes	Réglages	الإعدادات	Configurações	הגדרות
 Shown under Remote access in the car	Aparece en Acceso remoto en el coche	Affiché sous Accès à distance dans la voiture	يظهر ضمن الوصول عن بُعد في السيارة	Exibido em Acesso remoto no carro	מופיע תחת „גישה מרחוק” ברכב
 Sign in again	Volver a iniciar sesión	Se reconnecter	سجّل الدخول مجددًا	Fazer login novamente	התחברות מחדש לחשבון
@@ -451,7 +451,7 @@ Speed discipline	Control de la velocidad	Maîtrise de la vitesse	الالتزا�
 Start charging	Iniciar carga	Démarrer la recharge	بدء الشحن	Iniciar carregamento	התחלת טעינה
 Start charging now	Iniciar carga ahora	Démarrer la recharge maintenant	بدء الشحن الآن	Iniciar carregamento agora	להתחיל טעינה עכשיו
 Starting at 	Iniciando a 	Démarrage à 	بدء عند	Começando às 	מתחיל ב־
-Starting climate…	Encendiendo climatización…	Démarrage de la clim…	جارٍ تشغيل التكييف…	Ligando a climatização…	בקרת האקלים מופעלת…
+Starting climate…	Encendiendo climatización…	Démarrage de la clim…	جارٍ تشغيل التكييف…	Ligando a climatização…	מפעיל בקרת אקלים…
 Starting…	Iniciando…	Démarrage…	جارٍ البدء…	Iniciando…	מתחיל…
 State of health	Estado de salud	État de santé	الحالة الصحية	Estado de saúde	מצב בריאות הסוללה
 State of health and cell data	Estado de salud y datos de celdas	État de santé et cellules	الحالة الصحية وبيانات الخلايا	Estado de saúde e dados das células	מצב בריאות הסוללה ונתוני תאים
@@ -508,8 +508,8 @@ Turn hotspot on	Activar punto de acceso	Activer le point d’accès	تشغيل �
 Turn off	Apagar	Désactiver	إيقاف	Desligar	כיבוי
 Turn the car off?	¿Apagar el coche?	Éteindre la voiture ?	إطفاء السيارة؟	Desligar o carro?	לכבות את הרכב?
 Turn the car on?	¿Encender el coche?	Allumer la voiture ?	تشغيل السيارة؟	Ligar o carro?	להתניע את הרכב?
-Turning climate off…	Apagando climatización…	Arrêt de la clim…	جارٍ إيقاف التكييف…	Desligando a climatização…	בקרת האקלים נכבית…
-Turning off…	Apagando…	Arrêt…	جارٍ الإيقاف…	Desligando…	מתבצע כיבוי…
+Turning climate off…	Apagando climatización…	Arrêt de la clim…	جارٍ إيقاف التكييف…	Desligando a climatização…	מכבה בקרת אקלים…
+Turning off…	Apagando…	Arrêt…	جارٍ الإيقاف…	Desligando…	מכבה…
 Unavailable	No disponible	Indisponible	غير متاح	Indisponível	לא זמין
 Unknown error	Error desconocido	Erreur inconnue	خطأ غير معروف	Erro desconhecido	שגיאה לא ידועה
 Unlock	Desbloquear	Déverrouiller	فتح القفل	Destravar	ביטול נעילה
@@ -517,8 +517,8 @@ Unlock all doors	Desbloquear todas las puertas	Déverrouiller toutes les portes	
 Unlock doors	Desbloquear puertas	Déverrouiller les portes	فتح الأبواب	Destravar as portas	ביטול נעילת הדלתות
 Unlock the car?	¿Desbloquear el coche?	Déverrouiller la voiture ?	فتح قفل السيارة؟	Destravar o carro?	לבטל את נעילת הרכב?
 Unlocked	Desbloqueado	Déverrouillée	غير مقفلة	Destravado	לא נעול
-Unlocked: 	Desbloqueadas: 	Déverrouillées : 	غير مقفلة:	Destravadas: 	הנעילה בוטלה: 
-Unlocking…	Desbloqueando…	Déverrouillage…	جارٍ فتح القفل…	Destravando…	הנעילה מתבטלת…
+Unlocked: 	Desbloqueadas: 	Déverrouillées : 	غير مقفلة:	Destravadas: 	לא נעולות: 
+Unlocking…	Desbloqueando…	Déverrouillage…	جارٍ فتح القفل…	Destravando…	מבטל נעילה…
 Update to current position	Actualizar a la posición actual	Mettre à jour avec la position actuelle	التحديث إلى الوضعية الحالية	Atualizar para a posição atual	עדכון לתנוחה הנוכחית
 Updated	Actualizado	Mis à jour	تم التحديث	Atualizado	עודכן
 Updated 	Actualizado 	Mis à jour 	تم التحديث	Atualizado 	עודכן 
@@ -597,14 +597,14 @@ Language	Idioma	Langue	اللغة	Idioma	שפה
 System default	Idioma del sistema	Langue du système	لغة النظام	Padrão do sistema	ברירת המחדל של המערכת
 Updates	Actualizaciones	Mises à jour	التحديثات	Atualizações	עדכונים
 Check for updates	Buscar actualizaciones	Rechercher des mises à jour	التحقق من التحديثات	Verificar atualizações	בדיקת עדכונים
-Checking…	Comprobando…	Vérification…	جارٍ التحقق…	Verificando…	מתבצעת בדיקה…
+Checking…	Comprobando…	Vérification…	جارٍ التحقق…	Verificando…	בודק…
 You're up to date	Tienes la última versión	Vous êtes à jour	لديك أحدث إصدار	Você está atualizado	הגרסה עדכנית
 Couldn't check for updates	No se pudo comprobar	Vérification impossible	تعذّر التحقق من التحديثات	Não foi possível verificar as atualizações	בדיקת העדכונים נכשלה
 Update available	Actualización disponible	Mise à jour disponible	يتوفر تحديث	Atualização disponível	יש עדכון זמין
 What's new	Novedades	Nouveautés	ما الجديد	Novidades	מה חדש
 Update now	Actualizar ahora	Mettre à jour	التحديث الآن	Atualizar agora	עדכון עכשיו
 Later	Más tarde	Plus tard	لاحقًا	Depois	אחר כך
-Downloading… 	Descargando… 	Téléchargement… 	جارٍ التنزيل…	Baixando… 	מתבצעת הורדה… 
+Downloading… 	Descargando… 	Téléchargement… 	جارٍ التنزيل…	Baixando… 	מוריד… 
 Download failed	Error en la descarga	Échec du téléchargement	فشل التنزيل	Falha no download	ההורדה נכשלה
 The download didn't match the release checksum, so it wasn't installed.	La descarga no coincide con la suma de verificación, así que no se instaló.	Le téléchargement ne correspond pas à la somme de contrôle : il n’a pas été installé.	لم يطابق التنزيل رمز التحقق، لذلك لم يُثبَّت.	O download não correspondeu ao checksum da versão, por isso não foi instalado.	ההורדה לא תאמה לסיכום הביקורת של הגרסה, ולכן לא הותקנה.
 Allow Overdrive Mobile to install updates, then tap Update again.	Permite a Overdrive Mobile instalar actualizaciones y vuelve a tocar Actualizar.	Autorisez Overdrive Mobile à installer des mises à jour, puis touchez à nouveau Mettre à jour.	اسمح لـ Overdrive Mobile بتثبيت التحديثات ثم اضغط تحديث مجددًا.	Permita que o Overdrive Mobile instale atualizações e toque em Atualizar novamente.	יש לאפשר ל־Overdrive Mobile להתקין עדכונים ואז להקיש שוב על „עדכון”.
@@ -646,8 +646,8 @@ Tap to update Overdrive Mobile.	Toca para actualizar Overdrive Mobile.	Touchez p
 Update ready to install	Actualización lista para instalar	Mise à jour prête à installer	التحديث جاهز للتثبيت	Atualização pronta para instalar	העדכון מוכן להתקנה
 Tap to finish updating Overdrive Mobile.	Toca para terminar de actualizar Overdrive Mobile.	Touchez pour terminer la mise à jour d’Overdrive Mobile.	اضغط لإكمال تحديث Overdrive Mobile.	Toque para concluir a atualização do Overdrive Mobile.	יש להקיש כדי לסיים את עדכון Overdrive Mobile.
 Update failed	Error al actualizar	Échec de la mise à jour	فشل التحديث	Falha na atualização	העדכון נכשל
-Installing update…	Instalando actualización…	Installation de la mise à jour…	جارٍ تثبيت التحديث…	Instalando a atualização…	העדכון מותקן…
-Downloading update 	Descargando actualización 	Téléchargement de la mise à jour 	جارٍ تنزيل التحديث 	Baixando a atualização 	יורד עדכון 
+Installing update…	Instalando actualización…	Installation de la mise à jour…	جارٍ تثبيت التحديث…	Instalando a atualização…	מתקין עדכון…
+Downloading update 	Descargando actualización 	Téléchargement de la mise à jour 	جارٍ تنزيل التحديث 	Baixando a atualização 	מוריד עדכון 
 Patterns	Patrones	Motifs	أنماط	Padrões	דוגמאות
 Elements	Elementos	Éléments	العناصر	Elementos	איתני הטבע
 Space	Espacio	Espace	الفضاء	Espaço	חלל
@@ -754,8 +754,8 @@ All features	Todas las funciones	Toutes les fonctions	كل الميزات	Todos 
 Assistant	Asistente	Assistant	المساعد	Assistente	עוזר
 ● Live  ·  	● En directo  ·  	● Direct  ·  	● مباشر  ·  	● Ao vivo  ·  	● שידור חי  ·  
   ·  All  ·  	  ·  Todas  ·  	  ·  Toutes  ·  	  ·  الكل  ·  	  ·  Todas  ·  	  ·  הכול  ·  
-  ·  Front  ·  	  ·  Delantera  ·  	  ·  Avant  ·  	  ·  الأمام  ·  	  ·  Dianteira  ·  	  ·  קדמית  ·  
-  ·  Rear  ·  	  ·  Trasera  ·  	  ·  Arrière  ·  	  ·  الخلف  ·  	  ·  Traseira  ·  	  ·  אחורית  ·  
+  ·  Front  ·  	  ·  Delantera  ·  	  ·  Avant  ·  	  ·  الأمام  ·  	  ·  Dianteira  ·  	  מלפנים  
+  ·  Rear  ·  	  ·  Trasera  ·  	  ·  Arrière  ·  	  ·  الخلف  ·  	  ·  Traseira  ·  	  מאחור  
   ·  Left  ·  	  ·  Izquierda  ·  	  ·  Gauche  ·  	  ·  يسار  ·  	  ·  Esquerda  ·  	  ·  שמאל  ·  
   ·  Right  ·  	  ·  Derecha  ·  	  ·  Droite  ·  	  ·  يمين  ·  	  ·  Direita  ·  	  ·  ימין  ·  
   ·  low	  ·  baja	  ·  basse	  ·  منخفضة	  ·  baixa	  ·  נמוכה
@@ -948,7 +948,7 @@ Climate is starting so the car is comfortable when you leave.	El clima se está 
 Car in notifications	Coche en notificaciones	Voiture dans les notifications	السيارة في الإشعارات	Carro nas notificações	הרכב באזור ההתראות
 A quiet card that stays in the notification shade with battery, range and lock state, plus Lock and Climate buttons	Una tarjeta silenciosa que se queda en las notificaciones con batería, autonomía y bloqueo, y botones de Bloquear y Clima	Une carte discrète qui reste dans les notifications avec batterie, autonomie et verrouillage, plus les boutons Verrouiller et Climatisation	بطاقة هادئة تبقى في لوحة الإشعارات مع البطارية والمدى وحالة القفل، وزرّي القفل والتكييف	Um cartão discreto que fica na área de notificações com bateria, autonomia e estado da trava, além dos botões Travar e Clima	כרטיס שקט שנשאר באזור ההתראות עם סוללה, טווח ומצב נעילה, וכפתורי נעילה ואקלים
 Car status	Estado del coche	État de la voiture	حالة السيارة	Status do carro	מצב הרכב
-Climate on	Clima encendido	Climatisation allumée	التكييف يعمل	Clima ligado	בקרת האקלים פועלת
+Climate on	Clima encendido	Climatisation allumée	التكييف يعمل	Clima ligado	הפעלת בקרת אקלים
 What's new	Novedades	Nouveautés	ما الجديد	Novidades	מה חדש
 Got it	Entendido	Compris	حسنًا	Entendi	הבנתי
 Choose bar, psi or kPa, °C or °F, and km or miles in Settings → Units.	Elige bar, psi o kPa, °C o °F, y km o millas en Ajustes → Unidades.	Choisissez bar, psi ou kPa, °C ou °F, et km ou miles dans Réglages → Unités.	اختر bar أو psi أو kPa، و°C أو °F، وكم أو ميل من الإعدادات ← الوحدات.	Escolha bar, psi ou kPa, °C ou °F, e km ou milhas em Configurações → Unidades.	אפשר לבחור bar,‏ psi או kPa,‏ °C או °F, וק״מ או מיילים תחת הגדרות ← יחידות.
@@ -985,7 +985,7 @@ Version not checked yet	Versión aún no comprobada	Version pas encore vérifié
 On the car	En el coche	Sur la voiture	على السيارة	No carro	ברכב
 Check car for updates	Buscar actualizaciones del coche	Rechercher des mises à jour de la voiture	التحقق من تحديثات السيارة	Verificar atualizações no carro	בדיקת עדכונים לרכב
 Installs the newest OverDrive on the car, the same way its web page does. The app also checks the car twice a day and lets you know when there's an update.	Instala el OverDrive más reciente en el coche, igual que su página web. La app también revisa el coche dos veces al día y te avisa si hay una actualización.	Installe le dernier OverDrive sur la voiture, comme sa page web. L'application vérifie aussi la voiture deux fois par jour et vous prévient d'une mise à jour.	يثبّت أحدث إصدار من OverDrive على السيارة، بنفس طريقة صفحته على الويب. يتحقق التطبيق أيضًا من السيارة مرتين يوميًا ويُعلمك عند توفر تحديث.	Instala o OverDrive mais recente no carro, da mesma forma que a página web dele. O app também verifica o carro duas vezes ao dia e avisa você quando há uma atualização.	מתקין ברכב את גרסת OverDrive החדשה ביותר, באותה דרך שבה זה נעשה בדף האינטרנט שלו. האפליקציה גם בודקת את הרכב פעמיים ביום ומודיעה כשיש עדכון.
-Checking the car…	Comprobando el coche…	Vérification de la voiture…	جارٍ التحقق من السيارة…	Verificando o carro…	מתבצעת בדיקה ברכב…
+Checking the car…	Comprobando el coche…	Vérification de la voiture…	جارٍ التحقق من السيارة…	Verificando o carro…	בודק את הרכב…
 OverDrive's security lock blocked this. Approve it on the car screen, or update from the car.	El bloqueo de seguridad de OverDrive lo impidió. Apruébalo en la pantalla del coche o actualiza desde el coche.	Le verrou de sécurité d'OverDrive l'a bloqué. Approuvez sur l'écran de la voiture ou mettez à jour depuis la voiture.	منع قفل الأمان في OverDrive ذلك. وافق عليه من شاشة السيارة أو حدّث من السيارة.	A trava de segurança do OverDrive bloqueou isso. Aprove na tela do carro ou atualize pelo carro.	נעילת האבטחה של OverDrive חסמה את הפעולה. יש לאשר אותה במסך הרכב, או לעדכן מהרכב.
 This OverDrive version can't be updated from the phone. Update it on the car.	Esta versión de OverDrive no se puede actualizar desde el teléfono. Actualízala en el coche.	Cette version d'OverDrive ne peut pas être mise à jour depuis le téléphone. Faites-le sur la voiture.	لا يمكن تحديث هذا الإصدار من OverDrive من الهاتف. حدّثه من السيارة.	Esta versão do OverDrive não pode ser atualizada pelo celular. Atualize no carro.	אי אפשר לעדכן את גרסת OverDrive הזו מהטלפון. יש לעדכן אותה ברכב.
 Couldn't reach the car.	No se pudo conectar con el coche.	Impossible de joindre la voiture.	تعذّر الوصول إلى السيارة.	Não foi possível acessar o carro.	לא הייתה גישה לרכב.
@@ -1024,12 +1024,12 @@ Close windows	Cerrar ventanillas	Fermer les vitres	إغلاق النوافذ	Fec
 Car on map	Coche en el mapa	Voiture sur la carte	السيارة على الخريطة	Carro no mapa	הרכב במפה
 Refresh	Actualizar	Actualiser	تحديث	Atualizar	רענון
 Live view	Vista en vivo	Vue en direct	عرض مباشر	Ao vivo	תצוגה חיה
-Venting windows…	Ventilando ventanillas…	Entrouverture des vitres…	جارٍ فتح النوافذ للتهوية…	Entreabrindo vidros…	נפתח חרך בחלונות…
+Venting windows…	Ventilando ventanillas…	Entrouverture des vitres…	جارٍ فتح النوافذ للتهوية…	Entreabrindo vidros…	פותח חרך בחלונות…
 Windows vented	Ventanillas entreabiertas	Vitres entrouvertes	تم فتح النوافذ للتهوية	Vidros entreabertos	נפתח חרך בחלונות
-Closing windows…	Cerrando ventanillas…	Fermeture des vitres…	جارٍ إغلاق النوافذ…	Fechando vidros…	החלונות נסגרים…
+Closing windows…	Cerrando ventanillas…	Fermeture des vitres…	جارٍ إغلاق النوافذ…	Fechando vidros…	סוגר חלונות…
 Windows closing	Cerrando ventanillas	Vitres en cours de fermeture	النوافذ تُغلق	Vidros fechando	החלונות נסגרים
-Turning the car off…	Apagando el coche…	Arrêt de la voiture…	جارٍ إيقاف السيارة…	Desligando o carro…	הרכב נכבה…
-Starting the car…	Arrancando el coche…	Démarrage de la voiture…	جارٍ تشغيل السيارة…	Ligando o carro…	הרכב מותנע…
+Turning the car off…	Apagando el coche…	Arrêt de la voiture…	جارٍ إيقاف السيارة…	Desligando o carro…	מכבה את הרכב…
+Starting the car…	Arrancando el coche…	Démarrage de la voiture…	جارٍ تشغيل السيارة…	Ligando o carro…	מתניע את הרכב…
 Car turned off	Coche apagado	Voiture arrêtée	تم إيقاف السيارة	Carro desligado	הרכב כובה
 Car started	Coche arrancado	Voiture démarrée	تم تشغيل السيارة	Carro ligado	הרכב הותנע
 The car didn't do it.	El coche no lo hizo.	La voiture ne l'a pas fait.	لم تنفّذ السيارة ذلك.	O carro não fez isso.	הרכב לא ביצע את הפעולה.
@@ -1041,8 +1041,8 @@ Confirm it's you to switch the car on	Confirma que eres tú para encender el coc
 Car power	Encendido del coche	Contact de la voiture	تشغيل السيارة	Ignição	התנעת הרכב
 Turn car off	Apagar coche	Arrêter la voiture	إيقاف السيارة	Desligar o carro	כיבוי הרכב
 Start car	Arrancar coche	Démarrer la voiture	تشغيل السيارة	Ligar o carro	התנעת הרכב
-Starting	Arrancando	Démarrage	جارٍ التشغيل	Ligando	מתחיל
-Turning off	Apagando	Arrêt	جارٍ الإيقاف	Desligando	נכבה
+Starting	Arrancando	Démarrage	جارٍ التشغيل	Ligando	בהפעלה
+Turning off	Apagando	Arrêt	جارٍ الإيقاف	Desligando	כיבוי
 Yes	Sí	Oui	نعم	Sim	כן
 Cancel	Cancelar	Annuler	إلغاء	Cancelar	ביטול
 On	Encendido	Allumé	يعمل	Ligado	פועל
@@ -1050,7 +1050,7 @@ Off	Apagado	Éteint	متوقف	Desligado	כבוי
 Lock / unlock	Bloquear / desbloquear	Verrouiller / déverrouiller	قفل / فتح	Travar / destravar	נעילה / ביטול נעילה
 Car charging	Coche cargando	Voiture en charge	السيارة تشحن	Carro carregando	הרכב בטעינה
 to full	para completar	avant la charge complète	حتى الامتلاء	até a carga completa	עד טעינה מלאה
-Working out time to full…	Calculando el tiempo para completar…	Calcul du temps restant…	جارٍ حساب الوقت حتى الامتلاء…	Calculando o tempo até a carga completa…	מחושב הזמן עד לטעינה מלאה…
+Working out time to full…	Calculando el tiempo para completar…	Calcul du temps restant…	جارٍ حساب الوقت حتى الامتلاء…	Calculando o tempo até a carga completa…	מחשב זמן עד טעינה מלאה…
 Download	Descargar	Télécharger	تنزيل	Baixar	הורדה
 When it has downloaded, open it to install the update.	Cuando se descargue, ábrelo para instalar la actualización.	Une fois téléchargé, ouvrez-le pour installer la mise à jour.	عند اكتمال التنزيل، افتحه لتثبيت التحديث.	Quando o download terminar, abra-o para instalar a atualização.	בסיום ההורדה יש לפתוח את הקובץ כדי להתקין את העדכון.
 Couldn't open the download.	No se pudo abrir la descarga.	Impossible d'ouvrir le téléchargement.	تعذّر فتح التنزيل.	Não foi possível abrir o download.	פתיחת ההורדה נכשלה.
@@ -1158,7 +1158,7 @@ Summary	Resumen	Résumé	ملخص	Resumo	סיכום
 No readings are available yet. Make sure the car is awake and refresh.	Aún no hay lecturas. Comprueba que el coche esté activo y actualiza.	Aucune mesure pour l'instant. Vérifiez que la voiture est réveillée, puis actualisez.	لا توجد قراءات بعد. تأكد من أن السيارة نشطة ثم حدّث.	Ainda não há leituras disponíveis. Verifique se o carro está ativo e atualize.	אין עדיין קריאות. יש לוודא שהרכב ער ולרענן.
 Copy report	Copiar informe	Copier le rapport	نسخ التقرير	Copiar relatório	העתקת הדוח
 Copied	Copiado	Copié	تم النسخ	Copiado	הועתק
-Restoring apps and features…	Restaurando apps y funciones…	Restauration des apps et fonctions…	جارٍ استعادة التطبيقات والميزات…	Restaurando apps e recursos…	האפליקציות והתכונות משוחזרות…
+Restoring apps and features…	Restaurando apps y funciones…	Restauration des apps et fonctions…	جارٍ استعادة التطبيقات والميزات…	Restaurando apps e recursos…	משחזר אפליקציות ותכונות…
 Service mode is on, OverDrive hidden	Modo taller activado, OverDrive oculto	Mode atelier activé, OverDrive masqué	وضع الصيانة مفعّل وOverDrive مخفي	Modo oficina ligado, OverDrive oculto	מצב מוסך פועל, OverDrive מוסתר
 Service mode is on	Modo taller activado	Mode atelier activé	وضع الصيانة مفعّل	Modo oficina ligado	מצב מוסך פועל
 The car keeps trying until everything is back.	El coche sigue intentándolo hasta que todo vuelva.	La voiture réessaie jusqu'à ce que tout soit rétabli.	تواصل السيارة المحاولة حتى يعود كل شيء.	O carro continua tentando até tudo voltar.	הרכב ממשיך לנסות עד שהכול חוזר.
@@ -1204,17 +1204,17 @@ Turns the car's Wi-Fi on or off now. While off, OverDrive won't turn it back on 
 Turn the car's Wi-Fi off?	¿Apagar el Wi-Fi del coche?	Couper le Wi-Fi de la voiture ?	إيقاف واي فاي السيارة؟	Desligar o Wi-Fi do carro?	לכבות את ה־Wi-Fi של הרכב?
 If this phone reaches the car over Wi-Fi, the app loses the connection until Wi-Fi is turned on in the car.	Si este teléfono accede al coche por Wi-Fi, la app pierde la conexión hasta que se active el Wi-Fi en el coche.	Si ce téléphone joint la voiture par Wi-Fi, l'app perd la connexion jusqu'à ce que le Wi-Fi soit rallumé dans la voiture.	إذا كان هذا الهاتف يتصل بالسيارة عبر واي فاي، فسيفقد التطبيق الاتصال حتى يُشغَّل واي فاي من السيارة.	Se este celular acessa o carro pelo Wi-Fi, o app perde a conexão até o Wi-Fi ser ligado no carro.	אם הטלפון הזה מחובר לרכב דרך Wi-Fi, האפליקציה תאבד את החיבור עד שה־Wi-Fi יופעל ברכב.
 Cloudflare: use my own tunnel	Cloudflare: usar mi propio túnel	Cloudflare : utiliser mon propre tunnel	Cloudflare: استخدام نفقي الخاص	Cloudflare: usar meu próprio túnel	שימוש במנהרת Cloudflare משלי
-A token is saved on the car	Hay un token guardado en el coche	Un jeton est enregistré sur la voiture	يوجد رمز محفوظ في السيارة	Há um token salvo no carro	ברכב שמור אסימון
-Needs a tunnel token	Necesita un token de túnel	Nécessite un jeton de tunnel	يحتاج إلى رمز نفق	Precisa de um token de túnel	נדרש אסימון מנהרה
-Replace the tunnel token	Cambiar el token del túnel	Remplacer le jeton du tunnel	استبدال رمز النفق	Substituir o token do túnel	החלפת אסימון המנהרה
-Add a tunnel token	Añadir un token de túnel	Ajouter un jeton de tunnel	إضافة رمز نفق	Adicionar um token de túnel	הוספת אסימון מנהרה
+A token is saved on the car	Hay un token guardado en el coche	Un jeton est enregistré sur la voiture	يوجد رمز محفوظ في السيارة	Há um token salvo no carro	ברכב שמור טוקן
+Needs a tunnel token	Necesita un token de túnel	Nécessite un jeton de tunnel	يحتاج إلى رمز نفق	Precisa de um token de túnel	נדרש טוקן למנהרה
+Replace the tunnel token	Cambiar el token del túnel	Remplacer le jeton du tunnel	استبدال رمز النفق	Substituir o token do túnel	החלפת הטוקן של המנהרה
+Add a tunnel token	Añadir un token de túnel	Ajouter un jeton de tunnel	إضافة رمز نفق	Adicionar um token de túnel	הוספת טוקן למנהרה
 Sent to the car and stored there. It is never shown again.	Se envía al coche y se guarda allí. No se vuelve a mostrar.	Envoyé à la voiture et enregistré là-bas. Il n'est plus jamais affiché.	يُرسل إلى السيارة ويُحفظ فيها ولا يظهر مرة أخرى.	Enviado ao carro e armazenado lá. Nunca é exibido de novo.	נשלח לרכב ונשמר בו. הוא לא יוצג שוב לעולם.
-Remove the tunnel token	Quitar el token del túnel	Supprimer le jeton du tunnel	إزالة رمز النفق	Remover o token do túnel	הסרת אסימון המנהרה
-Remove the tunnel token?	¿Quitar el token del túnel?	Supprimer le jeton du tunnel ?	إزالة رمز النفق؟	Remover o token do túnel?	להסיר את אסימון המנהרה?
+Remove the tunnel token	Quitar el token del túnel	Supprimer le jeton du tunnel	إزالة رمز النفق	Remover o token do túnel	הסרת הטוקן של המנהרה
+Remove the tunnel token?	¿Quitar el token del túnel?	Supprimer le jeton du tunnel ?	إزالة رمز النفق؟	Remover o token do túnel?	להסיר את הטוקן של המנהרה?
 The car goes back to a free Cloudflare address, which changes.	El coche vuelve a una dirección gratuita de Cloudflare, que cambia.	La voiture revient à une adresse Cloudflare gratuite, qui change.	تعود السيارة إلى عنوان Cloudflare مجاني يتغيّر.	O carro volta a um endereço gratuito da Cloudflare, que muda.	הרכב יחזור לכתובת Cloudflare חינמית, שמשתנה מדי פעם.
 Remove	Quitar	Supprimer	إزالة	Remover	הסרה
-Cloudflare tunnel token	Token del túnel de Cloudflare	Jeton du tunnel Cloudflare	رمز نفق Cloudflare	Token do túnel da Cloudflare	אסימון מנהרת Cloudflare
-Token	Token	Jeton	الرمز	Token	אסימון
+Cloudflare tunnel token	Token del túnel de Cloudflare	Jeton du tunnel Cloudflare	رمز نفق Cloudflare	Token do túnel da Cloudflare	טוקן למנהרת Cloudflare
+Token	Token	Jeton	الرمز	Token	טוקן
 Saved. It applies when the tunnel restarts.	Guardado. Se aplica al reiniciar el túnel.	Enregistré. Appliqué au redémarrage du tunnel.	تم الحفظ. يُطبَّق عند إعادة تشغيل النفق.	Salvo. Vale quando o túnel reiniciar.	נשמר. השינוי יחול כשהמנהרה תופעל מחדש.
 No BYD dashcam folder was found. Check the microSD card in the car.	No se encontró la carpeta de la cámara BYD. Revisa la tarjeta microSD del coche.	Aucun dossier de dashcam BYD trouvé. Vérifiez la carte microSD de la voiture.	لم يُعثر على مجلد كاميرا BYD. تحقق من بطاقة microSD في السيارة.	Nenhuma pasta da dashcam BYD foi encontrada. Verifique o cartão microSD no carro.	לא נמצאה תיקייה של מצלמת הדרך של BYD. יש לבדוק את כרטיס ה־microSD ברכב.
 No BYD dashcam videos were found.	No se encontraron vídeos de la cámara BYD.	Aucune vidéo de la dashcam BYD trouvée.	لم يُعثر على مقاطع من كاميرا BYD.	Nenhum vídeo da dashcam BYD foi encontrado.	לא נמצאו סרטונים של מצלמת הדרך של BYD.
@@ -1387,7 +1387,7 @@ Turn on	Activar	Activer	تشغيل	Ligar	הפעלה
 Name	Nombre	Nom	الاسم	Nome	שם
 Remove this storage?	¿Quitar este almacenamiento?	Retirer ce stockage ?	إزالة هذا التخزين؟	Remover este armazenamento?	להסיר את האחסון הזה?
 Uploads to it stop. Files already there stay where they are.	Dejan de subirse archivos. Los que ya están allí se quedan.	Les envois s'arrêtent. Les fichiers déjà présents restent en place.	يتوقف الرفع إليه. تبقى الملفات الموجودة فيه كما هي.	Os envios para ele param. Os arquivos que já estão lá continuam onde estão.	ההעלאות אליו ייפסקו. הקבצים שכבר נמצאים בו יישארו במקומם.
-Writing a small test file…	Escribiendo un pequeño archivo de prueba…	Écriture d'un petit fichier test…	جارٍ كتابة ملف اختبار صغير…	Gravando um pequeno arquivo de teste…	נכתב קובץ ניסיון קטן…
+Writing a small test file…	Escribiendo un pequeño archivo de prueba…	Écriture d'un petit fichier test…	جارٍ كتابة ملف اختبار صغير…	Gravando um pequeno arquivo de teste…	כותב קובץ ניסיון קטן…
 The server's key has changed	La clave del servidor ha cambiado	La clé du serveur a changé	تغيّر مفتاح الخادم	A chave do servidor mudou	המפתח של השרת השתנה
 Trust this server?	¿Confiar en este servidor?	Faire confiance à ce serveur ?	الوثوق بهذا الخادم؟	Confiar neste servidor?	לתת אמון בשרת הזה?
 This is expected only if the server was reinstalled. Trust it only if the key matches your server:	Solo es normal si se reinstaló el servidor. Confía solo si la clave coincide con tu servidor:	Normal uniquement si le serveur a été réinstallé. N'acceptez que si la clé correspond à votre serveur :	هذا متوقع فقط إذا أُعيد تثبيت الخادم. ثق به فقط إذا طابق المفتاح خادمك:	Isso só é esperado se o servidor tiver sido reinstalado. Confie apenas se a chave corresponder à do seu servidor:	זה צפוי רק אם השרת הותקן מחדש. יש לתת בו אמון רק אם המפתח תואם לשרת שלך:
@@ -1458,7 +1458,7 @@ Back up past trips	Copiar viajes anteriores	Sauvegarder les trajets passés	نس
 Past trips are being queued	Añadiendo viajes anteriores a la cola	Trajets passés mis en file d'attente	تُضاف الرحلات السابقة إلى القائمة	Adicionando viagens anteriores à fila	נסיעות קודמות נכנסות לתור
 Restore trips	Restaurar viajes	Restaurer les trajets	استعادة الرحلات	Restaurar viagens	שחזור נסיעות
 Adds trips from your storage that the car no longer has	Añade los viajes de tu almacenamiento que el coche ya no tiene	Ajoute les trajets de votre stockage que la voiture n'a plus	يضيف من تخزينك الرحلات التي لم تعد في السيارة	Adiciona viagens do seu armazenamento que o carro não tem mais	מוסיף מהאחסון שלך נסיעות שכבר אינן ברכב
-Downloading trips…	Descargando viajes…	Téléchargement des trajets…	جارٍ تنزيل الرحلات…	Baixando viagens…	הנסיעות יורדות…
+Downloading trips…	Descargando viajes…	Téléchargement des trajets…	جارٍ تنزيل الرحلات…	Baixando viagens…	מוריד נסיעות…
 Found	Encontrados	Trouvés	عُثر على	Encontradas	נמצאו
 Added	Añadidos	Ajoutés	أُضيف	Adicionadas	נוסף
 Restore settings	Restaurar ajustes	Restaurer les réglages	استعادة الإعدادات	Restaurar configurações	שחזור הגדרות
@@ -1528,7 +1528,7 @@ Battery report	Informe de batería	Rapport de batterie	تقرير البطاري
 Share as PDF	Compartir como PDF	Partager en PDF	مشاركة كملف PDF	Compartilhar como PDF	שיתוף כ־PDF
 Waiting for the car's estimate	Esperando la estimación del coche	En attente de l’estimation de la voiture	بانتظار تقدير السيارة	Aguardando a estimativa do carro	בהמתנה להערכת הרכב
 Last charges	Últimas cargas	Dernières recharges	آخر عمليات الشحن	Últimas recargas	טעינות אחרונות
-Loading…	Cargando…	Chargement…	جارٍ التحميل…	Carregando…	נטען…
+Loading…	Cargando…	Chargement…	جارٍ التحميل…	Carregando…	טוען…
 All charges	Todas las cargas	Toutes les recharges	كل عمليات الشحن	Todas as recargas	כל הטעינות
 Battery settings	Ajustes de batería	Réglages de la batterie	إعدادات البطارية	Configurações da bateria	הגדרות סוללה
 OverDrive's estimate	Estimación de OverDrive	Estimation d’OverDrive	تقدير OverDrive	Estimativa do OverDrive	ההערכה של OverDrive
@@ -1561,7 +1561,7 @@ The car couldn't delete it	El coche no pudo eliminarlo	La voiture n’a pas pu l
 No detail saved for this clip.	No hay detalles guardados de este clip.	Aucun détail enregistré pour ce clip.	لا توجد تفاصيل محفوظة لهذا المقطع.	Nenhum detalhe salvo para esta gravação.	לא נשמרו פרטים על הסרטון הזה.
 Only parked things or movement were seen.	Solo se vieron cosas aparcadas o movimiento.	Seuls des objets garés ou du mouvement ont été vus.	شوهدت أشياء متوقفة أو حركة فقط.	Só foram vistos objetos estacionados ou movimento.	נראו רק עצמים חונים או תנועה.
 All windows open a little.	Todas las ventanas se abren un poco.	Toutes les vitres s’ouvrent un peu.	تُفتح كل النوافذ قليلًا.	Todos os vidros abrem um pouco.	כל החלונות נפתחים מעט.
-Getting it ready…	Preparándolo…	Préparation…	جارٍ التحضير…	Preparando…	מתבצעת הכנה…
+Getting it ready…	Preparándolo…	Préparation…	جارٍ التحضير…	Preparando…	מכין…
 Couldn't get the file from the car	No se pudo obtener el archivo del coche	Impossible d’obtenir le fichier de la voiture	تعذّر جلب الملف من السيارة	Não foi possível obter o arquivo do carro	קבלת הקובץ מהרכב נכשלה
 Saved in the app's folder	Guardado en la carpeta de la app	Enregistré dans le dossier de l’app	حُفظ في مجلد التطبيق	Salvo na pasta do app	נשמר בתיקיית האפליקציה
 Saved to Downloads/OverDrive	Guardado en Descargas/OverDrive	Enregistré dans Téléchargements/OverDrive	حُفظ في التنزيلات/OverDrive	Salvo em Downloads/OverDrive	נשמר אל Downloads/OverDrive
@@ -1904,8 +1904,8 @@ In OverDrive on the car, open Diagnostics, then ADB Console, and run this. Enter
 Confirm with Face ID or fingerprint.	Confirma con Face ID o la huella.	Confirmez avec Face ID ou l’empreinte.	أكّد باستخدام Face ID أو بصمة الإصبع.	Confirme com Face ID ou impressão digital.	אישור באמצעות Face ID או טביעת אצבע.
 Car Wi-Fi on / off	Wi-Fi del coche sí / no	Wi-Fi de la voiture oui / non	تشغيل / إيقاف Wi-Fi السيارة	Wi-Fi do carro ligado/desligado	הפעלה / כיבוי של ה־Wi-Fi ברכב
 The car's Wi-Fi	El Wi-Fi del coche	Le Wi-Fi de la voiture	Wi-Fi السيارة	O Wi-Fi do carro	ה־Wi-Fi של הרכב
-Turning the car's Wi-Fi on…	Activando el Wi-Fi del coche…	Activation du Wi-Fi de la voiture…	جارٍ تشغيل Wi-Fi السيارة…	Ligando o Wi-Fi do carro…	ה־Wi-Fi של הרכב מופעל…
-Turning the car's Wi-Fi off…	Apagando el Wi-Fi del coche…	Désactivation du Wi-Fi de la voiture…	جارٍ إيقاف Wi-Fi السيارة…	Desligando o Wi-Fi do carro…	ה־Wi-Fi של הרכב נכבה…
+Turning the car's Wi-Fi on…	Activando el Wi-Fi del coche…	Activation du Wi-Fi de la voiture…	جارٍ تشغيل Wi-Fi السيارة…	Ligando o Wi-Fi do carro…	מפעיל את ה־Wi-Fi של הרכב…
+Turning the car's Wi-Fi off…	Apagando el Wi-Fi del coche…	Désactivation du Wi-Fi de la voiture…	جارٍ إيقاف Wi-Fi السيارة…	Desligando o Wi-Fi do carro…	מכבה את ה־Wi-Fi של הרכב…
 The car's Wi-Fi is on	El Wi-Fi del coche está activado	Le Wi-Fi de la voiture est activé	Wi-Fi السيارة قيد التشغيل	O Wi-Fi do carro está ligado	ה־Wi-Fi של הרכב פועל
 The car's Wi-Fi is off	El Wi-Fi del coche está apagado	Le Wi-Fi de la voiture est désactivé	Wi-Fi السيارة متوقف	O Wi-Fi do carro está desligado	ה־Wi-Fi של הרכב כבוי
 The car stopped answering. Its Wi-Fi may be off now.	El coche dejó de responder. Puede que su Wi-Fi ya esté apagado.	La voiture ne répond plus. Son Wi-Fi est peut-être désactivé.	توقفت السيارة عن الرد. ربما أصبح Wi-Fi متوقفًا الآن.	O carro parou de responder. O Wi-Fi dele pode estar desligado agora.	הרכב הפסיק לענות. ייתכן שה־Wi-Fi שלו כבוי עכשיו.
@@ -1929,8 +1929,8 @@ Send connected devices through the tunnel	Enviar los dispositivos conectados por
 Set	Definida	Défini	معيّنة	Definida	מוגדרת
 Start with the car	Encender con el coche	Démarrer avec la voiture	التشغيل مع السيارة	Ligar com o carro	הפעלה עם הרכב
 The password needs 8 to 63 characters.	La contraseña necesita entre 8 y 63 caracteres.	Le mot de passe doit comporter de 8 à 63 caractères.	يجب أن تتكون كلمة المرور من 8 إلى 63 حرفًا.	A senha precisa ter de 8 a 63 caracteres.	הסיסמה צריכה להכיל 8 עד 63 תווים.
-Turning the hotspot off…	Apagando el punto de acceso…	Désactivation du point d'accès…	جارٍ إيقاف نقطة الاتصال…	Desligando o hotspot…	הנקודה החמה נכבית…
-Turning the hotspot on…	Encendiendo el punto de acceso…	Activation du point d'accès…	جارٍ تشغيل نقطة الاتصال…	Ligando o hotspot…	הנקודה החמה מופעלת…
+Turning the hotspot off…	Apagando el punto de acceso…	Désactivation du point d'accès…	جارٍ إيقاف نقطة الاتصال…	Desligando o hotspot…	מכבה את הנקודה החמה…
+Turning the hotspot on…	Encendiendo el punto de acceso…	Activation du point d'accès…	جارٍ تشغيل نقطة الاتصال…	Ligando o hotspot…	מפעיל את הנקודה החמה…
 Turns it back on when the car switches it off	Lo vuelve a encender cuando el coche lo apaga	Le réactive quand la voiture le coupe	يعيد تشغيلها عندما توقفها السيارة	Liga de novo quando o carro o desliga	מפעיל אותה מחדש כשהרכב מכבה אותה
 Use OverDrive's proxy for connected devices	Usar el proxy de OverDrive en los dispositivos conectados	Utiliser le proxy d'OverDrive pour les appareils connectés	استخدام وكيل OverDrive للأجهزة المتصلة	Usar o proxy do OverDrive para os dispositivos conectados	שימוש ב־proxy של OverDrive למכשירים מחוברים
 Use OverDrive's proxy for the car	Usar el proxy de OverDrive en el coche	Utiliser le proxy d'OverDrive pour la voiture	استخدام وكيل OverDrive للسيارة	Usar o proxy do OverDrive para o carro	שימוש ב־proxy של OverDrive לרכב
@@ -2121,27 +2121,27 @@ This camera set is a guess for your car. If the lines on the ground don't meet, 
 Read only	Solo lectura	Lecture seule	قراءة فقط	Somente leitura	קריאה בלבד
 Read and control	Lectura y control	Lecture et contrôle	قراءة وتحكم	Leitura e controle	קריאה ושליטה
 Allow Muse to connect	Permitir que Muse se conecte	Autoriser Muse à se connecter	السماح لـ Muse بالاتصال	Permitir que o Muse se conecte	לאפשר ל־Muse להתחבר
-Off turns Muse away at once. Your tokens are kept.	Al apagarlo, Muse deja de tener acceso al momento. Tus tokens se conservan.	Désactivé, Muse perd l'accès aussitôt. Vos jetons sont conservés.	عند الإيقاف يفقد Muse الوصول فورًا. تبقى رموزك محفوظة.	Ao desligar, o Muse perde o acesso na hora. Seus tokens são mantidos.	כיבוי מנתק את Muse מיד. האסימונים שלך נשמרים.
+Off turns Muse away at once. Your tokens are kept.	Al apagarlo, Muse deja de tener acceso al momento. Tus tokens se conservan.	Désactivé, Muse perd l'accès aussitôt. Vos jetons sont conservés.	عند الإيقاف يفقد Muse الوصول فورًا. تبقى رموزك محفوظة.	Ao desligar, o Muse perde o acesso na hora. Seus tokens são mantidos.	כיבוי מנתק את Muse מיד. הטוקנים שלך נשמרים.
 Allow vehicle control	Permitir el control del vehículo	Autoriser le contrôle du véhicule	السماح بالتحكم في السيارة	Permitir o controle do veículo	לאפשר שליטה ברכב
 Climate, Sentry, locking and more. Muse can never unlock or open the car.	Clima, Sentry, cierre y más. Muse nunca puede desbloquear ni abrir el coche.	Climatisation, Sentry, verrouillage et plus. Muse ne peut jamais déverrouiller ni ouvrir la voiture.	المكيف وSentry والقفل وغيرها. لا يستطيع Muse أبدًا فتح قفل السيارة أو أبوابها.	Climatização, Sentinela, travamento e muito mais. O Muse nunca pode destravar nem abrir o carro.	אקלים, מצב שמירה, נעילה ועוד. Muse לעולם לא יכול לבטל את נעילת הרכב או לפתוח אותו.
 Car link	Enlace del coche	Lien de la voiture	رابط السيارة	Link do carro	קישור הרכב
 Muse needs a permanent HTTPS address: a reserved zrok share, a named Cloudflare tunnel or Tailscale.	Muse necesita una dirección HTTPS permanente: un zrok reservado, un túnel de Cloudflare con nombre o Tailscale.	Muse a besoin d'une adresse HTTPS permanente : un partage zrok réservé, un tunnel Cloudflare nommé ou Tailscale.	يحتاج Muse إلى عنوان HTTPS دائم: مشاركة zrok محجوزة أو نفق Cloudflare مسمّى أو Tailscale.	O Muse precisa de um endereço HTTPS permanente: um compartilhamento zrok reservado, um túnel nomeado da Cloudflare ou o Tailscale.	כדי להשתמש ב־Muse נדרשת כתובת HTTPS קבועה: שיתוף zrok שמור, מנהרת Cloudflare בעלת שם או Tailscale.
 Tap the link to copy the setup text for Muse.	Toca el enlace para copiar el texto de configuración para Muse.	Touchez le lien pour copier le texte de configuration pour Muse.	اضغط على الرابط لنسخ نص الإعداد الخاص بـ Muse.	Toque no link para copiar o texto de configuração para o Muse.	הקשה על הקישור מעתיקה את טקסט ההגדרה עבור Muse.
-Your Face ID / fingerprint lock is on. Turning these on or making a token needs it, so do that on the car's web page.	Tu bloqueo con Face ID o huella está activado. Hace falta para activar esto o crear un token, así que hazlo en la página web del coche.	Votre verrou Face ID / empreinte est activé. Il est demandé pour activer ces options ou créer un jeton : faites-le sur la page web de la voiture.	قفل Face ID / البصمة مفعّل. تشغيل هذه الخيارات أو إنشاء رمز يحتاج إليه، لذا افعل ذلك من صفحة الويب الخاصة بالسيارة.	Seu bloqueio com Face ID / impressão digital está ligado. Ligar estas opções ou criar um token exige isso, então faça isso na página web do carro.	הנעילה ב־Face ID / טביעת אצבע פועלת. היא נדרשת כדי להפעיל את האפשרויות האלה או ליצור אסימון, ולכן יש לעשות זאת בדף האינטרנט של הרכב.
+Your Face ID / fingerprint lock is on. Turning these on or making a token needs it, so do that on the car's web page.	Tu bloqueo con Face ID o huella está activado. Hace falta para activar esto o crear un token, así que hazlo en la página web del coche.	Votre verrou Face ID / empreinte est activé. Il est demandé pour activer ces options ou créer un jeton : faites-le sur la page web de la voiture.	قفل Face ID / البصمة مفعّل. تشغيل هذه الخيارات أو إنشاء رمز يحتاج إليه، لذا افعل ذلك من صفحة الويب الخاصة بالسيارة.	Seu bloqueio com Face ID / impressão digital está ligado. Ligar estas opções ou criar um token exige isso, então faça isso na página web do carro.	הנעילה ב־Face ID / טביעת אצבע פועלת. היא נדרשת כדי להפעיל את האפשרויות האלה או ליצור טוקן, ולכן יש לעשות זאת בדף האינטרנט של הרכב.
 Never expires	No caduca	N'expire jamais	لا تنتهي صلاحيته	Nunca expira	ללא תפוגה
 Expires	Caduca	Expire	تنتهي الصلاحية	Expira	תפוגה
 Not used yet	Aún sin usar	Pas encore utilisé	لم يُستخدم بعد	Ainda não usado	עדיין לא נעשה שימוש
 Last used	Último uso	Dernière utilisation	آخر استخدام	Último uso	שימוש אחרון
-New token	Token nuevo	Nouveau jeton	رمز جديد	Novo token	אסימון חדש
-Tokens	Tokens	Jetons	الرموز	Tokens	אסימונים
+New token	Token nuevo	Nouveau jeton	رمز جديد	Novo token	טוקן חדש
+Tokens	Tokens	Jetons	الرموز	Tokens	טוקנים
 Refused or failed	Rechazado o fallido	Refusé ou échoué	رُفض أو فشل	Recusado ou falhou	נדחה או נכשל
 What it did	Qué ha hecho	Ce qu'il a fait	ما الذي فعله	O que ele fez	מה בוצע
 Make it read only	Dejarlo solo en lectura	Passer en lecture seule	جعله للقراءة فقط	Torná-lo somente leitura	הגבלה לקריאה בלבד
 Let it control the car	Dejar que controle el coche	L'autoriser à contrôler la voiture	السماح له بالتحكم في السيارة	Permitir que ele controle o carro	לאפשר לו לשלוט ברכב
-Revoke this token?	¿Revocar este token?	Révoquer ce jeton ?	هل تريد إلغاء هذا الرمز؟	Revogar este token?	לבטל את האסימון הזה?
+Revoke this token?	¿Revocar este token?	Révoquer ce jeton ?	هل تريد إلغاء هذا الرمز؟	Revogar este token?	לבטל את הטוקן הזה?
 Whatever uses it is signed out at once.	Lo que lo use pierde el acceso al momento.	Ce qui l'utilise est déconnecté aussitôt.	يُسجَّل خروج كل ما يستخدمه فورًا.	Tudo o que o usa é desconectado na hora.	כל מה שמשתמש בו יתנתק מיד.
 What may it do?	¿Qué puede hacer?	Que peut-il faire ?	ما المسموح له به؟	O que ele pode fazer?	מה מותר לו לעשות?
-Copy the token now	Copia el token ahora	Copiez le jeton maintenant	انسخ الرمز الآن	Copie o token agora	יש להעתיק את האסימון עכשיו
+Copy the token now	Copia el token ahora	Copiez le jeton maintenant	انسخ الرمز الآن	Copie o token agora	יש להעתיק את הטוקן עכשיו
 It is shown only once. Paste it in Muse's secure entry page, never in a chat.	Solo se muestra una vez. Pégalo en la página de entrada segura de Muse, nunca en un chat.	Il n'est affiché qu'une fois. Collez-le dans la page de saisie sécurisée de Muse, jamais dans une discussion.	يظهر مرة واحدة فقط. الصقه في صفحة الإدخال الآمنة في Muse، وليس في محادثة أبدًا.	Ele é mostrado só uma vez. Cole-o na página de entrada segura do Muse, nunca em um chat.	הוא מוצג פעם אחת בלבד. יש להדביק אותו בדף ההזנה המאובטח של Muse, ולעולם לא בצ׳אט.
 Let an AI agent read or control the car	Deja que un agente de IA lea o controle el coche	Laisser un agent IA lire ou contrôler la voiture	السماح لوكيل ذكاء اصطناعي بقراءة بيانات السيارة أو التحكم بها	Deixe um agente de IA ler ou controlar o carro	לאפשר לסוכן AI לקרוא נתונים מהרכב או לשלוט בו
 Worked	Funcionó	Réussi	نجح	Funcionou	הצליח

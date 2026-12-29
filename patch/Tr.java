@@ -24,6 +24,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * App translations: English (built in), Spanish, French, Arabic, Portuguese and Hebrew.
@@ -124,7 +126,7 @@ public final class Tr {
         if (hit != null) return hit;
         String c = cache.get(s);
         if (c != null) return c.equals(s) ? cs : c;
-        String out = s;
+        String out = "he".equals(effective()) ? hebrewAgo(s) : s;
         for (String k : frags) {
             int i = map.containsKey(k) ? out.indexOf(k) : -1;
             while (i >= 0) {
@@ -141,6 +143,24 @@ public final class Tr {
         if (cache.size() > 2000) cache.clear();
         cache.put(s, out);
         return out.equals(s) ? cs : out;
+    }
+
+    private static final Pattern AGO = Pattern.compile("\\b(\\d+) ?(s|min|m|h|d) ago\\b");
+
+    /** Hebrew puts "ago" before the number, so "5 min ago" can't be translated by swapping its ending. */
+    static String hebrewAgo(String s) {
+        if (!s.contains(" ago")) return s;
+        Matcher m = AGO.matcher(s);
+        StringBuffer b = new StringBuffer();
+        while (m.find()) {
+            String n = m.group(1), u = m.group(2);
+            boolean one = "1".equals(n), two = "2".equals(n);
+            String when = "d".equals(u) ? one ? "יום" : two ? "יומיים" : n + " ימים"
+                : "h".equals(u) ? one ? "שעה" : two ? "שעתיים" : n + " שעות"
+                : "s".equals(u) ? n + " שנ׳" : one ? "דקה" : n + " דק׳";
+            m.appendReplacement(b, "לפני " + when);
+        }
+        return m.appendTail(b).toString();
     }
 
     public static String ts(String s) { CharSequence r = t(s); return r == null ? null : r.toString(); }
