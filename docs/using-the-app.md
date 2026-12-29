@@ -91,6 +91,14 @@ Tap an event for its page: a timeline of what was seen and when, then **Play**, 
 camera's video too if there is one. Keep stops the car deleting a clip when it makes space; it needs SafeKeep to be on. The
 car doesn't store where in the picture something was, so the video has no boxes.
 
+**Live surroundings** (the button under the rings) shows the car from above with what is around it. With the car on, the
+shapes are the radar objects OverDrive reports — cars, trucks, two-wheelers and pedestrians at their distance
+ahead or behind and to the side, on rings marked 5, 10 and 20 metres. Parked, the shapes are the neighbours
+Parking Intelligence found with the cameras, on the side they were seen, with whether they are still there and
+when they were last seen. The parking sensors and radar are off while parked, so the parked picture comes from
+the cameras, not a live sensor view, and a neighbour's ring is rough, not metres. Parked neighbours need
+Parking Intelligence on in OverDrive and Sentry armed. **Watch live** opens the cameras, including the aerial view.
+
 **Recordings** opens the full list of clips.
 
 <p align="center"><img src="images/sentry-page.webp" width="900" alt="Sentry with its switch and rings, the last hour, and the recordings"></p>

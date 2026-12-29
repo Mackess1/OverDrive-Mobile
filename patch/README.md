@@ -17,6 +17,7 @@ process.
 - [`StylePreviewPage.java`](StylePreviewPage.java): swipe-through style preview
 - [`Swipe.java`](Swipe.java): swipe between tabs (hooked into `MainActivity.dispatchTouchEvent`)
 - [`Aerial.java`](Aerial.java): the bird's-eye and 3D (beta) views in Live view (stitching shader, renderer, orbit and Adjust panel)
+- [`OdAroundMe.java`](OdAroundMe.java): Live surroundings, from Sentry — radar objects while the car is on, Parking Intelligence neighbours while parked
 - [`ClipPlayer.java`](ClipPlayer.java), [`ClipRegion.java`](ClipRegion.java): the clip player and its camera picker
 - [`Car.java`](Car.java): nickname and custom car picture
 - [`Dlg.java`](Dlg.java): the pop-up / confirmation design
