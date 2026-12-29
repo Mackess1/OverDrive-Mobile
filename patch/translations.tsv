@@ -1145,8 +1145,8 @@ Communicate was stopped with the emergency stop. Turn it back on in OverDrive on
 Reason	Motivo	Raison	السبب	Motivo	סיבה
 Guidance	Indicaciones	Conseils	إرشادات	Orientação	הנחיות
 Not available right now	No disponible ahora	Indisponible pour le moment	غير متاح الآن	Não disponível agora	לא זמין כרגע
-Release to stop	Suelta para parar	Relâchez pour arrêter	ارفع إصبعك للإيقاف	Solte para parar	יש לשחרר כדי לעצור
-Hold to talk	Mantén pulsado para hablar	Maintenir pour parler	اضغط مطولًا للتحدث	Segure para falar	יש להחזיק כדי לדבר
+Release to stop	Suelta para parar	Relâchez pour arrêter	ارفع إصبعك للإيقاف	Solte para parar	לשחרר כדי לעצור
+Hold to talk	Mantén pulsado para hablar	Maintenir pour parler	اضغط مطولًا للتحدث	Segure para falar	להחזיק כדי לדבר
 Car audio connection was lost	Se perdió la conexión de audio con el coche	La connexion audio avec la voiture est perdue	انقطع اتصال الصوت بالسيارة	A conexão de áudio com o carro foi perdida	חיבור השמע לרכב אבד
 The microphone is in use by another app	Otra app está usando el micrófono	Le micro est utilisé par une autre app	الميكروفون مستخدم من تطبيق آخر	O microfone está em uso por outro app	המיקרופון בשימוש של אפליקציה אחרת
 LIVE	EN VIVO	EN DIRECT	مباشر	AO VIVO	שידור חי
@@ -1655,7 +1655,7 @@ on	sí	oui	نعم	ligado	פועל
 off	no	non	لا	desligado	כבוי
 Open boot	Abrir maletero	Ouvrir le coffre	فتح الصندوق	Abrir porta-malas	פתיחת תא המטען
 Quick commands	Órdenes rápidas	Commandes rapides	أوامر سريعة	Comandos rápidos	פקודות מהירות
-Slide to a command	Desliza hasta una orden	Glissez vers une commande	اسحب إلى أمر	Deslize até um comando	יש להחליק אל פקודה
+Slide to a command	Desliza hasta una orden	Glissez vers une commande	اسحب إلى أمر	Deslize até um comando	להחליק אל פקודה
 Let go here to cancel	Suelta aquí para cancelar	Relâchez ici pour annuler	اترك هنا للإلغاء	Solte aqui para cancelar	שחרור כאן מבטל
 Let go to send	Suelta para enviar	Relâchez pour envoyer	اترك للإرسال	Solte para enviar	שחרור שולח
 Everything	Todo	Tout	الكل	Tudo	הכול
