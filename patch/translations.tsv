@@ -52,7 +52,7 @@ All	Todas	Toutes	الكل	Todas	הכול
 All closed	Todo cerrado	Tout est fermé	الكل مغلق	Tudo fechado	הכול סגור
 All details	Todos los detalles	Tous les détails	كل التفاصيل	Todos os detalhes	כל הפרטים
 All doors locked	Todas las puertas bloqueadas	Toutes les portes verrouillées	جميع الأبواب مقفلة	Todas as portas travadas	כל הדלתות נעולות
-All doors will unlock.	Se desbloquearán todas las puertas.	Toutes les portes seront déverrouillées.	سيتم فتح جميع الأبواب.	Todas as portas serão destravadas.	נעילת כל הדלתות תשתחרר.
+All doors will unlock.	Se desbloquearán todas las puertas.	Toutes les portes seront déverrouillées.	سيتم فتح جميع الأبواب.	Todas as portas serão destravadas.	נעילת כל הדלתות תיפתח.
 All windows will open slightly.	Todas las ventanas se abrirán un poco.	Toutes les vitres s’ouvriront légèrement.	ستُفتح جميع النوافذ قليلًا.	Todos os vidros vão abrir um pouco.	כל החלונות ייפתחו מעט.
 Anticipation	Anticipación	Anticipation	التوقّع	Antecipação	צפייה מראש
 App settings	Ajustes de la app	Réglages de l’app	إعدادات التطبيق	Configurações do app	הגדרות האפליקציה
@@ -67,7 +67,7 @@ Armed	Activado	Activée	مفعّل	Ativado	פועל
 Arming sentry…	Activando centinela…	Activation de la sentinelle…	جارٍ تفعيل الحراسة…	Ativando sentinela…	מפעיל מצב שמירה…
 Ask	Preguntar	Demander	اسأل	Perguntar	שאלה
 Ask about your car…	Pregunta sobre tu coche…	Posez une question sur votre voiture…	اسأل عن سيارتك…	Pergunte sobre seu carro…	שאלות על הרכב שלך…
-Ask before unlocking from a widget	Preguntar antes de desbloquear desde un widget	Demander avant de déverrouiller depuis un widget	اسأل قبل فتح القفل من الأداة	Perguntar antes de destravar pelo widget	בקשת אישור לפני ביטול נעילה מווידג׳ט
+Ask before unlocking from a widget	Preguntar antes de desbloquear desde un widget	Demander avant de déverrouiller depuis un widget	اسأل قبل فتح القفل من الأداة	Perguntar antes de destravar pelo widget	בקשת אישור לפני פתיחת נעילה מווידג׳ט
 Assistant	Asistente	Assistant	المساعد	Assistente	עוזר
 Assistant settings	Ajustes del asistente	Réglages de l’assistant	إعدادات المساعد	Configurações do assistente	הגדרות העוזר
 Automate	Automatizar	Automatiser	أتمتة	Automatizar	אוטומציה
@@ -512,13 +512,13 @@ Turning climate off…	Apagando climatización…	Arrêt de la clim…	جارٍ 
 Turning off…	Apagando…	Arrêt…	جارٍ الإيقاف…	Desligando…	מכבה…
 Unavailable	No disponible	Indisponible	غير متاح	Indisponível	לא זמין
 Unknown error	Error desconocido	Erreur inconnue	خطأ غير معروف	Erro desconhecido	שגיאה לא ידועה
-Unlock	Desbloquear	Déverrouiller	فتح القفل	Destravar	ביטול נעילה
-Unlock all doors	Desbloquear todas las puertas	Déverrouiller toutes les portes	فتح جميع الأبواب	Destravar todas as portas	ביטול נעילת כל הדלתות
-Unlock doors	Desbloquear puertas	Déverrouiller les portes	فتح الأبواب	Destravar as portas	ביטול נעילת הדלתות
-Unlock the car?	¿Desbloquear el coche?	Déverrouiller la voiture ?	فتح قفل السيارة؟	Destravar o carro?	לבטל את נעילת הרכב?
+Unlock	Desbloquear	Déverrouiller	فتح القفل	Destravar	פתיחת נעילה
+Unlock all doors	Desbloquear todas las puertas	Déverrouiller toutes les portes	فتح جميع الأبواب	Destravar todas as portas	פתיחת נעילת כל הדלתות
+Unlock doors	Desbloquear puertas	Déverrouiller les portes	فتح الأبواب	Destravar as portas	פתיחת נעילת הדלתות
+Unlock the car?	¿Desbloquear el coche?	Déverrouiller la voiture ?	فتح قفل السيارة؟	Destravar o carro?	לפתוח את נעילת הרכב?
 Unlocked	Desbloqueado	Déverrouillée	غير مقفلة	Destravado	לא נעול
 Unlocked: 	Desbloqueadas: 	Déverrouillées : 	غير مقفلة:	Destravadas: 	לא נעולות: 
-Unlocking…	Desbloqueando…	Déverrouillage…	جارٍ فتح القفل…	Destravando…	מבטל נעילה…
+Unlocking…	Desbloqueando…	Déverrouillage…	جارٍ فتح القفل…	Destravando…	פותח נעילה…
 Update to current position	Actualizar a la posición actual	Mettre à jour avec la position actuelle	التحديث إلى الوضعية الحالية	Atualizar para a posição atual	עדכון לתנוחה הנוכחית
 Updated	Actualizado	Mis à jour	تم التحديث	Atualizado	עודכן
 Updated 	Actualizado 	Mis à jour 	تم التحديث	Atualizado 	עודכן 
@@ -864,7 +864,7 @@ Sci-fi heads-up display with readouts in each corner	Pantalla futurista con dato
 Security	Seguridad	Sécurité	الأمان	Segurança	אבטחה
 Sentry is %s.	El modo centinela está %s.	La sentinelle est en %s.	الحراسة %s.	A Sentinela está %s.	מצב השמירה %s.
 Slide to lock	Desliza para cerrar	Glisser pour verrouiller	اسحب للقفل	Deslize para travar	החלקה לנעילה
-Slide to unlock	Desliza para abrir	Glisser pour déverrouiller	اسحب لفتح القفل	Deslize para destravar	החלקה לביטול הנעילה
+Slide to unlock	Desliza para abrir	Glisser pour déverrouiller	اسحب لفتح القفل	Deslize para destravar	החלקה לפתיחת הנעילה
 Start climate	Iniciar climatización	Démarrer la clim	شغّل التكييف	Ligar a climatização	הפעלת בקרת האקלים
 Stop climate	Detener climatización	Arrêter la clim	أوقف التكييف	Desligar a climatização	עצירת בקרת האקלים
 Story	Historia	Récit	قصة	História	סיפור
@@ -872,15 +872,15 @@ Swipe the cards	Desliza las tarjetas	Faites glisser les cartes	اسحب البط
 Swipe through cards for battery, climate, security and location	Desliza tarjetas de batería, clima, seguridad y ubicación	Faites défiler les cartes batterie, clim, sécurité et position	اسحب بين بطاقات البطارية والتكييف والأمان والموقع	Deslize cartões de bateria, climatização, segurança e localização	החלקה בין כרטיסים של סוללה, אקלים, אבטחה ומיקום
 Tap to lock	Toca para cerrar	Touchez pour verrouiller	انقر للقفل	Toque para travar	הקשה לנעילה
 Tap to start	Toca para iniciar	Touchez pour démarrer	انقر للتشغيل	Toque para ligar	הקשה להתנעה
-Tap to unlock	Toca para abrir	Touchez pour déverrouiller	انقر لفتح القفل	Toque para destravar	הקשה לביטול הנעילה
+Tap to unlock	Toca para abrir	Touchez pour déverrouiller	انقر لفتح القفل	Toque para destravar	הקשה לפתיחת הנעילה
 Terminal	Terminal	Terminal	الطرفية	Terminal	מסוף
 The battery is at %s, about %s of range.	La batería está al %s, unos %s de autonomía.	La batterie est à %s, environ %s d’autonomie.	البطارية عند %s، أي حوالي %s من المدى.	A bateria está em %s, cerca de %s de autonomia.	הסוללה ב־%s, טווח של %s בערך.
 The battery is at %s.	La batería está al %s.	La batterie est à %s.	البطارية عند %s.	A bateria está em %s.	הסוללה ב־%s.
 The climate is running and the cabin is %s.	La climatización está en marcha y el habitáculo está a %s.	La clim tourne et l’habitacle est à %s.	التكييف يعمل والمقصورة %s.	A climatização está ligada e a cabine está a %s.	בקרת האקלים פועלת ובתא הנוסעים %s.
-Tip: Unlock asks first if confirmations are on	Consejo: Abrir pide confirmación si está activada	Astuce : Déverrouiller demande d’abord si les confirmations sont activées	نصيحة: يطلب فتح القفل التأكيد إذا كانت التأكيدات مفعّلة	Dica: Destravar pede confirmação primeiro se as confirmações estiverem ativadas	טיפ: ביטול נעילה דורש אישור אם האישורים מופעלים
-Unlock it	Abrirlo	Déverrouiller	افتح القفل	Destravar	לבטל נעילה
+Tip: Unlock asks first if confirmations are on	Consejo: Abrir pide confirmación si está activada	Astuce : Déverrouiller demande d’abord si les confirmations sont activées	نصيحة: يطلب فتح القفل التأكيد إذا كانت التأكيدات مفعّلة	Dica: Destravar pede confirmação primeiro se as confirmações estiverem ativadas	טיפ: פתיחת נעילה דורשת אישור אם האישורים מופעלים
+Unlock it	Abrirlo	Déverrouiller	افتح القفل	Destravar	פתיחת נעילה
 Your car's status written as a short story, with quick actions	El estado de tu coche contado como una breve historia, con acciones rápidas	L’état de votre voiture raconté en quelques phrases, avec des actions rapides	حالة سيارتك مكتوبة كقصة قصيرة، مع إجراءات سريعة	O status do seu carro contado como uma historinha, com ações rápidas	מצב הרכב כסיפור קצר, עם פעולות מהירות
-Your phone becomes the car key: big lock, unlock, trunk and horn	Tu móvil se convierte en la llave: cerrar, abrir, maletero y claxon	Votre téléphone devient la clé : verrouiller, déverrouiller, coffre et klaxon	هاتفك يصبح مفتاح السيارة: قفل وفتح وصندوق وبوق	Seu celular vira a chave do carro: travar, destravar, porta-malas e buzina em destaque	הטלפון הופך למפתח הרכב: כפתורים גדולים לנעילה, לביטול נעילה, לתא המטען ולצופר
+Your phone becomes the car key: big lock, unlock, trunk and horn	Tu móvil se convierte en la llave: cerrar, abrir, maletero y claxon	Votre téléphone devient la clé : verrouiller, déverrouiller, coffre et klaxon	هاتفك يصبح مفتاح السيارة: قفل وفتح وصندوق وبوق	Seu celular vira a chave do carro: travar, destravar, porta-malas e buzina em destaque	הטלפון הופך למפתח הרכב: כפתורים גדולים לנעילה, לפתיחת נעילה, לתא המטען ולצופר
 open	abierta	ouverte	مفتوحة	aberto	פתוח
 recording	grabando	enregistrement	تسجّل	gravando	מקליט
 A big instrument dial for the battery, the car and pill buttons	Un gran indicador para la batería, el coche y botones	Un grand cadran pour la batterie, la voiture et des boutons	عداد كبير للبطارية والسيارة وأزرار	Um grande mostrador para a bateria, o carro e botões em formato de pílula	מחוג גדול לסוללה, הרכב וכפתורים מעוגלים
@@ -977,9 +977,9 @@ Included	Incluido	Inclus	مُضمَّن	Incluído	מצורף
 You can add pictures or screenshots on the next page. You'll need a free GitHub account to send it.	Puedes añadir imágenes o capturas en la siguiente página. Necesitarás una cuenta gratuita de GitHub para enviarlo.	Vous pourrez ajouter des images ou captures sur la page suivante. Un compte GitHub gratuit est nécessaire pour l'envoyer.	يمكنك إضافة صور أو لقطات شاشة في الصفحة التالية. ستحتاج إلى حساب GitHub مجاني لإرساله.	Você pode adicionar imagens ou capturas de tela na próxima página. Você precisará de uma conta gratuita do GitHub para enviar.	אפשר להוסיף תמונות או צילומי מסך בעמוד הבא. כדי לשלוח צריך חשבון GitHub חינמי.
 Continue on GitHub	Continuar en GitHub	Continuer sur GitHub	المتابعة على GitHub	Continuar no GitHub	המשך ב־GitHub
 Add a title or some details	Añade un título o algunos detalles	Ajoutez un titre ou quelques détails	أضف عنوانًا أو بعض التفاصيل	Adicione um título ou alguns detalhes	יש להוסיף כותרת או כמה פרטים
-Unlock your car	Desbloquear tu coche	Déverrouiller votre voiture	فتح قفل سيارتك	Destravar seu carro	ביטול נעילת הרכב
-Confirm it's you to unlock all doors	Confirma que eres tú para desbloquear todas las puertas	Confirmez votre identité pour déverrouiller toutes les portes	أكّد هويتك لفتح جميع الأبواب	Confirme que é você para destravar todas as portas	יש לאמת את זהותך כדי לבטל את נעילת כל הדלתות
-Confirm unlocking with fingerprint or PIN	Confirmar el desbloqueo con huella o PIN	Confirmer le déverrouillage par empreinte ou code	تأكيد فتح القفل بالبصمة أو الرمز	Confirmar o destravamento com impressão digital ou PIN	אישור ביטול נעילה בטביעת אצבע או בקוד
+Unlock your car	Desbloquear tu coche	Déverrouiller votre voiture	فتح قفل سيارتك	Destravar seu carro	פתיחת נעילת הרכב
+Confirm it's you to unlock all doors	Confirma que eres tú para desbloquear todas las puertas	Confirmez votre identité pour déverrouiller toutes les portes	أكّد هويتك لفتح جميع الأبواب	Confirme que é você para destravar todas as portas	יש לאמת את זהותך כדי לפתוח את נעילת כל הדלתות
+Confirm unlocking with fingerprint or PIN	Confirmar el desbloqueo con huella o PIN	Confirmer le déverrouillage par empreinte ou code	تأكيد فتح القفل بالبصمة أو الرمز	Confirmar o destravamento com impressão digital ou PIN	אישור פתיחת נעילה בטביעת אצבע או בקוד
 OverDrive on the car	OverDrive en el coche	OverDrive sur la voiture	OverDrive على السيارة	OverDrive no carro	אפליקציית OverDrive ברכב
 Version not checked yet	Versión aún no comprobada	Version pas encore vérifiée	لم يتم التحقق من الإصدار بعد	Versão ainda não verificada	הגרסה עדיין לא נבדקה
 On the car	En el coche	Sur la voiture	على السيارة	No carro	ברכב
@@ -1047,7 +1047,7 @@ Yes	Sí	Oui	نعم	Sim	כן
 Cancel	Cancelar	Annuler	إلغاء	Cancelar	ביטול
 On	Encendido	Allumé	يعمل	Ligado	פועל
 Off	Apagado	Éteint	متوقف	Desligado	כבוי
-Lock / unlock	Bloquear / desbloquear	Verrouiller / déverrouiller	قفل / فتح	Travar / destravar	נעילה / ביטול נעילה
+Lock / unlock	Bloquear / desbloquear	Verrouiller / déverrouiller	قفل / فتح	Travar / destravar	נעילה / פתיחת נעילה
 Car charging	Coche cargando	Voiture en charge	السيارة تشحن	Carro carregando	הרכב בטעינה
 to full	para completar	avant la charge complète	حتى الامتلاء	até a carga completa	עד טעינה מלאה
 Working out time to full…	Calculando el tiempo para completar…	Calcul du temps restant…	جارٍ حساب الوقت حتى الامتلاء…	Calculando o tempo até a carga completa…	מחשב זמן עד טעינה מלאה…
@@ -1811,14 +1811,14 @@ Large car with climate, windows and location cards	Auto grande con tarjetas de c
 Seat controls and tyre pressures from above	Vista superior con controles de asientos y presión de neumáticos	Vue de dessus avec commandes des sièges et pression des pneus	منظر علوي مع عناصر تحكم بالمقاعد وضغط الإطارات	Controles dos bancos e pressões dos pneus vistos de cima	פקדי מושבים ולחץ בצמיגים במבט מלמעלה
 Glowing car with a charging scan	Auto iluminado con línea de nivel de carga	Voiture lumineuse avec ligne de niveau de charge	سيارة متوهجة مع خط يوضح مستوى الشحن	Carro brilhante com varredura de carregamento	רכב זוהר עם סריקת טעינה
 Map, charge level and weekly driving	Mapa, nivel de carga y recorridos semanales	Carte, niveau de charge et trajets de la semaine	الخريطة ومستوى الشحن ورحلات الأسبوع	Mapa, nível de carga e percursos da semana	מפה, רמת טעינה ונהיגה שבועית
-Slide to unlock and see today's route	Desliza para desbloquear y ver la ruta de hoy	Faites glisser pour déverrouiller et voir le trajet du jour	اسحب لفتح القفل ومشاهدة مسار اليوم	Deslize para destravar e ver o trajeto de hoje	החלקה לביטול הנעילה והמסלול של היום
+Slide to unlock and see today's route	Desliza para desbloquear y ver la ruta de hoy	Faites glisser pour déverrouiller et voir le trajet du jour	اسحب لفتح القفل ومشاهدة مسار اليوم	Deslize para destravar e ver o trajeto de hoje	החלקה לפתיחת הנעילה והמסלול של היום
 Interior climate	Climatización interior	Climatisation intérieure	مناخ المقصورة	Climatização interna	אקלים בתא הנוסעים
 Where's my car	Dónde está mi auto	Où est ma voiture	أين سيارتي	Onde está meu carro	איפה הרכב שלי
 Ready to have a ride today?	¿Salimos a dar una vuelta hoy?	On fait un tour aujourd’hui ?	هل أنت مستعد لجولة اليوم؟	Que tal dar uma volta hoje?	מוכנים לנסיעה היום?
 This week	Esta semana	Cette semaine	هذا الأسبوع	Esta semana	השבוע
-Unlock car	Desbloquear auto	Déverrouiller la voiture	فتح قفل السيارة	Destravar o carro	ביטול נעילת הרכב
+Unlock car	Desbloquear auto	Déverrouiller la voiture	فتح قفل السيارة	Destravar o carro	פתיחת נעילת הרכב
 Lock car	Bloquear auto	Verrouiller la voiture	قفل السيارة	Travar o carro	נעילת הרכב
-Slide up to unlock, down to lock	Desliza hacia arriba para desbloquear y hacia abajo para bloquear	Glissez vers le haut pour déverrouiller et vers le bas pour verrouiller	اسحب لأعلى لفتح القفل ولأسفل للقفل	Deslize para cima para destravar, para baixo para travar	החלקה למעלה מבטלת את הנעילה, החלקה למטה נועלת
+Slide up to unlock, down to lock	Desliza hacia arriba para desbloquear y hacia abajo para bloquear	Glissez vers le haut pour déverrouiller et vers le bas pour verrouiller	اسحب لأعلى لفتح القفل ولأسفل للقفل	Deslize para cima para destravar, para baixo para travar	החלקה למעלה פותחת את הנעילה, החלקה למטה נועלת
 kW	kW	kW	كيلوواط	kW	קילוואט
 km	km	km	كم	km	ק״מ
 min	min	min	دقيقة	min	דק׳
@@ -1826,7 +1826,7 @@ min	min	min	دقيقة	min	דק׳
 0%	0 %	0 %	٠٪	0%	0%
 Enabled	Activado	Activé	مفعّل	Ativado	מופעל
 Keep bluetooth on	Mantener Bluetooth encendido	Garder le Bluetooth activé	إبقاء البلوتوث قيد التشغيل	Manter o Bluetooth ligado	השארת Bluetooth פועל
-Unlock enabled	Desbloqueo activado	Déverrouillage activé	فتح القفل مفعّل	Destravamento ativado	ביטול נעילה מופעל
+Unlock enabled	Desbloqueo activado	Déverrouillage activé	فتح القفل مفعّل	Destravamento ativado	פתיחת נעילה מופעלת
 Lock enabled	Bloqueo activado	Verrouillage activé	القفل مفعّل	Travamento ativado	נעילה מופעלת
 Key fob enabled	Llave activada	Clé activée	مفتاح السيارة مفعّل	Chave presencial ativada	שלט הרכב מופעל
 Key fob lock enabled	Bloqueo con la llave activado	Verrouillage avec la clé activé	القفل بمفتاح السيارة مفعّل	Travamento com a chave inteligente ativado	נעילה בשלט הרכב מופעלת
@@ -1848,7 +1848,7 @@ Bluetooth is off	El Bluetooth está desactivado	Le Bluetooth est désactivé	ا�
 Permission needed	Se necesita permiso	Autorisation requise	يلزم منح الإذن	Permissão necessária	נדרשת הרשאה
 This phone can't send it	Este teléfono no puede enviar la señal	Ce téléphone ne peut pas émettre ce signal	لا يمكن لهذا الهاتف إرسال الإشارة	Este celular não consegue enviar o sinal	הטלפון הזה לא יכול לשלוח אותו
 Helps your car notice you sooner.	Ayuda a tu coche a detectarte antes.	Aide votre voiture à vous repérer plus tôt.	يساعد سيارتك على اكتشافك مبكرًا.	Ajuda seu carro a perceber você mais cedo.	עוזר לרכב לזהות אותך מוקדם יותר.
-The signal only helps the car notice you sooner. It never unlocks the car by itself.	La señal solo ayuda al coche a detectarte antes. Nunca desbloquea el coche por sí sola.	Le signal aide uniquement la voiture à vous repérer plus tôt. Il ne déverrouille jamais la voiture à lui seul.	تساعد الإشارة السيارة فقط على اكتشافك مبكرًا. ولا تفتح السيارة بمفردها أبدًا.	O sinal só ajuda o carro a perceber você mais cedo. Ele nunca destrava o carro sozinho.	האות רק עוזר לרכב לזהות אותך מוקדם יותר. הוא לעולם לא מבטל את הנעילה בעצמו.
+The signal only helps the car notice you sooner. It never unlocks the car by itself.	La señal solo ayuda al coche a detectarte antes. Nunca desbloquea el coche por sí sola.	Le signal aide uniquement la voiture à vous repérer plus tôt. Il ne déverrouille jamais la voiture à lui seul.	تساعد الإشارة السيارة فقط على اكتشافك مبكرًا. ولا تفتح السيارة بمفردها أبدًا.	O sinal só ajuda o carro a perceber você mais cedo. Ele nunca destrava o carro sozinho.	האות רק עוזר לרכב לזהות אותך מוקדם יותר. הוא לעולם לא פותח את הנעילה בעצמו.
 Which phone is this?	¿Qué teléfono es este?	De quel téléphone s'agit-il ?	أي هاتف هذا؟	Qual celular é este?	איזה טלפון זה?
 Select phone	Seleccionar teléfono	Sélectionner un téléphone	اختيار الهاتف	Selecionar celular	בחירת טלפון
 No approved phones available.	No hay teléfonos autorizados disponibles.	Aucun téléphone autorisé disponible.	لا توجد هواتف معتمدة متاحة.	Nenhum celular autorizado disponível.	אין טלפונים מאושרים זמינים.
@@ -1938,7 +1938,7 @@ Sentry is watching	Centinela está vigilando	Sentinelle surveille	الحراسة
 Sentry starts when you park and switch the car off.	Centinela empieza cuando aparcas y apagas el coche.	Sentinelle démarre quand vous vous garez et coupez la voiture.	تبدأ الحراسة عندما تركن السيارة وتطفئها.	A Sentinela começa quando você estaciona e desliga o carro.	מצב השמירה מתחיל כשמחנים את הרכב ומכבים אותו.
 Sentry is on. It starts when you park and switch the car off.	Centinela está activado. Empieza cuando aparcas y apagas el coche.	Sentinelle est activée. Elle démarre quand vous vous garez et coupez la voiture.	الحراسة مفعّلة. تبدأ عندما تركن السيارة وتطفئها.	A Sentinela está ligada. Ela começa quando você estaciona e desliga o carro.	מצב השמירה מופעל. הוא יתחיל לעקוב כשהרכב יחנה וייכבה.
 More features	Más funciones	Plus de fonctions	ميزات أخرى	Mais recursos	תכונות נוספות
-Proximity unlock is unavailable. Check your connection or update OverDrive.	El desbloqueo por proximidad no está disponible. Comprueba la conexión o actualiza OverDrive.	Le déverrouillage de proximité est indisponible. Vérifiez la connexion ou mettez OverDrive à jour.	فتح القفل بالاقتراب غير متاح. تحقق من الاتصال أو حدّث OverDrive.	O destravamento por proximidade não está disponível. Verifique sua conexão ou atualize o OverDrive.	ביטול נעילה לפי קרבה אינו זמין. יש לבדוק את החיבור או לעדכן את OverDrive.
+Proximity unlock is unavailable. Check your connection or update OverDrive.	El desbloqueo por proximidad no está disponible. Comprueba la conexión o actualiza OverDrive.	Le déverrouillage de proximité est indisponible. Vérifiez la connexion ou mettez OverDrive à jour.	فتح القفل بالاقتراب غير متاح. تحقق من الاتصال أو حدّث OverDrive.	O destravamento por proximidade não está disponível. Verifique sua conexão ou atualize o OverDrive.	פתיחת נעילה לפי קרבה אינה זמינה. יש לבדוק את החיבור או לעדכן את OverDrive.
 Always	Siempre	Toujours	دائمًا	Sempre	תמיד
 Economy	Económica	Économique	اقتصادية	Econômica	חסכוני
 Four cameras in a grid	Cuatro cámaras en cuadrícula	Quatre caméras en grille	أربع كاميرات في شبكة	Quatro câmeras em grade	ארבע מצלמות ברשת
@@ -1960,14 +1960,14 @@ When something comes close	Cuando algo se acerca	Quand quelque chose s'approche	
 While driving	Al conducir	En conduite	أثناء القيادة	Ao dirigir	בזמן נסיעה
 While parked	Aparcado	En stationnement	أثناء التوقف	Quando estacionado	בזמן חניה
 With the 360° cameras	Con las cámaras 360°	Avec les caméras 360°	مع كاميرات 360°	Com as câmeras 360°	עם מצלמות ה־360°
-Proximity unlock	Desbloqueo por proximidad	Déverrouillage de proximité	فتح القفل بالاقتراب	Destravamento por proximidade	ביטול נעילה לפי קרבה
+Proximity unlock	Desbloqueo por proximidad	Déverrouillage de proximité	فتح القفل بالاقتراب	Destravamento por proximidade	פתיחת נעילה לפי קרבה
 Test mode. Nothing locks or unlocks.	Modo de prueba. No se bloquea ni desbloquea el coche.	Mode test. Le véhicule ne se verrouille ni ne se déverrouille.	وضع الاختبار. لن تُقفل السيارة أو يُفتح قفلها.	Modo de teste. Nada trava nem destrava.	מצב ניסיון. שום דבר לא ננעל או נפתח.
 Selected phone	Teléfono seleccionado	Téléphone sélectionné	الهاتف المحدد	Celular selecionado	הטלפון שנבחר
 Near	Cerca	Proche	قريب	Perto	קרוב
 Away	Lejos	Éloigné	بعيد	Longe	רחוק
 RSSI	RSSI	RSSI	RSSI	RSSI	RSSI
 Proximity on	Activar proximidad	Activer la proximité	تفعيل الاستشعار بالاقتراب	Proximidade ligada	זיהוי הקרבה פועל
-Unlock when I arrive	Desbloquear al llegar	Déverrouiller à mon arrivée	فتح القفل عند وصولي	Destravar quando eu chegar	ביטול נעילה בהגעה לרכב
+Unlock when I arrive	Desbloquear al llegar	Déverrouiller à mon arrivée	فتح القفل عند وصولي	Destravar quando eu chegar	פתיחת נעילה בהגעה לרכב
 Lock when I leave	Bloquear al alejarme	Verrouiller à mon départ	القفل عند مغادرتي	Travar quando eu sair	נעילה בהתרחקות מהרכב
 Test mode	Modo de prueba	Mode test	وضع الاختبار	Modo de teste	מצב ניסיון
 Keep Bluetooth on	Mantener Bluetooth activado	Garder le Bluetooth activé	إبقاء البلوتوث مفعّلًا	Manter o Bluetooth ligado	השארת Bluetooth פועל
@@ -1983,7 +1983,7 @@ Sensitivity	Sensibilidad	Sensibilité	الحساسية	Sensibilidade	רגישו�
 Helps the car notice you sooner	Ayuda al coche a detectarte antes	Aide le véhicule à vous détecter plus tôt	يساعد السيارة على اكتشافك مبكرًا	Ajuda o carro a perceber você mais cedo	עוזר לרכב לזהות אותך מוקדם יותר
 All settings	Todos los ajustes	Tous les réglages	جميع الإعدادات	Todas as configurações	כל ההגדרות
 Key fob and safe zones	Mando y zonas seguras	Télécommande et zones sûres	مفتاح السيارة والمناطق الآمنة	Chave presencial e zonas seguras	שלט הרכב ואזורים בטוחים
-The car will unlock by itself when your phone is near. Anyone holding your phone can unlock it.	El coche se desbloqueará automáticamente cuando tu teléfono esté cerca. Cualquiera que tenga tu teléfono podrá desbloquearlo.	Le véhicule se déverrouillera automatiquement lorsque votre téléphone sera proche. Toute personne ayant votre téléphone pourra le déverrouiller.	سيفتح قفل السيارة تلقائيًا عندما يكون هاتفك قريبًا. يمكن لأي شخص يحمل هاتفك فتح قفلها.	O carro vai destravar sozinho quando seu celular estiver perto. Qualquer pessoa com seu celular poderá destravá-lo.	נעילת הרכב תתבטל מעצמה כשהטלפון שלך קרוב. כל מי שמחזיק בטלפון שלך יוכל לפתוח את הרכב.
+The car will unlock by itself when your phone is near. Anyone holding your phone can unlock it.	El coche se desbloqueará automáticamente cuando tu teléfono esté cerca. Cualquiera que tenga tu teléfono podrá desbloquearlo.	Le véhicule se déverrouillera automatiquement lorsque votre téléphone sera proche. Toute personne ayant votre téléphone pourra le déverrouiller.	سيفتح قفل السيارة تلقائيًا عندما يكون هاتفك قريبًا. يمكن لأي شخص يحمل هاتفك فتح قفلها.	O carro vai destravar sozinho quando seu celular estiver perto. Qualquer pessoa com seu celular poderá destravá-lo.	נעילת הרכב תיפתח מעצמה כשהטלפון שלך קרוב. כל מי שמחזיק בטלפון שלך יוכל לפתוח את הרכב.
 Enable	Activar	Activer	تفعيل	Ativar	הפעלה
 Settings changed. Try again.	Los ajustes han cambiado. Inténtalo de nuevo.	Les réglages ont changé. Réessayez.	تغيّرت الإعدادات. حاول مرة أخرى.	As configurações mudaram. Tente de novo.	ההגדרות השתנו. יש לנסות שוב.
 360° cameras	Cámaras 360°	Caméras 360°	كاميرات 360°	Câmeras 360°	מצלמות 360°
@@ -2123,7 +2123,7 @@ Read and control	Lectura y control	Lecture et contrôle	قراءة وتحكم	Le
 Allow Muse to connect	Permitir que Muse se conecte	Autoriser Muse à se connecter	السماح لـ Muse بالاتصال	Permitir que o Muse se conecte	לאפשר ל־Muse להתחבר
 Off turns Muse away at once. Your tokens are kept.	Al apagarlo, Muse deja de tener acceso al momento. Tus tokens se conservan.	Désactivé, Muse perd l'accès aussitôt. Vos jetons sont conservés.	عند الإيقاف يفقد Muse الوصول فورًا. تبقى رموزك محفوظة.	Ao desligar, o Muse perde o acesso na hora. Seus tokens são mantidos.	כיבוי מנתק את Muse מיד. הטוקנים שלך נשמרים.
 Allow vehicle control	Permitir el control del vehículo	Autoriser le contrôle du véhicule	السماح بالتحكم في السيارة	Permitir o controle do veículo	לאפשר שליטה ברכב
-Climate, Sentry, locking and more. Muse can never unlock or open the car.	Clima, Sentry, cierre y más. Muse nunca puede desbloquear ni abrir el coche.	Climatisation, Sentry, verrouillage et plus. Muse ne peut jamais déverrouiller ni ouvrir la voiture.	المكيف وSentry والقفل وغيرها. لا يستطيع Muse أبدًا فتح قفل السيارة أو أبوابها.	Climatização, Sentinela, travamento e muito mais. O Muse nunca pode destravar nem abrir o carro.	אקלים, מצב שמירה, נעילה ועוד. Muse לעולם לא יכול לבטל את נעילת הרכב או לפתוח אותו.
+Climate, Sentry, locking and more. Muse can never unlock or open the car.	Clima, Sentry, cierre y más. Muse nunca puede desbloquear ni abrir el coche.	Climatisation, Sentry, verrouillage et plus. Muse ne peut jamais déverrouiller ni ouvrir la voiture.	المكيف وSentry والقفل وغيرها. لا يستطيع Muse أبدًا فتح قفل السيارة أو أبوابها.	Climatização, Sentinela, travamento e muito mais. O Muse nunca pode destravar nem abrir o carro.	אקלים, מצב שמירה, נעילה ועוד. Muse לעולם לא יכול לפתוח את נעילת הרכב או את הרכב עצמו.
 Car link	Enlace del coche	Lien de la voiture	رابط السيارة	Link do carro	קישור הרכב
 Muse needs a permanent HTTPS address: a reserved zrok share, a named Cloudflare tunnel or Tailscale.	Muse necesita una dirección HTTPS permanente: un zrok reservado, un túnel de Cloudflare con nombre o Tailscale.	Muse a besoin d'une adresse HTTPS permanente : un partage zrok réservé, un tunnel Cloudflare nommé ou Tailscale.	يحتاج Muse إلى عنوان HTTPS دائم: مشاركة zrok محجوزة أو نفق Cloudflare مسمّى أو Tailscale.	O Muse precisa de um endereço HTTPS permanente: um compartilhamento zrok reservado, um túnel nomeado da Cloudflare ou o Tailscale.	כדי להשתמש ב־Muse נדרשת כתובת HTTPS קבועה: שיתוף zrok שמור, מנהרת Cloudflare בעלת שם או Tailscale.
 Tap the link to copy the setup text for Muse.	Toca el enlace para copiar el texto de configuración para Muse.	Touchez le lien pour copier le texte de configuration pour Muse.	اضغط على الرابط لنسخ نص الإعداد الخاص بـ Muse.	Toque no link para copiar o texto de configuração para o Muse.	הקשה על הקישור מעתיקה את טקסט ההגדרה עבור Muse.
