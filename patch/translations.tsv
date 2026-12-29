@@ -1627,6 +1627,31 @@ Petrol car, L/100 km	Coche de gasolina, L/100 km	Voiture à essence, L/100 km	س
 Currency symbol	Símbolo de moneda	Symbole monétaire	رمز العملة	Símbolo da moeda
 The cost of your car comes from OverDrive, at the rates you set for charging.	El coste de tu coche viene de OverDrive, con las tarifas de carga que pusiste.	Le coût de votre voiture vient d’OverDrive, selon vos tarifs de recharge.	تكلفة سيارتك من OverDrive حسب أسعار الشحن التي حددتها.	O custo do seu carro vem do OverDrive, com as tarifas que você definiu para o carregamento.
 Around the car	Alrededor del coche	Autour de la voiture	حول السيارة	Ao redor do carro
+Live surroundings	Entorno en directo	Environs en direct	المحيط المباشر	Arredores ao vivo
+With the car on, shapes are the radar objects around you. Parked, they are what the cameras found nearby — the sensors are off while parked, so it is not a live sensor view.	Con el coche encendido, las formas son los objetos del radar a tu alrededor. Aparcado, son lo que las cámaras encontraron cerca: los sensores están apagados al aparcar, así que no es una vista de sensores en directo.	Voiture allumée, les formes sont les objets radar autour de vous. À l'arrêt, ce sont ce que les caméras ont trouvé à proximité — les capteurs sont éteints à l'arrêt, ce n'est donc pas une vue capteur en direct.	عند تشغيل السيارة، الأشكال هي أجسام الرادار حولك. وعند الوقوف، هي ما وجدته الكاميرات بالقرب — فالمستشعرات مطفأة أثناء الوقوف، لذا ليست عرضًا مباشرًا للمستشعرات.	Com o carro ligado, as formas são os objetos do radar ao seu redor. Estacionado, são o que as câmeras encontraram por perto — os sensores estão desligados enquanto estacionado, então não é uma visão ao vivo dos sensores.
+1 object around you	1 objeto a tu alrededor	1 objet autour de vous	جسم واحد حولك	1 objeto ao seu redor
+Objects around you	Objetos a tu alrededor	Objets autour de vous	أجسام حولك	Objetos ao seu redor
+Parked — neighbours the cameras found	Aparcado: vecinos que encontraron las cámaras	À l'arrêt — voisins trouvés par les caméras	متوقفة — جيران وجدتهم الكاميرات	Estacionado — vizinhos que as câmeras encontraram
+This car does not report objects around it	Este coche no informa de objetos a su alrededor	Cette voiture ne signale pas les objets autour d'elle	هذه السيارة لا تُبلغ عن الأجسام حولها	Este carro não informa objetos ao redor dele
+Parking Intelligence is off in OverDrive	Parking Intelligence está desactivado en OverDrive	Parking Intelligence est désactivé dans OverDrive	ميزة Parking Intelligence مطفأة في OverDrive	O Parking Intelligence está desativado no OverDrive
+Nothing around the car right now	Nada alrededor del coche ahora	Rien autour de la voiture pour le moment	لا شيء حول السيارة الآن	Nada ao redor do carro agora
+The radar sees nothing around you right now.	El radar no ve nada a tu alrededor ahora.	Le radar ne voit rien autour de vous pour le moment.	الرادار لا يرى شيئًا حولك الآن.	O radar não vê nada ao seu redor agora.
+Turn on Parking Intelligence in OverDrive and arm Sentry, and parked neighbours will show here.	Activa Parking Intelligence en OverDrive y arma Sentry, y los vecinos aparcados aparecerán aquí.	Activez Parking Intelligence dans OverDrive et armez Sentry, et les voisins garés apparaîtront ici.	شغّل Parking Intelligence في OverDrive وفعّل Sentry، وسيظهر الجيران المتوقفون هنا.	Ative o Parking Intelligence no OverDrive e arme o Sentry, e os vizinhos estacionados aparecerão aqui.
+Nothing seen around the car. With the car on, radar objects appear here as they are reported.	No se ha visto nada alrededor del coche. Con el coche encendido, los objetos del radar aparecen aquí según se informan.	Rien vu autour de la voiture. Voiture allumée, les objets radar apparaissent ici dès qu'ils sont signalés.	لم يُرَ شيء حول السيارة. عند تشغيل السيارة تظهر أجسام الرادار هنا فور الإبلاغ عنها.	Nada visto ao redor do carro. Com o carro ligado, os objetos do radar aparecem aqui conforme são informados.
+Truck	Camión	Camion	شاحنة	Caminhão
+Two-wheeler	Vehículo de dos ruedas	Deux-roues	مركبة ذات عجلتين	Veículo de duas rodas
+Pedestrian	Peatón	Piéton	مشاة	Pedestre
+ahead	delante	devant	أمام	à frente
+behind	detrás	derrière	خلف	atrás
+right	a la derecha	à droite	يمينًا	à direita
+left	a la izquierda	à gauche	يسارًا	à esquerda
+still there	sigue ahí	toujours là	ما زال هناك	ainda está lá
+arrived after you	llegó después que tú	arrivé après vous	وصل بعدك	chegou depois de você
+departed	se fue	parti	غادر	saiu
+gone	ya no está	parti	رحل	foi embora
+passed by	pasó de largo	est passé	مرّ بجانبك	passou
+seen nearby	visto cerca	vu à proximité	شوهد بالقرب	visto por perto
+Couldn't reach the car, or it needs a newer OverDrive. Parked neighbours still show here when Parking Intelligence has found any.	No se pudo contactar con el coche, o necesita un OverDrive más nuevo. Los vecinos aparcados seguirán apareciendo aquí cuando Parking Intelligence haya encontrado alguno.	Voiture injoignable, ou elle a besoin d'un OverDrive plus récent. Les voisins garés apparaîtront toujours ici quand Parking Intelligence en aura trouvé.	تعذّر الوصول إلى السيارة، أو تحتاج إلى إصدار أحدث من OverDrive. سيظل الجيران المتوقفون يظهرون هنا عندما تجدهم Parking Intelligence.	Não foi possível acessar o carro, ou ele precisa de um OverDrive mais recente. Os vizinhos estacionados ainda aparecem aqui quando o Parking Intelligence encontrar algum.
 Person	Persona	Personne	شخص	Pessoa
 Animal	Animal	Animal	حيوان	Animal
 Bike	Bici	Vélo	دراجة	Bicicleta
