@@ -145,6 +145,7 @@ public final class Tr {
                 } else i = out.indexOf(k, i + 1);
             }
         }
+        if (out.startsWith("→ ") && rtl()) out = "←" + out.substring(1); // window slider: "→ 50%"
         if (cache.size() > 2000) cache.clear();
         cache.put(s, out);
         return out.equals(s) ? cs : out;
@@ -179,6 +180,9 @@ public final class Tr {
             TextView tv = (TextView) v;
             if (!(tv instanceof EditText)) {
                 CharSequence cur = tv.getText();
+                // Right-to-left text mirrors "›" by itself, which would undo the flip its row already gives it.
+                if (rtl() && cur != null && cur.length() == 1 && (cur.charAt(0) == '›' || cur.charAt(0) == '‹'))
+                    tv.setTextDirection(View.TEXT_DIRECTION_LTR);
                 if (cur != null && cur.length() > 0 && !(cur.toString().equals(tv.getTag(TAG)))) {
                     CharSequence tr = t(cur);
                     if (tr != cur && !tr.toString().equals(cur.toString())) tv.setText(tr);

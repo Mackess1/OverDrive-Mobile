@@ -236,6 +236,7 @@ public final class W2Config extends Activity {
         labels.addView(body(this, name, 15, Th.TEXT));
         line.addView(labels, weight(this, 12));
         TextView arrow = body(this, "\u203a", 24, Th.SUB);
+        arrow.setTextDirection(View.TEXT_DIRECTION_LTR);
         arrow.setScaleX(Tr.rtl() ? -1 : 1);
         line.addView(arrow);
         line.setOnClickListener(v -> pick(slot));
