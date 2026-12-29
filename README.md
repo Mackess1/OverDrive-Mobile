@@ -255,7 +255,7 @@ Drag the car on Home to see it from another angle. Choose a paint colour in **Mo
 | **Find my car** | Map, distance, walking time, parked time, Flash & horn and Navigate. [Guide](docs/find-my-car.md) |
 | **Your car** | Choose 3D or a still photo for Home. Set your nickname and widget picture. [Guide](docs/your-car.md) |
 | **Themes** | 60 themes on their own page: classic darks, light, true black, **patterns** (stripes, dots, carbon, camo…), **animated elements** (lightning, fire, water, rain, snow, lava, aurora), space, fun and seasonal. Or make a **custom theme** with your own colours, pattern or photo. [Themes guide](docs/themes.md) |
-| **Languages** | English, Español, Français, العربية and Português (Arabic mirrors the layout right-to-left). [Languages guide](docs/languages.md) |
+| **Languages** | English, Español, Français, العربية, Português and עברית (Arabic and Hebrew mirror the layout right-to-left). [Languages guide](docs/languages.md) |
 | **Updates** | Checks this repo once a day and tells you about new versions, with a *Download* button. [Updates guide](docs/updates.md) |
 | **Any connection** | zrok, Cloudflare Tunnel, ngrok, Tailscale, localtunnel, pinggy, your own domain or the car's IP |
 

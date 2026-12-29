@@ -16,7 +16,7 @@ Version 2.0.0 was built separately; only its APK was available, not its source. 
      handling and warning-page headers).
    - **Languages**: toasts, dialogs and widget text go through [`Tr`](../patch/Tr.java). A start-up provider
      ([`TrInit`](../patch/TrInit.java)) translates every screen as it's drawn, using `assets/i18n.json` (built from
-     [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic.
+     [`translations.tsv`](../patch/translations.tsv)). The manifest gains `supportsRtl` for Arabic and Hebrew.
    - **Updates**: [`Up`](../patch/Up.java) reads `release/latest.json` and offers a newer version with an *Update now*
      button: it downloads the APK, checks its SHA-256 and hands it to `PackageInstaller`
      ([`UpReceiver`](../patch/UpReceiver.java) gets the result). Nothing installs without that tap. A daily job

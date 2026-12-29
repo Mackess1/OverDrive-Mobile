@@ -26,18 +26,18 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * App translations: English (built in), Spanish, French, Arabic and Portuguese.
+ * App translations: English (built in), Spanish, French, Arabic, Portuguese and Hebrew.
  *
  * The app's text is written in English in its code, so translation happens on screen: every
  * TextView is checked as layouts change and known English text is swapped for the chosen language.
- * Toasts, dialogs and widget text are routed through here by the patch. Arabic also flips the
- * layout right-to-left. Strings are in assets/i18n.json.
+ * Toasts, dialogs and widget text are routed through here by the patch. Arabic and Hebrew also flip
+ * the layout right-to-left. Strings are in assets/i18n.json.
  */
 public final class Tr {
     private Tr() {}
 
-    public static final String[] CODES = {"", "en", "es", "fr", "ar", "pt"};
-    public static final String[] NAMES = {"System default", "English", "Español", "Français", "العربية", "Português"};
+    public static final String[] CODES = {"", "en", "es", "fr", "ar", "pt", "he"};
+    public static final String[] NAMES = {"System default", "English", "Español", "Français", "العربية", "Português", "עברית"};
 
     static Context app;
     static String lang = "";
@@ -61,11 +61,12 @@ public final class Tr {
     public static String effective() {
         if (lang != null && !lang.isEmpty()) return lang;
         String sys = Locale.getDefault().getLanguage();
-        if ("es".equals(sys) || "fr".equals(sys) || "ar".equals(sys) || "pt".equals(sys)) return sys;
+        if ("iw".equals(sys)) sys = "he"; // Android's older code for Hebrew
+        if ("es".equals(sys) || "fr".equals(sys) || "ar".equals(sys) || "pt".equals(sys) || "he".equals(sys)) return sys;
         return "en";
     }
 
-    public static boolean rtl() { return "ar".equals(effective()); }
+    public static boolean rtl() { String l = effective(); return "ar".equals(l) || "he".equals(l); }
 
     public static void setLang(Context c, String code) {
         sp(c).edit().putString("lang", code).apply();
