@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -180,6 +181,10 @@ public final class Tr {
             TextView tv = (TextView) v;
             if (!(tv instanceof EditText)) {
                 CharSequence cur = tv.getText();
+                // "MQTT" or "English" on its own would otherwise line up on the left.
+                if (rtl() && tv.getTextAlignment() == View.TEXT_ALIGNMENT_GRAVITY
+                    && (tv.getGravity() & Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK) == Gravity.START)
+                    tv.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
                 // Right-to-left text mirrors "›" by itself, which would undo the flip its row already gives it.
                 if (rtl() && cur != null && cur.length() == 1 && (cur.charAt(0) == '›' || cur.charAt(0) == '‹'))
                     tv.setTextDirection(View.TEXT_DIRECTION_LTR);
@@ -218,9 +223,11 @@ public final class Tr {
 
     /** Keeps everything under [root] translated as screens are built and change. */
     static void watch(final View root) {
-        if (root == null || root.getTag(TAG + 1) != null) return;
+        if (root == null) return;
+        // Set both ways: changing the language keeps the same window.
+        root.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        if (root.getTag(TAG + 1) != null) return;
         root.setTag(TAG + 1, Boolean.TRUE);
-        if (rtl()) root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         final boolean[] pending = {false};
         final Runnable run = new Runnable() { public void run() { pending[0] = false; if (!map.isEmpty()) walk(root); } };
         root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
